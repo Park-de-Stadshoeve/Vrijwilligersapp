@@ -64,6 +64,17 @@ Nooit uitvoeren in het echte project. Alleen verzonnen namen.
 | `voorbeeld_1_testvrijwilliger.sql` | Maakt van een e-mailadres (eerst toevoegen bij Authentication > Users) een "Testvrijwilliger" in Klussen. Het adres vul je alleen in de SQL Editor in, niet in GitHub. |
 | `voorbeeld_2_taken.sql` | Zet elf verzonnen taken in de database, met deadlines vanaf vandaag. Werkt alleen als er nog geen taken zijn. |
 
+## Sjablonen: veel taken tegelijk invoeren (DEV en PROD)
+Deze mag je in allebei de projecten gebruiken, zo vaak als nodig. Probeer een nieuwe
+lijst eerst in het testproject. Uitleg staat bovenin elk bestand en in `BEHEER.md`,
+"Veel taken tegelijk invoeren".
+
+| Bestand | Wat het doet |
+|---|---|
+| `sjabloon_taken.xlsx` | Excel-bestand om de lijst in te maken: de juiste kolommen, drie verzonnen voorbeeldtaken, uitleg en keuzelijsten voor plek en werkgroep. Sla een ingevulde kopie op in `intern/` (gaat niet naar GitHub). |
+| `sjabloon_taken_invoeren.sql` | Regels uit Excel plakken en in één keer als taken invoeren. Controleert elke regel; bij één fout wordt er niets ingevoerd. Maakt een nieuw project aan als dat nog niet bestaat. Je echte lijst plak je alleen in de SQL Editor, niet in GitHub. |
+| `sjabloon_taken_terugdraaien.sql` | Haalt een invoer weer weg (eerste en laatste taaknummer invullen), alleen zolang er nog niets met de taken is gedaan. |
+
 ## Alleen voor de hersteltest (testproject)
 | Bestand | Wat het doet |
 |---|---|

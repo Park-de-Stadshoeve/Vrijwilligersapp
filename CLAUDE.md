@@ -591,6 +591,42 @@ Klaar (inloggen, taken en meldingen werken met de database):
   plakken vóór het samenvoegen (anders "Onbekende actie"). Samengevoegd.
   Functie beheer in PROD geplakt en getest (welkomstmail aan jezelf, link
   naar app.parkdestadshoeve.nl): alles goed (november 2026). Klaar.
+- Veel taken tegelijk invoeren (later-lijst 19, optie a;
+  database/sjabloon_taken_invoeren.sql (STAP 1 e-mailadres
+  van bestuur/coördinator = aangemaakt_door, want in de SQL Editor is
+  auth.uid() leeg; STAP 2 regels uit Excel tussen $plak$, tab of ; als
+  scheiding, kopjesregel mag mee; kolommen Titel, Omschrijving, Plek,
+  Werkgroep (leeg = standaardwerkgroep plek), Uiterlijk klaar op (d-m-jjjj of
+  jjjj-mm-dd, verplicht), Project (nieuw = aanmaken, afgerond = fout), Persoon
+  (zelfde naam als gebruikers_weergave: voornaam, bij dubbele voornaam met
+  letter; dubbel = fout met de mogelijke namen); dubbele taak = zelfde titel,
+  plek en datum (niet vervallen) = fout; alle fouten per regel in één
+  melding, één fout = niets ingevoerd (raise in één do-blok); uitkomst in
+  tijdelijke tabel ingevoerd). database/sjabloon_taken_terugdraaien.sql
+  (eerste en laatste taaknummer, alleen taken met dezelfde aangemaakt_op als
+  de eerste, alleen als allemaal open en zonder melding; daarna lege
+  projecten weg). Mag in DEV en PROD (geen test_/voorbeeld_-bestand).
+  BEHEER.md "Veel taken tegelijk invoeren" en LEESMIJ.md. Niet lokaal
+  getest (geen Postgres). Getest in DEV (zonder e-mailadres, voorbeelden
+  met nieuw project en herhaling, twee keer Run, foutentest met vier
+  fouten, taken in de testversie, terugdraaien): alles goed. Samengevoegd.
+  Excel-sjabloon database/sjabloon_taken.xlsx (gemaakt met Excel via
+  PowerShell/COM: geen echte Python op deze computer): blad Taken (7 kopjes
+  met opmerking, 3 verzonnen voorbeelden, gele invulvakken A2:G500, tekst
+  als tekst, datum als d-m-jjjj; keuzelijsten plek/werkgroep met
+  waarschuwing, niet verbod), Uitleg en Lijsten (plekken en werkgroepen uit
+  02_startgegevens; aanpassen als de app anders is). Werkwijze: ingevulde
+  kopie in intern/ (gitignored); eigenaar vraagt Claude "zet
+  intern/X.xlsx om naar SQL" -> Claude leest het bestand (Excel COM, .Text
+  per cel) en schrijft intern/X.sql = sjabloon_taken_invoeren.sql met de
+  regels bij STAP 2 (tab-gescheiden, kopjes mee) en het e-mailadres bij
+  STAP 1 alleen als de eigenaar het noemt (anders laten staan; nooit in
+  GitHub). Tabs of Enters in een cel eerst melden.
+  Kolom Herhaling erbij (na samenvoegen van main met 21): achtste kolom in
+  SQL-sjabloon (Elke week … Elk jaar of kort "maand"; leeg/Niet herhalen =
+  null; onbekend = fout; ook in de uitkomst) en Excel (kolom H, keuzelijst
+  Lijsten!C2:C8 met verbod, voorbeelden Elk half jaar / Elk jaar). Terugkerende
+  taak maar één keer invoeren, met de eerste datum.
 - Terugkerende taken (later-lijst 1; besluiten eigenaar
   november 2026: volgende keer pas bij gereed melden, vanaf de oude datum,
   vaste keuzes, nieuwe taak op niemands naam): database/21_herhaling.sql
@@ -703,7 +739,8 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 21, nooit test_-, voorbeeld_- of
+In PROD alleen de SQL-bestanden 01 t/m 21 (en de sjabloon_-bestanden voor
+het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
 repository Vrijwilligersapp-test met alleen een workflow die een branch naar keuze
@@ -839,7 +876,7 @@ Eerder gedaan (voor de proef met Klussen):
     over het hoofd gezien: het leek alsof taken alleen uit een melding konden.
     In de proef navragen bij het bestuur of ze hem vinden. Mogelijke oplossing:
     knop ook onder Mijn taken, of duidelijker tekst. Geen apart scherm nodig.
-19. Veel taken tegelijk invoeren (eigen wens, november 2026), bijv. de
+19. GEBOUWD als optie (a) (zie stand van zaken). Veel taken tegelijk invoeren (eigen wens, november 2026), bijv. de
     jaarplanning. Opties: (a) SQL-sjabloon voor de SQL Editor met namen van plek
     en werkgroep in plaats van nummers, dat eerst controleert en bij één fout
     niets invoert (weinig bouwwerk, voor een beheerder die durft te plakken);
