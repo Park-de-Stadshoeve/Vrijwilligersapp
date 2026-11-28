@@ -440,7 +440,12 @@ Voor bestuur of coördinator die een lijst taken in één keer in de app wil zet
 Het gaat via de SQL Editor van Supabase, niet via de app. Er komt niets in GitHub:
 je echte lijst plak je alleen in Supabase.
 
-1. Maak de lijst in Excel met deze kolommen, in deze volgorde:
+1. Download `database/sjabloon_taken.xlsx` en sla een **kopie** op in de map
+   `intern/` van de repository (bijv. `intern/jaarplanning_2027.xlsx`). Die map
+   gaat nooit naar GitHub. Vul op het blad **Taken** je taken in (de drie
+   voorbeelden weghalen). Het blad **Uitleg** zegt wat waar moet; bij Plek en
+   Werkgroep is er een keuzelijst (blad **Lijsten**, pas die aan als de app
+   andere plekken heeft). De kolommen, in deze volgorde:
    **Titel | Omschrijving | Plek | Werkgroep | Uiterlijk klaar op | Project | Persoon**
    - Verplicht: Titel, Plek en Uiterlijk klaar op (bijv. 15-3-2027).
    - Werkgroep leeg = de standaardwerkgroep van de plek.
@@ -449,6 +454,11 @@ je echte lijst plak je alleen in Supabase.
      zien: de voornaam, en bij twee mensen met dezelfde voornaam met de letter(s)
      erachter, bijv. **Piet P.**
    - Geen Enter in een cel.
+   **Met Claude (makkelijkst):** vraag "Zet intern/jaarplanning_2027.xlsx om naar
+   SQL". Claude maakt dan het ingevulde sjabloon in `intern/` (bijv.
+   `intern/jaarplanning_2027.sql`). Ga verder bij stap 3 en plak dat bestand; stap 4
+   en 5 heeft Claude al gedaan (controleer wel het e-mailadres bij STAP 1).
+   **Zonder Claude:** volg stap 2 tot en met 6.
 2. Open `database/sjabloon_taken_invoeren.sql` op GitHub en kopieer de inhoud.
 3. Supabase > **testproject** (eerst proberen!) > **SQL Editor** > **New query**.
    Plak het sjabloon.

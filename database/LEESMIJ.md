@@ -69,6 +69,7 @@ lijst eerst in het testproject. Uitleg staat bovenin elk bestand en in `BEHEER.m
 
 | Bestand | Wat het doet |
 |---|---|
+| `sjabloon_taken.xlsx` | Excel-bestand om de lijst in te maken: de juiste kolommen, drie verzonnen voorbeeldtaken, uitleg en keuzelijsten voor plek en werkgroep. Sla een ingevulde kopie op in `intern/` (gaat niet naar GitHub). |
 | `sjabloon_taken_invoeren.sql` | Regels uit Excel plakken en in één keer als taken invoeren. Controleert elke regel; bij één fout wordt er niets ingevoerd. Maakt een nieuw project aan als dat nog niet bestaat. Je echte lijst plak je alleen in de SQL Editor, niet in GitHub. |
 | `sjabloon_taken_terugdraaien.sql` | Haalt een invoer weer weg (eerste en laatste taaknummer invullen), alleen zolang er nog niets met de taken is gedaan. |
 

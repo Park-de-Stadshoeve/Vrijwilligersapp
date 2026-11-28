@@ -608,6 +608,18 @@ Klaar (inloggen, taken en meldingen werken met de database):
   projecten weg). Mag in DEV en PROD (geen test_/voorbeeld_-bestand).
   BEHEER.md "Veel taken tegelijk invoeren" en LEESMIJ.md. Niet lokaal
   getest (geen Postgres). Nog: testen in DEV.
+  Excel-sjabloon database/sjabloon_taken.xlsx (gemaakt met Excel via
+  PowerShell/COM: geen echte Python op deze computer): blad Taken (7 kopjes
+  met opmerking, 3 verzonnen voorbeelden, gele invulvakken A2:G500, tekst
+  als tekst, datum als d-m-jjjj; keuzelijsten plek/werkgroep met
+  waarschuwing, niet verbod), Uitleg en Lijsten (plekken en werkgroepen uit
+  02_startgegevens; aanpassen als de app anders is). Werkwijze: ingevulde
+  kopie in intern/ (gitignored); eigenaar vraagt Claude "zet
+  intern/X.xlsx om naar SQL" -> Claude leest het bestand (Excel COM, .Text
+  per cel) en schrijft intern/X.sql = sjabloon_taken_invoeren.sql met de
+  regels bij STAP 2 (tab-gescheiden, kopjes mee) en het e-mailadres bij
+  STAP 1 alleen als de eigenaar het noemt (anders laten staan; nooit in
+  GitHub). Tabs of Enters in een cel eerst melden.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
