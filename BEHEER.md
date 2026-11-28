@@ -435,6 +435,43 @@ niet doorging (ook later in het archief).
 - **Echt verwijderen** kan niet meer (alleen vlak na het aanmaken, met Ongedaan
   maken).
 
+## Veel taken tegelijk invoeren (bijv. de jaarplanning)
+Voor bestuur of coördinator die een lijst taken in één keer in de app wil zetten.
+Het gaat via de SQL Editor van Supabase, niet via de app. Er komt niets in GitHub:
+je echte lijst plak je alleen in Supabase.
+
+1. Maak de lijst in Excel met deze kolommen, in deze volgorde:
+   **Titel | Omschrijving | Plek | Werkgroep | Uiterlijk klaar op | Project | Persoon**
+   - Verplicht: Titel, Plek en Uiterlijk klaar op (bijv. 15-3-2027).
+   - Werkgroep leeg = de standaardwerkgroep van de plek.
+   - Project leeg = geen project. Een nieuw project wordt vanzelf aangemaakt.
+   - Persoon leeg = vrij om op te pakken. Schrijf de naam zoals de app hem laat
+     zien: de voornaam, en bij twee mensen met dezelfde voornaam met de letter(s)
+     erachter, bijv. **Piet P.**
+   - Geen Enter in een cel.
+2. Open `database/sjabloon_taken_invoeren.sql` op GitHub en kopieer de inhoud.
+3. Supabase > **testproject** (eerst proberen!) > **SQL Editor** > **New query**.
+   Plak het sjabloon.
+4. **STAP 1:** vul je eigen e-mailadres in (waarmee je inlogt in de app).
+5. **STAP 2:** haal de voorbeeldregels weg. Selecteer in Excel de regels (de regel
+   met de kopjes mag mee), kopieer, en plak ze tussen de twee regels met `$plak$`.
+6. Klik op **Run**.
+   - **Gelukt:** onderaan staat een tabel met de ingevoerde taken. Schrijf het
+     eerste en het laatste **taaknummer** op.
+   - **Fout:** de melding zegt per regel wat er mis is (bijv. een plek die niet
+     bestaat, een datum die niet klopt, of "deze taak staat er al"). Er is dan
+     **niets** ingevoerd. Verbeter de regels in Excel en probeer het opnieuw.
+7. Klopt het in het testproject? Doe stap 3 tot en met 6 dan in het echte
+   project (PROD). Kijk daarna in de app onder **Alle taken**.
+
+**Vergist?** Open `database/sjabloon_taken_terugdraaien.sql`, vul het eerste en
+het laatste taaknummer in en klik op **Run**. Dat lukt alleen zolang er nog niets
+met de taken is gedaan (niet gereed gemeld, niet vervallen). Is er al iets mee
+gedaan, dan gebeurt er niets; laat die taken dan in de app vervallen.
+
+Twee keer per ongeluk op Run? Geen probleem: de tweede keer zegt het sjabloon dat de
+taken er al staan, en voert niets in.
+
 ## Opmerking bij een gereed gemelde taak
 Bij een taak die gereed is gemeld, staat de knop **💬 Opmerking toevoegen**. Daar kan
 de vrijwilliger kort opschrijven wat er gedaan is of nog nodig is (hooguit 500
