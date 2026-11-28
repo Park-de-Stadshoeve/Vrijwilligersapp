@@ -617,6 +617,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   maken, gewone taak). VOLGORDE: 21 + test_21 in DEV, testversie, dan 21 in
   PROD, dan pas samenvoegen (de app vraagt de kolom herhaling op). Daarna in
   het sjabloon voor veel taken een kolom Herhaling (branch sjabloon-taken).
+  21 uitgevoerd in DEV, test_21 (10 tests): alles goed.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
