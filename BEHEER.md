@@ -482,6 +482,24 @@ gedaan, dan gebeurt er niets; laat die taken dan in de app vervallen.
 Twee keer per ongeluk op Run? Geen probleem: de tweede keer zegt het sjabloon dat de
 taken er al staan, en voert niets in.
 
+## Terugkerende taken
+In het taakformulier kiest bestuur of coördinator bij **Herhalen?** hoe vaak een
+taak terugkomt: elke week, elke 2 weken, elke maand, elk kwartaal, elk half jaar
+of elk jaar. Op het kaartje staat dan bijvoorbeeld "🔁 Elke maand".
+
+- **Gereed melden:** de database zet meteen de volgende keer klaar, met dezelfde
+  titel, omschrijving, plek, werkgroep en hetzelfde project, op niemands naam.
+  De datum is de oude datum plus één keer de herhaling, dus het ritme blijft
+  vast. Is die datum al voorbij (heel laat gereed gemeld), dan wordt het de
+  eerstvolgende datum in hetzelfde ritme. Een afgerond project gaat niet mee.
+- **Weer openen of Ongedaan maken:** de volgende keer gaat weer weg, als nog
+  niemand hem heeft opgepakt. Had iemand hem al opgepakt, dan blijft hij staan
+  en herhaalt de heropende taak zelf niet meer (anders krijg je twee reeksen).
+- **Stoppen:** laat de taak vervallen, of kies **Niet herhalen** bij **Wijzigen**.
+- De regels staan in `database/21_herhaling.sql` (functies `taak_gereed_melden`,
+  `taak_heropenen` en `volgende_datum`). De keuzes in de app staan in `app.js`
+  (`HERHALING_TEKST`). Een keuze erbij? Op beide plekken aanpassen.
+
 ## Opmerking bij een gereed gemelde taak
 Bij een taak die gereed is gemeld, staat de knop **💬 Opmerking toevoegen**. Daar kan
 de vrijwilliger kort opschrijven wat er gedaan is of nog nodig is (hooguit 500

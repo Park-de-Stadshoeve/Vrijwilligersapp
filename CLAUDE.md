@@ -620,6 +620,36 @@ Klaar (inloggen, taken en meldingen werken met de database):
   regels bij STAP 2 (tab-gescheiden, kopjes mee) en het e-mailadres bij
   STAP 1 alleen als de eigenaar het noemt (anders laten staan; nooit in
   GitHub). Tabs of Enters in een cel eerst melden.
+- Terugkerende taken (later-lijst 1; besluiten eigenaar
+  november 2026: volgende keer pas bij gereed melden, vanaf de oude datum,
+  vaste keuzes, nieuwe taak op niemands naam): database/21_herhaling.sql
+  (kolommen herhaling (week, 2_weken, maand, kwartaal, half_jaar, jaar; null =
+  niet) en volgende_taak (references taken, on delete set null);
+  herhaling_stap, volgende_datum (oude datum + n keer de stap, eerste na
+  vandaag; telkens vanaf de oude datum); taak_gereed_melden (for update) maakt
+  bij herhaling de volgende taak (zelfde titel, omschrijving, plek, onderdeel,
+  werkgroep, project alleen als actief, herhaling; aangemaakt_door = die van
+  de oude taak) en zet volgende_taak; taak_heropenen haalt de volgende weg als
+  open, vrij en zonder melding, anders blijft hij en wordt herhaling van de
+  heropende taak leeg; vervallen stopt de reeks vanzelf) en
+  test_21_herhaling.sql (10 tests, niet lokaal gedraaid: geen Postgres).
+  Back-up ongewijzigd (select * en jsonb_populate_recordset(null::taken)
+  nemen de kolommen mee; zelfverwijzing in één insert mag). app.js:
+  HERHALING_TEKST, keuze "Herhalen?" in het taakformulier (nieuw, uit
+  melding, wijzigen; bij Maak taak met project in de update achteraf),
+  taakNaarRij, haalTakenOp (herhaling), kaartje "🔁 Elke maand" bij open
+  taken, na gereed melden / weer openen bij herhaling haalTakenOp.
+  HANDLEIDING.md: bullet bij Handig om te weten (ook in het deelbare
+  document zetten) en bij het bestuur; BEHEER.md "Terugkerende taken".
+  Getest in de browser met nagebootste database (formulier, rij naar de
+  database, wijzigen, kaartje, gereed melden met volgende keer, Ongedaan
+  maken, gewone taak). VOLGORDE: 21 + test_21 in DEV, testversie, dan 21 in
+  PROD, dan pas samenvoegen (de app vraagt de kolom herhaling op). Daarna in
+  het sjabloon voor veel taken een kolom Herhaling (branch sjabloon-taken).
+  21 uitgevoerd in DEV, test_21 (10 tests): alles goed. Getest op de
+  telefoon via de testversie (formulier, gereed melden met volgende keer,
+  Ongedaan maken, wijzigen, Testvrijwilliger): alles goed. 21 in PROD
+  uitgevoerd. Samengevoegd.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -702,7 +732,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 20 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 21 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -780,7 +810,7 @@ Eerder gedaan (voor de proef met Klussen):
      inclusief terugzetten (november 2026).
 
 ## Later-lijst
-1. Terugkerende taken (wens van het bestuur). Voorrang: veel onderhoud uit de
+1. GEBOUWD (zie stand van zaken). Terugkerende taken (wens van het bestuur). Voorrang: veel onderhoud uit de
    jaarplanning komt elk jaar of elke maand terug. Beslissen na de proef.
 2. Rapportage voor het bestuur (wens van het bestuur). Na de proef bepalen welk
    overzicht echt nodig is.

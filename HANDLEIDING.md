@@ -131,6 +131,9 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 - **Project.** Sommige taken horen bij een project, bijvoorbeeld een klusochtend.
   Je ziet dat op de taak (📁). Kies bovenaan bij **Project** een project om alleen
   die taken te zien. Kies **Alle projecten** om weer alles te zien.
+- **Terugkerende taak (🔁).** Meld je zo'n taak gereed, dan staat de volgende
+  keer meteen klaar, met een nieuwe datum. Die is nog van niemand: wie hem
+  oppakt, doet hem.
 - **Uitloggen** hoeft niet. Doe het alleen als je je telefoon aan een ander
   geeft.
 
@@ -151,6 +154,10 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
 - **Project klaar?** Kies het bovenaan bij **Project** en tik op **Project
   afronden**. Het staat dan niet meer bij de keuzes; de taken houden hun project.
   Per ongeluk? Tik op **Project weer openen**.
+- **Komt de taak terug?** Kies bij **Herhalen?** hoe vaak, bijvoorbeeld
+  **Elke maand**. Wordt de taak gereed gemeld, dan staat de volgende keer meteen
+  klaar: zelfde taak, op niemands naam, datum een maand later dan de vorige.
+  Stoppen? Laat de taak vervallen, of kies **Niet herhalen** bij **Wijzigen**.
 - **Wie doet het?** Kies bij een taak bij **Toegewezen aan** een persoon. De
   taak staat dan bij die persoon onder **Mijn taken**.
 - **Wijzigen.** Tik bij een open taak op **Wijzigen**. Pas aan wat nodig is en

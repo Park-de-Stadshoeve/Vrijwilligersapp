@@ -26,6 +26,7 @@ database opbouwt en bevraagt. Het ontwerp in gewone taal staat in `../DATABASE.m
 | `18_tabelrechten.sql` | Wie überhaupt bij de tabellen mag (ingelogd, Edge Functions). Nieuwe Supabase-projecten geven dat niet meer vanzelf. Mag vaker uitgevoerd worden | uitgevoerd in testproject en PROD |
 | `19_projecten.sql` | Projecten bij taken: tabel projecten, kolom project bij taken, wie mag wat. **In PROD pas samen met 20** | uitgevoerd in testproject en PROD |
 | `20_herstel_projecten.sql` | Nieuwe versie van "terugzetten" (vervangt die uit 13): zet ook de projecten terug, kent back-ups van versie 3. Uitvoeren na 19. De Edge Function **beheer** moet daarna opnieuw geplakt worden (back-up versie 3) | uitgevoerd in testproject en PROD |
+| `21_herhaling.sql` | Terugkerende taken: kolommen herhaling en volgende_taak; gereed melden zet de volgende keer klaar, weer openen haalt hem weg. Uitvoeren na 20. **In PROD vóór het samenvoegen van de app** (de app vraagt de kolom herhaling op) | uitgevoerd in testproject en PROD |
 
 ## Testbestanden
 Deze mag je zo vaak uitvoeren als je wilt. Ze ruimen hun eigen testgegevens op.
@@ -50,6 +51,7 @@ Gebruik ze na een wijziging, om te zien of alles nog werkt.
 | `test_17_werkgroep_volgorde.sql` | Werkgroepen verplaatsen, uitgezette overslaan, wie het mag (5 tests). Draait alles terug. Getest: alles goed. |
 | `test_19_projecten.sql` | Projecten zien, aanmaken, dubbele en lege naam, koppelen aan een taak, verwijderen, wie het mag (9 tests). Draait alles terug. Getest: alles goed. |
 | `test_20_herstel_projecten.sql` | Terugzetten kent versie 3, weigert versie 4, weigert een volle database en de app, en zet projecten terug (4 tests). Verandert niets. |
+| `test_21_herhaling.sql` | Volgende keer bij gereed melden, datum in het ritme (ook heel laat), afgerond project, weer openen haalt weg, al opgepakt blijft staan, wie herhaling mag zetten (10 tests). Ruimt op. Getest: alles goed. |
 
 Let op: na `08_beheer.sql` heeft het project minstens één echte beheerder nodig om de
 tests uit te voeren. Anders houdt de bewaker het opruimen van de testgebruikers tegen.
