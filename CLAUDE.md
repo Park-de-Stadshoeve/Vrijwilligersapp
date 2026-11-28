@@ -589,6 +589,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   mail): alles goed. De link in de mail komt uit Secret APP_ADRES (DEV =
   testadres, PROD = app.parkdestadshoeve.nl of leeg). Functie in PROD
   plakken vóór het samenvoegen (anders "Onbekende actie"). Samengevoegd.
+  Functie beheer in PROD geplakt en getest (welkomstmail aan jezelf, link
+  naar app.parkdestadshoeve.nl): alles goed (november 2026). Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
