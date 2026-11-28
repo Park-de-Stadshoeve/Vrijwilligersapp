@@ -104,7 +104,7 @@ last van hebben.
 | `service-worker.js` | Bewaart de app op de telefoon voor slecht bereik | Als je een bestand toevoegt |
 | `iconen/` | Het logo in drie maten (180, 192 en 512 pixels) | Nieuw logo |
 | `supabase/functions/gevaar-mail/` | Edge Function: e-mail bij een gevaarlijke melding (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
-| `supabase/functions/beheer/` | Edge Function: iemand toevoegen en e-mailadres wijzigen (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
+| `supabase/functions/beheer/` | Edge Function: iemand toevoegen, e-mailadres wijzigen, welkomstmail, back-up (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
 | `.github/workflows/` | Automatische taak die beide databases wakker houdt | Zelden |
 
 ## De app op het beginscherm zetten
@@ -184,11 +184,21 @@ gevaar". Wie gestopt is, staat onderaan.
   invullen, bijvoorbeeld **vdP** voor van der Pol. De letters zie je alleen als
   twee mensen dezelfde voornaam hebben ("Piet vdP."). Vergist? Tik meteen op **Ongedaan maken** (kan tot 10 minuten
   na het toevoegen, zolang de persoon nog niets heeft gedaan).
-  De persoon krijgt **geen** mail. Laat het zelf weten, bijvoorbeeld zo:
-  > Hoi Kees, je kunt nu de app van Park de Stadshoeve gebruiken. Open
-  > https://app.parkdestadshoeve.nl op je telefoon, vul je
-  > e-mailadres in en je krijgt een mail met een code om in te loggen. Zet de app daarna op je
-  > beginscherm (uitleg in de app). Vragen? Bel of app mij.
+  Bij **Welkomstmail sturen?** staat standaard **Ja**: de persoon krijgt een mail
+  met het adres van de app en uitleg over installeren en inloggen. De mail gaat
+  pas na een paar seconden weg; tik je op **Ongedaan maken**, dan gaat er niets.
+  Kies **Nee** als je het liever zelf laat weten.
+- **Welkomstmail (opnieuw) sturen:** tik op **Wijzigen** bij de persoon en dan op
+  **✉ Welkomstmail sturen**. Handig als uitnodiging voor iemand die al in de app
+  staat, of als iemand de mail kwijt is. De mail gaat naar het opgeslagen
+  e-mailadres (sla een nieuw adres dus eerst op). Na een paar seconden gaat hij
+  weg; tot dan kun je **Ongedaan maken**.
+  - Afzender is `AFZENDER_EMAIL` bij de Secrets in Supabase, dezelfde als bij de
+    e-mail bij gevaar.
+  - De tekst van de mail staat in `supabase/functions/beheer/index.ts` (zoek
+    op `maakWelkomstmail`). Na een wijziging de functie opnieuw plakken.
+  - Komt de mail niet aan? Laat de persoon in de map ongewenste mail kijken.
+    Kijk anders bij Brevo > **Transactional** > **Logs**.
 - **Iemand wijzigen:** tik op **Wijzigen** bij de persoon. Je kunt het e-mailadres,
   de voornaam, de letter van de achternaam, de rol, de werkgroepen en de twee
   vinkjes aanpassen. Tik op **Opslaan**. Vergist? Tik meteen op **Ongedaan maken**.
@@ -359,10 +369,13 @@ geen taken en meldingen zijn, en jij de enige gebruiker bent.
    met stap 6 zet je jezelf weer neer.
 
 ## Edge Function "beheer" (bij Supabase)
-Toevoegen, e-mailadressen wijzigen, laten stoppen, weer laten meedoen en de back-up
-gaan via een klein programma dat bij Supabase draait: de Edge Function **beheer**. De code staat in
+Toevoegen, e-mailadressen wijzigen, laten stoppen, weer laten meedoen, de back-up
+en de welkomstmail gaan via een klein programma dat bij Supabase draait: de Edge Function **beheer**. De code staat in
 `supabase/functions/beheer/index.ts`. Er staat geen geheime sleutel in: die geeft
-Supabase zelf aan de functie.
+Supabase zelf aan de functie. Voor de welkomstmail gebruikt hij de Secrets
+`BREVO_API_KEY`, `AFZENDER_EMAIL` en `APP_ADRES`, dezelfde als de functie
+"gevaar-mail" (Secrets gelden voor alle functies in een project, dus je hoeft
+niets extra in te stellen).
 
 **Eerste keer neerzetten (of na een wijziging in het bestand):**
 1. Open het bestand `supabase/functions/beheer/index.ts` op GitHub en klik op het

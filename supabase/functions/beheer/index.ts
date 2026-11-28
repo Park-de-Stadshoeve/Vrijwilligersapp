@@ -28,6 +28,12 @@
 //                            terug te zetten
 //   - "herstel_afronden":    deel 3: je tijdelijke account vervangen door je
 //                            eigen account uit de back-up
+//   - "welkomstmail":        welkomstmail met uitleg over installeren en
+//                            inloggen sturen naar iemand die meedoet
+//
+// Mailen gaat via Brevo, met dezelfde Secrets als de functie "gevaar-mail"
+// (Supabase > Edge Functions > Secrets; ze gelden voor alle functies):
+//   BREVO_API_KEY, AFZENDER_EMAIL en APP_ADRES (niet verplicht).
 //
 // Wie mag het?
 //   Alleen een ingelogde, actieve beheerder (vinkje is_beheerder). Dat
@@ -45,6 +51,11 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 // Deze waarden geeft Supabase zelf aan de functie
 const SUPABASE_ADRES = Deno.env.get("SUPABASE_URL");
 const GEHEIME_SLEUTEL = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+
+// Voor de welkomstmail (zelf ingesteld bij Secrets, zie hierboven)
+const BREVO_SLEUTEL = Deno.env.get("BREVO_API_KEY");
+const AFZENDER = Deno.env.get("AFZENDER_EMAIL");
+const APP_ADRES = Deno.env.get("APP_ADRES") || "https://app.parkdestadshoeve.nl/";
 
 // Hoe lang na het toevoegen "Ongedaan maken" nog mag (in minuten)
 const ONGEDAAN_BINNEN_MINUTEN = 10;
@@ -110,6 +121,7 @@ Deno.serve(async (verzoek) => {
     if (vraag.actie === "herstel_gegevens") return antwoord(await herstelGegevens(beheer, vraag, vrager));
     if (vraag.actie === "foto_upload_links") return antwoord(await maakUploadLinks(beheer, vraag));
     if (vraag.actie === "herstel_afronden") return antwoord(await rondHerstelAf(beheer, vraag, vrager));
+    if (vraag.actie === "welkomstmail") return antwoord(await stuurWelkomstmail(beheer, vraag));
     throw new BeheerFout("Onbekende actie.");
   } catch (fout) {
     if (fout instanceof BeheerFout) return antwoord({ fout: fout.message }, fout.status);
@@ -547,6 +559,101 @@ async function zetTijdelijkAccountTerug(beheer: any, vrager: any, tijdelijk: any
 
 
 // ----- HULPJES -----
+
+// ----- WELKOMSTMAIL -----
+// vraag: { gebruikerId }
+// De functie zoekt de voornaam en het e-mailadres zelf op; de app stuurt
+// alleen het nummer. Zo kan er nooit een mail naar een ander adres gaan dan
+// waarmee de persoon inlogt.
+// deno-lint-ignore no-explicit-any
+async function stuurWelkomstmail(beheer: any, vraag: any) {
+  if (!BREVO_SLEUTEL || !AFZENDER) {
+    console.error("BREVO_API_KEY of AFZENDER_EMAIL ontbreekt bij Secrets.");
+    throw new BeheerFout("De welkomstmail kan niet worden verstuurd: de mailinstellingen ontbreken bij Supabase. Zie BEHEER.md.", 500);
+  }
+  const { data: gebruiker } = await beheer
+    .from("gebruikers").select("voornaam, actief").eq("id", vraag.gebruikerId).maybeSingle();
+  if (!gebruiker || !gebruiker.actief) throw new BeheerFout("Deze persoon doet niet (meer) mee.");
+  const { data: account } = await beheer.auth.admin.getUserById(vraag.gebruikerId);
+  const email = account?.user?.email;
+  if (!email) throw new BeheerFout("Deze persoon heeft geen e-mailadres in de app.");
+
+  const gelukt = await stuurViaBrevo(email, "Welkom bij de Vrijwilligersapp van Park de Stadshoeve",
+    maakWelkomstmail(gebruiker.voornaam, email));
+  if (!gelukt) throw new BeheerFout("De welkomstmail is niet verstuurd. Probeer het later opnieuw.", 500);
+  return { gelukt: true };
+}
+
+// De tekst van de welkomstmail: een gewone tekstversie en een opgemaakte
+// (HTML) versie. Tekst aanpassen? Doe het in allebei, en plak de functie
+// daarna opnieuw bij Supabase.
+function maakWelkomstmail(voornaam: string, email: string) {
+  const tekst = [
+    "Hallo " + voornaam + ",",
+    "",
+    "Je kunt nu de Vrijwilligersapp van Park de Stadshoeve gebruiken. Daarin zie je de klussen van je werkgroep, pak je een klus op en meld je iets dat kapot is.",
+    "",
+    "Zo begin je:",
+    "1. Open op je telefoon " + APP_ADRES + " (iPhone: in Safari, Android: in Chrome).",
+    "2. Zet de app op je beginscherm. iPhone: tik onderaan op het deel-icoon (vierkantje met pijl) en kies 'Zet op beginscherm'. Android: tik rechtsboven op de drie puntjes en kies 'App installeren'.",
+    "3. Open de app via het nieuwe icoon en vul dit e-mailadres in: " + email,
+    "4. Je krijgt een mail met een code van 6 cijfers. Vul die in. Daarna blijf je ingelogd.",
+    "",
+    "Hulp nodig? Tik in de app rechtsboven op Hulp, of vraag het aan de beheerder van de app.",
+    "",
+    "Groet,",
+    "Stichting de Stadshoeve",
+  ].join("\n");
+
+  const html = `
+    <p>Hallo ${veilig(voornaam)},</p>
+    <p>Je kunt nu de <strong>Vrijwilligersapp van Park de Stadshoeve</strong> gebruiken. Daarin zie je de klussen van je werkgroep, pak je een klus op en meld je iets dat kapot is.</p>
+    <p><strong>Zo begin je:</strong></p>
+    <ol>
+      <li>Open op je telefoon <a href="${veilig(APP_ADRES)}">${veilig(APP_ADRES)}</a> (iPhone: in Safari, Android: in Chrome).</li>
+      <li>Zet de app op je beginscherm.<br>
+          iPhone: tik onderaan op het deel-icoon (vierkantje met pijl) en kies <strong>Zet op beginscherm</strong>.<br>
+          Android: tik rechtsboven op de drie puntjes en kies <strong>App installeren</strong>.</li>
+      <li>Open de app via het nieuwe icoon en vul dit e-mailadres in: <strong>${veilig(email)}</strong></li>
+      <li>Je krijgt een mail met een code van 6 cijfers. Vul die in. Daarna blijf je ingelogd.</li>
+    </ol>
+    <p><a href="${veilig(APP_ADRES)}" style="display:inline-block;padding:12px 20px;background:#2e5d34;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:bold">Open de app</a></p>
+    <p>Hulp nodig? Tik in de app rechtsboven op <strong>Hulp</strong>, of vraag het aan de beheerder van de app.</p>
+    <p>Groet,<br>Stichting de Stadshoeve</p>`;
+
+  return { tekst, html };
+}
+
+// Maakt tekst veilig voor HTML (zodat getypte tekens als < > & niets doen).
+// Zelfde als in de functie "gevaar-mail".
+function veilig(tekst: string) {
+  return String(tekst)
+    .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+// Stuurt één mail via Brevo. Geeft true als het gelukt is.
+// Zelfde als in de functie "gevaar-mail" (elke functie wordt apart geplakt,
+// daarom staat dit stukje in allebei).
+async function stuurViaBrevo(naar: string, onderwerp: string, inhoud: { tekst: string; html: string }) {
+  const antwoord = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": BREVO_SLEUTEL!, "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      sender: { email: AFZENDER, name: "Vrijwilligersapp Stadshoeve" },
+      to: [{ email: naar }],
+      subject: onderwerp,
+      textContent: inhoud.tekst,
+      htmlContent: inhoud.html,
+    }),
+  });
+  if (!antwoord.ok) {
+    console.error("Brevo weigert (" + antwoord.status + "):", await antwoord.text());
+    return false;
+  }
+  return true;
+}
+
 
 // Maakt het adres netjes (kleine letters, geen spaties) en kijkt of het
 // op een e-mailadres lijkt. Geeft het nette adres terug.

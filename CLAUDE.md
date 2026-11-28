@@ -308,8 +308,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   email_confirm, dan gebruikers + lidmaatschappen; mislukt = account weer weg),
   toevoegen_ongedaan (alleen < 10 min oud en zonder taken/meldingen) en
   email_wijzigen (updateUserById). Controleert zelf inlog (getUser) en
-  is_beheerder; geheime sleutel uit Deno.env. Geen welkomstmail (beheerder
-  stuurt zelf een bericht, voorbeeld in BEHEER.md). E-mailadres zien:
+  is_beheerder; geheime sleutel uit Deno.env. Welkomstmail later toegevoegd
+  (zie verderop). E-mailadres zien:
   database/09_email.sql (gebruiker_email, alleen beheerder). Formulier in
   beheer.js voor "nieuw" en "wijzigen"; bij wijzigen eerst e-mailadres, dan
   de rest; Ongedaan maken zet allebei terug. Getest: functie met nep-Supabase
@@ -572,6 +572,23 @@ Klaar (inloggen, taken en meldingen werken met de database):
   noodstap in de functie zelf is niet te testen zonder een echte fout. Functie
   beheer in DEV geplakt, getest via de testversie: goed. Samengevoegd. Functie
   beheer ook in PROD geplakt (28 november 2026). Klaar.
+- Welkomstmail (later-lijst 13): Edge Function beheer
+  actie welkomstmail ({ gebruikerId }; zoekt zelf voornaam, actief en
+  e-mailadres op; maakWelkomstmail tekst + HTML met veilig(); stuurViaBrevo
+  zoals in gevaar-mail; Secrets BREVO_API_KEY, AFZENDER_EMAIL, APP_ADRES,
+  gelden voor alle functies). beheer.js: bij toevoegen keuze "Welkomstmail
+  sturen?" (standaard Ja); bij Wijzigen knop "✉ Welkomstmail sturen" (ook als
+  uitnodiging voor wie er al in staat). planWelkomstmail: mail pas na
+  MELDING_DUUR + 0,5 s, zodat Ongedaan maken hem tegenhoudt (bij toevoegen
+  houdt Ongedaan maken ook de mail tegen); welkomstmailOnderweg voorkomt
+  dubbele mail bij twee tikken. Geen databasewijziging. Getest in de browser
+  met nagebootste functie (toevoegen met/zonder mail, Ongedaan, knop, twee
+  tikken) en de mailtekst als voorbeeld (ook naam met < >). Niet lokaal te
+  draaien: geen Deno. Functie in DEV geplakt, getest via de testversie
+  (toevoegen met mail, Ongedaan maken, knop bij Wijzigen, inloggen via de
+  mail): alles goed. De link in de mail komt uit Secret APP_ADRES (DEV =
+  testadres, PROD = app.parkdestadshoeve.nl of leeg). Functie in PROD
+  plakken vóór het samenvoegen (anders "Onbekende actie"). Samengevoegd.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -754,7 +771,7 @@ Eerder gedaan (voor de proef met Klussen):
     Speelkasteel") en op project kunnen filteren. Hangt samen met punt 6 (filters).
 12. Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
     aan iemand anders geeft. Hangt samen met punt 4.
-13. Welkomstmail aan een nieuwe vrijwilliger bij toevoegen in het beheerscherm
+13. GEBOUWD (zie stand van zaken). Welkomstmail aan een nieuwe vrijwilliger bij toevoegen in het beheerscherm
     (met uitleg hoe je inlogt). Kan pas als Brevo werkt. Tot die tijd stuurt de
     beheerder zelf een bericht (voorbeeld in BEHEER.md).
 14. GEBOUWD (zie stand van zaken). Opmerking bij gereed melden (eigen wens, november 2026): de vrijwilliger
