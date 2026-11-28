@@ -591,8 +591,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   plakken vóór het samenvoegen (anders "Onbekende actie"). Samengevoegd.
   Functie beheer in PROD geplakt en getest (welkomstmail aan jezelf, link
   naar app.parkdestadshoeve.nl): alles goed (november 2026). Klaar.
-- Veel taken tegelijk invoeren (later-lijst 19, optie a; branch
-  sjabloon-taken): database/sjabloon_taken_invoeren.sql (STAP 1 e-mailadres
+- Veel taken tegelijk invoeren (later-lijst 19, optie a;
+  database/sjabloon_taken_invoeren.sql (STAP 1 e-mailadres
   van bestuur/coördinator = aangemaakt_door, want in de SQL Editor is
   auth.uid() leeg; STAP 2 regels uit Excel tussen $plak$, tab of ; als
   scheiding, kopjesregel mag mee; kolommen Titel, Omschrijving, Plek,
@@ -607,7 +607,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   de eerste, alleen als allemaal open en zonder melding; daarna lege
   projecten weg). Mag in DEV en PROD (geen test_/voorbeeld_-bestand).
   BEHEER.md "Veel taken tegelijk invoeren" en LEESMIJ.md. Niet lokaal
-  getest (geen Postgres). Nog: testen in DEV.
+  getest (geen Postgres). Getest in DEV (zonder e-mailadres, voorbeelden
+  met nieuw project en herhaling, twee keer Run, foutentest met vier
+  fouten, taken in de testversie, terugdraaien): alles goed. Samengevoegd.
   Excel-sjabloon database/sjabloon_taken.xlsx (gemaakt met Excel via
   PowerShell/COM: geen echte Python op deze computer): blad Taken (7 kopjes
   met opmerking, 3 verzonnen voorbeelden, gele invulvakken A2:G500, tekst
