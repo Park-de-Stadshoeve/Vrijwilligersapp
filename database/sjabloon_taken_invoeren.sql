@@ -25,7 +25,7 @@
 --
 -- De kolommen in Excel (in deze volgorde, de eerste regel met de kopjes
 -- mag je meekopiëren):
---   Titel | Omschrijving | Plek | Werkgroep | Uiterlijk klaar op | Project | Persoon
+--   Titel | Omschrijving | Plek | Werkgroep | Uiterlijk klaar op | Project | Persoon | Herhaling
 --
 --   Titel               verplicht.
 --   Omschrijving        mag leeg. Gebruik geen Enter in een cel.
@@ -40,9 +40,15 @@
 --                       Schrijf de naam zoals de app hem laat zien: de
 --                       voornaam, en als twee mensen dezelfde voornaam hebben
 --                       met de letter(s) erachter, bijv. Piet P.
+--   Herhaling           mag leeg (= niet herhalen). Net als in de app: Elke
+--                       week, Elke 2 weken, Elke maand, Elk kwartaal, Elk half
+--                       jaar of Elk jaar. Bij gereed melden zet de app dan de
+--                       volgende keer klaar (21_herhaling.sql). Zet een
+--                       terugkerende taak er dus maar ÉÉN keer in, met de
+--                       eerste datum.
 --
 -- Zonder Excel? Dan mag je de kolommen ook scheiden met een puntkomma (;),
--- bijvoorbeeld:  Hek schilderen;;Gebouw;;1-5-2027;;
+-- bijvoorbeeld:  Hek schilderen;;Gebouw;;1-5-2027;;;Elk jaar
 --
 -- Wat controleert dit sjabloon?
 --   Elke regel: is de titel ingevuld, bestaan plek, werkgroep en persoon
@@ -65,7 +71,8 @@ create temp table ingevoerd (
   werkgroep           text,
   uiterlijk_klaar_op  date,
   project             text,
-  persoon             text
+  persoon             text,
+  herhaling           text
 );
 
 do $sjabloon$
@@ -76,9 +83,9 @@ declare
   -- ===================== STAP 2: PLAK HIERONDER DE REGELS =============
   -- Tussen de twee regels met $plak$. Haal de voorbeeldregels weg.
   geplakt constant text := $plak$
-Titel	Omschrijving	Plek	Werkgroep	Uiterlijk klaar op	Project	Persoon
-Dakgoot schoonmaken	Bladeren eruit halen, ook achter de schuur	Gebouw	Klussen	15-3-2027	Jaarplanning 2027
-Hek bij de weide schilderen		Weides		1-5-2027	Jaarplanning 2027
+Titel	Omschrijving	Plek	Werkgroep	Uiterlijk klaar op	Project	Persoon	Herhaling
+Dakgoot schoonmaken	Bladeren eruit halen, ook achter de schuur	Gebouw	Klussen	15-3-2027	Jaarplanning 2027		Elk half jaar
+Hek bij de weide schilderen		Weides		1-5-2027	Jaarplanning 2027		Elk jaar
 Deur schuur afstellen	Klemt bij nat weer	Gebouw	Klussen	2027-04-01		Testvrijwilliger
 $plak$;
 
@@ -100,6 +107,8 @@ $plak$;
   v_datum_tekst  text;
   v_proj_tekst   text;
   v_pers_tekst   text;
+  v_herh_tekst   text;
+  v_herhaling    text;
 
   v_plek         bigint;
   v_plek_naam    text;
@@ -151,9 +160,10 @@ begin
     v_datum_tekst  := trim(both '"' from trim(coalesce(kolommen[5], '')));
     v_proj_tekst   := trim(both '"' from trim(coalesce(kolommen[6], '')));
     v_pers_tekst   := trim(both '"' from trim(coalesce(kolommen[7], '')));
+    v_herh_tekst   := trim(both '"' from trim(coalesce(kolommen[8], '')));
 
-    if array_length(kolommen, 1) > 7 then
-      regel_fouten := regel_fouten || 'er staan meer dan 7 kolommen (staat er een tab of ; in een tekst?)'::text;
+    if array_length(kolommen, 1) > 8 then
+      regel_fouten := regel_fouten || 'er staan meer dan 8 kolommen (staat er een tab of ; in een tekst?)'::text;
     end if;
 
     -- Titel
@@ -255,6 +265,29 @@ begin
       end if;
     end if;
 
+    -- Herhaling: dezelfde woorden als in de app ("Elke maand"), of kort
+    -- ("maand"). Hoofdletters en spaties maken niet uit. Leeg = niet herhalen.
+    v_herhaling := case regexp_replace(
+                          regexp_replace(lower(v_herh_tekst), '\s+', ' ', 'g'),
+                          '^(elke|elk) ', '')
+      when ''              then null
+      when 'niet herhalen' then null
+      when 'nee'           then null
+      when 'week'          then 'week'
+      when '2 weken'       then '2_weken'
+      when 'twee weken'    then '2_weken'
+      when 'maand'         then 'maand'
+      when 'kwartaal'      then 'kwartaal'
+      when 'half jaar'     then 'half_jaar'
+      when 'halfjaar'      then 'half_jaar'
+      when 'jaar'          then 'jaar'
+      else 'ONBEKEND'
+    end;
+    if v_herhaling = 'ONBEKEND' then
+      v_herhaling := null;
+      regel_fouten := regel_fouten || ('herhaling "' || v_herh_tekst || '" kennen we niet: kies Niet herhalen, Elke week, Elke 2 weken, Elke maand, Elk kwartaal, Elk half jaar of Elk jaar');
+    end if;
+
     -- Staat deze taak er al? (zelfde titel, plek en datum; vervallen taken tellen niet)
     if v_plek is not null and v_datum is not null and v_titel <> '' and exists (
       select 1 from taken t
@@ -288,12 +321,17 @@ begin
       fouten := fouten || ('Regel ' || nr || coalesce(' (' || nullif(v_titel, '') || ')', '') || ': '
                            || array_to_string(regel_fouten, '; ') || '.');
     else
-      insert into taken (titel, omschrijving, plek, werkgroep, deadline, project, toegewezen_aan, aangemaakt_door)
-      values (v_titel, nullif(v_omschrijving, ''), v_plek, v_werkgroep, v_datum, v_project, v_persoon, ik)
+      insert into taken (titel, omschrijving, plek, werkgroep, deadline, project, toegewezen_aan,
+                         herhaling, aangemaakt_door)
+      values (v_titel, nullif(v_omschrijving, ''), v_plek, v_werkgroep, v_datum, v_project, v_persoon,
+              v_herhaling, ik)
       returning id into v_taak;
       insert into ingevoerd values
         -- Bij een nieuw project staat er bij de eerste taak "(nieuw)" achter
-        (nr, v_taak, v_titel, v_plek_naam, v_wg_naam, v_datum, v_proj_naam, v_pers_naam);
+        (nr, v_taak, v_titel, v_plek_naam, v_wg_naam, v_datum, v_proj_naam, v_pers_naam,
+         case v_herhaling when 'week' then 'Elke week' when '2_weken' then 'Elke 2 weken'
+                          when 'maand' then 'Elke maand' when 'kwartaal' then 'Elk kwartaal'
+                          when 'half_jaar' then 'Elk half jaar' when 'jaar' then 'Elk jaar' end);
     end if;
   end loop;
 
@@ -320,6 +358,6 @@ end
 $sjabloon$;
 
 -- Wat er is ingevoerd. Schrijf het eerste en het laatste taaknummer op.
-select regel, taaknummer, titel, plek, werkgroep, uiterlijk_klaar_op, project, persoon
+select regel, taaknummer, titel, plek, werkgroep, uiterlijk_klaar_op, project, persoon, herhaling
 from ingevoerd
 order by regel;

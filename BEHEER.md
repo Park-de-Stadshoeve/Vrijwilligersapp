@@ -446,13 +446,16 @@ je echte lijst plak je alleen in Supabase.
    voorbeelden weghalen). Het blad **Uitleg** zegt wat waar moet; bij Plek en
    Werkgroep is er een keuzelijst (blad **Lijsten**, pas die aan als de app
    andere plekken heeft). De kolommen, in deze volgorde:
-   **Titel | Omschrijving | Plek | Werkgroep | Uiterlijk klaar op | Project | Persoon**
+   **Titel | Omschrijving | Plek | Werkgroep | Uiterlijk klaar op | Project | Persoon | Herhaling**
    - Verplicht: Titel, Plek en Uiterlijk klaar op (bijv. 15-3-2027).
    - Werkgroep leeg = de standaardwerkgroep van de plek.
    - Project leeg = geen project. Een nieuw project wordt vanzelf aangemaakt.
    - Persoon leeg = vrij om op te pakken. Schrijf de naam zoals de app hem laat
      zien: de voornaam, en bij twee mensen met dezelfde voornaam met de letter(s)
      erachter, bijv. **Piet P.**
+   - Herhaling leeg = niet herhalen. Anders zoals in de app, bijv. **Elke maand**
+     (zie "Terugkerende taken"). Zet een terugkerende taak er maar **één keer** in,
+     met de eerste datum: na gereed melden zet de app zelf de volgende keer klaar.
    - Geen Enter in een cel.
    **Met Claude (makkelijkst):** vraag "Zet intern/jaarplanning_2027.xlsx om naar
    SQL". Claude maakt dan het ingevulde sjabloon in `intern/` (bijv.

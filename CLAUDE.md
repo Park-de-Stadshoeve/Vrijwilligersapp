@@ -620,6 +620,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   regels bij STAP 2 (tab-gescheiden, kopjes mee) en het e-mailadres bij
   STAP 1 alleen als de eigenaar het noemt (anders laten staan; nooit in
   GitHub). Tabs of Enters in een cel eerst melden.
+  Kolom Herhaling erbij (na samenvoegen van main met 21): achtste kolom in
+  SQL-sjabloon (Elke week … Elk jaar of kort "maand"; leeg/Niet herhalen =
+  null; onbekend = fout; ook in de uitkomst) en Excel (kolom H, keuzelijst
+  Lijsten!C2:C8 met verbod, voorbeelden Elk half jaar / Elk jaar). Terugkerende
+  taak maar één keer invoeren, met de eerste datum.
 - Terugkerende taken (later-lijst 1; besluiten eigenaar
   november 2026: volgende keer pas bij gereed melden, vanaf de oude datum,
   vaste keuzes, nieuwe taak op niemands naam): database/21_herhaling.sql
