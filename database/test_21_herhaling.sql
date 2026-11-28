@@ -47,8 +47,14 @@ declare
   volgende bigint;   -- nummer van de volgende keer
 begin
   -- ===== Voorbereiding (als beheerder van de database) =====
-  select id into plek from plekken where naam = 'Gebouw';
-  select id into klussen from werkgroepen where naam = 'Klussen';
+  -- Een plek en een werkgroep die meedoen. Niet op naam zoeken: in het
+  -- testproject kunnen namen veranderd zijn (beheerscherm uitproberen).
+  -- ("klussen" is hier alleen de naam van de variabele.)
+  select id into plek from plekken where actief order by id limit 1;
+  select id into klussen from werkgroepen where actief order by id limit 1;
+  if plek is null or klussen is null then
+    raise exception 'Test kan niet: er is geen plek of werkgroep die meedoet.';
+  end if;
   insert into gebruikers (id, voornaam, achternaam_letter, rol) values
     (jan,  'TestJan',  'J', 'bestuur'),
     (kees, 'TestKees', 'K', 'vrijwilliger'),
