@@ -591,7 +591,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   plakken vóór het samenvoegen (anders "Onbekende actie"). Samengevoegd.
   Functie beheer in PROD geplakt en getest (welkomstmail aan jezelf, link
   naar app.parkdestadshoeve.nl): alles goed (november 2026). Klaar.
-- Terugkerende taken (later-lijst 1, branch herhaling; besluiten eigenaar
+- Terugkerende taken (later-lijst 1; besluiten eigenaar
   november 2026: volgende keer pas bij gereed melden, vanaf de oude datum,
   vaste keuzes, nieuwe taak op niemands naam): database/21_herhaling.sql
   (kolommen herhaling (week, 2_weken, maand, kwartaal, half_jaar, jaar; null =
@@ -617,7 +617,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   maken, gewone taak). VOLGORDE: 21 + test_21 in DEV, testversie, dan 21 in
   PROD, dan pas samenvoegen (de app vraagt de kolom herhaling op). Daarna in
   het sjabloon voor veel taken een kolom Herhaling (branch sjabloon-taken).
-  21 uitgevoerd in DEV, test_21 (10 tests): alles goed.
+  21 uitgevoerd in DEV, test_21 (10 tests): alles goed. Getest op de
+  telefoon via de testversie (formulier, gereed melden met volgende keer,
+  Ongedaan maken, wijzigen, Testvrijwilliger): alles goed. 21 in PROD
+  uitgevoerd. Samengevoegd.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
