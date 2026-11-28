@@ -572,7 +572,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   noodstap in de functie zelf is niet te testen zonder een echte fout. Functie
   beheer in DEV geplakt, getest via de testversie: goed. Samengevoegd. Functie
   beheer ook in PROD geplakt (28 november 2026). Klaar.
-- Welkomstmail (later-lijst 13, branch welkomstmail): Edge Function beheer
+- Welkomstmail (later-lijst 13): Edge Function beheer
   actie welkomstmail ({ gebruikerId }; zoekt zelf voornaam, actief en
   e-mailadres op; maakWelkomstmail tekst + HTML met veilig(); stuurViaBrevo
   zoals in gevaar-mail; Secrets BREVO_API_KEY, AFZENDER_EMAIL, APP_ADRES,
@@ -584,8 +584,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   dubbele mail bij twee tikken. Geen databasewijziging. Getest in de browser
   met nagebootste functie (toevoegen met/zonder mail, Ongedaan, knop, twee
   tikken) en de mailtekst als voorbeeld (ook naam met < >). Niet lokaal te
-  draaien: geen Deno. Nog: functie in DEV plakken en testen via de
-  testversie, daarna PROD plakken en samenvoegen.
+  draaien: geen Deno. Functie in DEV geplakt, getest via de testversie
+  (toevoegen met mail, Ongedaan maken, knop bij Wijzigen, inloggen via de
+  mail): alles goed. De link in de mail komt uit Secret APP_ADRES (DEV =
+  testadres, PROD = app.parkdestadshoeve.nl of leeg). Functie in PROD
+  plakken vóór het samenvoegen (anders "Onbekende actie"). Samengevoegd.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
