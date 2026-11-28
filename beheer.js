@@ -203,7 +203,8 @@ function openNieuweGebruiker() {
     rol: "vrijwilliger",
     werkgroepIds: [],
     isBeheerder: false,
-    krijgtGevaarMail: false
+    krijgtGevaarMail: false,
+    welkomstmail: true   // slimme standaard: nieuwe mensen krijgen uitleg over inloggen
   };
   toonGebruikerFormulier();
 }
@@ -295,6 +296,13 @@ function toonGebruikerFormulier() {
     formulier.krijgtGevaarMail ? "Ja" : "Nee",
     keuze => { formulier.krijgtGevaarMail = keuze === "Ja"; toonGebruikerFormulier(); }));
 
+  // Alleen bij toevoegen: meteen een welkomstmail met uitleg over inloggen?
+  if (isNieuw) {
+    inhoud.append(maakKeuzeVeld("Welkomstmail sturen? (uitleg over installeren en inloggen)", ["Ja", "Nee"],
+      formulier.welkomstmail ? "Ja" : "Nee",
+      keuze => { formulier.welkomstmail = keuze === "Ja"; toonGebruikerFormulier(); }));
+  }
+
   const fout = document.createElement("p");
   fout.id = "gebruiker-fout";
   fout.className = "fout";
@@ -309,6 +317,14 @@ function toonGebruikerFormulier() {
     gebruikerFormulier = null;
     toonBeheer();
   }));
+
+  // Welkomstmail (opnieuw) sturen, bijv. als uitnodiging of als iemand hem kwijt is.
+  // Gaat naar het e-mailadres dat al is opgeslagen.
+  if (!isNieuw) {
+    inhoud.append(maakTweedeKnop("✉ Welkomstmail sturen", () => {
+      planWelkomstmail(formulier.id, formulier.origineel.naam);
+    }));
+  }
 
   // Laten stoppen: apart, helemaal onderaan. Niet voor jezelf.
   if (!isNieuw && formulier.id !== ingelogdeGebruiker.id) {
@@ -415,15 +431,62 @@ async function voegGebruikerToe() {
 
   const naam = formulier.voornaam.trim() + " " + formulier.letter.trim() + ".";
   const nieuweId = antwoord.data.id;
+  const metWelkomstmail = formulier.welkomstmail;
   gebruikerFormulier = null;
   await toonBeheer();
-  toonMelding("Toegevoegd: " + naam, async () => {
+
+  // De welkomstmail gaat pas als "Ongedaan maken" voorbij is. Zo krijgt
+  // niemand een mail voor een account dat meteen weer weg is.
+  const stopWelkomstmail = metWelkomstmail ? planWelkomstmail(nieuweId, naam, false) : () => {};
+  // (naam eindigt al op een punt, bijv. "Piet P.")
+  toonMelding("Toegevoegd: " + naam + (metWelkomstmail ? " De welkomstmail gaat zo weg." : ""), async () => {
+    stopWelkomstmail();
     const terug = await roepBeheerFunctieAan({ actie: "toevoegen_ongedaan", gebruikerId: nieuweId });
     if (terug.gelukt) {
       toonMelding("Weggehaald: " + naam);
       if (huidigScherm === "beheer") toonBeheer();
     }
   });
+}
+
+// ✉ WELKOMSTMAIL
+// Een verstuurde mail kun je niet terughalen. Daarom wacht de app eerst even
+// (zo lang als "Ongedaan maken" zichtbaar is). Tik je in die tijd op
+// "Ongedaan maken", dan gaat er niets weg. De tekst van de mail staat in de
+// Edge Function "beheer" (supabase/functions/beheer/index.ts, maakWelkomstmail).
+//
+// eigenMelding = true: zelf de melding met "Ongedaan maken" laten zien (knop
+// bij Wijzigen). false: de aanroeper doet dat (bij toevoegen).
+// Geeft een functie terug waarmee je het versturen tegenhoudt.
+const welkomstmailOnderweg = new Set();   // nummers van mensen voor wie er al een mail klaarstaat
+
+function planWelkomstmail(gebruikerId, naam, eigenMelding = true) {
+  // Twee keer snel tikken mag niet twee mails geven. De tweede tik doet
+  // niets, zodat de melding met "Ongedaan maken" blijft staan.
+  if (welkomstmailOnderweg.has(gebruikerId)) return () => {};
+  welkomstmailOnderweg.add(gebruikerId);
+
+  let tegengehouden = false;
+  const wekker = setTimeout(async () => {
+    if (tegengehouden) return;
+    const antwoord = await roepBeheerFunctieAan({ actie: "welkomstmail", gebruikerId });
+    welkomstmailOnderweg.delete(gebruikerId);
+    // Mislukt? Dan zegt roepBeheerFunctieAan al wat er mis is.
+    if (antwoord.gelukt) toonMelding("Welkomstmail gestuurd aan " + naam);   // naam eindigt op een punt
+  }, MELDING_DUUR + 500);   // MELDING_DUUR staat in app.js
+
+  const tegenhouden = () => {
+    tegengehouden = true;
+    clearTimeout(wekker);
+    welkomstmailOnderweg.delete(gebruikerId);
+  };
+  if (eigenMelding) {
+    toonMelding("De welkomstmail aan " + naam + " gaat over een paar seconden weg.", () => {
+      tegenhouden();
+      toonMelding("Welkomstmail niet gestuurd.");
+    });
+  }
+  return tegenhouden;
 }
 
 // ✏️ Wijzigingen opslaan. Eerst het e-mailadres (als dat anders is), dan de rest.
