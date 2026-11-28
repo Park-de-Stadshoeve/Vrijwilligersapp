@@ -65,6 +65,20 @@ const MELDING_DUUR = 6000;
 const DAGEN_GEVAARLIJK = 1;    // morgen
 const DAGEN_NORMAAL = 14;      // over twee weken
 
+// Terugkerende taken (database/21_herhaling.sql). Links hoe de database het
+// bewaart, rechts wat je in de app ziet. "" = niet herhalen. Meld je een
+// herhalende taak gereed, dan zet de database zelf de volgende keer klaar.
+// Een keuze erbij? Dan ook in 21_herhaling.sql (check en herhaling_stap).
+const HERHALING_TEKST = {
+  "":          "Niet herhalen",
+  "week":      "Elke week",
+  "2_weken":   "Elke 2 weken",
+  "maand":     "Elke maand",
+  "kwartaal":  "Elk kwartaal",
+  "half_jaar": "Elk half jaar",
+  "jaar":      "Elk jaar"
+};
+
 // Foto's worden op de telefoon verkleind voordat ze verder gaan (zie verkleinFoto).
 const FOTO_MAX_PIXELS = 1280;  // langste kant van de foto, in pixels
 const FOTO_KWALITEIT = 0.8;    // 0.8 = 80%: kleiner bestand, verschil nauwelijks te zien
@@ -364,6 +378,14 @@ function maakTaakKaart(taak) {
     kaart.append(project);
   }
 
+  // Komt de taak terug? (alleen bij open taken: bij gereed staat de volgende al klaar)
+  if (taak.herhaling && taak.status === "open") {
+    const herhaling = document.createElement("p");
+    herhaling.className = "details";
+    herhaling.textContent = "🔁 " + (HERHALING_TEKST[taak.herhaling] || "Herhaalt");
+    kaart.append(herhaling);
+  }
+
   const omschrijving = document.createElement("p");
   omschrijving.textContent = taak.omschrijving;
   kaart.append(omschrijving);
@@ -518,7 +540,15 @@ async function meldGereed(taak, fotoPad = null, opmerking = null) {
     taak.opmerkingDoor = mijnToewijsNaam;
   }
   takenGewijzigd();
-  toonMelding("Taak gereed gemeld", () => heropenTaak(taak));
+  // Herhalende taak: de database heeft de volgende keer klaargezet. Die
+  // halen we op, zodat hij meteen in de lijst staat.
+  if (taak.herhaling) {
+    await haalTakenOp();
+    verversScherm();
+    toonMelding("Taak gereed gemeld. De volgende keer staat klaar.", () => heropenTaak(taak));
+  } else {
+    toonMelding("Taak gereed gemeld", () => heropenTaak(taak));
+  }
 }
 
 // ↺ "Weer openen"
@@ -532,6 +562,12 @@ async function heropenTaak(taak) {
   taak.opmerking = "";       // de database maakt hem ook leeg (11_opmerking.sql)
   taak.opmerkingDoor = "";
   takenGewijzigd();
+  // Herhalende taak: de database heeft de volgende keer weer weggehaald
+  // (of, als iemand die al had opgepakt, de herhaling hier uitgezet).
+  if (taak.herhaling) {
+    await haalTakenOp();
+    verversScherm();
+  }
   toonMelding("Taak staat weer open", () => meldGereed(taak, vorigeFotoPad, vorigeOpmerking));
 }
 
@@ -1175,6 +1211,7 @@ function openNieuweTaak(terugScherm) {
     // Vanuit Alle taken: de werkgroep die je daar bekijkt alvast invullen
     werkgroep: terugScherm === "werkgroep" && gekozenWerkgroep !== "Alles" ? gekozenWerkgroep : "",
     projectId: null,   // null = geen project
+    herhaling: "",     // "" = niet herhalen
     toegewezenAanId: "",
     deadline: datumOver(DAGEN_NORMAAL)
   };
@@ -1194,6 +1231,7 @@ function openTaakUitMelding(melding) {
     plek: plekNummer[melding.plek] ? melding.plek : "",
     werkgroep: werkgroepBijPlek[melding.plek] || "",   // "" als er geen vaste werkgroep is
     projectId: null,
+    herhaling: "",
     toegewezenAanId: "",
     deadline: datumOver(melding.gevaarlijk ? DAGEN_GEVAARLIJK : DAGEN_NORMAAL)
   };
@@ -1212,6 +1250,7 @@ function openTaakWijzigen(taak) {
     plek: taak.plek || "",
     werkgroep: taak.werkgroep,
     projectId: taak.projectId || null,
+    herhaling: taak.herhaling || "",
     toegewezenAanId: taak.toegewezenAanId || "",
     toegewezenAan: taak.toegewezenAan,   // naam, voor als iemand niet meer in de lijst staat
     deadline: taak.deadline,
@@ -1261,6 +1300,15 @@ function toonTaakFormulier() {
 
   // Bij welk project hoort de taak? (niet verplicht)
   inhoud.append(maakProjectVeld(formulier));
+
+  // Komt de taak terug? Bij gereed melden zet de database de volgende keer klaar.
+  const herhalingen = Object.keys(HERHALING_TEKST);
+  inhoud.append(maakKeuzeVeld("Herhalen? (na gereed melden staat de volgende keer klaar)",
+    herhalingen.map(soort => HERHALING_TEKST[soort]), HERHALING_TEKST[formulier.herhaling || ""],
+    tekst => {
+      formulier.herhaling = herhalingen.find(soort => HERHALING_TEKST[soort] === tekst);
+      verversScherm();
+    }));
 
   // Persoon kiezen kan pas als de werkgroep bekend is
   if (formulier.werkgroep) {
@@ -1506,6 +1554,7 @@ async function slaTaakOp() {
     plek: formulier.plek,
     werkgroep: formulier.werkgroep,
     projectId: formulier.projectId,
+    herhaling: formulier.herhaling || "",
     toegewezenAanId: formulier.toegewezenAanId,
     toegewezenAan: naamVanPersoon(formulier.toegewezenAanId) || formulier.toegewezenAan || "",
     deadline: formulier.deadline
@@ -1545,6 +1594,7 @@ function taakNaarRij(waarden) {
     plek: plekNummer[waarden.plek],
     werkgroep: werkgroepNummer[waarden.werkgroep],
     project: waarden.projectId || null,
+    herhaling: waarden.herhaling || null,   // null = niet herhalen
     toegewezen_aan: waarden.toegewezenAanId || null,
     deadline: waarden.deadline || null
   };
@@ -1606,20 +1656,22 @@ async function maakTaakUitMelding(waarden, melding) {
     }).abortSignal(signaal));
   if (!antwoord.gelukt) return false;
 
-  // Het project gaat niet mee in de vaste actie; dat zetten we er meteen
-  // achteraan. Lukt dat niet, dan bestaat de taak wel, maar zonder project.
+  // Project en herhaling gaan niet mee in de vaste actie; die zetten we er
+  // meteen achteraan. Lukt dat niet, dan bestaat de taak wel, maar zonder.
   let projectId = waarden.projectId;
-  if (projectId) {
-    const metProject = await stuurNaarDatabase(signaal =>
-      database.from("taken").update({ project: projectId }).eq("id", antwoord.data)
-        .select("id").abortSignal(signaal));
-    if (!metProject.gelukt || metProject.data.length === 0) projectId = null;
+  let herhaling = waarden.herhaling;
+  if (projectId || herhaling) {
+    const erbij = await stuurNaarDatabase(signaal =>
+      database.from("taken").update({ project: projectId || null, herhaling: herhaling || null })
+        .eq("id", antwoord.data).select("id").abortSignal(signaal));
+    if (!erbij.gelukt || erbij.data.length === 0) { projectId = null; herhaling = ""; }
   }
 
   const taak = {
     id: antwoord.data,   // het nummer van de nieuwe taak
     ...waarden,
     projectId,
+    herhaling,
     status: "open",
     gereedGemeldDoor: "",
     fotoPad: "",
@@ -1630,8 +1682,8 @@ async function maakTaakUitMelding(waarden, melding) {
   taken.push(taak);
   melding.taakId = taak.id;
   melding.status = waarden.toegewezenAanId ? "Toegewezen" : "Taak gemaakt";
-  const tekst = waarden.projectId && !projectId
-    ? "Taak gemaakt, maar zonder project. Kies het project via Wijzigen."
+  const tekst = (waarden.projectId && !projectId) || (waarden.herhaling && !herhaling)
+    ? "Taak gemaakt, maar zonder project of herhaling. Kies die via Wijzigen."
     : "Taak gemaakt van de melding";
   toonMelding(tekst, async () => {
     if (await verwijderTaak(taak)) {
@@ -1652,6 +1704,7 @@ async function wijzigTaak(taak, waarden) {
     plek: taak.plek,
     werkgroep: taak.werkgroep,
     projectId: taak.projectId || null,
+    herhaling: taak.herhaling || "",
     toegewezenAanId: taak.toegewezenAanId || "",
     toegewezenAan: taak.toegewezenAan,
     deadline: taak.deadline
@@ -1784,7 +1837,7 @@ async function vraagTakenOpBijDatabase() {
     const takenVraag = database
       .from("taken")
       .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, foto_na_afloop, " +
-              "opmerking, opmerking_door, vervallen_door, vervallen_op, project, " +
+              "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, " +
               "plek_naam:plekken(naam), werkgroep_naam:werkgroepen(naam), " +
               // de melding waar de taak uit komt (als die er is)
               "melding:meldingen(id, foto, toelichting, gemeld_door)")
@@ -1893,6 +1946,7 @@ async function vraagTakenOpBijDatabase() {
         plek: rij.plek_naam.naam,
         werkgroep: rij.werkgroep_naam.naam,
         projectId: rij.project || null,                     // nummer van het project (null = geen)
+        herhaling: rij.herhaling || "",                     // "" = niet herhalen (zie HERHALING_TEKST)
         toegewezenAanId: rij.toegewezen_aan || "",          // nummer, om te vergelijken
         toegewezenAan: naamVan[rij.toegewezen_aan] || "",   // naam, om te laten zien
         deadline: rij.deadline || "",
