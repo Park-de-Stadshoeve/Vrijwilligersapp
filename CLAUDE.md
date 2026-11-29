@@ -657,6 +657,30 @@ Klaar (inloggen, taken en meldingen werken met de database):
   telefoon via de testversie (formulier, gereed melden met volgende keer,
   Ongedaan maken, wijzigen, Testvrijwilliger): alles goed. 21 in PROD
   uitgevoerd. Samengevoegd.
+- Rapportage (later-lijst 2, eigen wens, november 2026). Besluiten: scherm
+  in de app (vooral op de computer), knop "Overzicht" rechtsboven voor
+  bestuur en coördinator (magAllesZien; ook zonder beheerder-vinkje), geen
+  namen, alleen aantallen; periode Afgelopen maand (laatste 30 dagen) /
+  Dit kwartaal / Dit jaar; tabellen en vakjes, geen grafieken; niet op het
+  toestel bewaard. Drie stappen: (1) taken per werkgroep, (2) meldingen
+  (kolom geen_actie_op nodig voor de afhandeltijd; liefst vóór 12 december
+  zodat de proef meetelt), (3) projecten.
+  Stap 1 gebouwd (branch rapportage): database/22_rapportage.sql
+  (vandaag_in_nederland; rapportage_taken(van, tot): alleen is_bestuur,
+  per werkgroep open en te_laat (nu), gereed en vervallen in de periode in
+  Nederlandse tijd; uitgezette werkgroep alleen als er iets te tellen is;
+  controlevraag onderaan voor de SQL Editor) en test_22 (6 tests, niet
+  lokaal gedraaid: geen Postgres). rapportage.js (toonOverzicht, periode
+  met maakKeuzeVeld, vakjes Open/Te laat/Gereed, tabel met Totaal, ⚠ bij
+  te laat, "(uit)"; oud antwoord genegeerd bij snel wisselen). index.html
+  knop-overzicht en script, APP_BESTANDEN, VERSIE_BESTANDEN, rustig
+  moment, hulp.js (kopje Overzicht bij het bestuur). stijl.css: kopbalk
+  mag op twee regels (vier knoppen op 375 px), afdrukken zonder menu.
+  HANDLEIDING.md (### Overzicht, alleen bestuursdeel), BEHEER.md, LEESMIJ.md.
+  Getest in de browser met nep-database (telefoon en laptop, wisselen van
+  periode, geen bereik, vrijwilliger geen knop en geweigerd, Hulp). Nog
+  doen: 22 + test_22 in DEV, testversie op de telefoon, dan 22 in PROD,
+  dan samenvoegen (de knop roept de functie aan).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -739,7 +763,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 21 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 21, straks 22 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -819,8 +843,9 @@ Eerder gedaan (voor de proef met Klussen):
 ## Later-lijst
 1. GEBOUWD (zie stand van zaken). Terugkerende taken (wens van het bestuur). Voorrang: veel onderhoud uit de
    jaarplanning komt elk jaar of elke maand terug. Beslissen na de proef.
-2. Rapportage voor het bestuur (wens van het bestuur). Na de proef bepalen welk
-   overzicht echt nodig is.
+2. IN AANBOUW (zie stand van zaken, "Rapportage"). Rapportage voor het
+   bestuur (wens van het bestuur). Na de proef bepalen welk overzicht echt
+   nodig is.
 3. Geschiedenis per taak: wie wat wanneer deed.
 4. Bericht aan de werkgroep als een taak is teruggegeven.
 5. WhatsApp-bericht bij een gevaarlijke melding (afgeraden: kosten, onderhoud, AVG).

@@ -94,6 +94,7 @@ last van hebben.
 | `testversie/` | Kopie van de automatische taak voor de repository `Vrijwilligersapp-test` | Zelden; daarna ook daar aanpassen |
 | `beheer-lijsten.js` | Het beheerscherm, deel werkgroepen en plekken | Zelden |
 | `beheer.js` | Het beheerscherm (knop "Beheer", alleen voor beheerders) | Zelden |
+| `rapportage.js` | Scherm "Overzicht" met cijfers (knop "Overzicht", alleen bestuur en coördinator) | Als er cijfers bij moeten |
 | `inloggen.js` | Inlogscherm met code uit de mail, uitloggen, "wie ben ik" | Zelden |
 | `hulp.js` | Knop "Hulp": welk stuk uit `HANDLEIDING.md` bij welk scherm hoort | Als je een kopje in de handleiding hernoemt |
 | `HANDLEIDING.md` | Handleiding voor vrijwilligers; de app toont hem ook bij "Hulp" | Als er iets in de app verandert |
@@ -502,6 +503,23 @@ of elk jaar. Op het kaartje staat dan bijvoorbeeld "🔁 Elke maand".
 - De regels staan in `database/21_herhaling.sql` (functies `taak_gereed_melden`,
   `taak_heropenen` en `volgende_datum`). De keuzes in de app staan in `app.js`
   (`HERHALING_TEKST`). Een keuze erbij? Op beide plekken aanpassen.
+
+## Overzicht met cijfers (bestuur en coördinator)
+Bestuur en coördinator zien rechtsboven de knop **Overzicht**. Daar staan per
+werkgroep: hoeveel taken er nu open staan, hoeveel daarvan te laat zijn, en
+hoeveel er in de gekozen periode gereed of vervallen zijn. Periode: **Afgelopen
+maand** (laatste 30 dagen), **Dit kwartaal** of **Dit jaar**. Er staan geen namen
+in, alleen aantallen. De cijfers worden niet op het toestel bewaard; zonder
+bereik werkt het scherm niet.
+
+- De database rekent de cijfers uit: `database/22_rapportage.sql` (functie
+  `rapportage_taken`). Die controleert zelf of je bestuur of coördinator bent.
+  Een beheerder die geen bestuurslid is, ziet de knop dus niet.
+- Kloppen de cijfers? Onderaan `22_rapportage.sql` staat een controlevraag
+  (bij "CONTROLE") die je los in de SQL Editor kunt draaien.
+- Een werkgroep die uit staat, staat er alleen in als hij nog taken heeft
+  (met "(uit)" erachter).
+- Het scherm staat in `rapportage.js`.
 
 ## Opmerking bij een gereed gemelde taak
 Bij een taak die gereed is gemeld, staat de knop **💬 Opmerking toevoegen**. Daar kan

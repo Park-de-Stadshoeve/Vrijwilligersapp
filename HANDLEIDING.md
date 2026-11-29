@@ -176,6 +176,19 @@ Onder **Meldingen** zie je alle meldingen. Bij een nieuwe melding kies je:
 - **Geen actie nodig.** Schrijf kort op waarom. De melder ziet die tekst.
   Toch nodig? Tik op **Weer openen**.
 
+### Overzicht
+
+Tik rechtsboven op **Overzicht** voor de cijfers, bijvoorbeeld voor de
+bestuursvergadering. Het werkt het fijnst op een computer.
+
+- Kies bovenaan de periode: **Afgelopen maand** (de laatste 30 dagen),
+  **Dit kwartaal** of **Dit jaar**.
+- **Open** en **Te laat** gaan over nu: zoveel taken staan er vandaag open.
+  Te laat betekent: de datum is voorbij.
+- **Gereed** en **Vervallen** tellen wat er in de gekozen periode gebeurde.
+- Er staan geen namen in het overzicht, alleen aantallen per werkgroep.
+- Afdrukken kan met de printknop van de browser (op een computer: Ctrl+P).
+
 ## Privacy
 
 De app is van Stichting de Stadshoeve. We bewaren zo weinig mogelijk over jou.

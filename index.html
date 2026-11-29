@@ -24,6 +24,8 @@
     <div class="knoppen-boven">
       <!-- Altijd zichtbaar, ook bij het inloggen (zie hulp.js) -->
       <button id="knop-hulp" class="knop-uitloggen">Hulp</button>
+      <!-- Alleen voor bestuur en coördinator (zie rapportage.js en startApp in app.js) -->
+      <button id="knop-overzicht" class="knop-uitloggen" hidden>Overzicht</button>
       <!-- Alleen voor beheerders (zie beheer.js en startApp in app.js) -->
       <button id="knop-beheer" class="knop-uitloggen" hidden>Beheer</button>
       <!-- Verschijnt pas als je bent ingelogd (zie inloggen.js) -->
@@ -69,6 +71,8 @@
   <!-- 4. Beheerscherm (alleen voor beheerders) -->
   <script src="beheer.js"></script>
   <script src="beheer-lijsten.js"></script>
+  <!-- Scherm "Overzicht": cijfers voor bestuur en coördinator -->
+  <script src="rapportage.js"></script>
   <!-- Knop "Hulp": uitleg bij elk scherm, uit HANDLEIDING.md -->
   <script src="hulp.js"></script>
   <!-- 5. De app zelf: schermen en voorbeeldgegevens -->

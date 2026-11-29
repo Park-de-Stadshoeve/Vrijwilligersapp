@@ -29,7 +29,8 @@ const HULP_VOOR_BESTUUR = {
   "mijn":           ["Taken maken en wijzigen"],
   "werkgroep":      ["Taken maken en wijzigen"],
   "taak-formulier": ["Taken maken en wijzigen"],
-  "meldingen":      ["Meldingen afhandelen"]
+  "meldingen":      ["Meldingen afhandelen"],
+  "overzicht":      ["Overzicht"]
 };
 
 // Dit kopje komt onder elke hulp (behalve bij het inloggen)
