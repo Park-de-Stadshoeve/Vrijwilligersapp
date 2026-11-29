@@ -716,8 +716,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   jsonb_populate_recordset). De app zelf leest geen_actie_op niet.
   HANDLEIDING.md, BEHEER.md, DATABASE.md, LEESMIJ.md. Getest in de browser
   met nep-database (telefoon en laptop, lege periode, geen bereik,
-  vrijwilliger). 23 + test_23 in DEV: 11 goed. Nog doen: testversie, 23 in PROD
-  (liefst vóór 12 december), dan samenvoegen.
+  vrijwilliger). 23 + test_23 in DEV: 11 goed. Testversie op de
+  telefoon: goed. 23 in PROD uitgevoerd. Samengevoegd (november 2026).
+  Stap 2 klaar. Volgende: stap 3 (projecten).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -800,7 +801,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 22, straks 23 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 23 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
