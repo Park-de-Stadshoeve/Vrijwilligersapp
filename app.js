@@ -2045,6 +2045,7 @@ function toonScherm(scherm) {
   else if (scherm === "gebruiker-formulier") toonGebruikerFormulier();   // ook in beheer.js
   else if (scherm === "herstel") toonHerstelScherm();                     // ook in beheer.js
   else if (scherm === "lijst-formulier") toonLijstFormulier();            // in beheer-lijsten.js
+  else if (scherm === "overzicht") toonOverzicht();                       // in rapportage.js
   // Staat er een nieuwe versie klaar? Dan nu laden, als het een rustig moment is.
   if (nieuweVersieKlaar) laadNieuweVersieAlsHetKan();
 }
@@ -2266,6 +2267,8 @@ async function startApp(profiel) {
   ingelogdeGebruiker.isBeheerder = profiel.isBeheerder;
   // Knop "Beheer" bovenin alleen voor beheerders (het scherm staat in beheer.js)
   document.getElementById("knop-beheer").hidden = !profiel.isBeheerder;
+  // Knop "Overzicht" bovenin alleen voor bestuur en coördinator (rapportage.js)
+  document.getElementById("knop-overzicht").hidden = !ingelogdeGebruiker.magAllesZien;
   mijnToewijsNaam = ingelogdeGebruiker.naam;
 
   // Direct laten zien dat er iets gebeurt, dan de taken ophalen
@@ -2301,7 +2304,8 @@ if ("serviceWorker" in navigator) {
 // verandert zodra het bestand verandert (ETag, of anders datum en grootte).
 
 const VERSIE_BESTANDEN = ["index.html", "stijl.css", "instellingen.js", "inloggen.js",
-                          "beheer.js", "beheer-lijsten.js", "hulp.js", "HANDLEIDING.md",
+                          "beheer.js", "beheer-lijsten.js", "rapportage.js",
+                          "hulp.js", "HANDLEIDING.md",
                           "app.js", "service-worker.js"];
 const VERSIE_CONTROLE_ELKE = 60 * 1000;   // hooguit één keer per minuut kijken
 
@@ -2341,7 +2345,7 @@ async function controleerVersie() {
 
 // Is dit een rustig moment? (Niet midden in een formulier of tekstvak.)
 function isRustigMoment() {
-  const rustigeSchermen = ["mijn", "werkgroep", "meldingen", "beheer"];
+  const rustigeSchermen = ["mijn", "werkgroep", "meldingen", "beheer", "overzicht"];
   return ingelogdeGebruiker.id !== null          // niet op het inlogscherm
       && rustigeSchermen.includes(huidigScherm)
       && opmerkingOpenBij === null && meldingMetRedenOpen === null

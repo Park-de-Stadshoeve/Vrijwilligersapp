@@ -33,6 +33,7 @@ const APP_BESTANDEN = [
   "inloggen.js",
   "beheer.js",
   "beheer-lijsten.js",
+  "rapportage.js",
   "hulp.js",
   "HANDLEIDING.md",
   "app.js",

@@ -25,6 +25,10 @@ body {
 header {
   background: var(--groen); color: #ffffff; padding: 16px; position: sticky; top: 0; z-index: 1;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  /* Passen titel en knoppen niet naast elkaar (bijv. bestuurslid dat ook
+     beheerder is: vier knoppen op een smalle telefoon)? Dan gaan de knoppen
+     op een eigen regel onder de titel. */
+  flex-wrap: wrap;
   /* Op een breed scherm: groene balk over de hele breedte, maar titel en
      knoppen in lijn met de smalle kolom eronder. max() kiest het grootste van
      de twee: op een telefoon gewoon 16px, op een laptop de lege ruimte opzij. */
@@ -44,9 +48,10 @@ body.testversie::before {
   min-height: 44px; padding: 0 8px; font-size: 16px;
   background: none; color: #ffffff; border: 2px solid #ffffff; border-radius: 8px;
 }
-/* Knoppen rechtsboven (Hulp, Beheer, Uitloggen) naast elkaar. Smal gehouden,
-   zodat ze bij beheerders (drie knoppen) ook op een kleine telefoon passen. */
-.knoppen-boven { display: flex; gap: 6px; flex-shrink: 0; }
+/* Knoppen rechtsboven (Hulp, Overzicht, Beheer, Uitloggen) naast elkaar. Smal
+   gehouden, zodat drie knoppen ook op een kleine telefoon naast de titel
+   passen. margin-left: auto houdt ze rechts, ook op een eigen regel. */
+.knoppen-boven { display: flex; gap: 6px; flex-shrink: 0; margin-left: auto; }
 /* Kopjes in het beheerscherm ("Gebruikers (12)") */
 .beheer-kop { margin: 8px 0 12px; font-size: 20px; }
 /* Iets met "hidden" moet echt verdwijnen, ook als er een "display" op staat */
@@ -92,6 +97,39 @@ main {
   background: var(--achtergrond); padding: 8px 0; margin-bottom: 4px;
 }
 .vaste-knop .knop-gereed { margin-top: 0; }
+
+/* Scherm "Overzicht" (bestuur, zie rapportage.js): vakjes met totalen en een
+   twee tabellen per werkgroep. Vier vakjes: 2 x 2 op de telefoon, vanaf
+   560 px naast elkaar. */
+.overzicht-vakjes {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0;
+}
+@media (min-width: 560px) { .overzicht-vakjes { grid-template-columns: repeat(4, 1fr); } }
+.overzicht-vakje { background: #ffffff; border: 1px solid var(--rand); border-radius: 8px; padding: 12px; }
+.overzicht-vakje p { margin: 0; }
+.overzicht-label { color: var(--grijs); font-size: 16px; }
+.overzicht-getal { font-size: 28px; font-weight: bold; }
+.overzicht-tabel {
+  width: 100%; border-collapse: collapse; background: #ffffff;
+  border: 1px solid var(--rand); font-size: 16px; margin-bottom: 24px;
+}
+.overzicht-tabel th, .overzicht-tabel td {
+  padding: 10px 8px; border-bottom: 1px solid var(--rand); text-align: right;
+}
+.overzicht-tabel th:first-child { text-align: left; }   /* namen links, getallen rechts */
+.overzicht-tabel thead th { color: var(--grijs); }
+.overzicht-tabel tbody th { font-weight: normal; }
+.overzicht-totaal th, .overzicht-totaal td { font-weight: bold !important; border-top: 2px solid var(--tekst); }
+/* Op de telefoon: krappere cellen. Past een tabel dan nog niet (lange naam
+   van een werkgroep), dan schuift alleen de tabel opzij, niet het scherm. */
+@media (max-width: 559px) { .overzicht-tabel th, .overzicht-tabel td { padding: 10px 4px; } }
+.overzicht-schuif { overflow-x: auto; margin-bottom: 24px; }
+.overzicht-schuif .overzicht-tabel { margin-bottom: 0; }
+/* Afdrukken (Ctrl+P): menu onderaan, knoppen bovenin en meldingen niet op papier */
+@media print {
+  nav, .knoppen-boven, .melding { display: none !important; }
+  header { position: static; }
+}
 
 /* Keuzelijst "Project" bovenaan Mijn taken en Alle taken (met eronder, voor
    het bestuur, de knop Project afronden) */
