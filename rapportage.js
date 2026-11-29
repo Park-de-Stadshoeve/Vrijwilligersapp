@@ -3,6 +3,7 @@
 //
 // Stap 1 (dit bestand nu): taken per werkgroep.
 //   - Open en Te laat: zoals het NU is.
+//   - Komende 30 dagen (en hoeveel daarvan nog van niemand): vanaf vandaag.
 //   - Gereed en Vervallen: wat er IN DE GEKOZEN PERIODE gebeurde.
 // Later: meldingen (stap 2) en projecten (stap 3).
 //
@@ -111,47 +112,65 @@ async function haalOverzichtOp(periode) {
   }
 }
 
-// Zet de cijfers op het scherm
+// Zet de cijfers op het scherm. Twee delen:
+//   "Nu en de komende 30 dagen": open, te laat, binnenkort, nog van niemand
+//   "In de periode": gereed en vervallen
 function toonOverzichtCijfers(cijfers) {
   const inhoud = document.getElementById("inhoud");
   const werkgroepen = cijfers.werkgroepen;
 
-  // Welke dagen tellen mee
-  const periodeRegel = document.createElement("p");
-  periodeRegel.className = "details";
-  periodeRegel.textContent = langeDatum(cijfers.van) + " t/m " + langeDatum(cijfers.tot);
-
   // Totalen optellen
-  const totaal = { open: 0, te_laat: 0, gereed: 0, vervallen: 0 };
+  const totaal = { open: 0, te_laat: 0, binnenkort: 0, binnenkort_vrij: 0,
+                   gereed: 0, vervallen: 0 };
   werkgroepen.forEach(w => {
     Object.keys(totaal).forEach(soort => { totaal[soort] += w[soort]; });
   });
 
-  // Vakjes met de totalen
+  // Vakjes met de totalen (2 x 2 op de telefoon, 4 naast elkaar op de computer)
   const vakjes = document.createElement("div");
   vakjes.className = "overzicht-vakjes";
   vakjes.append(
     maakOverzichtVakje("Open taken", totaal.open, false),
     maakOverzichtVakje("Te laat", totaal.te_laat, totaal.te_laat > 0),
-    maakOverzichtVakje("Gereed", totaal.gereed, false)
+    maakOverzichtVakje("Komende 30 dagen", totaal.binnenkort, false,
+      totaal.binnenkort_vrij + " nog van niemand"),
+    maakOverzichtVakje("Gereed in periode", totaal.gereed, false)
   );
 
-  // Uitleg: welke cijfers gaan over nu, en welke over de periode
-  const uitleg = document.createElement("p");
-  uitleg.className = "details";
-  uitleg.textContent = "Open en Te laat: zoals het nu is. " +
-    "Gereed en Vervallen: wat er in deze periode gebeurde.";
+  // Deel 1: nu en de komende 30 dagen
+  const kopNu = maakOverzichtKop("Nu en de komende 30 dagen");
+  const uitlegNu = document.createElement("p");
+  uitlegNu.className = "details";
+  uitlegNu.textContent = "Te laat: de datum is voorbij. Komende 30 dagen: de datum " +
+    "valt vandaag of in de 30 dagen hierna. Van een terugkerende taak telt alleen " +
+    "de eerstvolgende keer.";
+  const tabelNu = maakOverzichtTabel(werkgroepen, totaal,
+    ["Open", "Te laat", "Komende 30 dagen", "Van niemand"],
+    ["open", "te_laat", "binnenkort", "binnenkort_vrij"]);
 
-  const kop = document.createElement("h2");
-  kop.className = "beheer-kop";
-  kop.textContent = "Taken per werkgroep";
+  // Deel 2: wat er in de gekozen periode gebeurde
+  const kopPeriode = maakOverzichtKop("In de periode");
+  const periodeRegel = document.createElement("p");
+  periodeRegel.className = "details";
+  periodeRegel.textContent = langeDatum(cijfers.van) + " t/m " + langeDatum(cijfers.tot);
+  const tabelPeriode = maakOverzichtTabel(werkgroepen, totaal,
+    ["Gereed", "Vervallen"], ["gereed", "vervallen"]);
 
-  inhoud.replaceChildren(maakPeriodeKeuze(), periodeRegel, vakjes, uitleg, kop,
-    maakWerkgroepTabel(werkgroepen, totaal));
+  inhoud.replaceChildren(maakPeriodeKeuze(), vakjes,
+    kopNu, uitlegNu, tabelNu, kopPeriode, periodeRegel, tabelPeriode);
 }
 
-// Eén vakje met een totaal. "waarschuwing" = rood met ⚠ (niet alleen kleur)
-function maakOverzichtVakje(tekst, getal, waarschuwing) {
+// Een kopje boven een tabel
+function maakOverzichtKop(tekst) {
+  const kop = document.createElement("h2");
+  kop.className = "beheer-kop";
+  kop.textContent = tekst;
+  return kop;
+}
+
+// Eén vakje met een totaal. "waarschuwing" = rood met ⚠ (niet alleen kleur).
+// "onder" = een kleine regel onder het getal (mag leeg blijven).
+function maakOverzichtVakje(tekst, getal, waarschuwing, onder) {
   const vakje = document.createElement("div");
   vakje.className = "overzicht-vakje";
   const label = document.createElement("p");
@@ -161,16 +180,23 @@ function maakOverzichtVakje(tekst, getal, waarschuwing) {
   waarde.className = "overzicht-getal" + (waarschuwing ? " te-laat" : "");
   waarde.textContent = (waarschuwing ? "⚠ " : "") + getal;
   vakje.append(label, waarde);
+  if (onder) {
+    const regel = document.createElement("p");
+    regel.className = "overzicht-label";
+    regel.textContent = onder;
+    vakje.append(regel);
+  }
   return vakje;
 }
 
-// De tabel: één regel per werkgroep, onderaan het totaal
-function maakWerkgroepTabel(werkgroepen, totaal) {
+// Een tabel: één regel per werkgroep, onderaan het totaal.
+// "koppen" = de kopjes van de kolommen, "soorten" = welk cijfer erin staat.
+function maakOverzichtTabel(werkgroepen, totaal, koppen, soorten) {
   const tabel = document.createElement("table");
   tabel.className = "overzicht-tabel";
 
   const kopRegel = document.createElement("tr");
-  ["Werkgroep", "Open", "Te laat", "Gereed", "Vervallen"].forEach(tekst => {
+  ["Werkgroep", ...koppen].forEach(tekst => {
     const cel = document.createElement("th");
     cel.scope = "col";
     cel.textContent = tekst;
@@ -183,23 +209,26 @@ function maakWerkgroepTabel(werkgroepen, totaal) {
   werkgroepen.forEach(w => {
     // Een werkgroep die uit staat, maar nog wel taken heeft: "(uit)" erachter
     const naam = w.naam + (w.actief ? "" : " (uit)");
-    lijf.append(maakTabelRegel(naam, w, false));
+    lijf.append(maakTabelRegel(naam, w, soorten, false));
   });
-  lijf.append(maakTabelRegel("Totaal", totaal, true));
+  lijf.append(maakTabelRegel("Totaal", totaal, soorten, true));
 
   tabel.append(kop, lijf);
-  return tabel;
+  const schuif = document.createElement("div");   // zie .overzicht-schuif in stijl.css
+  schuif.className = "overzicht-schuif";
+  schuif.append(tabel);
+  return schuif;
 }
 
-// Eén regel van de tabel. "vet" = de regel met het totaal.
-function maakTabelRegel(naam, cijfers, vet) {
+// Eén regel van een tabel. "vet" = de regel met het totaal.
+function maakTabelRegel(naam, cijfers, soorten, vet) {
   const regel = document.createElement("tr");
   if (vet) regel.className = "overzicht-totaal";
   const naamCel = document.createElement("th");
   naamCel.scope = "row";
   naamCel.textContent = naam;
   regel.append(naamCel);
-  ["open", "te_laat", "gereed", "vervallen"].forEach(soort => {
+  soorten.forEach(soort => {
     const cel = document.createElement("td");
     const getal = cijfers[soort];
     if (soort === "te_laat" && getal > 0) {

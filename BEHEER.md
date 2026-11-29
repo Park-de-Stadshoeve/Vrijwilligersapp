@@ -506,8 +506,9 @@ of elk jaar. Op het kaartje staat dan bijvoorbeeld "🔁 Elke maand".
 
 ## Overzicht met cijfers (bestuur en coördinator)
 Bestuur en coördinator zien rechtsboven de knop **Overzicht**. Daar staan per
-werkgroep: hoeveel taken er nu open staan, hoeveel daarvan te laat zijn, en
-hoeveel er in de gekozen periode gereed of vervallen zijn. Periode: **Afgelopen
+werkgroep: hoeveel taken er nu open staan, hoeveel daarvan te laat zijn, hoeveel
+er in de komende 30 dagen klaar moeten zijn (en hoeveel daarvan nog van niemand
+zijn), en hoeveel er in de gekozen periode gereed of vervallen zijn. Periode: **Afgelopen
 maand** (laatste 30 dagen), **Dit kwartaal** of **Dit jaar**. Er staan geen namen
 in, alleen aantallen. De cijfers worden niet op het toestel bewaard; zonder
 bereik werkt het scherm niet.
@@ -519,6 +520,10 @@ bereik werkt het scherm niet.
   (bij "CONTROLE") die je los in de SQL Editor kunt draaien.
 - Een werkgroep die uit staat, staat er alleen in als hij nog taken heeft
   (met "(uit)" erachter).
+- Komende 30 dagen: van een terugkerende taak staat alleen de eerstvolgende keer
+  in de database (de keer daarna ontstaat pas bij gereed melden). Daarom kijkt
+  het overzicht niet verder vooruit; verder zou te weinig taken laten zien.
+  Taken zonder datum tellen alleen bij Open.
 - Het scherm staat in `rapportage.js`.
 
 ## Opmerking bij een gereed gemelde taak

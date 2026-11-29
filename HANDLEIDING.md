@@ -185,6 +185,10 @@ bestuursvergadering. Het werkt het fijnst op een computer.
   **Dit kwartaal** of **Dit jaar**.
 - **Open** en **Te laat** gaan over nu: zoveel taken staan er vandaag open.
   Te laat betekent: de datum is voorbij.
+- **Komende 30 dagen**: zoveel open taken moeten de komende 30 dagen klaar
+  zijn. **Van niemand** zegt hoeveel daarvan nog niemand doet: daar moet je
+  misschien iemand voor vragen. Van een terugkerende taak telt alleen de
+  eerstvolgende keer.
 - **Gereed** en **Vervallen** tellen wat er in de gekozen periode gebeurde.
 - Er staan geen namen in het overzicht, alleen aantallen per werkgroep.
 - Afdrukken kan met de printknop van de browser (op een computer: Ctrl+P).

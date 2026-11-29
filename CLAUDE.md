@@ -678,8 +678,17 @@ Klaar (inloggen, taken en meldingen werken met de database):
   mag op twee regels (vier knoppen op 375 px), afdrukken zonder menu.
   HANDLEIDING.md (### Overzicht, alleen bestuursdeel), BEHEER.md, LEESMIJ.md.
   Getest in de browser met nep-database (telefoon en laptop, wisselen van
-  periode, geen bereik, vrijwilliger geen knop en geweigerd, Hulp). Nog
-  doen: 22 + test_22 in DEV, testversie op de telefoon, dan 22 in PROD,
+  periode, geen bereik, vrijwilliger geen knop en geweigerd, Hulp).
+  Aangevuld vóór DEV (eigen wens): vooruitkijken. Besluiten: vaste termijn
+  "Komende 30 dagen" (niet verder: van een terugkerende taak staat alleen
+  de eerstvolgende keer in de database), met "Van niemand" (toegewezen_aan
+  leeg); taken zonder datum alleen bij Open. rapportage_taken geeft ook
+  binnenkort en binnenkort_vrij (deadline vandaag t/m vandaag + 29, open).
+  Scherm: vier vakjes (2x2 op de telefoon, 4 naast elkaar vanaf 560 px),
+  twee tabellen "Nu en de komende 30 dagen" en "In de periode"
+  (maakOverzichtTabel, .overzicht-schuif: alleen de tabel schuift als hij
+  niet past). test_22 nu 7 tests. Getest in de browser (telefoon en
+  laptop). Nog doen: 22 + test_22 in DEV, testversie op de telefoon, dan 22 in PROD,
   dan samenvoegen (de knop roept de functie aan).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,

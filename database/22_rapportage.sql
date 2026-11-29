@@ -5,11 +5,18 @@
 --   Het maakt één vaste actie: rapportage_taken. Die telt per werkgroep:
 --     - open       hoeveel taken er NU open staan
 --     - te_laat    hoeveel daarvan NU te laat zijn (de datum is voorbij)
+--     - binnenkort hoeveel open taken een datum hebben in de KOMENDE 30
+--                  DAGEN (vandaag en 29 dagen erna; te laat telt hier niet)
+--     - binnenkort_vrij  hoeveel daarvan nog van niemand zijn
 --     - gereed     hoeveel taken er IN DE PERIODE gereed zijn gemeld
 --     - vervallen  hoeveel taken er IN DE PERIODE zijn vervallen
 --
 --   Alleen bestuur en coördinator mogen dit opvragen. De actie geeft alleen
 --   aantallen terug, geen namen.
+--
+--   Let op bij "binnenkort": van een terugkerende taak staat alleen de
+--   eerstvolgende keer in de database (de keer daarna ontstaat pas bij gereed
+--   melden). Daarom kijkt het overzicht maar 30 dagen vooruit.
 --
 --   Data: de app geeft de eerste en de laatste dag van de periode mee
 --   (allebei tellen mee). Tijden worden omgerekend naar Nederlandse tijd,
@@ -64,6 +71,13 @@ begin
           count(*) filter (where t.status = 'open') as open,
           count(*) filter (where t.status = 'open'
                              and t.deadline < vandaag_in_nederland()) as te_laat,
+          count(*) filter (where t.status = 'open'
+                             and t.deadline between vandaag_in_nederland()
+                                 and vandaag_in_nederland() + 29) as binnenkort,
+          count(*) filter (where t.status = 'open'
+                             and t.toegewezen_aan is null
+                             and t.deadline between vandaag_in_nederland()
+                                 and vandaag_in_nederland() + 29) as binnenkort_vrij,
           count(*) filter (where t.status = 'gereed'
                              and (t.gereed_gemeld_op at time zone 'Europe/Amsterdam')::date
                                  between van and tot) as gereed,
@@ -98,6 +112,10 @@ grant  execute on function rapportage_taken(date, date) to authenticated;
 -- select w.naam,
 --   count(*) filter (where t.status = 'open') as open,
 --   count(*) filter (where t.status = 'open' and t.deadline < vandaag_in_nederland()) as te_laat,
+--   count(*) filter (where t.status = 'open'
+--     and t.deadline between vandaag_in_nederland() and vandaag_in_nederland() + 29) as binnenkort,
+--   count(*) filter (where t.status = 'open' and t.toegewezen_aan is null
+--     and t.deadline between vandaag_in_nederland() and vandaag_in_nederland() + 29) as binnenkort_vrij,
 --   count(*) filter (where t.status = 'gereed'
 --     and (t.gereed_gemeld_op at time zone 'Europe/Amsterdam')::date >= vandaag_in_nederland() - 30) as gereed,
 --   count(*) filter (where t.status = 'vervallen'

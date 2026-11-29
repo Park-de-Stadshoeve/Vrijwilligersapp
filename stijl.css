@@ -99,10 +99,12 @@ main {
 .vaste-knop .knop-gereed { margin-top: 0; }
 
 /* Scherm "Overzicht" (bestuur, zie rapportage.js): vakjes met totalen en een
-   tabel per werkgroep. De drie vakjes staan altijd naast elkaar. */
+   twee tabellen per werkgroep. Vier vakjes: 2 x 2 op de telefoon, vanaf
+   560 px naast elkaar. */
 .overzicht-vakjes {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0;
 }
+@media (min-width: 560px) { .overzicht-vakjes { grid-template-columns: repeat(4, 1fr); } }
 .overzicht-vakje { background: #ffffff; border: 1px solid var(--rand); border-radius: 8px; padding: 12px; }
 .overzicht-vakje p { margin: 0; }
 .overzicht-label { color: var(--grijs); font-size: 16px; }
@@ -118,6 +120,11 @@ main {
 .overzicht-tabel thead th { color: var(--grijs); }
 .overzicht-tabel tbody th { font-weight: normal; }
 .overzicht-totaal th, .overzicht-totaal td { font-weight: bold !important; border-top: 2px solid var(--tekst); }
+/* Op de telefoon: krappere cellen. Past een tabel dan nog niet (lange naam
+   van een werkgroep), dan schuift alleen de tabel opzij, niet het scherm. */
+@media (max-width: 559px) { .overzicht-tabel th, .overzicht-tabel td { padding: 10px 4px; } }
+.overzicht-schuif { overflow-x: auto; margin-bottom: 24px; }
+.overzicht-schuif .overzicht-tabel { margin-bottom: 0; }
 /* Afdrukken (Ctrl+P): menu onderaan, knoppen bovenin en meldingen niet op papier */
 @media print {
   nav, .knoppen-boven, .melding { display: none !important; }
