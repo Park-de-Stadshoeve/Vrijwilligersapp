@@ -27,7 +27,7 @@ database opbouwt en bevraagt. Het ontwerp in gewone taal staat in `../DATABASE.m
 | `19_projecten.sql` | Projecten bij taken: tabel projecten, kolom project bij taken, wie mag wat. **In PROD pas samen met 20** | uitgevoerd in testproject en PROD |
 | `20_herstel_projecten.sql` | Nieuwe versie van "terugzetten" (vervangt die uit 13): zet ook de projecten terug, kent back-ups van versie 3. Uitvoeren na 19. De Edge Function **beheer** moet daarna opnieuw geplakt worden (back-up versie 3) | uitgevoerd in testproject en PROD |
 | `21_herhaling.sql` | Terugkerende taken: kolommen herhaling en volgende_taak; gereed melden zet de volgende keer klaar, weer openen haalt hem weg. Uitvoeren na 20. **In PROD vóór het samenvoegen van de app** (de app vraagt de kolom herhaling op) | uitgevoerd in testproject en PROD |
-| `22_rapportage.sql` | Cijfers voor het scherm "Overzicht" (functie rapportage_taken, alleen bestuur en coördinator), met een controlevraag onderaan. Uitvoeren na 21. Mag vaker uitgevoerd worden. **In PROD vóór het samenvoegen van de app** (anders geeft de knop Overzicht een fout) | uitgevoerd in testproject |
+| `22_rapportage.sql` | Cijfers voor het scherm "Overzicht" (functie rapportage_taken, alleen bestuur en coördinator), met een controlevraag onderaan. Uitvoeren na 21. Mag vaker uitgevoerd worden. **In PROD vóór het samenvoegen van de app** (anders geeft de knop Overzicht een fout) | uitgevoerd in testproject en PROD |
 
 ## Testbestanden
 Deze mag je zo vaak uitvoeren als je wilt. Ze ruimen hun eigen testgegevens op.

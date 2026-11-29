@@ -688,8 +688,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   twee tabellen "Nu en de komende 30 dagen" en "In de periode"
   (maakOverzichtTabel, .overzicht-schuif: alleen de tabel schuift als hij
   niet past). test_22 nu 7 tests. Getest in de browser (telefoon en
-  laptop). 22 + test_22 in DEV: 7 goed. Testversie op de telefoon: goed (overzicht, Van niemand na toewijzen, periode, Testvrijwilliger geen knop). Nog doen: 22 in PROD,
-  dan samenvoegen (de knop roept de functie aan).
+  laptop). 22 + test_22 in DEV: 7 goed. Testversie op de telefoon: goed
+  (overzicht, Van niemand na toewijzen, periode, Testvrijwilliger geen
+  knop). 22 in PROD uitgevoerd. Samengevoegd (november 2026). Stap 1
+  klaar. Volgende: stap 2 (meldingen, met kolom geen_actie_op).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -772,7 +774,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 21, straks 22 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 22 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
