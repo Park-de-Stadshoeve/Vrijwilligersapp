@@ -716,7 +716,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   jsonb_populate_recordset). De app zelf leest geen_actie_op niet.
   HANDLEIDING.md, BEHEER.md, DATABASE.md, LEESMIJ.md. Getest in de browser
   met nep-database (telefoon en laptop, lege periode, geen bereik,
-  vrijwilliger). Nog doen: 23 + test_23 in DEV, testversie, 23 in PROD
+  vrijwilliger). 23 + test_23 in DEV: 11 goed. Nog doen: testversie, 23 in PROD
   (liefst vóór 12 december), dan samenvoegen.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
