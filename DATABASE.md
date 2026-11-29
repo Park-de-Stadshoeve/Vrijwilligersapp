@@ -186,6 +186,7 @@ beheerder ziet de tabel zelf nooit. Dezelfde combinatie kan maar één keer voor
 | taak | nummer uit taken, als er een taak van gemaakt is | nee |
 | geen_actie_reden | waarom er niets hoeft te gebeuren (de melder ziet dit) | nee |
 | geen_actie_door | nummer uit gebruikers | alleen bij geen actie |
+| geen_actie_op | wanneer "Geen actie nodig" is gekozen (vult de database zelf in, voor het Overzicht) | nee |
 
 **Regel:** een melding heeft óf een taak óf een "geen actie"-reden, nooit allebei.
 

@@ -691,7 +691,28 @@ Klaar (inloggen, taken en meldingen werken met de database):
   laptop). 22 + test_22 in DEV: 7 goed. Testversie op de telefoon: goed
   (overzicht, Van niemand na toewijzen, periode, Testvrijwilliger geen
   knop). 22 in PROD uitgevoerd. Samengevoegd (november 2026). Stap 1
-  klaar. Volgende: stap 2 (meldingen, met kolom geen_actie_op).
+  klaar.
+  Stap 2 gebouwd (branch rapportage-meldingen). Besluiten: reactietijd én
+  oplostijd, als mediaan ("meestal binnen", met aantal tussen haakjes);
+  gevaarlijke meldingen apart; per plek (niet per werkgroep: een melding
+  heeft geen werkgroep). database/23_rapportage_meldingen.sql: kolom
+  meldingen.geen_actie_op; trigger melding_geen_actie_tijd (before update:
+  reden leeg -> leeg, net gekozen -> now(), anders oude waarde; niet bij
+  insert, zodat terugzetten de oude datums houdt); rapportage_meldingen(van,
+  tot): alleen is_bestuur, nog_nieuw (nu), gemeld in de periode, reactie =
+  taak.aangemaakt_op of geen_actie_op, opgelost = gereed_gemeld_op, mediaan
+  in uren (percentile_cont) met aantal, ook _gevaarlijk, plekken (meeste
+  bovenaan). test_23 (10 tests, meldingen in 2001 zodat echte gegevens niet
+  meetellen; niet lokaal gedraaid). rapportage.js: twee vragen tegelijk
+  (vraagOverzichtCijfers), maakTakenDeel en maakMeldingenDeel, vakjes Nog
+  nieuw (⚠) en Gemeld in periode, tabel "Hoe snel?", tabel per plek;
+  maakOverzichtTabel kreeg eersteKop en totaal mag null; uurInWoorden (LET
+  OP: app.js heeft al een leesbareTijd; dezelfde naam gaf een datum in de
+  tabel). Back-up ongewijzigd (select * en jsonb_populate_recordset). De app
+  zelf leest geen_actie_op niet. HANDLEIDING.md, BEHEER.md, DATABASE.md,
+  LEESMIJ.md. Getest in de browser met nep-database (telefoon en laptop,
+  lege periode, geen bereik, vrijwilliger). Nog doen: 23 + test_23 in DEV,
+  testversie, 23 in PROD (liefst vóór 12 december), dan samenvoegen.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -774,7 +795,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 22 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 22, straks 23 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare

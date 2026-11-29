@@ -524,6 +524,17 @@ bereik werkt het scherm niet.
   in de database (de keer daarna ontstaat pas bij gereed melden). Daarom kijkt
   het overzicht niet verder vooruit; verder zou te weinig taken laten zien.
   Taken zonder datum tellen alleen bij Open.
+- Meldingen: hoeveel er nu nog Nieuw zijn, hoeveel er in de periode gemeld
+  zijn, hoe snel er gereageerd is (taak gemaakt of Geen actie nodig) en hoe
+  snel ze opgelost zijn (taak gereed), apart voor gevaarlijke meldingen, en per
+  plek. De cijfers komen uit `database/23_rapportage_meldingen.sql` (functie
+  `rapportage_meldingen`, ook met een controlevraag onderaan).
+- "Meestal binnen" is de middelste waarde (mediaan): de helft ging sneller, de
+  helft langzamer. Tussen haakjes staat van hoeveel meldingen dat komt; bij
+  weinig meldingen zegt het getal nog niet veel.
+- Wanneer "Geen actie nodig" is gekozen, schrijft de database zelf op (kolom
+  geen_actie_op, sinds bestand 23). Meldingen die al eerder zo waren
+  afgehandeld, tellen niet mee in de tijden.
 - Het scherm staat in `rapportage.js`.
 
 ## Opmerking bij een gereed gemelde taak
