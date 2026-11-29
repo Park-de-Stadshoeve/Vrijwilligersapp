@@ -962,3 +962,11 @@ Eerder gedaan (voor de proef met Klussen):
     taken), want dan is een grote import misschien niet meer nodig. Eerder
     nodig: optie (a). De takenlijst zelf niet in GitHub (intern stuk).
     VOORKEUR (eigenaar, november 2026): optie (a), SQL in de SQL Editor.
+20. Feedback over de app (eigen wens, november 2026): vrijwilligers kunnen in
+    de app aan de beheerder laten weten dat iets niet werkt, of een idee voor
+    een verbetering doorgeven. Nog uitwerken: waar komt het binnen (e-mail aan
+    de beheerder via Brevo, of een lijst in het beheerscherm), met of zonder
+    schermafdruk, en wordt de naam van de afzender meegestuurd. Let op: vrije
+    tekst kan persoonsgegevens bevatten; bewaartermijn vastleggen. Eenvoudig
+    alternatief zonder bouwen: in de handleiding (Hulp) een zin "Werkt iets
+    niet of heb je een idee? Mail naar info@." In de proef kijken of dat genoeg is.
