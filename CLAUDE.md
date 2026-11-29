@@ -688,7 +688,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   twee tabellen "Nu en de komende 30 dagen" en "In de periode"
   (maakOverzichtTabel, .overzicht-schuif: alleen de tabel schuift als hij
   niet past). test_22 nu 7 tests. Getest in de browser (telefoon en
-  laptop). 22 + test_22 in DEV: 7 goed. Nog doen: testversie op de telefoon, dan 22 in PROD,
+  laptop). 22 + test_22 in DEV: 7 goed. Testversie op de telefoon: goed (overzicht, Van niemand na toewijzen, periode, Testvrijwilliger geen knop). Nog doen: 22 in PROD,
   dan samenvoegen (de knop roept de functie aan).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
