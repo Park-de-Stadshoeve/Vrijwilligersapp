@@ -693,26 +693,31 @@ Klaar (inloggen, taken en meldingen werken met de database):
   knop). 22 in PROD uitgevoerd. Samengevoegd (november 2026). Stap 1
   klaar.
   Stap 2 gebouwd (branch rapportage-meldingen). Besluiten: reactietijd én
-  oplostijd, als mediaan ("meestal binnen", met aantal tussen haakjes);
-  gevaarlijke meldingen apart; per plek (niet per werkgroep: een melding
+  oplostijd, in groepen (eigen wens: geen gemiddelde of mediaan): minder
+  dan 1 dag, 1–3, 4–7, 8–14, 15–30, meer dan 30 dagen, nog niet; kolommen
+  Alle meldingen en Gevaarlijk; per plek (niet per werkgroep: een melding
   heeft geen werkgroep). database/23_rapportage_meldingen.sql: kolom
   meldingen.geen_actie_op; trigger melding_geen_actie_tijd (before update:
   reden leeg -> leeg, net gekozen -> now(), anders oude waarde; niet bij
-  insert, zodat terugzetten de oude datums houdt); rapportage_meldingen(van,
-  tot): alleen is_bestuur, nog_nieuw (nu), gemeld in de periode, reactie =
-  taak.aangemaakt_op of geen_actie_op, opgelost = gereed_gemeld_op, mediaan
-  in uren (percentile_cont) met aantal, ook _gevaarlijk, plekken (meeste
-  bovenaan). test_23 (10 tests, meldingen in 2001 zodat echte gegevens niet
-  meetellen; niet lokaal gedraaid). rapportage.js: twee vragen tegelijk
-  (vraagOverzichtCijfers), maakTakenDeel en maakMeldingenDeel, vakjes Nog
-  nieuw (⚠) en Gemeld in periode, tabel "Hoe snel?", tabel per plek;
-  maakOverzichtTabel kreeg eersteKop en totaal mag null; uurInWoorden (LET
-  OP: app.js heeft al een leesbareTijd; dezelfde naam gaf een datum in de
-  tabel). Back-up ongewijzigd (select * en jsonb_populate_recordset). De app
-  zelf leest geen_actie_op niet. HANDLEIDING.md, BEHEER.md, DATABASE.md,
-  LEESMIJ.md. Getest in de browser met nep-database (telefoon en laptop,
-  lege periode, geen bereik, vrijwilliger). Nog doen: 23 + test_23 in DEV,
-  testversie, 23 in PROD (liefst vóór 12 december), dan samenvoegen.
+  insert, zodat terugzetten de oude datums houdt); snelheid_groep(uren)
+  -> 1..7 (7 = nog niet); rapportage_meldingen(van, tot): alleen
+  is_bestuur, nog_nieuw (nu), gemeld in de periode, reactie (taak
+  .aangemaakt_op of geen_actie_op) en opgelost (gereed_gemeld_op; Geen
+  actie nodig telt niet mee) als lijst van 7 groepen met alle/gevaarlijk
+  (namen in de lijst groepen), plekken (meeste bovenaan). test_23 (11
+  tests, meldingen in 2001 zodat echte gegevens niet meetellen; niet lokaal
+  gedraaid). rapportage.js: twee vragen tegelijk (vraagOverzichtCijfers),
+  maakTakenDeel en maakMeldingenDeel, vakjes Nog nieuw (⚠) en Gemeld in
+  periode, tabellen "Hoe snel gebeurde er iets mee?" en "Hoe snel was het
+  opgelost?" (maakSnelheidTabel, met Totaal), tabel per plek;
+  maakOverzichtTabel kreeg eersteKop en totaal mag null. LET OP: alle
+  scripts delen één naamruimte; een functienaam die al in app.js staat
+  (bijv. leesbareTijd) overschrijft elkaar. Back-up ongewijzigd (select * en
+  jsonb_populate_recordset). De app zelf leest geen_actie_op niet.
+  HANDLEIDING.md, BEHEER.md, DATABASE.md, LEESMIJ.md. Getest in de browser
+  met nep-database (telefoon en laptop, lege periode, geen bereik,
+  vrijwilliger). Nog doen: 23 + test_23 in DEV, testversie, 23 in PROD
+  (liefst vóór 12 december), dan samenvoegen.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in

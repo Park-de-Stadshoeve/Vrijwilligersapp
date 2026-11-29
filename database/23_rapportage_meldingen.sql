@@ -12,29 +12,34 @@
 --        - "Weer openen"                -> geen_actie_op = leeg
 --        - de reden alleen anders       -> de datum blijft staan
 --      Meldingen die al eerder op "Geen actie nodig" stonden, hebben geen
---      datum. Die tellen niet mee in de tijden.
+--      datum. Die staan bij Reactie onder "Nog niet" (dat kan alleen bij
+--      meldingen van vóór dit bestand).
 --   3. Een vaste actie: rapportage_meldingen. Alleen bestuur en coördinator.
---      Alleen aantallen en tijden, geen namen. Die geeft:
+--      Alleen aantallen, geen namen. Die geeft:
 --        - nog_nieuw (+ _gevaarlijk)   meldingen die NU nog niemand heeft
 --                                       afgehandeld
 --        - gemeld (+ _gevaarlijk)      meldingen gedaan IN DE PERIODE
---        - reactie_uren                hoe snel er iets mee gebeurde: een
---                                       taak gemaakt of "Geen actie nodig"
---        - opgelost_uren               hoe snel de taak gereed was
---        - met _aantal erachter: van hoeveel meldingen die tijd komt
+--        - reactie                     hoe snel er iets mee gebeurde (een
+--                                       taak gemaakt of "Geen actie nodig"),
+--                                       als aantallen per groep
+--        - opgelost                    hoe snel de taak gereed was, als
+--                                       aantallen per groep (meldingen met
+--                                       "Geen actie nodig" tellen hier niet)
 --        - plekken                     per plek: meldingen en gevaarlijk in
 --                                       de periode, de meeste bovenaan
---      De tijden zijn de mediaan in uren: de middelste waarde. De helft van
---      de meldingen ging sneller, de helft langzamer. Eén melding die lang
---      bleef liggen, telt zo niet onterecht zwaar.
---      De tijden gaan over meldingen die IN DE PERIODE gemeld zijn. Een
---      melding die nog Nieuw is, heeft nog geen tijd; die zie je bij
---      nog_nieuw.
+--      De groepen: minder dan 1 dag, 1–3 dagen, 4–7 dagen, 8–14 dagen,
+--      15–30 dagen, meer dan 30 dagen, en "nog niet" (er is nog niets mee
+--      gedaan, of de taak is nog niet gereed). Een dag = 24 uur na melden.
+--      Per groep: alle meldingen en alleen de gevaarlijke.
+--      Het gaat steeds over meldingen die IN DE PERIODE gemeld zijn.
+--      De namen van de groepen staan hieronder (snelheid_groep en de lijst
+--      groepen in rapportage_meldingen). Wil je andere groepen? Pas ze op
+--      allebei de plekken aan.
 --
 -- Hoe gebruik je het?
 --   Eén keer uitvoeren, na 22_rapportage.sql. Daarna
---   test_23_rapportage_meldingen.sql. Opnieuw uitvoeren mag (er verandert
---   dan niets).
+--   test_23_rapportage_meldingen.sql. Opnieuw uitvoeren mag: de kolom en de
+--   meldingen blijven zoals ze zijn, de functies worden vervangen.
 --   In PROD vóór het samenvoegen van de app (anders geeft de knop Overzicht
 --   een fout).
 -- =====================================================================
@@ -67,7 +72,23 @@ create trigger melding_geen_actie_tijd
 -- oude datums gewoon terug.
 
 
--- 3. 📊 Cijfers over meldingen (alleen bestuur en coördinator)
+-- 3. In welke groep valt een tijd? (1 = minder dan 1 dag … 6 = meer dan
+--    30 dagen, 7 = nog niet). "uren" = hoeveel uur na het melden.
+create or replace function snelheid_groep(uren double precision) returns integer
+language sql immutable set search_path = public as $$
+  select case
+    when uren is null      then 7   -- nog niet
+    when uren < 24         then 1   -- minder dan 1 dag
+    when uren < 4 * 24     then 2   -- 1–3 dagen
+    when uren < 8 * 24     then 3   -- 4–7 dagen
+    when uren < 15 * 24    then 4   -- 8–14 dagen
+    when uren < 31 * 24    then 5   -- 15–30 dagen
+    else                        6   -- meer dan 30 dagen
+  end;
+$$;
+
+
+-- 4. 📊 Cijfers over meldingen (alleen bestuur en coördinator)
 create or replace function rapportage_meldingen(van date, tot date) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 begin
@@ -79,25 +100,37 @@ begin
   end if;
 
   return (
-    -- Alle meldingen, met wanneer er iets mee gebeurde (in uren na melden)
+    -- Alle meldingen, met in welke groep de reactie en het oplossen vallen
     with alle as (
       select
         m.plek,
         m.gevaarlijk,
         (m.taak is null and m.geen_actie_reden is null) as nog_nieuw,
         (m.gemeld_op at time zone 'Europe/Amsterdam')::date as gemeld_dag,
-        extract(epoch from (
+        snelheid_groep(extract(epoch from (
           case when t.id is not null then t.aangemaakt_op else m.geen_actie_op end
-          - m.gemeld_op)) / 3600 as reactie_uren,
-        extract(epoch from (
-          case when t.status = 'gereed' then t.gereed_gemeld_op end
-          - m.gemeld_op)) / 3600 as opgelost_uren
+          - m.gemeld_op)) / 3600) as reactie_groep,
+        -- Bij "Geen actie nodig" valt er niets op te lossen: geen groep
+        case when m.geen_actie_reden is not null then null
+             else snelheid_groep(extract(epoch from (
+                    case when t.status = 'gereed' then t.gereed_gemeld_op end
+                    - m.gemeld_op)) / 3600)
+        end as opgelost_groep
       from meldingen m
       left join taken t on t.id = m.taak
+      -- (Een oude melding met "Geen actie nodig" zonder datum komt bij
+      -- reactie onder "nog niet". Dat kan alleen bij meldingen van vóór
+      -- bestand 23.)
     ),
     -- Alleen de meldingen uit de periode
     periode as (
       select * from alle where gemeld_dag between van and tot
+    ),
+    -- De groepen, in deze volgorde op het scherm
+    groepen (nr, naam) as (
+      values (1, 'Minder dan 1 dag'), (2, '1–3 dagen'), (3, '4–7 dagen'),
+             (4, '8–14 dagen'), (5, '15–30 dagen'), (6, 'Meer dan 30 dagen'),
+             (7, 'Nog niet')
     )
     select jsonb_build_object(
       'van', van,
@@ -107,25 +140,23 @@ begin
       'gemeld',               (select count(*) from periode),
       'gemeld_gevaarlijk',    (select count(*) from periode where gevaarlijk),
 
-      'reactie_uren', (select round(percentile_cont(0.5) within group
-                         (order by reactie_uren)::numeric, 1)
-                       from periode where reactie_uren is not null),
-      'reactie_aantal', (select count(*) from periode where reactie_uren is not null),
-      'reactie_uren_gevaarlijk', (select round(percentile_cont(0.5) within group
-                         (order by reactie_uren)::numeric, 1)
-                       from periode where reactie_uren is not null and gevaarlijk),
-      'reactie_aantal_gevaarlijk', (select count(*) from periode
-                       where reactie_uren is not null and gevaarlijk),
+      'reactie', (
+        select jsonb_agg(jsonb_build_object(
+                 'groep', g.naam,
+                 'alle', (select count(*) from periode p where p.reactie_groep = g.nr),
+                 'gevaarlijk', (select count(*) from periode p
+                                where p.reactie_groep = g.nr and p.gevaarlijk))
+               order by g.nr)
+        from groepen g),
 
-      'opgelost_uren', (select round(percentile_cont(0.5) within group
-                         (order by opgelost_uren)::numeric, 1)
-                       from periode where opgelost_uren is not null),
-      'opgelost_aantal', (select count(*) from periode where opgelost_uren is not null),
-      'opgelost_uren_gevaarlijk', (select round(percentile_cont(0.5) within group
-                         (order by opgelost_uren)::numeric, 1)
-                       from periode where opgelost_uren is not null and gevaarlijk),
-      'opgelost_aantal_gevaarlijk', (select count(*) from periode
-                       where opgelost_uren is not null and gevaarlijk),
+      'opgelost', (
+        select jsonb_agg(jsonb_build_object(
+                 'groep', g.naam,
+                 'alle', (select count(*) from periode p where p.opgelost_groep = g.nr),
+                 'gevaarlijk', (select count(*) from periode p
+                                where p.opgelost_groep = g.nr and p.gevaarlijk))
+               order by g.nr)
+        from groepen g),
 
       -- Per plek: alleen plekken met meldingen in de periode, de meeste bovenaan
       'plekken', coalesce((
@@ -144,8 +175,9 @@ end;
 $$;
 
 
--- Wie mag de actie gebruiken? Alleen ingelogde mensen (en de actie
+-- Wie mag de acties gebruiken? Alleen ingelogde mensen (en de actie
 -- controleert zelf of je bestuur of coördinator bent).
+revoke execute on function snelheid_groep(double precision) from public, anon;
 revoke execute on function rapportage_meldingen(date, date) from public, anon;
 grant  execute on function rapportage_meldingen(date, date) to authenticated;
 

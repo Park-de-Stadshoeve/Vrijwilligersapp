@@ -55,7 +55,7 @@ Gebruik ze na een wijziging, om te zien of alles nog werkt.
 | `test_20_herstel_projecten.sql` | Terugzetten kent versie 3, weigert versie 4, weigert een volle database en de app, en zet projecten terug (4 tests). Verandert niets. |
 | `test_21_herhaling.sql` | Volgende keer bij gereed melden, datum in het ritme (ook heel laat), afgerond project, weer openen haalt weg, al opgepakt blijft staan, wie herhaling mag zetten (10 tests). Ruimt op. Getest: alles goed. |
 | `test_22_rapportage.sql` | Tellen per werkgroep (open, te laat, komende 30 dagen en nog van niemand, gereed en vervallen in de periode), uitgezette werkgroepen, wie het overzicht mag zien, verkeerde periode (7 tests). Draait alles terug. Getest: alles goed. |
-| `test_23_rapportage_meldingen.sql` | Meldingen tellen (nog nieuw, gemeld, gevaarlijk), reactietijd en oplostijd (middelste waarde), per plek, de datum bij Geen actie nodig (invullen, niet met de hand te veranderen, leeg bij Weer openen), wie het mag zien, verkeerde periode (10 tests). Draait alles terug: er gaat geen e-mail. |
+| `test_23_rapportage_meldingen.sql` | Meldingen tellen (nog nieuw, gemeld, gevaarlijk), reactie en opgelost per groep (minder dan 1 dag … nog niet) en de grenzen van de groepen, per plek, de datum bij Geen actie nodig (invullen, niet met de hand te veranderen, leeg bij Weer openen), wie het mag zien, verkeerde periode (11 tests). Draait alles terug: er gaat geen e-mail. |
 
 Let op: na `08_beheer.sql` heeft het project minstens één echte beheerder nodig om de
 tests uit te voeren. Anders houdt de bewaker het opruimen van de testgebruikers tegen.

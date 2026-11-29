@@ -191,10 +191,10 @@ bestuursvergadering. Het werkt het fijnst op een computer.
   eerstvolgende keer.
 - **Gereed** en **Vervallen** tellen wat er in de gekozen periode gebeurde.
 - **Meldingen.** **Nog nieuw** gaat over nu: met die meldingen is nog niets
-  gedaan. **Hoe snel?** laat zien hoe lang het meestal duurde: tot er een taak
-  van gemaakt was of Geen actie nodig was gekozen (**Reactie**), en tot de taak
-  gereed was (**Opgelost**). Meestal binnen betekent: de helft ging sneller, de
-  helft langzamer. Gevaarlijke meldingen staan apart.
+  gedaan. Twee tabellen laten zien hoe snel het ging: tot er een taak van
+  gemaakt was of Geen actie nodig was gekozen, en tot de taak gereed was. Per
+  groep (minder dan 1 dag, 1–3 dagen, … meer dan 30 dagen, nog niet) zie je
+  hoeveel meldingen erin vallen, ook apart voor de gevaarlijke.
 - **Meldingen per plek** laat zien waar vaak iets kapot gaat. Handig voor het
   onderhoudsplan.
 - Er staan geen namen in het overzicht, alleen aantallen.

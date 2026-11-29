@@ -194,15 +194,21 @@ function maakMeldingenDeel(cijfers) {
   uitlegNieuw.textContent = "Nog nieuw: nu, ook van vóór de periode. " +
     "Er is nog geen taak van gemaakt en ook niet gekozen voor Geen actie nodig.";
 
-  // Hoe snel?
-  const kopSnel = maakOverzichtKop("Hoe snel?");
-  const uitlegSnel = document.createElement("p");
-  uitlegSnel.className = "details";
-  uitlegSnel.textContent = "Reactie: tot er een taak van is gemaakt of Geen actie " +
-    "nodig is gekozen. Opgelost: tot de taak gereed is. Meestal binnen = de helft " +
-    "ging sneller, de helft langzamer. Tussen haakjes: van hoeveel meldingen. " +
-    "– = nog niets te meten.";
-  const tabelSnel = maakSnelheidTabel(cijfers);
+  // Hoe snel? Twee tabellen: hoeveel meldingen in elke groep vallen
+  const kopReactie = maakOverzichtKop("Hoe snel gebeurde er iets mee?");
+  const uitlegReactie = document.createElement("p");
+  uitlegReactie.className = "details";
+  uitlegReactie.textContent = "Van melden tot er een taak van is gemaakt of Geen " +
+    "actie nodig is gekozen. Nog niet: er is nog niets mee gedaan.";
+  const tabelReactie = maakSnelheidTabel(cijfers.reactie);
+
+  const kopOpgelost = maakOverzichtKop("Hoe snel was het opgelost?");
+  const uitlegOpgelost = document.createElement("p");
+  uitlegOpgelost.className = "details";
+  uitlegOpgelost.textContent = "Van melden tot de taak gereed is. Nog niet: de " +
+    "taak is nog niet gereed, of er is nog geen taak. Meldingen met Geen actie " +
+    "nodig tellen hier niet mee.";
+  const tabelOpgelost = maakSnelheidTabel(cijfers.opgelost);
 
   // Per plek
   const kopPlek = maakOverzichtKop("Meldingen per plek");
@@ -218,7 +224,8 @@ function maakMeldingenDeel(cijfers) {
   }
 
   return [kop, maakPeriodeRegel(cijfers), vakjes, uitlegNieuw,
-          kopSnel, uitlegSnel, tabelSnel, kopPlek, plekDeel];
+          kopReactie, uitlegReactie, tabelReactie,
+          kopOpgelost, uitlegOpgelost, tabelOpgelost, kopPlek, plekDeel];
 }
 
 // De regel met de dagen van de periode, bijv. "1 november 2026 t/m 29 november 2026"
@@ -229,32 +236,16 @@ function maakPeriodeRegel(cijfers) {
   return regel;
 }
 
-// Tabel "Hoe snel?": alle meldingen en alleen de gevaarlijke
-function maakSnelheidTabel(cijfers) {
-  const regels = [
-    { naam: "Alle meldingen",
-      reactie:  tijdMetAantal(cijfers.reactie_uren, cijfers.reactie_aantal),
-      opgelost: tijdMetAantal(cijfers.opgelost_uren, cijfers.opgelost_aantal) },
-    { naam: "Gevaarlijk",
-      reactie:  tijdMetAantal(cijfers.reactie_uren_gevaarlijk, cijfers.reactie_aantal_gevaarlijk),
-      opgelost: tijdMetAantal(cijfers.opgelost_uren_gevaarlijk, cijfers.opgelost_aantal_gevaarlijk) }
-  ];
-  return maakOverzichtTabel(regels, null,
-    ["Reactie: meestal binnen", "Opgelost: meestal binnen"], ["reactie", "opgelost"], "Meldingen");
-}
-
-// "10 uur (3)" of "–" als er niets te meten is
-function tijdMetAantal(uren, aantal) {
-  if (uren === null || uren === undefined || aantal === 0) return "–";
-  return uurInWoorden(uren) + " (" + aantal + ")";
-}
-
-// Zet een aantal uren om in gewone taal: "minder dan 1 uur", "5 uur", "3 dagen"
-function uurInWoorden(uren) {
-  if (uren < 1) return "minder dan 1 uur";
-  if (uren < 24) return Math.round(uren) + " uur";
-  const dagen = Math.round(uren / 24);
-  return dagen + (dagen === 1 ? " dag" : " dagen");
+// Tabel met groepen ("Minder dan 1 dag", "1–3 dagen", … "Nog niet") en per
+// groep het aantal: alle meldingen en alleen de gevaarlijke. Onderaan het
+// totaal. De namen van de groepen komen uit de database
+// (23_rapportage_meldingen.sql).
+function maakSnelheidTabel(groepen) {
+  const regels = groepen.map(g => ({ naam: g.groep, alle: g.alle, gevaarlijk: g.gevaarlijk }));
+  const totaal = { alle: 0, gevaarlijk: 0 };
+  regels.forEach(r => { totaal.alle += r.alle; totaal.gevaarlijk += r.gevaarlijk; });
+  return maakOverzichtTabel(regels, totaal,
+    ["Alle meldingen", "Gevaarlijk"], ["alle", "gevaarlijk"], "Hoe lang");
 }
 
 // Een kopje boven een tabel

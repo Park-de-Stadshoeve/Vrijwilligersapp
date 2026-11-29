@@ -529,9 +529,11 @@ bereik werkt het scherm niet.
   snel ze opgelost zijn (taak gereed), apart voor gevaarlijke meldingen, en per
   plek. De cijfers komen uit `database/23_rapportage_meldingen.sql` (functie
   `rapportage_meldingen`, ook met een controlevraag onderaan).
-- "Meestal binnen" is de middelste waarde (mediaan): de helft ging sneller, de
-  helft langzamer. Tussen haakjes staat van hoeveel meldingen dat komt; bij
-  weinig meldingen zegt het getal nog niet veel.
+- Hoe snel staat in groepen: minder dan 1 dag, 1–3 dagen, 4–7 dagen, 8–14
+  dagen, 15–30 dagen, meer dan 30 dagen en nog niet (een dag = 24 uur na
+  melden). Bij "opgelost" tellen meldingen met Geen actie nodig niet mee.
+  Andere groepen? Pas ze aan in `23_rapportage_meldingen.sql` (functie
+  `snelheid_groep` én de lijst `groepen`), en voer het bestand opnieuw uit.
 - Wanneer "Geen actie nodig" is gekozen, schrijft de database zelf op (kolom
   geen_actie_op, sinds bestand 23). Meldingen die al eerder zo waren
   afgehandeld, tellen niet mee in de tijden.

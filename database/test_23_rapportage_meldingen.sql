@@ -3,7 +3,7 @@
 -- =====================================================================
 -- Wat doet dit bestand?
 --   Het maakt verzonnen gebruikers, twee plekken en een paar meldingen, en
---   kijkt of het overzicht goed telt en rekent, of de datum bij "Geen actie
+--   kijkt of het overzicht goed telt (ook per groep: hoe snel), of de datum bij "Geen actie
 --   nodig" goed wordt ingevuld, en wie het overzicht mag zien. Alles wordt
 --   aan het eind teruggedraaid. Je mag het zo vaak uitvoeren als je wilt.
 --   Er gaat geen e-mail weg (ook niet bij de gevaarlijke melding): het
@@ -17,9 +17,14 @@
 --     D  TestPlekB, nog Nieuw
 --     E  TestPlekB, gevaarlijk, nog Nieuw, gemeld in 2002 (buiten de periode)
 --   Verwacht voor maart 2001:
---     gemeld 4 (1 gevaarlijk); reactie: de middelste van 2, 10 en 48 = 10
---     uur; gevaarlijk: 2 uur; opgelost: 72 uur; TestPlekA 3, TestPlekB 1.
+--     gemeld 4 (1 gevaarlijk);
+--     reactie:  minder dan 1 dag 2 (1 gevaarlijk: A), 1–3 dagen 1 (C),
+--               nog niet 1 (D);
+--     opgelost: 1–3 dagen 1 (1 gevaarlijk: A), nog niet 2 (C en D);
+--               B telt niet mee (Geen actie nodig);
+--     TestPlekA 3, TestPlekB 1.
 --     Nog Nieuw (nu): 2 meer dan zonder de test (1 gevaarlijk).
+--   Daarnaast: de grenzen van de groepen (bijv. precies 24 uur = 1–3 dagen).
 --
 -- Hoe lees je de uitkomst?
 --   In de kolom "goed" moet overal "goed" staan.
@@ -111,25 +116,26 @@ begin
     uitslag := uitslag || ('2|Nog Nieuw (ook buiten de periode)|erbij 2, gevaarlijk erbij 1|' || tekst || '|' ||
       case when tekst = 'erbij 2, gevaarlijk erbij 1' then 'goed' else 'FOUT' end);
 
-    -- Test 3: reactietijd (middelste waarde) en van hoeveel meldingen
-    tekst := 'alle ' || (antwoord->>'reactie_uren')::numeric::text || ' uur (' ||
-             (antwoord->>'reactie_aantal') || '), gevaarlijk ' ||
-             (antwoord->>'reactie_uren_gevaarlijk')::numeric::text || ' uur (' ||
-             (antwoord->>'reactie_aantal_gevaarlijk') || ')';
-    uitslag := uitslag || ('3|Reactietijd|alle 10.0 uur (3), gevaarlijk 2.0 uur (1)|' || tekst || '|' ||
-      case when tekst = 'alle 10.0 uur (3), gevaarlijk 2.0 uur (1)' then 'goed' else 'FOUT' end);
+    -- Test 3: reactie per groep (alleen groepen met meldingen; alle/gevaarlijk)
+    select string_agg((r->>'groep') || ' ' || (r->>'alle') || '/' || (r->>'gevaarlijk'), ', ' order by nr)
+      into tekst from jsonb_array_elements(antwoord->'reactie') with ordinality as x(r, nr)
+      where (r->>'alle')::int > 0;
+    uitslag := uitslag || ('3|Reactie per groep (alle/gevaarlijk)|Minder dan 1 dag 2/1, 1–3 dagen 1/0, Nog niet 1/0|' ||
+      coalesce(tekst, 'leeg') || '|' ||
+      case when tekst = 'Minder dan 1 dag 2/1, 1–3 dagen 1/0, Nog niet 1/0' then 'goed' else 'FOUT' end);
 
-    -- Test 4: oplostijd (alleen A is gereed)
-    tekst := 'alle ' || (antwoord->>'opgelost_uren')::numeric::text || ' uur (' ||
-             (antwoord->>'opgelost_aantal') || '), gevaarlijk ' ||
-             (antwoord->>'opgelost_uren_gevaarlijk')::numeric::text || ' uur (' ||
-             (antwoord->>'opgelost_aantal_gevaarlijk') || ')';
-    uitslag := uitslag || ('4|Oplostijd|alle 72.0 uur (1), gevaarlijk 72.0 uur (1)|' || tekst || '|' ||
-      case when tekst = 'alle 72.0 uur (1), gevaarlijk 72.0 uur (1)' then 'goed' else 'FOUT' end);
+    -- Test 4: opgelost per groep (Geen actie nodig telt niet mee) en alle 7 groepen aanwezig
+    select string_agg((r->>'groep') || ' ' || (r->>'alle') || '/' || (r->>'gevaarlijk'), ', ' order by nr)
+      into tekst from jsonb_array_elements(antwoord->'opgelost') with ordinality as x(r, nr)
+      where (r->>'alle')::int > 0;
+    tekst := coalesce(tekst, 'leeg') || ' (' || jsonb_array_length(antwoord->'opgelost') || ' groepen)';
+    uitslag := uitslag || ('4|Opgelost per groep (alle/gevaarlijk)|1–3 dagen 1/1, Nog niet 2/0 (7 groepen)|' ||
+      tekst || '|' ||
+      case when tekst = '1–3 dagen 1/1, Nog niet 2/0 (7 groepen)' then 'goed' else 'FOUT' end);
 
     -- Test 5: per plek, de meeste bovenaan
-    select string_agg((p->>'naam') || ' ' || (p->>'meldingen') || '/' || (p->>'gevaarlijk'), ', ')
-      into tekst from jsonb_array_elements(antwoord->'plekken') p;
+    select string_agg((p->>'naam') || ' ' || (p->>'meldingen') || '/' || (p->>'gevaarlijk'), ', ' order by nr)
+      into tekst from jsonb_array_elements(antwoord->'plekken') with ordinality as x(p, nr);
     uitslag := uitslag || ('5|Per plek (meldingen/gevaarlijk)|TestPlekA 3/1, TestPlekB 1/0|' ||
       coalesce(tekst, 'leeg') || '|' ||
       case when tekst = 'TestPlekA 3/1, TestPlekB 1/0' then 'goed' else 'FOUT' end);
@@ -178,6 +184,17 @@ begin
       execute 'reset role';
       uitslag := uitslag || ('10|Periode achterstevoren|geweigerd|geweigerd: ' || sqlerrm || '|goed');
     end;
+
+    -- Test 11: de grenzen van de groepen (uren na melden -> groep)
+    tekst := snelheid_groep(23.9) || ' ' || snelheid_groep(24) || ' ' ||
+             snelheid_groep(95.9) || ' ' || snelheid_groep(96) || ' ' ||
+             snelheid_groep(191.9) || ' ' || snelheid_groep(192) || ' ' ||
+             snelheid_groep(359.9) || ' ' || snelheid_groep(360) || ' ' ||
+             snelheid_groep(743.9) || ' ' || snelheid_groep(744) || ' ' ||
+             snelheid_groep(null);
+    uitslag := uitslag || ('11|Grenzen: 23,9 24 95,9 96 191,9 192 359,9 360 743,9 744 uur en leeg|1 2 2 3 3 4 4 5 5 6 7|' ||
+      tekst || '|' ||
+      case when tekst = '1 2 2 3 3 4 4 5 5 6 7' then 'goed' else 'FOUT' end);
 
     raise exception 'TERUGDRAAIEN';   -- alles hierboven weer weg
   exception when others then
