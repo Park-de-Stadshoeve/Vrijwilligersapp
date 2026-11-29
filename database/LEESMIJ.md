@@ -29,6 +29,7 @@ database opbouwt en bevraagt. Het ontwerp in gewone taal staat in `../DATABASE.m
 | `21_herhaling.sql` | Terugkerende taken: kolommen herhaling en volgende_taak; gereed melden zet de volgende keer klaar, weer openen haalt hem weg. Uitvoeren na 20. **In PROD vóór het samenvoegen van de app** (de app vraagt de kolom herhaling op) | uitgevoerd in testproject en PROD |
 | `22_rapportage.sql` | Cijfers voor het scherm "Overzicht" (functie rapportage_taken, alleen bestuur en coördinator), met een controlevraag onderaan. Uitvoeren na 21. Mag vaker uitgevoerd worden. **In PROD vóór het samenvoegen van de app** (anders geeft de knop Overzicht een fout) | uitgevoerd in testproject en PROD |
 | `23_rapportage_meldingen.sql` | Meldingen in het scherm "Overzicht": kolom geen_actie_op (de database vult zelf in wanneer "Geen actie nodig" is gekozen) en functie rapportage_meldingen (alleen bestuur en coördinator), met een controlevraag onderaan. Uitvoeren na 22. Mag vaker uitgevoerd worden. **In PROD vóór het samenvoegen van de app** (anders geeft de knop Overzicht een fout) | uitgevoerd in testproject en PROD |
+| `24_rapportage_projecten.sql` | Projecten in het scherm "Overzicht": functie rapportage_projecten (alleen bestuur en coördinator) met per project open, te laat, gereed, aantal taken en de laatste datum, met een controlevraag onderaan. Uitvoeren na 23. Mag vaker uitgevoerd worden. **In PROD vóór het samenvoegen van de app** (anders geeft de knop Overzicht een fout) | nog niet uitgevoerd |
 
 ## Testbestanden
 Deze mag je zo vaak uitvoeren als je wilt. Ze ruimen hun eigen testgegevens op.
@@ -56,6 +57,7 @@ Gebruik ze na een wijziging, om te zien of alles nog werkt.
 | `test_21_herhaling.sql` | Volgende keer bij gereed melden, datum in het ritme (ook heel laat), afgerond project, weer openen haalt weg, al opgepakt blijft staan, wie herhaling mag zetten (10 tests). Ruimt op. Getest: alles goed. |
 | `test_22_rapportage.sql` | Tellen per werkgroep (open, te laat, komende 30 dagen en nog van niemand, gereed en vervallen in de periode), uitgezette werkgroepen, wie het overzicht mag zien, verkeerde periode (7 tests). Draait alles terug. Getest: alles goed. |
 | `test_23_rapportage_meldingen.sql` | Meldingen tellen (nog nieuw, gemeld, gevaarlijk), reactie en opgelost per groep (minder dan 1 dag … nog niet) en de grenzen van de groepen, per plek, de datum bij Geen actie nodig (invullen, niet met de hand te veranderen, leeg bij Weer openen), wie het mag zien, verkeerde periode (11 tests). Draait alles terug: er gaat geen e-mail. Getest: alles goed. |
+| `test_24_rapportage_projecten.sql` | Tellen per project (vervallen telt niet), laatste datum, project zonder taken, afgerond project, wie het mag zien (5 tests). Draait alles terug. |
 
 Let op: na `08_beheer.sql` heeft het project minstens één echte beheerder nodig om de
 tests uit te voeren. Anders houdt de bewaker het opruimen van de testgebruikers tegen.

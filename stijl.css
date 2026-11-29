@@ -116,6 +116,8 @@ main {
 .overzicht-tabel th, .overzicht-tabel td {
   padding: 10px 8px; border-bottom: 1px solid var(--rand); text-align: right;
 }
+/* Getallen en datums ("3 van 9", "12 dec 2026") op één regel; namen mogen omlopen */
+.overzicht-tabel td { white-space: nowrap; }
 .overzicht-tabel th:first-child { text-align: left; }   /* namen links, getallen rechts */
 .overzicht-tabel thead th { color: var(--grijs); }
 .overzicht-tabel tbody th { font-weight: normal; }
