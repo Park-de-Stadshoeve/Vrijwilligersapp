@@ -190,7 +190,14 @@ bestuursvergadering. Het werkt het fijnst op een computer.
   misschien iemand voor vragen. Van een terugkerende taak telt alleen de
   eerstvolgende keer.
 - **Gereed** en **Vervallen** tellen wat er in de gekozen periode gebeurde.
-- Er staan geen namen in het overzicht, alleen aantallen per werkgroep.
+- **Meldingen.** **Nog nieuw** gaat over nu: met die meldingen is nog niets
+  gedaan. Twee tabellen laten zien hoe snel het ging: tot er een taak van
+  gemaakt was of Geen actie nodig was gekozen, en tot de taak gereed was. Per
+  groep (minder dan 1 dag, 1–3 dagen, … meer dan 30 dagen, nog niet) zie je
+  hoeveel meldingen erin vallen, ook apart voor de gevaarlijke.
+- **Meldingen per plek** laat zien waar vaak iets kapot gaat. Handig voor het
+  onderhoudsplan.
+- Er staan geen namen in het overzicht, alleen aantallen.
 - Afdrukken kan met de printknop van de browser (op een computer: Ctrl+P).
 
 ## Privacy

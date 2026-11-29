@@ -691,7 +691,33 @@ Klaar (inloggen, taken en meldingen werken met de database):
   laptop). 22 + test_22 in DEV: 7 goed. Testversie op de telefoon: goed
   (overzicht, Van niemand na toewijzen, periode, Testvrijwilliger geen
   knop). 22 in PROD uitgevoerd. Samengevoegd (november 2026). Stap 1
-  klaar. Volgende: stap 2 (meldingen, met kolom geen_actie_op).
+  klaar.
+  Stap 2 gebouwd (branch rapportage-meldingen). Besluiten: reactietijd én
+  oplostijd, in groepen (eigen wens: geen gemiddelde of mediaan): minder
+  dan 1 dag, 1–3, 4–7, 8–14, 15–30, meer dan 30 dagen, nog niet; kolommen
+  Alle meldingen en Gevaarlijk; per plek (niet per werkgroep: een melding
+  heeft geen werkgroep). database/23_rapportage_meldingen.sql: kolom
+  meldingen.geen_actie_op; trigger melding_geen_actie_tijd (before update:
+  reden leeg -> leeg, net gekozen -> now(), anders oude waarde; niet bij
+  insert, zodat terugzetten de oude datums houdt); snelheid_groep(uren)
+  -> 1..7 (7 = nog niet); rapportage_meldingen(van, tot): alleen
+  is_bestuur, nog_nieuw (nu), gemeld in de periode, reactie (taak
+  .aangemaakt_op of geen_actie_op) en opgelost (gereed_gemeld_op; Geen
+  actie nodig telt niet mee) als lijst van 7 groepen met alle/gevaarlijk
+  (namen in de lijst groepen), plekken (meeste bovenaan). test_23 (11
+  tests, meldingen in 2001 zodat echte gegevens niet meetellen; niet lokaal
+  gedraaid). rapportage.js: twee vragen tegelijk (vraagOverzichtCijfers),
+  maakTakenDeel en maakMeldingenDeel, vakjes Nog nieuw (⚠) en Gemeld in
+  periode, tabellen "Hoe snel gebeurde er iets mee?" en "Hoe snel was het
+  opgelost?" (maakSnelheidTabel, met Totaal), tabel per plek;
+  maakOverzichtTabel kreeg eersteKop en totaal mag null. LET OP: alle
+  scripts delen één naamruimte; een functienaam die al in app.js staat
+  (bijv. leesbareTijd) overschrijft elkaar. Back-up ongewijzigd (select * en
+  jsonb_populate_recordset). De app zelf leest geen_actie_op niet.
+  HANDLEIDING.md, BEHEER.md, DATABASE.md, LEESMIJ.md. Getest in de browser
+  met nep-database (telefoon en laptop, lege periode, geen bereik,
+  vrijwilliger). 23 + test_23 in DEV: 11 goed. Nog doen: testversie, 23 in PROD
+  (liefst vóór 12 december), dan samenvoegen.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -774,7 +800,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 22 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 22, straks 23 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -936,3 +962,11 @@ Eerder gedaan (voor de proef met Klussen):
     taken), want dan is een grote import misschien niet meer nodig. Eerder
     nodig: optie (a). De takenlijst zelf niet in GitHub (intern stuk).
     VOORKEUR (eigenaar, november 2026): optie (a), SQL in de SQL Editor.
+20. Feedback over de app (eigen wens, november 2026): vrijwilligers kunnen in
+    de app aan de beheerder laten weten dat iets niet werkt, of een idee voor
+    een verbetering doorgeven. Nog uitwerken: waar komt het binnen (e-mail aan
+    de beheerder via Brevo, of een lijst in het beheerscherm), met of zonder
+    schermafdruk, en wordt de naam van de afzender meegestuurd. Let op: vrije
+    tekst kan persoonsgegevens bevatten; bewaartermijn vastleggen. Eenvoudig
+    alternatief zonder bouwen: in de handleiding (Hulp) een zin "Werkt iets
+    niet of heb je een idee? Mail naar info@." In de proef kijken of dat genoeg is.

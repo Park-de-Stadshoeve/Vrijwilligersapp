@@ -1,14 +1,18 @@
 // Scherm "Overzicht": cijfers voor het bestuur en de coördinator.
 // Dit bestand wordt geladen door index.html, vóór app.js.
 //
-// Stap 1 (dit bestand nu): taken per werkgroep.
+// Stap 1: taken per werkgroep.
 //   - Open en Te laat: zoals het NU is.
 //   - Komende 30 dagen (en hoeveel daarvan nog van niemand): vanaf vandaag.
 //   - Gereed en Vervallen: wat er IN DE GEKOZEN PERIODE gebeurde.
-// Later: meldingen (stap 2) en projecten (stap 3).
+// Stap 2: meldingen.
+//   - Nog nieuw: zoals het NU is.
+//   - Gemeld, hoe snel (reactie en opgelost) en per plek: IN DE PERIODE.
+// Later: projecten (stap 3).
 //
-// De cijfers rekent de database uit (vaste actie rapportage_taken, zie
-// database/22_rapportage.sql). Die controleert zelf of je bestuur of
+// De cijfers rekent de database uit (vaste acties rapportage_taken en
+// rapportage_meldingen, zie database/22_rapportage.sql en
+// 23_rapportage_meldingen.sql). Die controleren zelf of je bestuur of
 // coördinator bent. Het verbergen van de knop is dus gemak, de database is
 // de echte bewaker. Er staan geen namen in het overzicht, alleen aantallen.
 //
@@ -97,13 +101,23 @@ function maakPeriodeKeuze() {
   });
 }
 
-// Vraagt de cijfers op bij de database. Stopt na WACHTTIJD_DATABASE (app.js).
+// Vraagt de cijfers over taken én meldingen tegelijk op bij de database.
+// Lukt één van de twee niet, dan komt er een foutmelding (geen half scherm).
 async function haalOverzichtOp(periode) {
+  const [taken, meldingen] = await Promise.all([
+    vraagOverzichtCijfers("rapportage_taken", periode),
+    vraagOverzichtCijfers("rapportage_meldingen", periode)
+  ]);
+  return { taken, meldingen };
+}
+
+// Eén vraag aan de database. Stopt na WACHTTIJD_DATABASE (app.js).
+async function vraagOverzichtCijfers(actie, periode) {
   const stopper = new AbortController();
   const wekker = setTimeout(() => stopper.abort(), WACHTTIJD_DATABASE);
   try {
     const { data, error } = await database
-      .rpc("rapportage_taken", { van: periode.van, tot: periode.tot })
+      .rpc(actie, { van: periode.van, tot: periode.tot })
       .abortSignal(stopper.signal);
     if (error) throw error;
     return data;
@@ -112,11 +126,17 @@ async function haalOverzichtOp(periode) {
   }
 }
 
-// Zet de cijfers op het scherm. Twee delen:
-//   "Nu en de komende 30 dagen": open, te laat, binnenkort, nog van niemand
-//   "In de periode": gereed en vervallen
+// Zet alle cijfers op het scherm: eerst de taken, dan de meldingen
 function toonOverzichtCijfers(cijfers) {
   const inhoud = document.getElementById("inhoud");
+  inhoud.replaceChildren(maakPeriodeKeuze(),
+    ...maakTakenDeel(cijfers.taken), ...maakMeldingenDeel(cijfers.meldingen));
+}
+
+// Het deel over taken. Vier vakjes en twee tabellen:
+//   "Taken nu en de komende 30 dagen": open, te laat, binnenkort, van niemand
+//   "Taken in de periode": gereed en vervallen
+function maakTakenDeel(cijfers) {
   const werkgroepen = cijfers.werkgroepen;
 
   // Totalen optellen
@@ -138,7 +158,7 @@ function toonOverzichtCijfers(cijfers) {
   );
 
   // Deel 1: nu en de komende 30 dagen
-  const kopNu = maakOverzichtKop("Nu en de komende 30 dagen");
+  const kopNu = maakOverzichtKop("Taken nu en de komende 30 dagen");
   const uitlegNu = document.createElement("p");
   uitlegNu.className = "details";
   uitlegNu.textContent = "Te laat: de datum is voorbij. Komende 30 dagen: de datum " +
@@ -149,15 +169,83 @@ function toonOverzichtCijfers(cijfers) {
     ["open", "te_laat", "binnenkort", "binnenkort_vrij"]);
 
   // Deel 2: wat er in de gekozen periode gebeurde
-  const kopPeriode = maakOverzichtKop("In de periode");
-  const periodeRegel = document.createElement("p");
-  periodeRegel.className = "details";
-  periodeRegel.textContent = langeDatum(cijfers.van) + " t/m " + langeDatum(cijfers.tot);
+  const kopPeriode = maakOverzichtKop("Taken in de periode");
   const tabelPeriode = maakOverzichtTabel(werkgroepen, totaal,
     ["Gereed", "Vervallen"], ["gereed", "vervallen"]);
 
-  inhoud.replaceChildren(maakPeriodeKeuze(), vakjes,
-    kopNu, uitlegNu, tabelNu, kopPeriode, periodeRegel, tabelPeriode);
+  return [vakjes, kopNu, uitlegNu, tabelNu,
+          kopPeriode, maakPeriodeRegel(cijfers), tabelPeriode];
+}
+
+// Het deel over meldingen: twee vakjes, "Hoe snel?" en meldingen per plek
+function maakMeldingenDeel(cijfers) {
+  const kop = maakOverzichtKop("Meldingen");
+
+  const vakjes = document.createElement("div");
+  vakjes.className = "overzicht-vakjes";
+  vakjes.append(
+    maakOverzichtVakje("Nog nieuw", cijfers.nog_nieuw, cijfers.nog_nieuw > 0,
+      "waarvan " + cijfers.nog_nieuw_gevaarlijk + " gevaarlijk"),
+    maakOverzichtVakje("Gemeld in periode", cijfers.gemeld, false,
+      "waarvan " + cijfers.gemeld_gevaarlijk + " gevaarlijk")
+  );
+  const uitlegNieuw = document.createElement("p");
+  uitlegNieuw.className = "details";
+  uitlegNieuw.textContent = "Nog nieuw: nu, ook van vóór de periode. " +
+    "Er is nog geen taak van gemaakt en ook niet gekozen voor Geen actie nodig.";
+
+  // Hoe snel? Twee tabellen: hoeveel meldingen in elke groep vallen
+  const kopReactie = maakOverzichtKop("Hoe snel gebeurde er iets mee?");
+  const uitlegReactie = document.createElement("p");
+  uitlegReactie.className = "details";
+  uitlegReactie.textContent = "Van melden tot er een taak van is gemaakt of Geen " +
+    "actie nodig is gekozen. Nog niet: er is nog niets mee gedaan.";
+  const tabelReactie = maakSnelheidTabel(cijfers.reactie);
+
+  const kopOpgelost = maakOverzichtKop("Hoe snel was het opgelost?");
+  const uitlegOpgelost = document.createElement("p");
+  uitlegOpgelost.className = "details";
+  uitlegOpgelost.textContent = "Van melden tot de taak gereed is. Nog niet: de " +
+    "taak is nog niet gereed, of er is nog geen taak. Meldingen met Geen actie " +
+    "nodig tellen hier niet mee.";
+  const tabelOpgelost = maakSnelheidTabel(cijfers.opgelost);
+
+  // Per plek
+  const kopPlek = maakOverzichtKop("Meldingen per plek");
+  let plekDeel;
+  if (cijfers.plekken.length === 0) {
+    plekDeel = document.createElement("p");
+    plekDeel.className = "leeg";
+    plekDeel.textContent = "Geen meldingen in deze periode.";
+  } else {
+    const totaal = { meldingen: cijfers.gemeld, gevaarlijk: cijfers.gemeld_gevaarlijk };
+    plekDeel = maakOverzichtTabel(cijfers.plekken, totaal,
+      ["Meldingen", "Gevaarlijk"], ["meldingen", "gevaarlijk"], "Plek");
+  }
+
+  return [kop, maakPeriodeRegel(cijfers), vakjes, uitlegNieuw,
+          kopReactie, uitlegReactie, tabelReactie,
+          kopOpgelost, uitlegOpgelost, tabelOpgelost, kopPlek, plekDeel];
+}
+
+// De regel met de dagen van de periode, bijv. "1 november 2026 t/m 29 november 2026"
+function maakPeriodeRegel(cijfers) {
+  const regel = document.createElement("p");
+  regel.className = "details";
+  regel.textContent = langeDatum(cijfers.van) + " t/m " + langeDatum(cijfers.tot);
+  return regel;
+}
+
+// Tabel met groepen ("Minder dan 1 dag", "1–3 dagen", … "Nog niet") en per
+// groep het aantal: alle meldingen en alleen de gevaarlijke. Onderaan het
+// totaal. De namen van de groepen komen uit de database
+// (23_rapportage_meldingen.sql).
+function maakSnelheidTabel(groepen) {
+  const regels = groepen.map(g => ({ naam: g.groep, alle: g.alle, gevaarlijk: g.gevaarlijk }));
+  const totaal = { alle: 0, gevaarlijk: 0 };
+  regels.forEach(r => { totaal.alle += r.alle; totaal.gevaarlijk += r.gevaarlijk; });
+  return maakOverzichtTabel(regels, totaal,
+    ["Alle meldingen", "Gevaarlijk"], ["alle", "gevaarlijk"], "Hoe lang");
 }
 
 // Een kopje boven een tabel
@@ -189,14 +277,16 @@ function maakOverzichtVakje(tekst, getal, waarschuwing, onder) {
   return vakje;
 }
 
-// Een tabel: één regel per werkgroep, onderaan het totaal.
+// Een tabel: één regel per werkgroep (of plek), onderaan het totaal.
 // "koppen" = de kopjes van de kolommen, "soorten" = welk cijfer erin staat.
-function maakOverzichtTabel(werkgroepen, totaal, koppen, soorten) {
+// "totaal" leeg (null) = geen regel Totaal. "eersteKop" = kopje van de
+// eerste kolom (standaard "Werkgroep").
+function maakOverzichtTabel(werkgroepen, totaal, koppen, soorten, eersteKop = "Werkgroep") {
   const tabel = document.createElement("table");
   tabel.className = "overzicht-tabel";
 
   const kopRegel = document.createElement("tr");
-  ["Werkgroep", ...koppen].forEach(tekst => {
+  [eersteKop, ...koppen].forEach(tekst => {
     const cel = document.createElement("th");
     cel.scope = "col";
     cel.textContent = tekst;
@@ -207,11 +297,11 @@ function maakOverzichtTabel(werkgroepen, totaal, koppen, soorten) {
 
   const lijf = document.createElement("tbody");
   werkgroepen.forEach(w => {
-    // Een werkgroep die uit staat, maar nog wel taken heeft: "(uit)" erachter
-    const naam = w.naam + (w.actief ? "" : " (uit)");
+    // Een werkgroep of plek die uit staat, maar nog wel iets telt: "(uit)" erachter
+    const naam = w.naam + (w.actief === false ? " (uit)" : "");
     lijf.append(maakTabelRegel(naam, w, soorten, false));
   });
-  lijf.append(maakTabelRegel("Totaal", totaal, soorten, true));
+  if (totaal) lijf.append(maakTabelRegel("Totaal", totaal, soorten, true));
 
   tabel.append(kop, lijf);
   const schuif = document.createElement("div");   // zie .overzicht-schuif in stijl.css
