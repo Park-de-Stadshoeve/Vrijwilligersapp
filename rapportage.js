@@ -8,11 +8,13 @@
 // Stap 2: meldingen.
 //   - Nog nieuw: zoals het NU is.
 //   - Gemeld, hoe snel (reactie en opgelost) en per plek: IN DE PERIODE.
-// Later: projecten (stap 3).
+// Stap 3: projecten (lopend, en dichtgeklapt de afgeronde), zoals het NU is:
+//   open, te laat, "5 van 8" klaar en de laatste datum. Vervallen taken
+//   tellen niet mee. De periode geldt hier niet.
 //
-// De cijfers rekent de database uit (vaste acties rapportage_taken en
-// rapportage_meldingen, zie database/22_rapportage.sql en
-// 23_rapportage_meldingen.sql). Die controleren zelf of je bestuur of
+// De cijfers rekent de database uit (vaste acties rapportage_taken,
+// rapportage_meldingen en rapportage_projecten, zie database/22, 23 en 24).
+// Die controleren zelf of je bestuur of
 // coördinator bent. Het verbergen van de knop is dus gemak, de database is
 // de echte bewaker. Er staan geen namen in het overzicht, alleen aantallen.
 //
@@ -101,23 +103,26 @@ function maakPeriodeKeuze() {
   });
 }
 
-// Vraagt de cijfers over taken én meldingen tegelijk op bij de database.
-// Lukt één van de twee niet, dan komt er een foutmelding (geen half scherm).
+// Vraagt de cijfers over taken, meldingen en projecten tegelijk op bij de
+// database.
+// Lukt één van de drie niet, dan komt er een foutmelding (geen half scherm).
 async function haalOverzichtOp(periode) {
-  const [taken, meldingen] = await Promise.all([
-    vraagOverzichtCijfers("rapportage_taken", periode),
-    vraagOverzichtCijfers("rapportage_meldingen", periode)
+  const vanTot = { van: periode.van, tot: periode.tot };
+  const [taken, meldingen, projecten] = await Promise.all([
+    vraagOverzichtCijfers("rapportage_taken", vanTot),
+    vraagOverzichtCijfers("rapportage_meldingen", vanTot),
+    vraagOverzichtCijfers("rapportage_projecten", {})   // geen periode
   ]);
-  return { taken, meldingen };
+  return { taken, meldingen, projecten };
 }
 
 // Eén vraag aan de database. Stopt na WACHTTIJD_DATABASE (app.js).
-async function vraagOverzichtCijfers(actie, periode) {
+async function vraagOverzichtCijfers(actie, gegevens) {
   const stopper = new AbortController();
   const wekker = setTimeout(() => stopper.abort(), WACHTTIJD_DATABASE);
   try {
     const { data, error } = await database
-      .rpc(actie, { van: periode.van, tot: periode.tot })
+      .rpc(actie, gegevens)
       .abortSignal(stopper.signal);
     if (error) throw error;
     return data;
@@ -130,7 +135,8 @@ async function vraagOverzichtCijfers(actie, periode) {
 function toonOverzichtCijfers(cijfers) {
   const inhoud = document.getElementById("inhoud");
   inhoud.replaceChildren(maakPeriodeKeuze(),
-    ...maakTakenDeel(cijfers.taken), ...maakMeldingenDeel(cijfers.meldingen));
+    ...maakTakenDeel(cijfers.taken), ...maakMeldingenDeel(cijfers.meldingen),
+    ...maakProjectenDeel(cijfers.projecten));
 }
 
 // Het deel over taken. Vier vakjes en twee tabellen:
@@ -234,6 +240,65 @@ function maakPeriodeRegel(cijfers) {
   regel.className = "details";
   regel.textContent = langeDatum(cijfers.van) + " t/m " + langeDatum(cijfers.tot);
   return regel;
+}
+
+// Het deel over projecten: tabel met lopende projecten, en daaronder een
+// knop die de afgeronde projecten laat zien (standaard dichtgeklapt)
+function maakProjectenDeel(cijfers) {
+  const kop = maakOverzichtKop("Projecten");
+  const uitleg = document.createElement("p");
+  uitleg.className = "details";
+  uitleg.textContent = "Zoals het nu is. Klaar: hoeveel taken gereed zijn. " +
+    "Laatste datum: de datum van de laatste open taak. Vervallen taken tellen niet mee.";
+
+  const lopend = cijfers.projecten.filter(p => p.actief);
+  const afgerond = cijfers.projecten.filter(p => !p.actief);
+
+  let lopendDeel;
+  if (lopend.length === 0) {
+    lopendDeel = document.createElement("p");
+    lopendDeel.className = "leeg";
+    lopendDeel.textContent = "Er zijn geen lopende projecten.";
+  } else {
+    lopendDeel = maakProjectTabel(lopend);
+  }
+  const delen = [kop, uitleg, lopendDeel];
+
+  // Afgeronde projecten: dichtgeklapt, open en dicht met de knop
+  if (afgerond.length > 0) {
+    const tabel = maakProjectTabel(afgerond);
+    tabel.hidden = true;
+    const tekst = "Afgeronde projecten (" + afgerond.length + ")";
+    const knop = maakTweedeKnop("▸ " + tekst, () => {
+      tabel.hidden = !tabel.hidden;
+      knop.textContent = (tabel.hidden ? "▸ " : "▾ ") + tekst;
+      knop.setAttribute("aria-expanded", !tabel.hidden);
+    });
+    knop.setAttribute("aria-expanded", false);
+    delen.push(knop, tabel);
+  }
+  return delen;
+}
+
+// Tabel met projecten: Open, Te laat, Klaar ("5 van 8") en Laatste datum
+function maakProjectTabel(projecten) {
+  const regels = projecten.map(p => ({
+    naam: p.naam,
+    open: p.open,
+    te_laat: p.te_laat,
+    klaar: p.gereed + " van " + p.taken,
+    laatste: p.laatste_datum ? korteDatum(p.laatste_datum) : "–"
+  }));
+  return maakOverzichtTabel(regels, null,
+    ["Open", "Te laat", "Klaar", "Laatste datum"],
+    ["open", "te_laat", "klaar", "laatste"], "Project");
+}
+
+// Zet "2026-12-12" om in "12 dec 2026" (korter dan langeDatum, past in de tabel)
+function korteDatum(tekst) {
+  const [jaar, maand, dag] = tekst.split("-").map(Number);
+  return new Date(jaar, maand - 1, dag)
+    .toLocaleDateString("nl-NL", { day: "numeric", month: "short", year: "numeric" });
 }
 
 // Tabel met groepen ("Minder dan 1 dag", "1–3 dagen", … "Nog niet") en per

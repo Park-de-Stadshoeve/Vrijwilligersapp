@@ -536,7 +536,12 @@ bereik werkt het scherm niet.
   `snelheid_groep` én de lijst `groepen`), en voer het bestand opnieuw uit.
 - Wanneer "Geen actie nodig" is gekozen, schrijft de database zelf op (kolom
   geen_actie_op, sinds bestand 23). Meldingen die al eerder zo waren
-  afgehandeld, tellen niet mee in de tijden.
+  afgehandeld, staan bij de reactie onder "Nog niet".
+- Projecten: per project open, te laat, klaar ("5 van 8") en de datum van de
+  laatste open taak; lopende projecten in een tabel, afgeronde dichtgeklapt.
+  Vervallen taken tellen niet mee. De periode geldt hier niet. De cijfers komen
+  uit `database/24_rapportage_projecten.sql` (functie `rapportage_projecten`,
+  met een controlevraag onderaan).
 - Het scherm staat in `rapportage.js`.
 
 ## Opmerking bij een gereed gemelde taak

@@ -718,7 +718,24 @@ Klaar (inloggen, taken en meldingen werken met de database):
   met nep-database (telefoon en laptop, lege periode, geen bereik,
   vrijwilliger). 23 + test_23 in DEV: 11 goed. Testversie op de
   telefoon: goed. 23 in PROD uitgevoerd. Samengevoegd (november 2026).
-  Stap 2 klaar. Volgende: stap 3 (projecten).
+  Stap 2 klaar.
+  Stap 3 gebouwd (branch rapportage-projecten). Besluiten: lopende
+  projecten in een tabel, afgeronde dichtgeklapt (knop "Afgeronde
+  projecten (N)"); kolommen Open, Te laat, Klaar ("5 van 8") en Laatste
+  datum (laatste open taak); geen percentage of balkje; geldt voor nu,
+  niet voor de periode; vervallen taken tellen niet mee. Wanneer een
+  project is afgerond, wordt niet bewaard (niet nodig). database/
+  24_rapportage_projecten.sql: rapportage_projecten() (geen periode,
+  alleen is_bestuur; per project taken, gereed, open, te_laat,
+  laatste_datum; ook projecten zonder taken) en test_24 (5 tests, niet
+  lokaal gedraaid). rapportage.js: derde vraag tegelijk
+  (vraagOverzichtCijfers(actie, gegevens), projecten met {}),
+  maakProjectenDeel, maakProjectTabel, korteDatum ("12 dec 2026").
+  stijl.css: getallen in de tabellen op één regel (white-space: nowrap).
+  HANDLEIDING.md, BEHEER.md, LEESMIJ.md. Getest in de browser met
+  nep-database (telefoon: past op 375 px, open- en dichtklappen, geen
+  projecten). Nog doen: 24 + test_24 in DEV, testversie, 24 in PROD, dan
+  samenvoegen. Daarna is de rapportage klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -801,7 +818,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 23 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 23, straks 24 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare

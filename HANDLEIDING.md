@@ -197,6 +197,10 @@ bestuursvergadering. Het werkt het fijnst op een computer.
   hoeveel meldingen erin vallen, ook apart voor de gevaarlijke.
 - **Meldingen per plek** laat zien waar vaak iets kapot gaat. Handig voor het
   onderhoudsplan.
+- **Projecten** laat per lopend project zien hoeveel taken open en te laat
+  zijn, hoeveel er klaar zijn ("5 van 8") en de datum van de laatste open
+  taak. Dat gaat over nu, niet over de gekozen periode. Afgeronde projecten
+  zie je met de knop **Afgeronde projecten**.
 - Er staan geen namen in het overzicht, alleen aantallen.
 - Afdrukken kan met de printknop van de browser (op een computer: Ctrl+P).
 
