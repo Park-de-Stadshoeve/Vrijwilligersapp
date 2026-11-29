@@ -987,8 +987,8 @@ Eerder gedaan (voor de proef met Klussen):
     een verbetering doorgeven. Besluiten (eigenaar, november 2026): komt
     binnen als e-mail aan de beheerders (iedereen met is_beheerder; via
     Brevo, zoals de gevaar-mail); een schermafdruk of foto mag mee; de naam
-    van de afzender gaat mee. Nog uitwerken: foto als bijlage of als
-    tijdelijke link. Let op: vrije tekst en
+    van de afzender gaat mee; de foto gaat als tijdelijke link mee (niet als
+    bijlage), zoals bij taken en meldingen. Let op: vrije tekst en
     schermafdrukken kunnen persoonsgegevens bevatten; in de mail blijft het
     zo lang als de mailbox het bewaart. Voor nu (november 2026): alleen een
     zin in HANDLEIDING.md bij Handig om te weten ("Werkt iets niet of heb je
