@@ -734,8 +734,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   stijl.css: getallen in de tabellen op één regel (white-space: nowrap).
   HANDLEIDING.md, BEHEER.md, LEESMIJ.md. Getest in de browser met
   nep-database (telefoon: past op 375 px, open- en dichtklappen, geen
-  projecten). Nog doen: 24 + test_24 in DEV, testversie, 24 in PROD, dan
-  samenvoegen. Daarna is de rapportage klaar.
+  projecten). 24 + test_24 in DEV: goed. Testversie op de telefoon: goed.
+  24 in PROD uitgevoerd. Samengevoegd (november 2026). Rapportage klaar
+  (alle drie de stappen). In de proef navragen welke cijfers het bestuur
+  echt gebruikt.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -818,7 +820,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 23, straks 24 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 24 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -898,7 +900,7 @@ Eerder gedaan (voor de proef met Klussen):
 ## Later-lijst
 1. GEBOUWD (zie stand van zaken). Terugkerende taken (wens van het bestuur). Voorrang: veel onderhoud uit de
    jaarplanning komt elk jaar of elke maand terug. Beslissen na de proef.
-2. IN AANBOUW (zie stand van zaken, "Rapportage"). Rapportage voor het
+2. GEBOUWD (zie stand van zaken, "Rapportage"). Rapportage voor het
    bestuur (wens van het bestuur). Na de proef bepalen welk overzicht echt
    nodig is.
 3. Geschiedenis per taak: wie wat wanneer deed.
