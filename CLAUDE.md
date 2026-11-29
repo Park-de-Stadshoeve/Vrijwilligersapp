@@ -824,6 +824,19 @@ Eerder gedaan (voor de proef met Klussen):
 3. Geschiedenis per taak: wie wat wanneer deed.
 4. Bericht aan de werkgroep als een taak is teruggegeven.
 5. WhatsApp-bericht bij een gevaarlijke melding (afgeraden: kosten, onderhoud, AVG).
+   Doel: de aangewezen personen worden bij een gevaarlijke melding direct
+   gewaarschuwd. Alternatief (eigen wens, november 2026): optie C, een
+   pushmelding in de app (zie ook punt 8). Gratis, maar op de iPhone alleen
+   als de app op het beginscherm staat (iOS 16.4 of nieuwer) en de ontvanger
+   toestemming heeft gegeven; toestemmingen kunnen stilletjes verlopen. Flinke
+   stap: geheime sleutels (VAPID) bij Supabase, tabel met aanmeldingen per
+   toestel, knop "Meldingen aanzetten" in de app, uitbreiding van de functie
+   gevaar-mail. Tekst gaat via Apple/Google: geen details, alleen "Gevaarlijke
+   melding, kijk in de app". Andere opties uit dezelfde afweging: (A) e-mail
+   met VIP/eigen meldgeluid voor app@ instellen op de telefoon (niets bouwen,
+   advies: eerst dit), (B) sms via Brevo naast de mail (een paar cent per sms,
+   telefoonnummer alleen van de ontvangers met toestemming; betrouwbaarst).
+   Na de proef beslissen. Push wordt interessanter als ook punt 4 en 12 komen.
 6. Filters op de schermen. Pas bepalen na een paar weken gebruik.
 7. GEBOUWD als "Laten vervallen" (zie stand van zaken). Taken verwijderen
    (bijvoorbeeld een taak die per ongeluk is aangemaakt).
