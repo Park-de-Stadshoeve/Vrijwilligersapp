@@ -134,6 +134,9 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 - **Terugkerende taak (🔁).** Meld je zo'n taak gereed, dan staat de volgende
   keer meteen klaar, met een nieuwe datum. Die is nog van niemand: wie hem
   oppakt, doet hem.
+- **Werkt iets niet, of heb je een idee?** Mail naar
+  **info@parkdestadshoeve.nl**. Schrijf erbij wat je deed en wat er gebeurde.
+  Een schermafdruk of foto helpt ook.
 - **Uitloggen** hoeft niet. Doe het alleen als je je telefoon aan een ander
   geeft.
 
