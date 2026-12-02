@@ -993,3 +993,12 @@ Eerder gedaan (voor de proef met Klussen):
     zo lang als de mailbox het bewaart. Voor nu (november 2026): alleen een
     zin in HANDLEIDING.md bij Handig om te weten ("Werkt iets niet of heb je
     een idee? Mail naar info@"). In de proef kijken of dat genoeg is.
+21. Vrijwilligers zelf een taak laten aanmaken (vraag eigenaar, december 2026).
+    Nu kunnen alleen bestuur en coördinator taken aanmaken (ook afgedwongen in
+    de database); een vrijwilliger meldt een gebrek en het bestuur maakt er
+    een taak van. Mogelijke tussenvorm: een vrijwilliger mag een taak
+    aanmaken, maar alleen voor een eigen werkgroep en alleen op eigen naam
+    (toegewezen aan zichzelf). Advies: niet tijdens de proef; alleen doen als
+    Klussen het in de proef echt mist. Aandachtspunten: wie controleert en
+    ruimt deze taken op (dubbele taken, overzicht voor het bestuur), en de
+    regel voor aanmaken in de database moet mee (nu alleen is_bestuur).
