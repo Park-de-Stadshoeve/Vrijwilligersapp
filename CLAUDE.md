@@ -858,10 +858,11 @@ Volgende stappen (vóór 12 december):
    Site URL en Redirect URLs alleen het testadres; Secret APP_ADRES naar het
    testadres (gecontroleerd via de Digest, SHA-256 van de waarde).
 3. Afzenderadres app@ (gedeelde mailbox) voor inlogcodes en gevaar-mail.
-   Bezig (3 december 2026): app@ aangemaakt; afzender in Brevo, SMTP Settings
-   en Secret AFZENDER_EMAIL in DEV en PROD; afzendernaam overal "Park de
-   Stadshoeve - vrijwilligers app" (functies beheer en gevaar-mail opnieuw
-   geplakt in DEV, beheer in PROD; gevaar-mail in PROD nog). PROBLEEM: alle
+   Bezig (3 december 2026): app@ aangemaakt; afzender in Brevo; afzendernaam
+   overal "Park de Stadshoeve - vrijwilligers app". DEV klaar (SMTP Settings,
+   Secret AFZENDER_EMAIL, functies beheer en gevaar-mail opnieuw geplakt).
+   PROD nog niets: pas als Digiworks klaar is, dan SMTP Settings, Secret
+   AFZENDER_EMAIL, beheer en gevaar-mail plakken. PROBLEEM: alle
    mails "Unverified" in Outlook (dkim d=sendinblue.com, dmarc=fail). Brevo
    zegt nu "Not authenticated": Brevo eist zijn eigen adres in de DMARC-regel
    en _dmarc stond op alleen "v=DMARC1; p=none;" (rua naar info@ was weg).
