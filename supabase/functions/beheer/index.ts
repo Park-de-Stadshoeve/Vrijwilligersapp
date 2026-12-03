@@ -640,7 +640,7 @@ async function stuurViaBrevo(naar: string, onderwerp: string, inhoud: { tekst: s
     method: "POST",
     headers: { "api-key": BREVO_SLEUTEL!, "Content-Type": "application/json", "Accept": "application/json" },
     body: JSON.stringify({
-      sender: { email: AFZENDER, name: "Vrijwilligersapp Stadshoeve" },
+      sender: { email: AFZENDER, name: "Park de Stadshoeve - vrijwilligers app" },
       to: [{ email: naar }],
       subject: onderwerp,
       textContent: inhoud.tekst,

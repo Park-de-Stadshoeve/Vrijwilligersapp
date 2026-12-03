@@ -139,7 +139,8 @@ Eenmalig, bij een nieuw project:
 - **Mail via Brevo** (de ingebouwde mail van Supabase stuurt maar 2 mails per uur):
   1. Brevo > je naam rechtsboven > **Senders, Domains & Dedicated IPs**: bij
      **Domains** staat parkdestadshoeve.nl met groene vinkjes; bij **Senders** staat
-     het afzenderadres als "Verified".
+     het afzenderadres `app@parkdestadshoeve.nl` als "Verified" (From name
+     `Park de Stadshoeve - vrijwilligers app`).
   2. Brevo > je naam rechtsboven > **SMTP & API** > tabblad **SMTP**: noteer de
      **Login** (eindigt op `@smtp-brevo.com`) en klik op **Generate a new SMTP key**
      (naam `supabase-inlog`). De sleutel begint met `xsmtpsib-` en is **geheim**:
@@ -147,7 +148,8 @@ Eenmalig, bij een nieuw project:
      soort.
   3. Supabase > **Authentication** > **Emails** > **SMTP Settings**: **Enable Custom
      SMTP** aan. Sender email = het afzenderadres uit stap 1, Sender name =
-     `Park de Stadshoeve`, Host = `smtp-relay.brevo.com`, Port = `587`, Username = de
+     `Park de Stadshoeve - vrijwilligers app`, Host = `smtp-relay.brevo.com`,
+     Port = `587`, Username = de
      Login uit stap 2, Password = de sleutel. **Save**.
   4. Melding "Error sending magic link email"? Kijk in Supabase > **Logs** > **Auth**.
      `535 Authentication failed` = Username of sleutel klopt niet: maak een nieuwe
@@ -260,7 +262,7 @@ WhatsApp naar het bestuur." De mail is dus niet voor acute nood.
    hem alleen in stap 6, nergens anders.
 6. Supabase > **Edge Functions** > **Secrets** (of Settings): voeg toe:
    - `BREVO_API_KEY` = de sleutel uit stap 5
-   - `AFZENDER_EMAIL` = het afzenderadres op het domein (later app@parkdestadshoeve.nl)
+   - `AFZENDER_EMAIL` = `app@parkdestadshoeve.nl` (gedeelde mailbox)
    - `APP_ADRES` = `https://app.parkdestadshoeve.nl/` (de knop "Open de app" in de mail)
 7. Zet de Edge Function neer, net als bij "beheer", maar met de naam `gevaar-mail`
    en de code uit `supabase/functions/gevaar-mail/index.ts`. Vul de naam in **vóór**
