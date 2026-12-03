@@ -858,6 +858,17 @@ Volgende stappen (vóór 12 december):
    Site URL en Redirect URLs alleen het testadres; Secret APP_ADRES naar het
    testadres (gecontroleerd via de Digest, SHA-256 van de waarde).
 3. Afzenderadres app@ (gedeelde mailbox) voor inlogcodes en gevaar-mail.
+   Bezig (3 december 2026): app@ aangemaakt; afzender in Brevo, SMTP Settings
+   en Secret AFZENDER_EMAIL in DEV en PROD; afzendernaam overal "Park de
+   Stadshoeve - vrijwilligers app" (functies beheer en gevaar-mail opnieuw
+   geplakt in DEV, beheer in PROD; gevaar-mail in PROD nog). PROBLEEM: alle
+   mails "Unverified" in Outlook (dkim d=sendinblue.com, dmarc=fail). Brevo
+   zegt nu "Not authenticated": Brevo eist zijn eigen adres in de DMARC-regel
+   en _dmarc stond op alleen "v=DMARC1; p=none;" (rua naar info@ was weg).
+   Gevraagd aan Digiworks: _dmarc = "v=DMARC1; p=none;
+   rua=mailto:rua@dmarc.brevo.com,mailto:info@parkdestadshoeve.nl". Daarna
+   in Brevo Verify en kopregels controleren (header.d=parkdestadshoeve.nl,
+   dmarc=pass). Vragen wie app@ leest (of doorsturen naar info@).
 4. Verwerkersovereenkomsten Supabase en Brevo: KLAAR (27 november 2026). Bij
    beide is de DPA onderdeel van de gebruiksvoorwaarden (Supabase: DPA "forms
    part of" de Terms, acceptatie = ondertekening SCC's; Brevo: Appendix 3 van

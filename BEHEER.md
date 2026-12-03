@@ -141,6 +141,12 @@ Eenmalig, bij een nieuw project:
      **Domains** staat parkdestadshoeve.nl met groene vinkjes; bij **Senders** staat
      het afzenderadres `app@parkdestadshoeve.nl` als "Verified" (From name
      `Park de Stadshoeve - vrijwilligers app`).
+     Staat er bij het domein "Not authenticated", dan ondertekent Brevo met zijn
+     eigen domein en zet Outlook "Unverified" bij elke mail. Klik op
+     **Authenticate domain** (branded subdomain mag je overslaan) en kijk welke
+     DNS-regel fout staat. Brevo eist zijn eigen adres in de DMARC-regel. De
+     regel `_dmarc` bij Digiworks hoort te zijn:
+     `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com,mailto:info@parkdestadshoeve.nl`
   2. Brevo > je naam rechtsboven > **SMTP & API** > tabblad **SMTP**: noteer de
      **Login** (eindigt op `@smtp-brevo.com`) en klik op **Generate a new SMTP key**
      (naam `supabase-inlog`). De sleutel begint met `xsmtpsib-` en is **geheim**:
