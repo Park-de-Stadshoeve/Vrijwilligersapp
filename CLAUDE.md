@@ -868,7 +868,8 @@ Volgende stappen (vóór 12 december):
    Gevraagd aan Digiworks: _dmarc = "v=DMARC1; p=none;
    rua=mailto:rua@dmarc.brevo.com,mailto:info@parkdestadshoeve.nl". Daarna
    in Brevo Verify en kopregels controleren (header.d=parkdestadshoeve.nl,
-   dmarc=pass). Vragen wie app@ leest (of doorsturen naar info@).
+   dmarc=pass). Mailbox app@ wordt gelezen door de eigenaar; de secretaris
+   krijgt ook toegang.
 4. Verwerkersovereenkomsten Supabase en Brevo: KLAAR (27 november 2026). Bij
    beide is de DPA onderdeel van de gebruiksvoorwaarden (Supabase: DPA "forms
    part of" de Terms, acceptatie = ondertekening SCC's; Brevo: Appendix 3 van
