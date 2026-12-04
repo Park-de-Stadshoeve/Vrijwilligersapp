@@ -155,8 +155,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   APP_ADRES nu het nieuwe adres (en Secret APP_ADRES). Supabase: Site URL en
   Redirect URLs naar het nieuwe adres. Getest op de telefoon (oude app weg,
   installeren, inloggen met code, taken, foto, melden): alles goed. Wie de app
-  al had: eerst uitloggen, oude app verwijderen, opnieuw installeren. Afzender voor de test:
-  een eigen adres op het domein; voor echt gebruik een algemeen adres (bijv. gedeelde mailbox app@).
+  al had: eerst uitloggen, oude app verwijderen, opnieuw installeren. Afzender:
+  gedeelde mailbox app@ (sinds december 2026; zie Volgende stappen 3).
 - Menu onderaan: Mijn taken, Alle taken (heette eerst Werkgroep; intern nog
   "werkgroep"), Melden, Meldingen.
 - Elke actie heeft "Ongedaan maken" (6 seconden).
@@ -857,20 +857,18 @@ Volgende stappen (vóór 12 december):
    met PROD en de testversie met DEV (gecontroleerd in de browser). Testproject:
    Site URL en Redirect URLs alleen het testadres; Secret APP_ADRES naar het
    testadres (gecontroleerd via de Digest, SHA-256 van de waarde).
-3. Afzenderadres app@ (gedeelde mailbox) voor inlogcodes en gevaar-mail.
-   Bezig (3 december 2026): app@ aangemaakt; afzender in Brevo; afzendernaam
-   overal "Park de Stadshoeve - vrijwilligers app". DEV klaar (SMTP Settings,
-   Secret AFZENDER_EMAIL, functies beheer en gevaar-mail opnieuw geplakt).
-   PROD nog niets: pas als Digiworks klaar is, dan SMTP Settings, Secret
-   AFZENDER_EMAIL, beheer en gevaar-mail plakken. PROBLEEM: alle
-   mails "Unverified" in Outlook (dkim d=sendinblue.com, dmarc=fail). Brevo
-   zegt nu "Not authenticated": Brevo eist zijn eigen adres in de DMARC-regel
-   en _dmarc stond op alleen "v=DMARC1; p=none;" (rua naar info@ was weg).
-   Gevraagd aan Digiworks: _dmarc = "v=DMARC1; p=none;
-   rua=mailto:rua@dmarc.brevo.com,mailto:info@parkdestadshoeve.nl". Daarna
-   in Brevo Verify en kopregels controleren (header.d=parkdestadshoeve.nl,
-   dmarc=pass). Mailbox app@ wordt gelezen door de eigenaar; de secretaris
-   krijgt ook toegang.
+3. Afzenderadres app@ (gedeelde mailbox): KLAAR (4 december 2026). Afzender
+   app@parkdestadshoeve.nl in Brevo, SMTP Settings en Secret AFZENDER_EMAIL,
+   in DEV en PROD; afzendernaam overal "Park de Stadshoeve - vrijwilligers
+   app" (functies beheer en gevaar-mail opnieuw geplakt in DEV en PROD).
+   Onderweg: alle mails "Unverified" in Outlook (dkim d=sendinblue.com,
+   dmarc=fail), want Brevo zei "Not authenticated": Brevo eist zijn eigen
+   adres in de DMARC-regel. Digiworks heeft _dmarc gezet op "v=DMARC1;
+   p=none; rua=mailto:rua@dmarc.brevo.com,mailto:info@parkdestadshoeve.nl";
+   Brevo daarna Authenticated (branded subdomain overgeslagen, niet nodig).
+   Getest in DEV en PROD (inlogcode, welkomstmail; gevaar-mail in DEV): geen
+   "Unverified" meer. Mailbox app@ wordt gelezen door de eigenaar; de
+   secretaris krijgt ook toegang.
 4. Verwerkersovereenkomsten Supabase en Brevo: KLAAR (27 november 2026). Bij
    beide is de DPA onderdeel van de gebruiksvoorwaarden (Supabase: DPA "forms
    part of" de Terms, acceptatie = ondertekening SCC's; Brevo: Appendix 3 van
