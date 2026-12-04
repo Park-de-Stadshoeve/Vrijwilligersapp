@@ -887,6 +887,7 @@ Volgende stappen (vóór 12 december):
    eigenaar goedgekeurd; ook in het deelbare Claude-document gezet.
 6. Uitnodiging met handleiding een paar dagen vóór 12 december; op de
    klusochtend helpen met installeren. Eerste week meekijken bij 2–3 mensen.
+   Uitnodigingen aan de testers verstuurd (4 december 2026).
 
 Eerder gedaan (voor de proef met Klussen):
 0. Alle vijf de functies werken met de database (november 2026).
