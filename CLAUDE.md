@@ -760,7 +760,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   taak maken, en een bullet bij het bestuur), BEHEER.md, DATABASE.md,
   database/LEESMIJ.md. Getest in de browser met nep-database (vrijwilliger
   met één en twee werkgroepen, Ik en Nog niemand, Ongedaan maken, bestuur
-  heeft het hele formulier, geen werkgroep = geen knop). VOLGORDE: 25 +
+  heeft het hele formulier, geen werkgroep = geen knop). Bij de test op de
+  telefoon (Testvrijwilliger, twee werkgroepen): taak gemaakt vanuit Mijn
+  taken leek weg onder Alle taken (stond onder de andere werkgroepknop).
+  Opgelost: slaTaakOp zet gekozenWerkgroep altijd op de werkgroep van de
+  taak (behalve als "Alles" gekozen is). VOLGORDE: 25 +
   test_25 in DEV, testversie op de telefoon, 25 in PROD, dan samenvoegen;
   daarna ### Zelf een taak maken ook in het deelbare Claude-document.
 

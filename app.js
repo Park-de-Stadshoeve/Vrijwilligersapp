@@ -1615,10 +1615,12 @@ async function slaTaakOp() {
     return;
   }
 
-  // Gelukt: terug naar het vorige scherm. Kom je terug op "Alle taken"?
-  // Toon dan de werkgroep van deze taak, zodat je hem ziet.
+  // Gelukt: terug naar het vorige scherm. "Alle taken" toont één werkgroep
+  // tegelijk; zet die op de werkgroep van deze taak, zodat je hem daar meteen
+  // ziet. Ook als je vanuit Mijn taken begon (anders lijkt de taak weg).
+  // Bekijkt het bestuur "Alles", dan blijft dat zo.
   taakFormulier = null;
-  if (formulier.terugScherm === "werkgroep" && gekozenWerkgroep !== "Alles") {
+  if (gekozenWerkgroep !== "Alles") {
     gekozenWerkgroep = waarden.werkgroep;
   }
   huidigScherm = formulier.terugScherm;
