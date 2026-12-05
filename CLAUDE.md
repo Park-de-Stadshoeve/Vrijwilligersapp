@@ -738,6 +738,31 @@ Klaar (inloggen, taken en meldingen werken met de database):
   24 in PROD uitgevoerd. Samengevoegd (november 2026). Rapportage klaar
   (alle drie de stappen). In de proef navragen welke cijfers het bestuur
   echt gebruikt.
+- Vrijwilligers maken zelf een taak (later-lijst 21; besluiten eigenaar
+  december 2026: vóór de proef, eigen werkgroep, op eigen naam of op
+  niemands naam, op elk kaartje "Gemaakt door …", na aanmaken alleen
+  Ongedaan maken; wijzigen en laten vervallen blijft bestuur). Branch
+  vrijwilliger-taak. database/25_vrijwilliger_taak.sql: regel "aanmaken:
+  eigen werkgroep" (is_actief, werkgroep in mijn_werkgroepen en actief,
+  toegewezen_aan leeg of jezelf, aangemaakt_door = jezelf, aangemaakt_op
+  nu, status open, geen project/herhaling/volgende_taak/foto/opmerking/
+  vervallen) en "verwijderen: eigen nieuwe taak" (eigen, open, < 10
+  minuten). De regels voor het bestuur blijven. test_25 (15 tests, niet
+  lokaal gedraaid: geen Postgres). aangemaakt_door bestond al (01).
+  app.js: werkgroepenVoorNieuweTaak (bestuur alle, anderen eigen actieve);
+  knop "+ Nieuwe taak" voor iedereen met zo'n werkgroep; openNieuweTaak
+  vult bij één werkgroep die werkgroep in en zet "Ik" als standaard;
+  toonTaakFormulier voor vrijwilligers zonder project, herhaling en
+  persoonkeuzelijst, met "Wie doet het?" Ik / Nog niemand; haalTakenOp
+  haalt aangemaakt_door op (aangemaaktDoor), kaartje "Gemaakt door …";
+  melding "Je vindt hem onder Alle taken" bij Nog niemand. hulp.js:
+  taak-formulier -> "Zelf een taak maken". HANDLEIDING.md (### Zelf een
+  taak maken, en een bullet bij het bestuur), BEHEER.md, DATABASE.md,
+  database/LEESMIJ.md. Getest in de browser met nep-database (vrijwilliger
+  met één en twee werkgroepen, Ik en Nog niemand, Ongedaan maken, bestuur
+  heeft het hele formulier, geen werkgroep = geen knop). VOLGORDE: 25 +
+  test_25 in DEV, testversie op de telefoon, 25 in PROD, dan samenvoegen;
+  daarna ### Zelf een taak maken ook in het deelbare Claude-document.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -820,7 +845,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 24 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 25 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1005,7 +1030,8 @@ Eerder gedaan (voor de proef met Klussen):
     zo lang als de mailbox het bewaart. Voor nu (november 2026): alleen een
     zin in HANDLEIDING.md bij Handig om te weten ("Werkt iets niet of heb je
     een idee? Mail naar info@"). In de proef kijken of dat genoeg is.
-21. Vrijwilligers zelf een taak laten aanmaken (vraag eigenaar, december 2026).
+21. GEBOUWD (zie stand van zaken, "Vrijwilligers maken zelf een taak").
+    Vrijwilligers zelf een taak laten aanmaken (vraag eigenaar, december 2026).
     Nu kunnen alleen bestuur en coördinator taken aanmaken (ook afgedwongen in
     de database); een vrijwilliger meldt een gebrek en het bestuur maakt er
     een taak van. Mogelijke tussenvorm: een vrijwilliger mag een taak

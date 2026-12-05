@@ -83,6 +83,21 @@ Je kunt ook een korte opmerking zetten met **Opmerking toevoegen**, bijvoorbeeld
 Per ongeluk gereed gemeld, of toch nog niet af? Tik op **Weer openen**. De foto
 kun je vervangen of verwijderen.
 
+### Zelf een taak maken
+
+Zie je een klus voor je eigen werkgroep? Dan kun je er zelf een taak van maken.
+
+1. Tik bovenaan **Mijn taken** of **Alle taken** op **+ Nieuwe taak**.
+2. Vul de titel in en kies de plek en de werkgroep.
+3. Kies bij **Wie doet het?** voor **Ik** of **Nog niemand**, en tik op
+   **Taak aanmaken**.
+
+Kies je **Nog niemand**, dan staat de taak onder **Alle taken** en kan iemand
+uit de werkgroep hem oppakken. Op elke taak zie je wie hem gemaakt heeft.
+Vergist? Tik direct op **Ongedaan maken**. Later iets aanpassen kan alleen het
+bestuur. Moet iemand anders het doen, of is het iets voor een andere werkgroep?
+Meld dan een gebrek.
+
 ## Een gebrek melden
 
 Zie je iets dat kapot is of gerepareerd moet worden? Meld het.
@@ -149,6 +164,10 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
 - **Nieuwe taak.** Tik bovenaan **Mijn taken** of **Alle taken** op
   **+ Nieuwe taak**. De knop blijft staan als je naar beneden scrollt. Vul de
   titel in, kies de plek en de werkgroep, en tik op **Taak aanmaken**.
+- **Taken van vrijwilligers.** Vrijwilligers kunnen ook zelf een taak maken,
+  voor hun eigen werkgroep, op eigen naam of op niemands naam. Op elke taak
+  staat **Gemaakt door …**. Je kunt zo'n taak gewoon wijzigen, toewijzen of
+  laten vervallen.
 - **Project.** Hoort de taak bij een project, zoals "Nieuw varkenshok" of
   "Klusochtend 12 december"? Kies het bij **Bij welk project?**. Staat het er
   nog niet bij, tik dan op **+ Nieuw project**, typ de naam en tik op

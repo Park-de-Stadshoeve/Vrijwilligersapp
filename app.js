@@ -397,6 +397,14 @@ function maakTaakKaart(taak) {
   details.textContent = wanneer + " · " + taak.werkgroep + " · " + wie;
   kaart.append(details);
 
+  // Wie heeft de taak gemaakt? (bij een taak uit een melding: wie de taak maakte, niet de melder)
+  if (taak.aangemaaktDoor) {
+    const maker = document.createElement("p");
+    maker.className = "details";
+    maker.textContent = "Gemaakt door " + taak.aangemaaktDoor;
+    kaart.append(maker);
+  }
+
   // Waarschuwing in tekst én kleur (nooit alleen kleur)
   if (taak.status === "open" && taak.deadline && taak.deadline < vandaag) {
     const teLaat = document.createElement("p");
@@ -1199,7 +1207,19 @@ let taakFormulier = null;   // wat er is ingevuld in het formulier
 
 // Nieuwe taak zonder melding (knop "+ Nieuwe taak" onder Mijn taken en Alle taken).
 // "terugScherm" = waar je na opslaan of annuleren weer uitkomt ("mijn" of "werkgroep").
+// Een vrijwilliger krijgt een kleiner formulier (zie toonTaakFormulier):
+// alleen een eigen werkgroep, en "Wie doet het?" met Ik (alvast gekozen) of
+// Nog niemand.
 function openNieuweTaak(terugScherm) {
+  const mogelijk = werkgroepenVoorNieuweTaak();
+  // Welke werkgroep alvast invullen?
+  //  - vanuit Alle taken: de werkgroep die je daar bekijkt (als je die mag kiezen);
+  //  - zit je als vrijwilliger in maar één werkgroep: die;
+  //  - anders nog niets.
+  let werkgroep = "";
+  if (terugScherm === "werkgroep" && mogelijk.includes(gekozenWerkgroep)) werkgroep = gekozenWerkgroep;
+  else if (!ingelogdeGebruiker.magAllesZien && mogelijk.length === 1) werkgroep = mogelijk[0];
+
   taakFormulier = {
     modus: "nieuw",
     melding: null,
@@ -1208,11 +1228,11 @@ function openNieuweTaak(terugScherm) {
     titel: "",
     omschrijving: "",
     plek: "",
-    // Vanuit Alle taken: de werkgroep die je daar bekijkt alvast invullen
-    werkgroep: terugScherm === "werkgroep" && gekozenWerkgroep !== "Alles" ? gekozenWerkgroep : "",
+    werkgroep,
     projectId: null,   // null = geen project
     herhaling: "",     // "" = niet herhalen
-    toegewezenAanId: "",
+    // Vrijwilliger: alvast op eigen naam ("Ik"). Bestuur: nog niemand.
+    toegewezenAanId: ingelogdeGebruiker.magAllesZien ? "" : ingelogdeGebruiker.id,
     deadline: datumOver(DAGEN_NORMAAL)
   };
   toonTaakFormulier();
@@ -1284,34 +1304,51 @@ function toonTaakFormulier() {
   inhoud.append(maakInvoerVeld("Omschrijving", "lang", formulier.omschrijving,
     waarde => { formulier.omschrijving = waarde; }));
 
-  // Waar is het? Is de werkgroep nog leeg, vul dan alvast de werkgroep bij die plek in.
+  // Bestuur en coördinator krijgen het hele formulier. Een vrijwilliger alleen
+  // titel, omschrijving, plek, eigen werkgroep, "Wie doet het?" en datum
+  // (de database controleert dat ook, zie 25_vrijwilliger_taak.sql).
+  const isBestuur = ingelogdeGebruiker.magAllesZien;
+  const werkgroepKeuzes = werkgroepenVoorNieuweTaak();
+
+  // Waar is het? Is de werkgroep nog leeg, vul dan alvast de werkgroep bij die
+  // plek in (alleen als je die werkgroep mag kiezen).
   inhoud.append(maakKeuzeVeld("Waar is het?", plekNamen, formulier.plek, plek => {
     formulier.plek = plek;
-    if (!formulier.werkgroep && werkgroepBijPlek[plek]) {
+    if (!formulier.werkgroep && werkgroepKeuzes.includes(werkgroepBijPlek[plek])) {
       formulier.werkgroep = werkgroepBijPlek[plek];
     }
     verversScherm();
   }));
 
-  inhoud.append(maakKeuzeVeld("Welke werkgroep?", alleWerkgroepen, formulier.werkgroep, werkgroep => {
+  inhoud.append(maakKeuzeVeld("Welke werkgroep?", werkgroepKeuzes, formulier.werkgroep, werkgroep => {
     formulier.werkgroep = werkgroep;
     verversScherm();   // de keuzelijst hieronder zet de leden van deze werkgroep bovenaan
   }));
 
-  // Bij welk project hoort de taak? (niet verplicht)
-  inhoud.append(maakProjectVeld(formulier));
+  if (isBestuur) {
+    // Bij welk project hoort de taak? (niet verplicht)
+    inhoud.append(maakProjectVeld(formulier));
 
-  // Komt de taak terug? Bij gereed melden zet de database de volgende keer klaar.
-  const herhalingen = Object.keys(HERHALING_TEKST);
-  inhoud.append(maakKeuzeVeld("Herhalen? (na gereed melden staat de volgende keer klaar)",
-    herhalingen.map(soort => HERHALING_TEKST[soort]), HERHALING_TEKST[formulier.herhaling || ""],
-    tekst => {
-      formulier.herhaling = herhalingen.find(soort => HERHALING_TEKST[soort] === tekst);
-      verversScherm();
-    }));
+    // Komt de taak terug? Bij gereed melden zet de database de volgende keer klaar.
+    const herhalingen = Object.keys(HERHALING_TEKST);
+    inhoud.append(maakKeuzeVeld("Herhalen? (na gereed melden staat de volgende keer klaar)",
+      herhalingen.map(soort => HERHALING_TEKST[soort]), HERHALING_TEKST[formulier.herhaling || ""],
+      tekst => {
+        formulier.herhaling = herhalingen.find(soort => HERHALING_TEKST[soort] === tekst);
+        verversScherm();
+      }));
+  }
 
-  // Persoon kiezen kan pas als de werkgroep bekend is
-  if (formulier.werkgroep) {
+  if (!isBestuur) {
+    // Vrijwilliger: doe je het zelf, of mag iemand uit de werkgroep het oppakken?
+    const ikDoeHet = formulier.toegewezenAanId === ingelogdeGebruiker.id;
+    inhoud.append(maakKeuzeVeld("Wie doet het?", ["Ik", "Nog niemand"], ikDoeHet ? "Ik" : "Nog niemand",
+      keuze => {
+        formulier.toegewezenAanId = keuze === "Ik" ? ingelogdeGebruiker.id : "";
+        verversScherm();
+      }));
+  } else if (formulier.werkgroep) {
+    // Bestuur: persoon kiezen kan pas als de werkgroep bekend is
     const veld = document.createElement("div");
     veld.className = "veld";
     veld.append(maakPersoonKeuzelijst("Wie gaat het doen? (niet verplicht)", formulier.werkgroep,
@@ -1556,7 +1593,10 @@ async function slaTaakOp() {
     projectId: formulier.projectId,
     herhaling: formulier.herhaling || "",
     toegewezenAanId: formulier.toegewezenAanId,
-    toegewezenAan: naamVanPersoon(formulier.toegewezenAanId) || formulier.toegewezenAan || "",
+    // De naam erbij. Een vrijwilliger heeft geen lijst met personen; die kan
+    // alleen zichzelf kiezen.
+    toegewezenAan: formulier.toegewezenAanId === ingelogdeGebruiker.id ? mijnToewijsNaam
+      : naamVanPersoon(formulier.toegewezenAanId) || formulier.toegewezenAan || "",
     deadline: formulier.deadline
   };
 
@@ -1601,6 +1641,9 @@ function taakNaarRij(waarden) {
 }
 
 // ➕ Nieuwe taak in de database. "Ongedaan maken" verwijdert hem weer.
+// De database vult zelf in wie de taak maakt (aangemaakt_door) en wanneer.
+// Een vrijwilliger kan "Ongedaan maken" ook: de database staat toe dat je
+// je eigen taak binnen 10 minuten weghaalt (25_vrijwilliger_taak.sql).
 // Geeft true als het gelukt is.
 async function maakTaak(waarden) {
   // insert = nieuwe rij toevoegen; select("id") = stuur het nieuwe nummer terug
@@ -1611,13 +1654,17 @@ async function maakTaak(waarden) {
   const taak = {
     id: antwoord.data.id,   // het nummer dat de database heeft gegeven
     ...waarden,
+    aangemaaktDoor: mijnToewijsNaam,
     status: "open",
     gereedGemeldDoor: "",
     fotoPad: "",
     meldingFotoPad: ""   // niet uit een melding
   };
   taken.push(taak);
-  toonMelding("Taak aangemaakt", () => verwijderTaak(taak));
+  // Een vrijwilliger die "Nog niemand" koos, ziet de taak niet onder Mijn taken
+  const tekst = ingelogdeGebruiker.magAllesZien || isMijnTaak(taak)
+    ? "Taak aangemaakt" : "Taak aangemaakt. Je vindt hem onder Alle taken.";
+  toonMelding(tekst, () => verwijderTaak(taak));
   return true;
 }
 
@@ -1837,7 +1884,7 @@ async function vraagTakenOpBijDatabase() {
     const takenVraag = database
       .from("taken")
       .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, foto_na_afloop, " +
-              "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, " +
+              "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, aangemaakt_door, " +
               "plek_naam:plekken(naam), werkgroep_naam:werkgroepen(naam), " +
               // de melding waar de taak uit komt (als die er is)
               "melding:meldingen(id, foto, toelichting, gemeld_door)")
@@ -1950,6 +1997,7 @@ async function vraagTakenOpBijDatabase() {
         toegewezenAanId: rij.toegewezen_aan || "",          // nummer, om te vergelijken
         toegewezenAan: naamVan[rij.toegewezen_aan] || "",   // naam, om te laten zien
         deadline: rij.deadline || "",
+        aangemaaktDoor: naamVan[rij.aangemaakt_door] || "",   // wie de taak heeft gemaakt
         status: rij.status,
         gereedGemeldDoor: naamVan[rij.gereed_gemeld_door] || "",
         vervallenDoor: naamVan[rij.vervallen_door] || "",          // bij status "vervallen"
@@ -2168,10 +2216,21 @@ async function zetProjectLopend(id, loopt) {
   toonMelding(tekst, () => zetProjectLopend(id, !loopt));
 }
 
-// Knop "+ Nieuwe taak" voor bestuur en coördinator, bovenaan Mijn taken en
-// Alle taken. Hij staat in een eigen vakje dat bovenaan blijft staan als je naar
-// beneden scrollt (stijl.css, .vaste-knop).
+// Voor welke werkgroepen mag ik een taak maken? Bestuur en coördinator: alle.
+// Vrijwilligers: hun eigen werkgroepen die meedoen (database/25_vrijwilliger_taak.sql),
+// in dezelfde volgorde als overal.
+function werkgroepenVoorNieuweTaak() {
+  if (ingelogdeGebruiker.magAllesZien) return alleWerkgroepen;
+  return alleWerkgroepen.filter(naam => ingelogdeGebruiker.werkgroepen.includes(naam));
+}
+
+// Knop "+ Nieuwe taak", bovenaan Mijn taken en Alle taken. Voor bestuur en
+// coördinator, en voor iedereen die in een werkgroep zit (die maakt dan een
+// taak voor die werkgroep). Hij staat in een eigen vakje dat bovenaan blijft
+// staan als je naar beneden scrollt (stijl.css, .vaste-knop).
+// Geeft niets terug als je geen taak mag maken.
 function maakNieuweTaakKnop(terugScherm) {
+  if (werkgroepenVoorNieuweTaak().length === 0) return document.createDocumentFragment();
   const vak = document.createElement("div");
   vak.className = "vaste-knop";
   vak.append(maakHoofdKnop("+ Nieuwe taak", () => openNieuweTaak(terugScherm)));
@@ -2183,7 +2242,7 @@ function toonMijnTaken() {
   document.getElementById("titel").textContent = "Mijn taken";
   const inhoud = document.getElementById("inhoud");
   inhoud.replaceChildren(); // scherm leegmaken
-  if (ingelogdeGebruiker.magAllesZien) inhoud.append(maakNieuweTaakKnop("mijn"));
+  inhoud.append(maakNieuweTaakKnop("mijn"));
   const mijn = taken.filter(taak => isMijnTaak(taak) && taak.status !== "vervallen");
   const filter = maakProjectFilter(mijn);   // alleen als er taken met een project zijn
   if (filter) inhoud.append(filter);
@@ -2228,8 +2287,8 @@ function toonWerkgroep() {
     inhoud.append(kiezer);
   }
 
-  // Bestuur en coördinator kunnen hier een nieuwe taak maken
-  if (ingelogdeGebruiker.magAllesZien) inhoud.append(maakNieuweTaakKnop("werkgroep"));
+  // Hier kun je een nieuwe taak maken (bestuur: elke werkgroep; anderen: een eigen werkgroep)
+  inhoud.append(maakNieuweTaakKnop("werkgroep"));
 
   const vanWerkgroep = gekozenWerkgroep === "Alles"
     ? [...taken]

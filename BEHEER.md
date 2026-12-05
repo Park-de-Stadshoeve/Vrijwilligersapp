@@ -444,6 +444,26 @@ niet doorging (ook later in het archief).
 - **Echt verwijderen** kan niet meer (alleen vlak na het aanmaken, met Ongedaan
   maken).
 
+## Taken die vrijwilligers zelf maken
+Vrijwilligers kunnen zelf een taak maken met **+ Nieuwe taak** (bovenaan **Mijn
+taken** en **Alle taken**). De database (`database/25_vrijwilliger_taak.sql`) houdt
+dat beperkt:
+
+- alleen voor een **eigen werkgroep** die meedoet;
+- op **eigen naam** of op **niemands naam** (niet op naam van een ander);
+- **zonder project en zonder herhaling**;
+- **wijzigen of laten vervallen** kan een vrijwilliger niet. Alleen meteen
+  **Ongedaan maken** (de database staat weghalen toe tot 10 minuten na het maken).
+
+Op elke taak staat **Gemaakt door …**, zodat het bestuur ziet waar een taak vandaan
+komt. Klopt een taak niet, of staat hij er dubbel? Wijzig hem of laat hem vervallen,
+zoals bij elke andere taak.
+
+**Weer uitzetten?** Voer in de SQL Editor van Supabase uit:
+`drop policy "aanmaken: eigen werkgroep" on taken;` De knop staat dan nog wel in de
+app, maar opslaan geeft "Dit mag je niet doen". Vraag daarna om de knop ook uit de app
+te halen.
+
 ## Veel taken tegelijk invoeren (bijv. de jaarplanning)
 Voor bestuur of coördinator die een lijst taken in één keer in de app wil zetten.
 Het gaat via de SQL Editor van Supabase, niet via de app. Er komt niets in GitHub:
