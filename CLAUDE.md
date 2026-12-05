@@ -764,7 +764,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   telefoon (Testvrijwilliger, twee werkgroepen): taak gemaakt vanuit Mijn
   taken leek weg onder Alle taken (stond onder de andere werkgroepknop).
   Opgelost: slaTaakOp zet gekozenWerkgroep altijd op de werkgroep van de
-  taak (behalve als "Alles" gekozen is). VOLGORDE: 25 +
+  taak (behalve als "Alles" gekozen is). Testversie op de telefoon: goed.
+  VOLGORDE: 25 +
   test_25 in DEV, testversie op de telefoon, 25 in PROD, dan samenvoegen;
   daarna ### Zelf een taak maken ook in het deelbare Claude-document.
 
