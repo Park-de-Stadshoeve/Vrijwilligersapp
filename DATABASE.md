@@ -258,7 +258,9 @@ de app omzeilt, krijgt niets te zien wat niet mag.
 | Werkgroepen, plekken en onderdelen zien | ja | ja |
 | Beheerscherm (gebruikers, werkgroepen, plekken, onderdelen) | alleen met vinkje is_beheerder | alleen met vinkje is_beheerder |
 | Taken zien | eigen werkgroepen, en taken die aan hem/haar zijn toegewezen | alle |
-| Taak aanmaken of wijzigen | nee | ja |
+| Taak aanmaken | alleen open, voor een eigen werkgroep die meedoet, op eigen naam of op niemands naam, zonder project of herhaling (25_vrijwilliger_taak.sql) | ja |
+| Eigen nieuwe taak weghalen (Ongedaan maken) | alleen binnen 10 minuten na aanmaken, zolang open | ja, zolang open |
+| Taak wijzigen | nee | ja |
 | Namen van projecten zien | ja, alle | ja |
 | Project aanmaken, wijzigen of afronden | nee | ja |
 | Taak oppakken ("Ik doe dit") of teruggeven | alleen voor zichzelf, eigen werkgroepen | ja, aan iedereen |

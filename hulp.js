@@ -20,6 +20,7 @@ const HULP_PER_SCHERM = {
   "inloggen":       ["Inloggen"],
   "mijn":           ["Taken"],
   "werkgroep":      ["Taken"],
+  "taak-formulier": ["Zelf een taak maken"],
   "melden":         ["Een gebrek melden"],
   "meldingen":      ["Wat gebeurt er met je melding?"]
 };
