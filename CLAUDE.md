@@ -766,8 +766,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Opgelost: slaTaakOp zet gekozenWerkgroep altijd op de werkgroep van de
   taak (behalve als "Alles" gekozen is). 25 + test_25 in DEV: goed.
   Testversie op de telefoon: goed. 25 in PROD uitgevoerd. Samengevoegd
-  (december 2026). Nog doen: ### Zelf een taak maken ook in het deelbare
-  Claude-document, en een korte aanvulling aan de testers.
+  (december 2026). Deelbaar Claude-document bijgewerkt (Zelf een taak
+  maken, Gemaakt door, inleiding, datum). Nog doen: korte aanvulling aan
+  de testers.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
