@@ -1,6 +1,6 @@
 # Handleiding vrijwilligersapp – proef Klussen
 
-Voor de vrijwilligers van werkgroep Klussen. Laatst bijgewerkt: november 2026.
+Voor de vrijwilligers van werkgroep Klussen. Laatst bijgewerkt: december 2026.
 
 <!-- Uitleg voor de beheerder: deze tekst staat ook in een deelbaar document
      (om te mailen of te printen). Verander je hier iets, verander het daar ook.
@@ -15,7 +15,8 @@ Voor de vrijwilligers van werkgroep Klussen. Laatst bijgewerkt: november 2026.
 ## Wat is de app?
 
 Met de app zie je welke klussen er op het park liggen, pak je een klus op en meld
-je hem gereed. Zie je iets kapot? Dan meld je dat met een foto. De proef met
+je hem gereed. Een klus voor je eigen werkgroep kun je ook zelf toevoegen. Zie je
+iets kapot? Dan meld je dat met een foto. De proef met
 werkgroep Klussen duurt 8 weken. Wat je vindt van de app, horen we graag.
 
 Onderaan het scherm staan vier knoppen:
@@ -60,7 +61,8 @@ niet? Vraag of je adres goed in de app staat.
 
 ## Taken
 
-Een taak is altijd van één persoon. Zo is het duidelijk wie wat doet.
+Een taak is altijd van één persoon. Zo is het duidelijk wie wat doet. Op elke
+taak zie je ook wie hem gemaakt heeft (**Gemaakt door …**).
 
 ### Een klus oppakken
 
@@ -93,8 +95,7 @@ Zie je een klus voor je eigen werkgroep? Dan kun je er zelf een taak van maken.
    **Taak aanmaken**.
 
 Kies je **Nog niemand**, dan staat de taak onder **Alle taken** en kan iemand
-uit de werkgroep hem oppakken. Op elke taak zie je wie hem gemaakt heeft.
-Vergist? Tik direct op **Ongedaan maken**. Later iets aanpassen kan alleen het
+uit de werkgroep hem oppakken. Vergist? Tik direct op **Ongedaan maken**. Later iets aanpassen kan alleen het
 bestuur. Moet iemand anders het doen, of is het iets voor een andere werkgroep?
 Meld dan een gebrek.
 
