@@ -421,6 +421,20 @@ function maakTaakKaart(taak) {
     kaart.append(teLaat);
   }
 
+  // Foto bij de taak (gemaakt bij het aanmaken, bijv. hoe het er nu uitziet
+  // of waar het materiaal ligt). Niet verplicht.
+  if (taak.fotoVoorafPad) {
+    const link = geldigeFotoLink(taak.fotoVoorafPad);
+    if (link) {
+      kaart.append(maakFotoMetLabel(link, "Foto bij de taak", "Foto bij de taak: " + taak.titel));
+    } else {
+      const zonder = document.createElement("p");
+      zonder.className = "details foto-label";
+      zonder.textContent = "📷 Er is een foto bij de taak. Die zie je als je weer bereik hebt.";
+      kaart.append(zonder);
+    }
+  }
+
   // Komt de taak uit een melding? Dan de "voor"-foto, de toelichting en wie
   // het meldde (voor als er meer informatie nodig is).
   if (taak.meldingFotoPad) {
@@ -796,9 +810,10 @@ async function stuurFotoNaarDatabase(kleineFoto, watMislukt,
 // jij mag zien (regels in 04_fotos.sql). Lukt het niet, dan geen links:
 // de kaartjes zeggen dan "Die zie je als je weer bereik hebt".
 async function haalFotoLinksOp() {
-  // Alle foto's: na afloop, bij meldingen, en de meldingsfoto bij een taak
+  // Alle foto's: na afloop, bij de taak, bij meldingen, en de meldingsfoto bij een taak
   const alleFotos = [
     ...taken.map(taak => taak.fotoPad),
+    ...taken.map(taak => taak.fotoVoorafPad),
     ...taken.map(taak => taak.meldingFotoPad),
     ...meldingen.map(melding => melding.fotoPad)
   ];
@@ -1213,6 +1228,68 @@ async function zetGeenActie(melding, reden) {
 
 let taakFormulier = null;   // wat er is ingevuld in het formulier
 
+// ===== FOTO BIJ DE TAAK (in het taakformulier) =====
+// Bij een nieuwe taak kun je een foto toevoegen (niet verplicht), bijv. hoe
+// het er nu uitziet of waar het materiaal ligt (database/26_foto_bij_taak.sql).
+// De foto gaat pas naar de fotomap bij "Taak aanmaken" of "Wijzigingen
+// opslaan", net als bij een melding. Velden in het formulier:
+//   fotoVoorafPad     = waar de foto in de fotomap staat ("" = geen foto,
+//                       of nog niet verstuurd)
+//   fotoVoorafBestand = de verkleinde nieuwe foto, zolang hij nog niet is verstuurd
+//   fotoVoorafAdres   = adres om de nieuwe foto in het formulier te laten zien
+
+// Lege fotovelden voor een nieuw formulier
+function geenTaakFoto() {
+  return { fotoVoorafPad: "", fotoVoorafBestand: null, fotoVoorafAdres: "" };
+}
+
+// Het fotoveld in het taakformulier: de foto (als die er is), een knop
+// "Foto toevoegen" of "Andere foto", en "Foto weghalen".
+function maakTaakFotoVeld(formulier) {
+  const veld = document.createElement("div");
+  veld.className = "veld";
+  const titel = document.createElement("p");
+  titel.className = "veld-titel";
+  titel.textContent = "Foto bij de taak (niet verplicht)";
+  veld.append(titel);
+
+  // Welke foto laten we zien? Een net gekozen foto, anders de bewaarde.
+  const adres = formulier.fotoVoorafAdres || geldigeFotoLink(formulier.fotoVoorafPad);
+  const heeftFoto = !!(formulier.fotoVoorafBestand || formulier.fotoVoorafPad);
+  if (adres) {
+    const foto = document.createElement("img");
+    foto.className = "foto";
+    foto.src = adres;
+    foto.alt = "Foto bij de taak";
+    veld.append(foto);
+  } else if (heeftFoto) {
+    const zonder = document.createElement("p");
+    zonder.className = "details";
+    zonder.textContent = "📷 Er is een foto. Die zie je als je weer bereik hebt.";
+    veld.append(zonder);
+  } else {
+    const uitleg = document.createElement("p");
+    uitleg.className = "details";
+    uitleg.textContent = "Bijv. hoe het er nu uitziet, of waar het materiaal ligt.";
+    veld.append(uitleg);
+  }
+
+  veld.append(maakFotoKnop(heeftFoto ? "📷 Andere foto" : "📷 Foto toevoegen", kleineFoto => {
+    formulier.fotoVoorafBestand = kleineFoto;
+    formulier.fotoVoorafAdres = URL.createObjectURL(kleineFoto);
+    formulier.fotoVoorafPad = "";   // nieuwe foto: nog niet verstuurd
+    verversScherm();
+  }));
+
+  if (heeftFoto) {
+    veld.append(maakTweedeKnop("Foto weghalen", () => {
+      Object.assign(formulier, geenTaakFoto());
+      verversScherm();
+    }));
+  }
+  return veld;
+}
+
 // Nieuwe taak zonder melding (knop "+ Nieuwe taak" onder Mijn taken en Alle taken).
 // "terugScherm" = waar je na opslaan of annuleren weer uitkomt ("mijn" of "werkgroep").
 // Een vrijwilliger krijgt een kleiner formulier (zie toonTaakFormulier):
@@ -1241,7 +1318,8 @@ function openNieuweTaak(terugScherm) {
     herhaling: "",     // "" = niet herhalen
     // Vrijwilliger: alvast op eigen naam ("Ik"). Bestuur: nog niemand.
     toegewezenAanId: ingelogdeGebruiker.magAllesZien ? "" : ingelogdeGebruiker.id,
-    deadline: datumOver(DAGEN_NORMAAL)
+    deadline: datumOver(DAGEN_NORMAAL),
+    ...geenTaakFoto()
   };
   toonTaakFormulier();
 }
@@ -1261,7 +1339,8 @@ function openTaakUitMelding(melding) {
     projectId: null,
     herhaling: "",
     toegewezenAanId: "",
-    deadline: datumOver(melding.gevaarlijk ? DAGEN_GEVAARLIJK : DAGEN_NORMAAL)
+    deadline: datumOver(melding.gevaarlijk ? DAGEN_GEVAARLIJK : DAGEN_NORMAAL),
+    ...geenTaakFoto()   // de foto van de melding staat er al bij
   };
   toonTaakFormulier();
 }
@@ -1282,6 +1361,8 @@ function openTaakWijzigen(taak) {
     toegewezenAanId: taak.toegewezenAanId || "",
     toegewezenAan: taak.toegewezenAan,   // naam, voor als iemand niet meer in de lijst staat
     deadline: taak.deadline,
+    ...geenTaakFoto(),
+    fotoVoorafPad: taak.fotoVoorafPad || "",   // de foto die er nu bij staat
     vervalStap: false,   // true = het tekstvak "waarom vervalt de taak?" staat open
     vervalReden: ""
   };
@@ -1311,6 +1392,11 @@ function toonTaakFormulier() {
 
   inhoud.append(maakInvoerVeld("Omschrijving", "lang", formulier.omschrijving,
     waarde => { formulier.omschrijving = waarde; }));
+
+  // Foto bij de taak (niet verplicht). Niet bij een taak uit een melding:
+  // daar staat de foto van de melding al bij.
+  const uitMelding = formulier.modus === "melding" || (formulier.taak && formulier.taak.meldingFotoPad);
+  if (!uitMelding) inhoud.append(maakTaakFotoVeld(formulier));
 
   // Bestuur en coördinator krijgen het hele formulier. Een vrijwilliger alleen
   // titel, omschrijving, plek, eigen werkgroep, "Wie doet het?" en datum
@@ -1612,6 +1698,21 @@ async function slaTaakOp() {
   const knop = document.getElementById("knop-taak-opslaan");
   if (knop) knop.disabled = true;
 
+  // Een nieuwe foto bij de taak eerst naar de fotomap. Is hij bij een eerdere
+  // poging al verstuurd, dan niet nog eens (fotoVoorafPad is dan al gevuld).
+  if (formulier.fotoVoorafBestand && !formulier.fotoVoorafPad) {
+    const pad = await stuurFotoNaarDatabase(formulier.fotoVoorafBestand,
+      "De taak is niet opgeslagen. Je hoeft niets opnieuw in te vullen.");
+    if (!pad) {
+      if (knop) knop.disabled = false;
+      return;
+    }
+    formulier.fotoVoorafPad = pad;
+    // De foto staat al op deze telefoon; die laten we meteen zien
+    fotoLinks[pad] = { adres: formulier.fotoVoorafAdres, geldigTot: Date.now() + FOTO_LINK_GELDIG };
+  }
+  waarden.fotoVoorafPad = formulier.fotoVoorafPad || "";
+
   // Wijzigen of nieuw. Mislukt het, dan blijft het formulier staan met alles
   // wat je had ingevuld (de melding onderaan zegt wat er mis is).
   let gelukt;
@@ -1646,7 +1747,8 @@ function taakNaarRij(waarden) {
     project: waarden.projectId || null,
     herhaling: waarden.herhaling || null,   // null = niet herhalen
     toegewezen_aan: waarden.toegewezenAanId || null,
-    deadline: waarden.deadline || null
+    deadline: waarden.deadline || null,
+    foto_vooraf: waarden.fotoVoorafPad || null   // foto bij de taak; null = geen
   };
 }
 
@@ -1765,7 +1867,8 @@ async function wijzigTaak(taak, waarden) {
     herhaling: taak.herhaling || "",
     toegewezenAanId: taak.toegewezenAanId || "",
     toegewezenAan: taak.toegewezenAan,
-    deadline: taak.deadline
+    deadline: taak.deadline,
+    fotoVoorafPad: taak.fotoVoorafPad || ""   // de oude foto staat nog in de fotomap
   };
   // update = rij aanpassen; eq("id", …) = alleen de rij met dit nummer
   const antwoord = await stuurNaarDatabase(signaal =>
@@ -1896,6 +1999,7 @@ async function vraagTakenOpBijDatabase() {
       .from("taken")
       .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, foto_na_afloop, " +
               "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, aangemaakt_door, " +
+              "foto_vooraf, " +
               "plek_naam:plekken(naam), werkgroep_naam:werkgroepen(naam), " +
               // de melding waar de taak uit komt (als die er is)
               "melding:meldingen(id, foto, toelichting, gemeld_door)")
@@ -2016,6 +2120,7 @@ async function vraagTakenOpBijDatabase() {
         opmerking: rij.opmerking || "",                          // opmerking na afloop
         opmerkingDoor: naamVan[rij.opmerking_door] || "",
         fotoPad: rij.foto_na_afloop || "",   // waar de foto na afloop in de fotomap staat
+        fotoVoorafPad: rij.foto_vooraf || "",   // foto bij de taak (bij aanmaken), "" = geen
         // Van de melding (leeg als de taak niet uit een melding komt):
         meldingFotoPad: melding ? melding.foto : "",
         meldingTekst: melding ? melding.toelichting || "" : "",

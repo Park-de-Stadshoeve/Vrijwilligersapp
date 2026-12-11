@@ -90,7 +90,9 @@ kun je vervangen of verwijderen.
 Zie je een klus voor je eigen werkgroep? Dan kun je er zelf een taak van maken.
 
 1. Tik bovenaan **Mijn taken** of **Alle taken** op **+ Nieuwe taak**.
-2. Vul de titel in en kies de plek en de werkgroep.
+2. Vul de titel in en kies de plek en de werkgroep. Wil je een foto erbij,
+   bijvoorbeeld hoe het er nu uitziet of waar het materiaal ligt? Tik op
+   **📷 Foto toevoegen**. Dat hoeft niet.
 3. Kies bij **Wie doet het?** voor **Ik** of **Nog niemand**, en tik op
    **Taak aanmaken**.
 
@@ -168,6 +170,12 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
 - **Nieuwe taak.** Tik bovenaan **Mijn taken** of **Alle taken** op
   **+ Nieuwe taak**. De knop blijft staan als je naar beneden scrollt. Vul de
   titel in, kies de plek en de werkgroep, en tik op **Taak aanmaken**.
+- **Foto bij de taak.** Bij een nieuwe taak kun je een foto toevoegen (niet
+  verplicht), bijvoorbeeld hoe het er nu uitziet of waar het materiaal ligt.
+  Via **Wijzigen** kun je hem vervangen (**📷 Andere foto**) of weghalen
+  (**Foto weghalen**). Bij een taak uit een melding staat de foto van de
+  melding er al bij. Bij een terugkerende taak gaat de foto niet mee naar de
+  volgende keer.
 - **Taken van vrijwilligers.** Vrijwilligers kunnen ook zelf een taak maken,
   voor hun eigen werkgroep, op eigen naam of op niemands naam. Op elke taak
   staat **Gemaakt door …**. Je kunt zo'n taak gewoon wijzigen, toewijzen of

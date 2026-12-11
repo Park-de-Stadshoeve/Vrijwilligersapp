@@ -676,6 +676,17 @@ telefoon en de datum. Een foto van een paar MB wordt zo ongeveer 150–300 kB.
 Let op: wat er óp de foto staat blijft natuurlijk wel staan. Daarom staat bij elke
 fotoknop: "Fotografeer alleen het werk, geen mensen."
 
+Foto bij de taak (bij het aanmaken, niet verplicht; `database/26_foto_bij_taak.sql`):
+- Zelfde fotomap en zelfde regels: wie de taak mag zien, mag ook de foto zien.
+  Bewaren: 12 maanden, net als de andere foto's.
+- Wie de taak maakt, mag er een foto bij doen (ook een vrijwilliger, alleen een
+  eigen foto). Vervangen of weghalen kan alleen het bestuur, via **Wijzigen**.
+- Lukt het versturen niet, dan wordt de taak niet opgeslagen en blijft het
+  formulier staan. Probeer het opnieuw als je bereik hebt.
+- Bij een terugkerende taak gaat de foto niet mee naar de volgende keer.
+- Bij **Ongedaan maken** na het aanmaken blijft de foto in de fotomap staan.
+  Die komt na 7 dagen vanzelf in het overzicht van foto's om op te ruimen.
+
 Foto's na afloop (bij taken):
 - Ze staan in de afgesloten fotomap `fotos` in Supabase (Storage). Er is geen
   openbare link. Wie de taak mag zien, mag ook de foto zien.
