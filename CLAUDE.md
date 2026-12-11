@@ -941,14 +941,15 @@ Eerder gedaan (voor de proef met Klussen):
      inclusief terugzetten (november 2026).
 
 ## Later-lijst
-1. GEBOUWD (zie stand van zaken). Terugkerende taken (wens van het bestuur). Voorrang: veel onderhoud uit de
-   jaarplanning komt elk jaar of elke maand terug. Beslissen na de proef.
-2. GEBOUWD (zie stand van zaken, "Rapportage"). Rapportage voor het
-   bestuur (wens van het bestuur). Na de proef bepalen welk overzicht echt
-   nodig is.
-3. Geschiedenis per taak: wie wat wanneer deed.
-4. Bericht aan de werkgroep als een taak is teruggegeven.
-5. WhatsApp-bericht bij een gevaarlijke melding (afgeraden: kosten, onderhoud, AVG).
+De nummers blijven altijd hetzelfde (elders staat bijv. "later-lijst 14").
+Nieuwe punten krijgen het volgende vrije nummer en komen onder "Nog open".
+Is een punt gebouwd, dan verhuist het naar "Gebouwd" met één regel; de
+uitleg staat dan in de Stand van zaken.
+
+### Nog open
+- **3.** Geschiedenis per taak: wie wat wanneer deed.
+- **4.** Bericht aan de werkgroep als een taak is teruggegeven.
+- **5.** WhatsApp-bericht bij een gevaarlijke melding (afgeraden: kosten, onderhoud, AVG).
    Doel: de aangewezen personen worden bij een gevaarlijke melding direct
    gewaarschuwd. Alternatief (eigen wens, november 2026): optie C, een
    pushmelding in de app (zie ook punt 8). Gratis, maar op de iPhone alleen
@@ -962,33 +963,19 @@ Eerder gedaan (voor de proef met Klussen):
    advies: eerst dit), (B) sms via Brevo naast de mail (een paar cent per sms,
    telefoonnummer alleen van de ontvangers met toestemming; betrouwbaarst).
    Na de proef beslissen. Push wordt interessanter als ook punt 4 en 12 komen.
-6. Filters op de schermen. Pas bepalen na een paar weken gebruik.
-7. GEBOUWD als "Laten vervallen" (zie stand van zaken). Taken verwijderen
-   (bijvoorbeeld een taak die per ongeluk is aangemaakt).
-8. Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
+- **6.** Filters op de schermen. Pas bepalen na een paar weken gebruik.
+- **8.** Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
    (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
    en minder betrouwbaar dan e-mail).
-9. Exporteren en archiveren van taken en meldingen die meer dan 12 maanden geleden
+- **9.** Exporteren en archiveren van taken en meldingen die meer dan 12 maanden geleden
    zijn afgesloten, met foto's en voornamen, naar SharePoint van de stichting (ter
    naslag), inclusief de opmerking na afloop en de vervallen taken. Daarna uit de app verwijderen. Nodig vóór de eerste foto's 12 maanden
    oud zijn: foto's worden pas verwijderd nadat ze zijn geëxporteerd.
-10. Frion toevoegen: rol Frion-begeleider (ziet Dieren, Klussen en Tuinen) en taken
+- **10.** Frion toevoegen: rol Frion-begeleider (ziet Dieren, Klussen en Tuinen) en taken
     toewijzen aan "Frion" als groep.
-11. GEBOUWD (zie stand van zaken). Projecten: taken bundelen in een project of groep (bijv. "Opknappen
-    Speelkasteel") en op project kunnen filteren. Hangt samen met punt 6 (filters).
-12. Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
+- **12.** Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
     aan iemand anders geeft. Hangt samen met punt 4.
-13. GEBOUWD (zie stand van zaken). Welkomstmail aan een nieuwe vrijwilliger bij toevoegen in het beheerscherm
-    (met uitleg hoe je inlogt). Kan pas als Brevo werkt. Tot die tijd stuurt de
-    beheerder zelf een bericht (voorbeeld in BEHEER.md).
-14. GEBOUWD (zie stand van zaken). Opmerking bij gereed melden (eigen wens, november 2026): de vrijwilliger
-    kan bij "Gereed melden" een korte opmerking invullen (niet verplicht), bijv.
-    "Nieuwe scharnieren, de oude lagen in de container." Zichtbaar voor wie de taak
-    mag zien. Klein: één tekstveld, nieuwe kolom bij taken, aanpassing in
-    taak_gereed_melden. Mag geen verplichte extra tik worden (max 3 tikken plus
-    foto). Let op: vrije tekst kan namen of andere persoonsgegevens bevatten; valt
-    onder dezelfde bewaartermijn als de taak. Kan vóór de proef als er tijd is.
-15. Onderdelen van plekken in de app (bijv. Hummelhoeve > Nestschommel): kiezen bij
+- **15.** Onderdelen van plekken in de app (bijv. Hummelhoeve > Nestschommel): kiezen bij
     melden en bij taken, tonen op kaartjes, beheren per plek in het beheerscherm.
     De database is er al op voorbereid (tabel onderdelen, kolommen bij taken en
     meldingen), dus later toevoegen kost geen ombouw. Bewust uitgesteld (november
@@ -997,35 +984,12 @@ Eerder gedaan (voor de proef met Klussen):
     met onderdelen bedenken en bijhouden. In de proef letten op meldingen waarbij
     navragen nodig was ("welke schommel?"). Eerder doen als meldingen vaak
     onduidelijk blijken, of als Avontuurlijk spelen direct na Klussen meedoet.
-16. GEBOUWD als knop "Hulp" (zie stand van zaken). Gebruikershandleiding toegankelijk maken via de app (eigen wens, november 2026),
-    zodat vrijwilligers hem altijd bij de hand hebben. Nu staat hij in
-    HANDLEIDING.md en in een deelbaar Claude-document. Aangevuld (eigen wens,
-    november 2026): help-functie en/of korte tutorial. Advies: een knop "Hulp"
-    met de tekst uit HANDLEIDING.md (één tekst om bij te houden); geen
-    rondleiding door de schermen (moet bij elke schermwijziging mee, veel
-    onderhoud). In de proef letten op waar vrijwilligers vastlopen.
-17. Vrijwilligerslijst (eigen wens, november 2026): nieuwe functie waarin
+- **17.** Vrijwilligerslijst (eigen wens, november 2026): nieuwe functie waarin
     vrijwilligers elkaars naam, contactgegevens enz. kunnen vinden. Let op: botst
     met "voornaam is genoeg" (AVG). Alleen met toestemming: ieder kiest zelf wat
     zichtbaar is (bijv. telefoonnummer ja/nee). Vooraf privacyafweging en besluit
     van het bestuur.
-18. GEBOUWD (zie stand van zaken). Knop "+ Nieuwe taak" beter vindbaar maken (eigen ervaring, november 2026). De
-    knop bestaat al (bovenaan Werkgroep, alleen bestuur en coördinator), maar werd
-    over het hoofd gezien: het leek alsof taken alleen uit een melding konden.
-    In de proef navragen bij het bestuur of ze hem vinden. Mogelijke oplossing:
-    knop ook onder Mijn taken, of duidelijker tekst. Geen apart scherm nodig.
-19. GEBOUWD als optie (a) (zie stand van zaken). Veel taken tegelijk invoeren (eigen wens, november 2026), bijv. de
-    jaarplanning. Opties: (a) SQL-sjabloon voor de SQL Editor met namen van plek
-    en werkgroep in plaats van nummers, dat eerst controleert en bij één fout
-    niets invoert (weinig bouwwerk, voor een beheerder die durft te plakken);
-    (b) CSV-import van Supabase zelf (niets bouwen, maar nummers en uuid's
-    invullen: foutgevoelig); (c) CSV uploaden in het beheerscherm met controle,
-    voorbeeld en Ongedaan maken (gebruiksvriendelijkst, flinke stap). Advies:
-    niet voor de proef; beslissen na de proef samen met punt 1 (terugkerende
-    taken), want dan is een grote import misschien niet meer nodig. Eerder
-    nodig: optie (a). De takenlijst zelf niet in GitHub (intern stuk).
-    VOORKEUR (eigenaar, november 2026): optie (a), SQL in de SQL Editor.
-20. Feedback over de app (eigen wens, november 2026): vrijwilligers kunnen in
+- **20.** Feedback over de app (eigen wens, november 2026): vrijwilligers kunnen in
     de app aan de beheerder laten weten dat iets niet werkt, of een idee voor
     een verbetering doorgeven. Besluiten (eigenaar, november 2026): komt
     binnen als e-mail aan de beheerders (iedereen met is_beheerder; via
@@ -1036,17 +1000,7 @@ Eerder gedaan (voor de proef met Klussen):
     zo lang als de mailbox het bewaart. Voor nu (november 2026): alleen een
     zin in HANDLEIDING.md bij Handig om te weten ("Werkt iets niet of heb je
     een idee? Mail naar info@"). In de proef kijken of dat genoeg is.
-21. GEBOUWD (zie stand van zaken, "Vrijwilligers maken zelf een taak").
-    Vrijwilligers zelf een taak laten aanmaken (vraag eigenaar, december 2026).
-    Nu kunnen alleen bestuur en coördinator taken aanmaken (ook afgedwongen in
-    de database); een vrijwilliger meldt een gebrek en het bestuur maakt er
-    een taak van. Mogelijke tussenvorm: een vrijwilliger mag een taak
-    aanmaken, maar alleen voor een eigen werkgroep en alleen op eigen naam
-    (toegewezen aan zichzelf). Advies: niet tijdens de proef; alleen doen als
-    Klussen het in de proef echt mist. Aandachtspunten: wie controleert en
-    ruimt deze taken op (dubbele taken, overzicht voor het bestuur), en de
-    regel voor aanmaken in de database moet mee (nu alleen is_bestuur).
-22. Vrijwilligers zien alle taken (eigen wens, december 2026), niet alleen
+- **22.** Vrijwilligers zien alle taken (eigen wens, december 2026), niet alleen
     die van hun eigen werkgroepen. Wijkt af van de regel bij Gebruikers en
     rechten ("Vrijwilligers zien de taken van hun eigen werkgroepen"); die
     regel moet dan mee, net als DATABASE.md. Nog beslissen: alleen zien, of
@@ -1058,9 +1012,27 @@ Eerder gedaan (voor de proef met Klussen):
     in de database aanpassen (en foto's), plus het scherm Alle taken (knop
     per werkgroep voor iedereen). Na de proef beslissen; in de proef vragen
     of Klussen het mist.
-23. Taaknummer zichtbaar in de app (eigen wens, december 2026). Elke taak
+- **23.** Taaknummer zichtbaar in de app (eigen wens, december 2026). Elke taak
     heeft al een uniek nummer in de database (kolom id, telt vanzelf op;
     wordt ook gebruikt bij het terugdraaien van veel taken). Alleen tonen op
     het kaartje, bijv. "#123", en in de melding na aanmaken. Handig om naar
     een taak te verwijzen ("taak 123 is klaar"). Klein: geen
     databasewijziging. Kan vóór of tijdens de proef.
+
+### Gebouwd
+Details per punt in de Stand van zaken.
+- **1.** Terugkerende taken (wens van het bestuur).
+- **2.** Rapportage voor het bestuur (knop "Overzicht"). In de proef navragen
+   welke cijfers het bestuur echt gebruikt.
+- **7.** Taken verwijderen: gebouwd als "Laten vervallen".
+- **11.** Projecten: taken bundelen en filteren op project.
+- **13.** Welkomstmail bij toevoegen in het beheerscherm.
+- **14.** Opmerking bij gereed melden.
+- **16.** Handleiding in de app: gebouwd als knop "Hulp". In de proef letten op
+    waar vrijwilligers vastlopen.
+- **18.** Knop "+ Nieuwe taak" beter vindbaar. In de proef navragen of het
+    bestuur hem vindt.
+- **19.** Veel taken tegelijk invoeren: gebouwd als optie (a), SQL-sjabloon en
+    Excel-sjabloon voor de SQL Editor.
+- **21.** Vrijwilligers maken zelf een taak (eigen werkgroep, op eigen naam of
+    op niemands naam).
