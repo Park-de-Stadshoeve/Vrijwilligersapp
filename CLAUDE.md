@@ -777,7 +777,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   meldingenkaartje. HANDLEIDING.md: bullet Taaknummer bij Handig om te
   weten (ook in het deelbare document zetten). Getest in de browser met
   nep-database (kaartje, Wijzigen, aanmaken). Testversie op de telefoon:
-  goed. Samengevoegd (december 2026). Nog doen: deelbaar document.
+  goed. Samengevoegd (december 2026). Deelbaar document: bullet
+  Taaknummer bij Handig om te weten gezet. Klaar.
 - Volgende stap: foto bij een nieuwe taak (eigen wens, december 2026; niet
   verplicht; "voor"-situatie of waar materialen liggen). Besluiten: wie de
   taak mag maken, mag er een foto bij doen (ook vrijwilligers bij hun eigen
