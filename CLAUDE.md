@@ -1028,6 +1028,12 @@ uitleg staat dan in de Stand van zaken.
     in de database aanpassen (en foto's), plus het scherm Alle taken (knop
     per werkgroep voor iedereen). Na de proef beslissen; in de proef vragen
     of Klussen het mist.
+- **24.** Logo en kleuren van de app meer in de stijl van de Stadshoeve (eigen
+    wens, december 2026). Nog bepalen: welk logo en welke huiskleuren (bijv.
+    van de website). Let op: kleuren moeten hoog contrast houden (WCAG AA,
+    leesbaar in de zon); nieuw logo betekent ook nieuwe iconen (180, 192, 512)
+    en manifest.json. Wie de app al heeft, ziet een nieuw icoon op het
+    beginscherm soms pas na opnieuw installeren.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
