@@ -769,6 +769,22 @@ Klaar (inloggen, taken en meldingen werken met de database):
   (december 2026). Deelbaar Claude-document bijgewerkt (Zelf een taak
   maken, Gemaakt door, inleiding, datum). Nog doen: korte aanvulling aan
   de testers.
+- Taaknummer zichtbaar (later-lijst 23, eigen wens, december 2026; branch
+  taaknummer). Besluit: vorm "T123" (T + kolom id; geen databasewijziging).
+  app.js: taakNummer(taak); op het kaartje in de titel, bijv. "T17: Hooi
+  bestellen" (eigen wens: één regel, geen aparte regel erboven), kop "Taak T123 wijzigen", melding "Taak
+  T123 aangemaakt" (ook bij Maak taak) en "Taak T123: …" op het
+  meldingenkaartje. HANDLEIDING.md: bullet Taaknummer bij Handig om te
+  weten (ook in het deelbare document zetten). Getest in de browser met
+  nep-database (kaartje, Wijzigen, aanmaken). Nog doen: testversie op de
+  telefoon, samenvoegen, deelbaar document.
+- Volgende stap: foto bij een nieuwe taak (eigen wens, december 2026; niet
+  verplicht; "voor"-situatie of waar materialen liggen). Besluiten: wie de
+  taak mag maken, mag er een foto bij doen (ook vrijwilligers bij hun eigen
+  taak); vervangen of weghalen via Wijzigen (alleen bestuur); gaat niet mee
+  naar de volgende keer bij een terugkerende taak. Nodig: nieuwe kolom in
+  taken (SQL 26), zien-regel voor foto's en fotos_zonder_koppeling
+  aanpassen, regel uit 25 aanpassen.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1012,12 +1028,12 @@ uitleg staat dan in de Stand van zaken.
     in de database aanpassen (en foto's), plus het scherm Alle taken (knop
     per werkgroep voor iedereen). Na de proef beslissen; in de proef vragen
     of Klussen het mist.
-- **23.** Taaknummer zichtbaar in de app (eigen wens, december 2026). Elke taak
-    heeft al een uniek nummer in de database (kolom id, telt vanzelf op;
-    wordt ook gebruikt bij het terugdraaien van veel taken). Alleen tonen op
-    het kaartje, bijv. "#123", en in de melding na aanmaken. Handig om naar
-    een taak te verwijzen ("taak 123 is klaar"). Klein: geen
-    databasewijziging. Kan vóór of tijdens de proef.
+- **24.** Logo en kleuren van de app meer in de stijl van de Stadshoeve (eigen
+    wens, december 2026). Nog bepalen: welk logo en welke huiskleuren (bijv.
+    van de website). Let op: kleuren moeten hoog contrast houden (WCAG AA,
+    leesbaar in de zon); nieuw logo betekent ook nieuwe iconen (180, 192, 512)
+    en manifest.json. Wie de app al heeft, ziet een nieuw icoon op het
+    beginscherm soms pas na opnieuw installeren.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
@@ -1036,3 +1052,4 @@ Details per punt in de Stand van zaken.
     Excel-sjabloon voor de SQL Editor.
 - **21.** Vrijwilligers maken zelf een taak (eigen werkgroep, op eigen naam of
     op niemands naam).
+- **23.** Taaknummer zichtbaar in de app, als "T123" (branch taaknummer).
