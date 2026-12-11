@@ -355,10 +355,23 @@ function maakOptie(waarde, tekst, gekozen) {
 
 // ===== TAKEN =====
 
+// Het taaknummer zoals de app het laat zien, bijv. "T123". Het getal is het
+// unieke nummer dat de database elke taak geeft (kolom id); het telt vanzelf op
+// en verandert nooit. Handig om naar een taak te verwijzen ("T123 is klaar").
+function taakNummer(taak) {
+  return "T" + taak.id;
+}
+
 // Maakt het "kaartje" voor één taak
 function maakTaakKaart(taak) {
   const kaart = document.createElement("article");
   kaart.className = "taak";
+
+  // Het taaknummer, klein boven de titel
+  const nummer = document.createElement("p");
+  nummer.className = "taak-nummer";
+  nummer.textContent = taakNummer(taak);
+  kaart.append(nummer);
 
   const titel = document.createElement("h2");
   titel.textContent = taak.titel;
@@ -1108,7 +1121,7 @@ function maakMeldingKaart(melding) {
   if (taak) {
     const taakInfo = document.createElement("p");
     taakInfo.className = "details";
-    taakInfo.textContent = "Taak: " + taak.titel + " · " + taak.werkgroep + " · " + (taak.toegewezenAan || "Nog niemand");
+    taakInfo.textContent = "Taak " + taakNummer(taak) + ": " + taak.titel + " · " + taak.werkgroep + " · " + (taak.toegewezenAan || "Nog niemand");
     kaart.append(taakInfo);
   }
 
@@ -1286,7 +1299,7 @@ function toonTaakFormulier() {
   huidigScherm = "taak-formulier";
   const formulier = taakFormulier;
   document.getElementById("titel").textContent =
-    formulier.modus === "wijzigen" ? "Taak wijzigen" : "Taak maken";
+    formulier.modus === "wijzigen" ? "Taak " + taakNummer(formulier.taak) + " wijzigen" : "Taak maken";
   const inhoud = document.getElementById("inhoud");
   inhoud.replaceChildren();
 
@@ -1665,7 +1678,8 @@ async function maakTaak(waarden) {
   taken.push(taak);
   // Een vrijwilliger die "Nog niemand" koos, ziet de taak niet onder Mijn taken
   const tekst = ingelogdeGebruiker.magAllesZien || isMijnTaak(taak)
-    ? "Taak aangemaakt" : "Taak aangemaakt. Je vindt hem onder Alle taken.";
+    ? "Taak " + taakNummer(taak) + " aangemaakt"
+    : "Taak " + taakNummer(taak) + " aangemaakt. Je vindt hem onder Alle taken.";
   toonMelding(tekst, () => verwijderTaak(taak));
   return true;
 }
@@ -1732,8 +1746,8 @@ async function maakTaakUitMelding(waarden, melding) {
   melding.taakId = taak.id;
   melding.status = waarden.toegewezenAanId ? "Toegewezen" : "Taak gemaakt";
   const tekst = (waarden.projectId && !projectId) || (waarden.herhaling && !herhaling)
-    ? "Taak gemaakt, maar zonder project of herhaling. Kies die via Wijzigen."
-    : "Taak gemaakt van de melding";
+    ? "Taak " + taakNummer(taak) + " gemaakt, maar zonder project of herhaling. Kies die via Wijzigen."
+    : "Taak " + taakNummer(taak) + " gemaakt van de melding";
   toonMelding(tekst, async () => {
     if (await verwijderTaak(taak)) {
       melding.taakId = null;

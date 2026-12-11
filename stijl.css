@@ -143,6 +143,8 @@ main {
 .taak h2 { margin: 0 0 4px; font-size: 19px; }
 .taak p { margin: 4px 0; }
 .details { color: var(--grijs); font-size: 16px; }
+/* Taaknummer (bijv. T123) klein en grijs boven de titel van een taak */
+.taak-nummer { color: var(--grijs); font-size: 16px; margin: 0; }
 .te-laat { color: var(--rood); font-weight: bold; }
 .status { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 4px; font-size: 16px; font-weight: bold; }
 .status-open { background: #e8eef9; color: #1d3d7a; }

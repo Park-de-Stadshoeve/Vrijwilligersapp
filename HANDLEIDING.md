@@ -139,6 +139,9 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
   weer bereik hebt. Soms duurt dat een minuut of twee.
 - **Foto's.** Fotografeer alleen het werk, geen mensen. Zeker geen kinderen,
   bezoekers of cliënten van Frion. Foto's blijven 12 maanden in de app.
+- **Taaknummer.** Elke taak heeft een eigen nummer, bijvoorbeeld **T123**. Het
+  staat boven de titel. Handig als je iemand over een taak vertelt: "T123 is
+  klaar".
 - **Wie ziet wat?** Je ziet de taken van je eigen werkgroep en je eigen
   meldingen. Het bestuur ziet alles.
 - **Lijst bijwerken.** Tik op **Mijn taken** of **Alle taken** om de nieuwste
