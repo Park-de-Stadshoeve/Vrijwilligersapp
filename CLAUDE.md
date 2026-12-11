@@ -771,8 +771,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   de testers.
 - Taaknummer zichtbaar (later-lijst 23, eigen wens, december 2026; branch
   taaknummer). Besluit: vorm "T123" (T + kolom id; geen databasewijziging).
-  app.js: taakNummer(taak); klein en grijs boven de titel op het kaartje
-  (.taak-nummer in stijl.css), kop "Taak T123 wijzigen", melding "Taak
+  app.js: taakNummer(taak); op het kaartje in de titel, bijv. "T17: Hooi
+  bestellen" (eigen wens: één regel, geen aparte regel erboven), kop "Taak T123 wijzigen", melding "Taak
   T123 aangemaakt" (ook bij Maak taak) en "Taak T123: …" op het
   meldingenkaartje. HANDLEIDING.md: bullet Taaknummer bij Handig om te
   weten (ook in het deelbare document zetten). Getest in de browser met

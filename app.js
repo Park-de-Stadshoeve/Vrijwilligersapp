@@ -367,14 +367,9 @@ function maakTaakKaart(taak) {
   const kaart = document.createElement("article");
   kaart.className = "taak";
 
-  // Het taaknummer, klein boven de titel
-  const nummer = document.createElement("p");
-  nummer.className = "taak-nummer";
-  nummer.textContent = taakNummer(taak);
-  kaart.append(nummer);
-
+  // De titel met het taaknummer ervoor, bijv. "T17: Hooi bestellen"
   const titel = document.createElement("h2");
-  titel.textContent = taak.titel;
+  titel.textContent = taakNummer(taak) + ": " + taak.titel;
   kaart.append(titel);
 
   // De plek
