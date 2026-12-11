@@ -776,8 +776,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   T123 aangemaakt" (ook bij Maak taak) en "Taak T123: …" op het
   meldingenkaartje. HANDLEIDING.md: bullet Taaknummer bij Handig om te
   weten (ook in het deelbare document zetten). Getest in de browser met
-  nep-database (kaartje, Wijzigen, aanmaken). Nog doen: testversie op de
-  telefoon, samenvoegen, deelbaar document.
+  nep-database (kaartje, Wijzigen, aanmaken). Testversie op de telefoon:
+  goed. Samengevoegd (december 2026). Nog doen: deelbaar document.
 - Volgende stap: foto bij een nieuwe taak (eigen wens, december 2026; niet
   verplicht; "voor"-situatie of waar materialen liggen). Besluiten: wie de
   taak mag maken, mag er een foto bij doen (ook vrijwilligers bij hun eigen
@@ -1052,4 +1052,4 @@ Details per punt in de Stand van zaken.
     Excel-sjabloon voor de SQL Editor.
 - **21.** Vrijwilligers maken zelf een taak (eigen werkgroep, op eigen naam of
     op niemands naam).
-- **23.** Taaknummer zichtbaar in de app, als "T123" (branch taaknummer).
+- **23.** Taaknummer zichtbaar in de app, als "T123: titel".
