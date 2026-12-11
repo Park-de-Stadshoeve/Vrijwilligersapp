@@ -801,9 +801,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Foto bij de taak), BEHEER.md, DATABASE.md, database/LEESMIJ.md. Getest in
   de browser met nep-database (vrijwilliger en bestuur maken taak met foto,
   link na opnieuw ophalen, weghalen en Ongedaan maken, Wijzigen toont foto,
-  versturen mislukt, geen fotoveld bij Maak taak). VOLGORDE: 26 + test_26
-  in DEV, testversie op de telefoon, 26 in PROD, dan pas samenvoegen. Ook
-  in het deelbare document zetten (stap 2 van Zelf een taak maken).
+  versturen mislukt, geen fotoveld bij Maak taak). 26 + test_26 in DEV: 7
+  goed. Testversie op de telefoon: goed. 26 in PROD uitgevoerd.
+  Samengevoegd (december 2026). Deelbaar document: stap 2 van Zelf een
+  taak maken aangevuld. Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
