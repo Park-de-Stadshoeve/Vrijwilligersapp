@@ -1046,3 +1046,21 @@ Eerder gedaan (voor de proef met Klussen):
     Klussen het in de proef echt mist. Aandachtspunten: wie controleert en
     ruimt deze taken op (dubbele taken, overzicht voor het bestuur), en de
     regel voor aanmaken in de database moet mee (nu alleen is_bestuur).
+22. Vrijwilligers zien alle taken (eigen wens, december 2026), niet alleen
+    die van hun eigen werkgroepen. Wijkt af van de regel bij Gebruikers en
+    rechten ("Vrijwilligers zien de taken van hun eigen werkgroepen"); die
+    regel moet dan mee, net als DATABASE.md. Nog beslissen: alleen zien, of
+    ook oppakken, gereed melden en weer openen bij andere werkgroepen
+    (advies: alleen zien). Let op: wie een taak ziet, ziet nu ook de foto,
+    de toelichting en de naam van de melder (besluit november 2026); bij
+    alle taken zien dus iedereen. Mogelijk: bij andere werkgroepen geen
+    meldingsfoto en geen naam van de melder. Werk: de zien-regel voor taken
+    in de database aanpassen (en foto's), plus het scherm Alle taken (knop
+    per werkgroep voor iedereen). Na de proef beslissen; in de proef vragen
+    of Klussen het mist.
+23. Taaknummer zichtbaar in de app (eigen wens, december 2026). Elke taak
+    heeft al een uniek nummer in de database (kolom id, telt vanzelf op;
+    wordt ook gebruikt bij het terugdraaien van veel taken). Alleen tonen op
+    het kaartje, bijv. "#123", en in de melding na aanmaken. Handig om naar
+    een taak te verwijzen ("taak 123 is klaar"). Klein: geen
+    databasewijziging. Kan vóór of tijdens de proef.
