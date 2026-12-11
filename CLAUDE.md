@@ -779,13 +779,31 @@ Klaar (inloggen, taken en meldingen werken met de database):
   nep-database (kaartje, Wijzigen, aanmaken). Testversie op de telefoon:
   goed. Samengevoegd (december 2026). Deelbaar document: bullet
   Taaknummer bij Handig om te weten gezet. Klaar.
-- Volgende stap: foto bij een nieuwe taak (eigen wens, december 2026; niet
-  verplicht; "voor"-situatie of waar materialen liggen). Besluiten: wie de
-  taak mag maken, mag er een foto bij doen (ook vrijwilligers bij hun eigen
-  taak); vervangen of weghalen via Wijzigen (alleen bestuur); gaat niet mee
-  naar de volgende keer bij een terugkerende taak. Nodig: nieuwe kolom in
-  taken (SQL 26), zien-regel voor foto's en fotos_zonder_koppeling
-  aanpassen, regel uit 25 aanpassen.
+- Foto bij een nieuwe taak (eigen wens, december 2026; niet verplicht;
+  "voor"-situatie of waar materialen liggen; branch taak-foto). Besluiten:
+  wie de taak mag maken, mag er een foto bij doen (ook vrijwilligers bij hun
+  eigen taak); vervangen of weghalen via Wijzigen (alleen bestuur); gaat
+  niet mee naar de volgende keer bij een terugkerende taak; niet bij een
+  taak uit een melding (die heeft de meldingsfoto al). In de app: "Foto bij
+  de taak". database/26_foto_bij_taak.sql: kolom taken.foto_vooraf; regel
+  "aanmaken: eigen werkgroep" opnieuw met (foto_vooraf leeg of
+  is_eigen_foto); storage-regel "fotos: zien" opnieuw met foto_vooraf;
+  fotos_zonder_koppeling opnieuw met foto_vooraf. Herhaling (21) neemt de
+  kolom niet mee (kolommen met naam); back-up/terugzetten vanzelf.
+  test_26 (7 tests, niet lokaal gedraaid: geen Postgres). app.js:
+  geenTaakFoto, maakTaakFotoVeld (foto, "📷 Foto toevoegen"/"Andere foto",
+  "Foto weghalen") onder Omschrijving; slaTaakOp stuurt een nieuwe foto
+  eerst naar de fotomap (mislukt: "De taak is niet opgeslagen…", formulier
+  blijft, al verstuurde foto niet opnieuw); taakNaarRij foto_vooraf;
+  haalTakenOp fotoVoorafPad; haalFotoLinksOp; kaartje "Foto bij de taak"
+  (zonder bereik een zin); wijzigTaak Ongedaan maken zet de oude foto
+  terug. HANDLEIDING.md (Zelf een taak maken stap 2; bestuursdeel bullet
+  Foto bij de taak), BEHEER.md, DATABASE.md, database/LEESMIJ.md. Getest in
+  de browser met nep-database (vrijwilliger en bestuur maken taak met foto,
+  link na opnieuw ophalen, weghalen en Ongedaan maken, Wijzigen toont foto,
+  versturen mislukt, geen fotoveld bij Maak taak). VOLGORDE: 26 + test_26
+  in DEV, testversie op de telefoon, 26 in PROD, dan pas samenvoegen. Ook
+  in het deelbare document zetten (stap 2 van Zelf een taak maken).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -868,7 +886,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 25 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 26 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare

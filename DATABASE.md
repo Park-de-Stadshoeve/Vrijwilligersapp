@@ -146,6 +146,7 @@ beheerder ziet de tabel zelf nooit. Dezelfde combinatie kan maar één keer voor
 | deadline | datum | nee |
 | status | `open`, `gereed` of `vervallen` | ja (standaard open) |
 | foto_na_afloop | waar de foto bij het gereed melden staat | nee |
+| foto_vooraf | waar de foto bij de taak staat (bij aanmaken, bijv. hoe het er nu uitziet of waar het materiaal ligt; 26_foto_bij_taak.sql) | nee |
 | gereed_gemeld_door | nummer uit gebruikers | alleen als status gereed is |
 | gereed_gemeld_op | datum en tijd | alleen als status gereed is |
 | opmerking | korte opmerking na afloop, of de reden van vervallen (hooguit 500 tekens) | nee, en alleen als status gereed of vervallen is |
@@ -258,7 +259,7 @@ de app omzeilt, krijgt niets te zien wat niet mag.
 | Werkgroepen, plekken en onderdelen zien | ja | ja |
 | Beheerscherm (gebruikers, werkgroepen, plekken, onderdelen) | alleen met vinkje is_beheerder | alleen met vinkje is_beheerder |
 | Taken zien | eigen werkgroepen, en taken die aan hem/haar zijn toegewezen | alle |
-| Taak aanmaken | alleen open, voor een eigen werkgroep die meedoet, op eigen naam of op niemands naam, zonder project of herhaling (25_vrijwilliger_taak.sql) | ja |
+| Taak aanmaken | alleen open, voor een eigen werkgroep die meedoet, op eigen naam of op niemands naam, zonder project of herhaling (25_vrijwilliger_taak.sql); een foto bij de taak mag, alleen een eigen foto (26_foto_bij_taak.sql) | ja |
 | Eigen nieuwe taak weghalen (Ongedaan maken) | alleen binnen 10 minuten na aanmaken, zolang open | ja, zolang open |
 | Taak wijzigen | nee | ja |
 | Namen van projecten zien | ja, alle | ja |
