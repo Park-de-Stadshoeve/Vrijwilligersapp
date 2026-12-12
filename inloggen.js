@@ -267,8 +267,22 @@ function maakInlogScherm(titel) {
   document.getElementById("titel").textContent = titel;
   document.querySelector("nav").hidden = true;
   const inhoud = document.getElementById("inhoud");
-  inhoud.replaceChildren();
+  inhoud.replaceChildren(maakWoordlogo());
   return inhoud;
+}
+
+// Het logo "Park de Stadshoeve – ontmoeten en educatie" bovenaan de
+// inlogschermen. Het bestand heeft een witte achtergrond; daarom staat het
+// op een wit vlak (zie .woordlogo in stijl.css). De alt-tekst is voor
+// schermlezers en voor als het plaatje niet laadt.
+function maakWoordlogo() {
+  const vlak = document.createElement("div");
+  vlak.className = "woordlogo";
+  const logo = document.createElement("img");
+  logo.src = "iconen/woordlogo.jpg";
+  logo.alt = "Park de Stadshoeve – ontmoeten en educatie";
+  vlak.append(logo);
+  return vlak;
 }
 
 // Scherm met een foutmelding en een knop om opnieuw te beginnen

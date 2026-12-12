@@ -103,7 +103,7 @@ last van hebben.
 | `database/` | De SQL-bestanden die de database opbouwen (uitleg in `database/LEESMIJ.md`) | Alleen bij het opzetten van een nieuwe database |
 | `manifest.json` | Naam, icoon en kleur van de app op het beginscherm | Andere naam of kleur |
 | `service-worker.js` | Bewaart de app op de telefoon voor slecht bereik | Als je een bestand toevoegt |
-| `iconen/` | Het logo in drie maten (180, 192 en 512 pixels) | Nieuw logo |
+| `iconen/` | Het app-icoon (de kip) in drie maten (180, 192 en 512 pixels), een ronde variant voor Android (`icoon-512-rond.png`) en het woordlogo voor het inlogscherm (`woordlogo.jpg`) | Nieuw logo |
 | `supabase/functions/gevaar-mail/` | Edge Function: e-mail bij een gevaarlijke melding (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
 | `supabase/functions/beheer/` | Edge Function: iemand toevoegen, e-mailadres wijzigen, welkomstmail, back-up (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
 | `.github/workflows/` | Automatische taak die beide databases wakker houdt | Zelden |
@@ -603,9 +603,14 @@ app op Mijn taken. Zie je de nieuwe versie na een paar minuten nog niet? Sluit d
 helemaal af en open hem opnieuw.
 - **Nieuw bestand toegevoegd** (bijvoorbeeld een extra plaatje)? Zet de naam erbij in
   de lijst `APP_BESTANDEN` in `service-worker.js`.
-- **Logo vervangen?** Vervang de drie bestanden in `iconen/` door nieuwe met precies
-  dezelfde naam en maat. Op telefoons waar de app al staat, verandert het icoon pas
-  na verwijderen en opnieuw op het beginscherm zetten.
+- **Logo vervangen?** Vervang de bestanden in `iconen/` door nieuwe met precies
+  dezelfde naam en maat. `icoon-180.png`, `icoon-192.png` en `icoon-512.png`: de kip
+  vult ongeveer 80% van de hoogte, op wit. `icoon-512-rond.png`: hetzelfde, maar de
+  kip kleiner (ongeveer 60%), want Android knipt er soms een rondje uit.
+  `woordlogo.jpg`: het brede logo met tekst, voor het inlogscherm. Het origineel
+  staat op de SharePoint van de stichting (Gedeelde documenten, "Logo de Stadshoeve").
+  Op telefoons waar de app al staat, verandert het icoon soms pas na verwijderen en
+  opnieuw op het beginscherm zetten.
 - **Taken bij slecht bereik:** na elke keer ophalen bewaart de telefoon de takenlijst.
   Lukt ophalen niet binnen 8 seconden, dan zie je de bewaarde lijst, met bovenaan
   "Geen verbinding. Je ziet de lijst van 14:32." Bij uitloggen wordt die lijst gewist.
@@ -709,6 +714,17 @@ Foto's na afloop (bij taken):
 ## Kleuren aanpassen (in `stijl.css`)
 Alle kleuren staan bovenaan bij `:root`. Houd voldoende contrast, zodat alles buiten in
 de zon leesbaar blijft.
+
+De kleuren komen uit het logo van de Stadshoeve (december 2026):
+- `--hoofdkleur` (#0b6aa3): blauw, voor de kopbalk, knoppen en keuzeknoppen. Iets
+  donkerder dan het blauw in het logo, anders is witte tekst erop slecht leesbaar.
+- `--logo-groen` en `--logo-oranje`: alleen voor de streepjes (onder de kopbalk en
+  boven de menuknop waar je bent). Nooit voor tekst of knoppen: te licht.
+
+Verander je `--hoofdkleur`, verander dan ook `theme_color` in `manifest.json` en
+`theme-color` in `index.html` (de kleur van de balk bovenin de telefoon). Controleer
+het contrast met witte tekst, bijvoorbeeld op webaim.org/resources/contrastchecker:
+minstens 4,5 : 1. De testversie houdt altijd een paarse balk.
 
 ## Supabase wakker houden
 Een gratis Supabase-project gaat op pauze na een week zonder activiteit. Daarom roept

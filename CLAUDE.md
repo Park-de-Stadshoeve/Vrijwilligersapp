@@ -826,6 +826,22 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Deno. Functie gevaar-mail in DEV geplakt; getest via de testversie met
   een gevaarlijke melding (link opent de app op die melding): goed.
   Samengevoegd. Functie gevaar-mail in PROD geplakt (december 2026). Klaar.
+- Huisstijl (later-lijst 24, pakket D, december 2026; branch huisstijl).
+  Besluiten eigenaar: hoofdkleur blauw uit het logo (variant A), kip blijft
+  het icoon (groter), woordlogo op het inlogscherm, geen eigen lettertype.
+  stijl.css: --groen heet nu --hoofdkleur (#0b6aa3, 5,8 : 1 met wit; het
+  logoblauw #1c7fb6 haalt 4,5 net niet); --logo-groen (streep onder de
+  kopbalk) en --logo-oranje (streep boven de actieve menuknop), alleen als
+  versiering; hulp-tabel kopjes lichtblauw. theme_color in manifest.json en
+  index.html. iconen/: 180/192/512 opnieuw gemaakt uit logo-origineel.png
+  (kip 80% van de hoogte), nieuw icoon-512-rond.png (62%, maskable) en
+  woordlogo.jpg (999x174, uit SharePoint van de stichting). inloggen.js:
+  maakWoordlogo bovenaan elk inlogscherm (wit vlak, .woordlogo).
+  service-worker.js: twee nieuwe bestanden in APP_BESTANDEN. BEHEER.md
+  (iconen, kleuren). Status open blijft blauw en gereed groen (met tekst).
+  Getest in de browser (inlogscherm, Mijn taken, Melden, telefoonbreedte):
+  goed. Nog doen: testversie op de telefoon, samenvoegen, testers laten
+  weten dat het icoon soms pas na opnieuw installeren verandert.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1070,12 +1086,6 @@ uitleg staat dan in de Stand van zaken.
     in de database aanpassen (en foto's), plus het scherm Alle taken (knop
     per werkgroep voor iedereen). Na de proef beslissen; in de proef vragen
     of Klussen het mist.
-- **24.** Logo en kleuren van de app meer in de stijl van de Stadshoeve (eigen
-    wens, december 2026). Nog bepalen: welk logo en welke huiskleuren (bijv.
-    van de website). Let op: kleuren moeten hoog contrast houden (WCAG AA,
-    leesbaar in de zon); nieuw logo betekent ook nieuwe iconen (180, 192, 512)
-    en manifest.json. Wie de app al heeft, ziet een nieuw icoon op het
-    beginscherm soms pas na opnieuw installeren.
 - **25.** Terugkerende taak: bij gereed melden een (nieuw) project kiezen
     voor de volgende keer (feedback eerste proefdag, 12 december 2026). Nu
     krijgt de volgende keer hetzelfde project, als dat nog loopt; anders
@@ -1159,6 +1169,8 @@ Details per punt in de Stand van zaken.
 - **21.** Vrijwilligers maken zelf een taak (eigen werkgroep, op eigen naam of
     op niemands naam).
 - **23.** Taaknummer zichtbaar in de app, als "T123: titel".
+- **24.** Huisstijl: blauw uit het logo, grotere kip als icoon, woordlogo op
+    het inlogscherm.
 - **31.** Fout: link in de gevaar-mail opende niet de app (Secret APP_ADRES in
     PROD verkeerd; opnieuw gezet, geen codewijziging).
 - **33.** Gevaar-mail opent de app op de melding (?melding=123).

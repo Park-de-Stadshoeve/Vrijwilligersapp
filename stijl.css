@@ -3,7 +3,17 @@
 
 /* ===== KLEUREN: hier op één plek, zodat je ze makkelijk kunt aanpassen ===== */
 :root {
-  --groen: #2e5d34;
+  /* Huisstijl van Park de Stadshoeve: de kleuren komen uit het logo (de kip).
+     --hoofdkleur is het blauw van het logo, iets donkerder gemaakt, zodat witte
+     tekst erop goed leesbaar is, ook in de zon (contrast 5,8 : 1; nodig is
+     4,5 : 1). Het blauw uit het logo zelf (#1c7fb6) haalt dat net niet.
+     Andere hoofdkleur kiezen? Controleer het contrast met witte tekst eerst,
+     bijvoorbeeld op webaim.org/resources/contrastchecker. */
+  --hoofdkleur: #0b6aa3;
+  /* Groen en oranje uit het logo. Te licht voor tekst of knoppen (contrast
+     ongeveer 2 : 1), dus ALLEEN voor streepjes ter versiering. */
+  --logo-groen: #98c058;
+  --logo-oranje: #f8a840;
   --tekst: #1a1a1a;
   --grijs: #555555;
   --rand: #cccccc;
@@ -23,17 +33,18 @@ body {
   background: var(--achtergrond);
 }
 header {
-  background: var(--groen); color: #ffffff; padding: 16px; position: sticky; top: 0; z-index: 1;
+  background: var(--hoofdkleur); color: #ffffff; padding: 16px; position: sticky; top: 0; z-index: 1;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   /* Passen titel en knoppen niet naast elkaar (bijv. bestuurslid dat ook
      beheerder is: vier knoppen op een smalle telefoon)? Dan gaan de knoppen
      op een eigen regel onder de titel. */
   flex-wrap: wrap;
-  /* Op een breed scherm: groene balk over de hele breedte, maar titel en
+  /* Op een breed scherm: blauwe balk over de hele breedte, maar titel en
      knoppen in lijn met de smalle kolom eronder. max() kiest het grootste van
      de twee: op een telefoon gewoon 16px, op een laptop de lege ruimte opzij. */
   padding-left: max(16px, calc((100% - var(--app-breedte)) / 2 + 16px));
   padding-right: max(16px, calc((100% - var(--app-breedte)) / 2 + 16px));
+  border-bottom: 4px solid var(--logo-groen);   /* streepje in het groen van het logo */
 }
 /* Testversie (zie instellingen.js): paarse balk en een gele strook met tekst,
    zodat je altijd ziet dat je NIET in de echte app zit. */
@@ -56,6 +67,10 @@ body.testversie::before {
 .beheer-kop { margin: 8px 0 12px; font-size: 20px; }
 /* Iets met "hidden" moet echt verdwijnen, ook als er een "display" op staat */
 [hidden] { display: none !important; }
+/* Logo bovenaan de inlogschermen (inloggen.js: maakWoordlogo): wit vlak,
+   want het logobestand heeft zelf een witte achtergrond */
+.woordlogo { background: #ffffff; border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+.woordlogo img { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
 /* Code uit de mail: grote, uit elkaar staande cijfers */
 .invoer-code { font-size: 28px !important; letter-spacing: 8px; text-align: center; }
 h1 { margin: 0; font-size: 22px; }
@@ -68,14 +83,14 @@ main {
 .kiezer { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .kiezer button {
   min-height: 48px; padding: 0 16px; font-size: 16px;
-  border: 2px solid var(--groen); border-radius: 24px;
-  background: #ffffff; color: var(--groen);
+  border: 2px solid var(--hoofdkleur); border-radius: 24px;
+  background: #ffffff; color: var(--hoofdkleur);
 }
-.kiezer button[aria-pressed="true"] { background: var(--groen); color: #ffffff; font-weight: bold; }
+.kiezer button[aria-pressed="true"] { background: var(--hoofdkleur); color: #ffffff; font-weight: bold; }
 
 /* Keuzeknoppen bovenaan het beheerscherm (Gebruikers, Werkgroepen, Plekken,
    Back-up). Ze blijven staan als je naar beneden scrollt ("sticky"), net onder
-   de groene kopbalk; --kopbalk-hoogte meet app.js. Op een telefoon
+   de blauwe kopbalk; --kopbalk-hoogte meet app.js. Op een telefoon
    twee rijen van twee, op een breder scherm vier naast elkaar. De achtergrond
    is dicht, zodat de kaartjes er onderdoor schuiven. */
 .beheer-tabs {
@@ -142,7 +157,7 @@ main {
 .taak { background: #ffffff; border: 1px solid var(--rand); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
 /* Melding geopend via de link in de gevaar-mail: dikke rand die na een paar
    seconden verdwijnt (app.js: toonMeldingUitLink) */
-.taak.oplichten { outline: 4px solid var(--groen); outline-offset: 2px; background: #fff7d6; }
+.taak.oplichten { outline: 4px solid var(--hoofdkleur); outline-offset: 2px; background: #fff7d6; }
 .taak h2 { margin: 0 0 4px; font-size: 19px; }
 .taak p { margin: 4px 0; }
 .details { color: var(--grijs); font-size: 16px; }.te-laat { color: var(--rood); font-weight: bold; }
@@ -159,16 +174,16 @@ main {
 .knop-gereed {
   display: block; width: 100%; min-height: 56px; margin-top: 12px;
   font-size: 18px; font-weight: bold;
-  background: var(--groen); color: #ffffff; border: none; border-radius: 8px;
+  background: var(--hoofdkleur); color: #ffffff; border: none; border-radius: 8px;
 }
 
-/* Knop "Foto" (rand in groen) */
+/* Knop "Foto" (rand in de hoofdkleur) */
 .knop-foto {
   display: flex; align-items: center; justify-content: center;
   width: 100%; min-height: 48px; margin-top: 12px;
   font-size: 16px; font-weight: bold;
-  border: 2px solid var(--groen); border-radius: 8px;
-  background: #ffffff; color: var(--groen);
+  border: 2px solid var(--hoofdkleur); border-radius: 8px;
+  background: #ffffff; color: var(--hoofdkleur);
 }
 .foto-tip { font-size: 16px; color: var(--grijs); }
 /* Foutmelding bij een foto: rood én vetgedrukt (niet alleen kleur) */
@@ -184,7 +199,7 @@ main {
 .foto-label { margin-top: 12px; }
 
 /* Opmerking na afloop: met een streep links, zodat hij opvalt als aparte tekst */
-.opmerking { margin-top: 12px; padding: 8px 12px; border-left: 4px solid var(--groen); background: #f4f4f2; }
+.opmerking { margin-top: 12px; padding: 8px 12px; border-left: 4px solid var(--hoofdkleur); background: #f4f4f2; }
 .opmerking-veld { margin: 12px 0 0; }
 
 /* Tweede knoppen: alleen een grijze rand */
@@ -206,7 +221,7 @@ main {
 /* Knop "Laten stoppen": rode rand en tekst, met ruimte erboven (de tekst zegt
    zelf wat hij doet, dus niet alleen de kleur) */
 .knop-tweede.knop-stoppen { margin-top: 32px; border-color: var(--rood); color: var(--rood); }
-/* Hoofdknop "Laten vervallen" (na het tekstvak): rood in plaats van groen */
+/* Hoofdknop "Laten vervallen" (na het tekstvak): rood in plaats van blauw */
 .knop-gereed.knop-vervallen { background: var(--rood); }
 
 /* Keuzelijst (bijv. "Toegewezen aan") */
@@ -258,7 +273,10 @@ nav {
   padding-right: max(0px, calc((100% - var(--app-breedte)) / 2));
 }
 nav button { flex: 1; min-height: 64px; padding: 0 4px; font-size: 16px; border: none; background: none; color: var(--grijs); }
-nav button[aria-current="page"] { color: var(--groen); font-weight: bold; border-top: 4px solid var(--groen); }
+/* Het scherm waar je bent: tekst in de hoofdkleur en vet, met een oranje
+   streep erboven (oranje uit het logo; de vette tekst maakt het ook zonder
+   kleur duidelijk) */
+nav button[aria-current="page"] { color: var(--hoofdkleur); font-weight: bold; border-top: 4px solid var(--logo-oranje); }
 
 /* ===== HULP (zie hulp.js) ===== */
 /* Het venster vult het hele scherm (op een laptop: de smalle kolom). Bovenin
@@ -277,7 +295,7 @@ nav button[aria-current="page"] { color: var(--groen); font-weight: bold; border
 .hulp-tekst li { margin-bottom: 6px; }
 .hulp-tabel { border-collapse: collapse; width: 100%; font-size: 16px; margin: 8px 0; }
 .hulp-tabel th, .hulp-tabel td { border: 1px solid var(--rand); padding: 6px 8px; text-align: left; vertical-align: top; }
-.hulp-tabel th { background: #e4e8e4; }
+.hulp-tabel th { background: #e3eef6; }   /* heel lichtblauw */
 .hulp-knoppen {
   padding: 4px 16px 16px; border-top: 1px solid var(--rand); background: #ffffff;
   padding-bottom: max(16px, env(safe-area-inset-bottom));   /* iPhone: boven de streep onderaan */
