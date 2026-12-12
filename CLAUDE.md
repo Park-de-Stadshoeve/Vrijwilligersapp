@@ -1132,16 +1132,6 @@ uitleg staat dan in de Stand van zaken.
     filter in punt 28); (b) zonder bouwen: taken zonder datum gelden als
     backlog. Advies: (a), twee keuzes, geen cijfers 1-5 (te veel gedoe).
     Samen met 26/28 bekijken (indeling van de lijst).
-- **33.** Knop "Open de app" in de gevaar-mail opent de app op die melding
-    (eigen wens, december 2026), niet op Mijn taken. Idee: de functie
-    gevaar-mail zet het meldingnummer achter het adres (bijv.
-    ...nl/?melding=123); app.js opent dan Meldingen, scrolt naar dat kaartje
-    en laat het even oplichten; haalt daarna het ?melding= weg uit de
-    adresbalk. Ook na eerst inloggen. Geen databasewijziging; wel de
-    functie gevaar-mail opnieuw plakken in DEV en PROD. Let op: werkt alleen
-    als de link in de app opent (niet in de browser van de mail-app, zie
-    punt 31), en alleen wie de melding mag zien (bestuur/coördinator) ziet
-    hem. Privacy: alleen een nummer in de link, geen inhoud. Klein.
 - **34.** Meldingnummer zichtbaar in de app, als "M123" (eigen wens,
     december 2026), net als het taaknummer "T123" (punt 23). M + kolom id
     van meldingen; geen databasewijziging. Waar: op het meldingenkaartje
@@ -1173,3 +1163,4 @@ Details per punt in de Stand van zaken.
 - **23.** Taaknummer zichtbaar in de app, als "T123: titel".
 - **31.** Fout: link in de gevaar-mail opende niet de app (Secret APP_ADRES in
     PROD verkeerd; opnieuw gezet, geen codewijziging).
+- **33.** Gevaar-mail opent de app op de melding (?melding=123).
