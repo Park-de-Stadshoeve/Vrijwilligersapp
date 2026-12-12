@@ -140,6 +140,9 @@ main {
 
 /* Eén taak of melding */
 .taak { background: #ffffff; border: 1px solid var(--rand); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+/* Melding geopend via de link in de gevaar-mail: dikke rand die na een paar
+   seconden verdwijnt (app.js: toonMeldingUitLink) */
+.taak.oplichten { outline: 4px solid var(--groen); outline-offset: 2px; background: #fff7d6; }
 .taak h2 { margin: 0 0 4px; font-size: 19px; }
 .taak p { margin: 4px 0; }
 .details { color: var(--grijs); font-size: 16px; }.te-laat { color: var(--rood); font-weight: bold; }

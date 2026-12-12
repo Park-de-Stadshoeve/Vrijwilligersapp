@@ -239,6 +239,9 @@ gevaar". Wie gestopt is, staat onderaan.
 Meldt iemand iets als "gevaarlijk", dan krijgt iedereen met het vinkje **Krijgt mail
 bij gevaar** (beheerscherm > Wijzigen) binnen een halve minuut een e-mail. Daarin
 staan de plek, de toelichting, wie het meldde en wanneer, met een knop naar de app.
+De knop opent de app meteen op die melding (het meldingnummer staat in de link,
+bijv. `?melding=123`; verder niets). Opent de telefoon de link in een browser
+in plaats van in de app, dan moet je daar eerst inloggen.
 De foto staat er niet in (die zie je in de app, onder Meldingen). In het
 meldformulier staat bij "Ja, gevaarlijk": "Is het acuut gevaarlijk? Stuur een
 WhatsApp naar het bestuur." De mail is dus niet voor acute nood.

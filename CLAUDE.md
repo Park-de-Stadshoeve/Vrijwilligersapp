@@ -811,6 +811,23 @@ Klaar (inloggen, taken en meldingen werken met de database):
   geen bekend adres). Opnieuw gezet op https://app.parkdestadshoeve.nl/
   (Digest begint met dee0d8d4); getest met een welkomstmail aan jezelf:
   link klopt. Geen codewijziging. BEHEER.md: controle via de Digest.
+- Gevaar-mail opent de app op de melding (later-lijst 33, eigen wens,
+  december 2026; branch gevaar-link). Functie gevaar-mail: link =
+  APP_ADRES + ?melding=<id> (new URL; ongeldig adres = mail toch, met
+  APP_ADRES). app.js: meldingUitLink uit de adresbalk (direct weggehaald
+  met history.replaceState), startApp opent dan toonMeldingUitLink:
+  Meldingen, kaartje (data-melding) in beeld en 4 s oplichten (.oplichten
+  in stijl.css); niet in de lijst = melding "Die melding staat niet in je
+  lijst…". Service worker vond de app al met ?…(ignoreSearch). Geen
+  databasewijziging. HANDLEIDING.md (bestuursdeel, Meldingen afhandelen),
+  BEHEER.md. Getest in de browser met nep-database (bestuur: melding
+  onderaan in beeld en opgelicht, adres schoon; vrijwilliger zonder die
+  melding: tekst; zonder link: Mijn taken). Niet lokaal te draaien: geen
+  Deno. Functie gevaar-mail in DEV geplakt; getest via de testversie met
+  een gevaarlijke melding (link opent de app op die melding): goed.
+  Samengevoegd. Nog doen: functie gevaar-mail in PROD plakken (volgorde
+  maakt niet uit: oude app negeert ?melding=, oude functie stuurt geen
+  nummer).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1125,6 +1142,16 @@ uitleg staat dan in de Stand van zaken.
     als de link in de app opent (niet in de browser van de mail-app, zie
     punt 31), en alleen wie de melding mag zien (bestuur/coördinator) ziet
     hem. Privacy: alleen een nummer in de link, geen inhoud. Klein.
+- **34.** Meldingnummer zichtbaar in de app, als "M123" (eigen wens,
+    december 2026), net als het taaknummer "T123" (punt 23). M + kolom id
+    van meldingen; geen databasewijziging. Waar: op het meldingenkaartje
+    (bijv. "M45: Hek kapot bij de wei" of bovenaan het kaartje als er geen
+    titel is), bij een taak uit een melding ("Uit melding M45") en in de
+    melding na versturen ("Melding M45 verstuurd"). Mogelijk ook in de
+    gevaar-mail (dan functie gevaar-mail opnieuw plakken in DEV en PROD).
+    Handig om samen met punt 27 te bouwen: zoeken op "M45" vindt dan ook
+    de melding. HANDLEIDING.md: bullet bij Handig om te weten (ook in het
+    deelbare document). Klein.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.

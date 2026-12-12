@@ -1088,6 +1088,7 @@ let redenTekst = "";
 function maakMeldingKaart(melding) {
   const kaart = document.createElement("article");
   kaart.className = "taak";
+  kaart.dataset.melding = melding.id;   // om hem terug te vinden (link uit de gevaar-mail)
 
   // De foto, via een tijdelijke link. Geen link (meestal geen bereik)? Dan een zin.
   const link = geldigeFotoLink(melding.fotoPad);
@@ -2453,7 +2454,35 @@ async function startApp(profiel) {
   laden.textContent = "Taken laden…";
   document.getElementById("inhoud").replaceChildren(laden);
   await haalTakenOp();
-  toonMijnTaken();
+  if (meldingUitLink) toonMeldingUitLink();
+  else toonMijnTaken();
+}
+
+// ===== OPENEN OP EEN MELDING (link uit de gevaar-mail) =====
+// De knop "Open de app" in de mail bij een gevaarlijke melding heeft het
+// meldingnummer achter het adres, bijv. app.parkdestadshoeve.nl/?melding=123.
+// Dan opent de app (na het inloggen, als dat nog moet) meteen op Meldingen,
+// met die melding in beeld. Het nummer halen we direct uit de adresbalk, zodat
+// opnieuw laden of "Opnieuw proberen" gewoon op Mijn taken begint.
+let meldingUitLink = Number(new URLSearchParams(location.search).get("melding")) || null;
+if (new URLSearchParams(location.search).has("melding")) {
+  history.replaceState(null, "", location.pathname);
+}
+
+function toonMeldingUitLink() {
+  const nummer = meldingUitLink;
+  meldingUitLink = null;            // maar één keer
+  toonMeldingen();
+  const kaart = document.querySelector('[data-melding="' + nummer + '"]');
+  if (!kaart) {
+    // Niet in de lijst: geen bereik (oude lijst), of je mag hem niet zien
+    toonMelding("Die melding staat niet in je lijst. Heb je geen bereik? Tik dan straks op Meldingen.");
+    return;
+  }
+  // In beeld brengen en even laten oplichten (stijl.css: .oplichten)
+  kaart.scrollIntoView({ block: "center" });
+  kaart.classList.add("oplichten");
+  setTimeout(() => kaart.classList.remove("oplichten"), 4000);
 }
 
 // Eerst inloggen (of nagaan of je al bent ingelogd). Staat in inloggen.js.
