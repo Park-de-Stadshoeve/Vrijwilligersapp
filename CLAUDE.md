@@ -1194,6 +1194,17 @@ uitleg staat dan in de Stand van zaken.
     seconden wachten, zoals bij de welkomstmail); eventueel kiezen per
     werkgroep of rol. Alternatief zonder bouwen: een mail vanuit app@ met
     alle adressen in BCC (adressen staan in Supabase, niet in de app).
+    Aanvulling (eigen wens, december 2026): een mail vanuit app@ is ook
+    goed, als de beheerder snel en makkelijk een lijst kan maken van de
+    gebruikers die op dat moment actief zijn. Idee: knop "E-mailadressen
+    kopiëren" in het beheerscherm (Gebruikers), die de adressen van alle
+    actieve gebruikers kopieert, gescheiden door ";" zodat je ze in Outlook
+    in het BCC-veld plakt (eventueel ook per werkgroep). Nodig: een vaste
+    actie in de database die alle adressen in één keer geeft (alleen
+    beheerder; nu kan dat alleen per persoon via gebruiker_email). Geen
+    Edge Function, geen Brevo. Waarschuwing in de app: "Zet de adressen in
+    BCC, niet in Aan". Klein; advies: dit eerst, de mail vanuit de app
+    alleen als dit niet genoeg blijkt.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
