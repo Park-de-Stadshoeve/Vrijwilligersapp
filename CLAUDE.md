@@ -1243,6 +1243,29 @@ eerder. Punt 3 en 20 pas als er vraag naar is.
     zin in HANDLEIDING.md bij Handig om te weten ("Werkt iets niet of heb je
     een idee? Mail naar info@"). In de proef kijken of dat genoeg is.
 
+#### Pakket H: speeltuincontrole
+Nieuwe, zesde functie (valt buiten de vijf functies bovenaan dit bestand,
+dus eerst een besluit van de eigenaar). Groot: nieuwe tabellen, nieuw scherm
+en een export. Hangt samen met punt 15 (onderdelen van plekken, pakket F)
+en punt 1 (terugkerende taken).
+- **36.** Speeltuincontrole met checklist in de app (eigen wens, december
+    2026). Nu: maandelijkse controle met een papieren checklist. Wens: de
+    vrijwilliger vinkt tijdens de controle in de app af en maakt bij een
+    gebrek meteen een melding vanuit de checklist, zodat de koppeling blijft
+    tussen constatering, melding, taak en gereedmelding. De ingevulde
+    checklist wordt per maand bewaard en is te exporteren (bijv. PDF) om te
+    delen met de gemeente of een andere inspectie. Nog bepalen: de punten
+    op de checklist (per speeltoestel? dan eerst punt 15, onderdelen), wie
+    de controle doet (werkgroep Avontuurlijk spelen?), per punt alleen
+    goed/niet goed of ook een toelichting en foto, wie de checklist mag
+    aanpassen (beheerscherm), hoe lang de controles bewaard blijven (wettelijk
+    logboek speeltoestellen: navragen bij de gemeente welke eisen gelden),
+    en hoe de export eruit moet zien. Werk: tabellen voor checklist-punten,
+    controles en antwoorden; melding krijgt een koppeling naar het
+    checklist-punt; scherm om af te vinken (ook bij slecht bereik); export.
+    Mogelijke kleine eerste stap: een terugkerende taak "Speeltuincontrole"
+    (elke maand) met de papieren lijst als foto bij gereed melden.
+
 ### Gebouwd
 Details per punt in de Stand van zaken.
 - **1.** Terugkerende taken (wens van het bestuur).
