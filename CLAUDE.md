@@ -1051,88 +1051,23 @@ De nummers blijven altijd hetzelfde (elders staat bijv. "later-lijst 14").
 Nieuwe punten krijgen het volgende vrije nummer en komen onder "Nog open".
 Is een punt gebouwd, dan verhuist het naar "Gebouwd" met één regel; de
 uitleg staat dan in de Stand van zaken.
+Pakketjes: elk open punt staat in een pakket (#### Pakket X). Bij ELK nieuw
+punt kies je meteen een pakket: het pakket dat dezelfde schermen of
+tabellen raakt, of anders een nieuw pakket met de volgende vrije letter.
+Zeg de eigenaar in welk pakket het staat en waarom; is een ander pakket
+ook logisch, noem dat dan. Letters blijven, net als nummers, altijd
+hetzelfde (een gebouwd pakket wordt niet opnieuw gebruikt). Is een pakket
+helemaal gebouwd, dan gaat het kopje weg en staat er bij "Nog open" één
+zin over (bijv. "Pakket D (huisstijl) is gebouwd").
 
 ### Nog open
-- **3.** Geschiedenis per taak: wie wat wanneer deed.
-- **4.** Bericht aan de werkgroep als een taak is teruggegeven.
-- **5.** WhatsApp-bericht bij een gevaarlijke melding (afgeraden: kosten, onderhoud, AVG).
-   Doel: de aangewezen personen worden bij een gevaarlijke melding direct
-   gewaarschuwd. Alternatief (eigen wens, november 2026): optie C, een
-   pushmelding in de app (zie ook punt 8). Gratis, maar op de iPhone alleen
-   als de app op het beginscherm staat (iOS 16.4 of nieuwer) en de ontvanger
-   toestemming heeft gegeven; toestemmingen kunnen stilletjes verlopen. Flinke
-   stap: geheime sleutels (VAPID) bij Supabase, tabel met aanmeldingen per
-   toestel, knop "Meldingen aanzetten" in de app, uitbreiding van de functie
-   gevaar-mail. Tekst gaat via Apple/Google: geen details, alleen "Gevaarlijke
-   melding, kijk in de app". Andere opties uit dezelfde afweging: (A) e-mail
-   met VIP/eigen meldgeluid voor app@ instellen op de telefoon (niets bouwen,
-   advies: eerst dit), (B) sms via Brevo naast de mail (een paar cent per sms,
-   telefoonnummer alleen van de ontvangers met toestemming; betrouwbaarst).
-   Na de proef beslissen. Push wordt interessanter als ook punt 4 en 12 komen.
-- **6.** Filters op de schermen. Pas bepalen na een paar weken gebruik.
-   Concreet gemaakt in punt 27 en 28 (feedback eerste proefdag).
-- **8.** Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
-   (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
-   en minder betrouwbaar dan e-mail).
-- **9.** Exporteren en archiveren van taken en meldingen die meer dan 12 maanden geleden
-   zijn afgesloten, met foto's en voornamen, naar SharePoint van de stichting (ter
-   naslag), inclusief de opmerking na afloop en de vervallen taken. Daarna uit de app verwijderen. Nodig vóór de eerste foto's 12 maanden
-   oud zijn: foto's worden pas verwijderd nadat ze zijn geëxporteerd.
-- **10.** Frion toevoegen: rol Frion-begeleider (ziet Dieren, Klussen en Tuinen) en taken
-    toewijzen aan "Frion" als groep.
-- **12.** Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
-    aan iemand anders geeft. Hangt samen met punt 4.
-- **15.** Onderdelen van plekken in de app (bijv. Hummelhoeve > Nestschommel): kiezen bij
-    melden en bij taken, tonen op kaartjes, beheren per plek in het beheerscherm.
-    De database is er al op voorbereid (tabel onderdelen, kolommen bij taken en
-    meldingen), dus later toevoegen kost geen ombouw. Bewust uitgesteld (november
-    2026): voor de proef met Klussen weinig nut (vooral handig bij speeltoestellen,
-    dus Avontuurlijk spelen), het maakt melden langer, en het bestuur moet de lijst
-    met onderdelen bedenken en bijhouden. In de proef letten op meldingen waarbij
-    navragen nodig was ("welke schommel?"). Eerder doen als meldingen vaak
-    onduidelijk blijken, of als Avontuurlijk spelen direct na Klussen meedoet.
-- **17.** Vrijwilligerslijst (eigen wens, november 2026): nieuwe functie waarin
-    vrijwilligers elkaars naam, contactgegevens enz. kunnen vinden. Let op: botst
-    met "voornaam is genoeg" (AVG). Alleen met toestemming: ieder kiest zelf wat
-    zichtbaar is (bijv. telefoonnummer ja/nee). Vooraf privacyafweging en besluit
-    van het bestuur.
-- **20.** Feedback over de app (eigen wens, november 2026): vrijwilligers kunnen in
-    de app aan de beheerder laten weten dat iets niet werkt, of een idee voor
-    een verbetering doorgeven. Besluiten (eigenaar, november 2026): komt
-    binnen als e-mail aan de beheerders (iedereen met is_beheerder; via
-    Brevo, zoals de gevaar-mail); een schermafdruk of foto mag mee; de naam
-    van de afzender gaat mee; de foto gaat als tijdelijke link mee (niet als
-    bijlage), zoals bij taken en meldingen. Let op: vrije tekst en
-    schermafdrukken kunnen persoonsgegevens bevatten; in de mail blijft het
-    zo lang als de mailbox het bewaart. Voor nu (november 2026): alleen een
-    zin in HANDLEIDING.md bij Handig om te weten ("Werkt iets niet of heb je
-    een idee? Mail naar info@"). In de proef kijken of dat genoeg is.
-- **22.** Vrijwilligers zien alle taken (eigen wens, december 2026), niet alleen
-    die van hun eigen werkgroepen. Wijkt af van de regel bij Gebruikers en
-    rechten ("Vrijwilligers zien de taken van hun eigen werkgroepen"); die
-    regel moet dan mee, net als DATABASE.md. Nog beslissen: alleen zien, of
-    ook oppakken, gereed melden en weer openen bij andere werkgroepen
-    (advies: alleen zien). Let op: wie een taak ziet, ziet nu ook de foto,
-    de toelichting en de naam van de melder (besluit november 2026); bij
-    alle taken zien dus iedereen. Mogelijk: bij andere werkgroepen geen
-    meldingsfoto en geen naam van de melder. Werk: de zien-regel voor taken
-    in de database aanpassen (en foto's), plus het scherm Alle taken (knop
-    per werkgroep voor iedereen). Na de proef beslissen; in de proef vragen
-    of Klussen het mist.
-- **25.** Terugkerende taak: bij gereed melden een (nieuw) project kiezen
-    voor de volgende keer (feedback eerste proefdag, 12 december 2026). Nu
-    krijgt de volgende keer hetzelfde project, als dat nog loopt; anders
-    geen. Wat misging: een maandelijkse taak zat in project "Klusochtend
-    12 december"; na gereed melden kwam de taak terug voor januari, maar
-    nog in het decemberproject (dat liep nog). Oorzaak: een project dat bij
-    één datum hoort, past niet bij een terugkerende taak. Mogelijke
-    oplossingen: (a) de volgende keer krijgt nooit een project (klein,
-    alleen 21_herhaling aanpassen; nadeel bij doorlopende projecten);
-    (b) afspraak: projecten voor een thema, niet voor één klusochtend, en
-    het bestuur zet de volgende keer zo nodig via Wijzigen in een ander
-    project (niets bouwen); (c) project kiezen bij gereed melden (groter,
-    extra tik, vrijwilligers kiezen nu geen projecten). Let op: gereed
-    melden mag geen extra verplichte tik worden (max 3 tikken plus foto).
+Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
+getest worden (één branch per pakket). Pakket D (huisstijl) is gebouwd.
+
+#### Pakket A: takenlijst overzichtelijker
+Alles op Mijn taken en Alle taken (en het meldingenkaartje); geen
+databasewijziging. Feedback eerste proefdag. Samen bouwen en één keer
+testen; daarmee is ook punt 6 af.
 - **26.** Gereed gemelde taken duidelijker en gegroepeerd (feedback eerste
     proefdag). Nu lijken ze te veel op open taken. Idee: onder Mijn taken
     en Alle taken eerst de open taken, daaronder dichtgeklapt "Gereed (N)",
@@ -1148,15 +1083,6 @@ uitleg staat dan in de Stand van zaken.
     werkgroepknoppen onder Alle taken; die samenvoegen tot één rij
     keuzelijsten, zodat het scherm niet voller wordt. Samen bouwen met 26 en
     27 (zelfde schermen), en dan punt 6 afsluiten.
-- **29.** Melden en Meldingen samenvoegen onder één knop in het menu
-    (feedback eerste proefdag). Idee: één scherm "Meldingen" met bovenaan
-    een grote knop "+ Gebrek melden" (zoals "+ Nieuwe taak") en daaronder
-    de lijst. Let op: dan kost melden één tik meer (menu, + Gebrek melden,
-    plek, versturen = 4 tikken plus foto), terwijl de regel is: hooguit 3
-    tikken plus de foto. Die regel moet dan aangepast worden, of het
-    formulier moet bovenaan het scherm staan. Voordeel: het menu krijgt 3
-    knoppen in plaats van 4. Ook HANDLEIDING.md, hulp.js en het deelbare
-    document moeten mee. Geen databasewijziging.
 - **30.** Kleinere taakkaartjes (eigen wens, december 2026): dicht alleen
     titel (met taaknummer), plek, deadline en werkgroep; bij aantikken gaat
     het kaartje open met de rest (omschrijving, foto's, melding, knoppen).
@@ -1165,14 +1091,6 @@ uitleg staat dan in de Stand van zaken.
     regel van 3 tikken aanpassen. "⚠ Te laat" blijft zichtbaar op het
     dichte kaartje. Samen bouwen met 26, 27 en 28 (zelfde schermen). Geen
     databasewijziging.
-- **32.** Duidelijker onderscheid tussen taken die nu aan de beurt zijn
-    (geprioriteerd) en de "backlog" (later, als er tijd is) (eigen wens,
-    december 2026). Nog bepalen: hoe het bestuur dit aangeeft. Mogelijk:
-    (a) keuze "Nu" / "Later" bij een taak (nieuwe kolom, keuzeknoppen in
-    het taakformulier, Later-taken onderaan dichtgeklapt "Later (N)",
-    filter in punt 28); (b) zonder bouwen: taken zonder datum gelden als
-    backlog. Advies: (a), twee keuzes, geen cijfers 1-5 (te veel gedoe).
-    Samen met 26/28 bekijken (indeling van de lijst).
 - **34.** Meldingnummer zichtbaar in de app, als "M123" (eigen wens,
     december 2026), net als het taaknummer "T123" (punt 23). M + kolom id
     van meldingen; geen databasewijziging. Waar: op het meldingenkaartje
@@ -1183,6 +1101,113 @@ uitleg staat dan in de Stand van zaken.
     Handig om samen met punt 27 te bouwen: zoeken op "M45" vindt dan ook
     de melding. HANDLEIDING.md: bullet bij Handig om te weten (ook in het
     deelbare document). Klein.
+- **6.** Filters op de schermen. Pas bepalen na een paar weken gebruik.
+   Concreet gemaakt in punt 27 en 28 (feedback eerste proefdag).
+
+#### Pakket B: wat nu aan de beurt is, en terugkerende taken
+Allebei de tabel taken (SQL in één keer in DEV en PROD). Advies: eerst
+zonder bouwen proberen (32 optie b, 25 optie b); bouwen na pakket A.
+- **32.** Duidelijker onderscheid tussen taken die nu aan de beurt zijn
+    (geprioriteerd) en de "backlog" (later, als er tijd is) (eigen wens,
+    december 2026). Nog bepalen: hoe het bestuur dit aangeeft. Mogelijk:
+    (a) keuze "Nu" / "Later" bij een taak (nieuwe kolom, keuzeknoppen in
+    het taakformulier, Later-taken onderaan dichtgeklapt "Later (N)",
+    filter in punt 28); (b) zonder bouwen: taken zonder datum gelden als
+    backlog. Advies: (a), twee keuzes, geen cijfers 1-5 (te veel gedoe).
+    Samen met 26/28 bekijken (indeling van de lijst).
+- **25.** Terugkerende taak: bij gereed melden een (nieuw) project kiezen
+    voor de volgende keer (feedback eerste proefdag, 12 december 2026). Nu
+    krijgt de volgende keer hetzelfde project, als dat nog loopt; anders
+    geen. Wat misging: een maandelijkse taak zat in project "Klusochtend
+    12 december"; na gereed melden kwam de taak terug voor januari, maar
+    nog in het decemberproject (dat liep nog). Oorzaak: een project dat bij
+    één datum hoort, past niet bij een terugkerende taak. Mogelijke
+    oplossingen: (a) de volgende keer krijgt nooit een project (klein,
+    alleen 21_herhaling aanpassen; nadeel bij doorlopende projecten);
+    (b) afspraak: projecten voor een thema, niet voor één klusochtend, en
+    het bestuur zet de volgende keer zo nodig via Wijzigen in een ander
+    project (niets bouwen); (c) project kiezen bij gereed melden (groter,
+    extra tik, vrijwilligers kiezen nu geen projecten). Let op: gereed
+    melden mag geen extra verplichte tik worden (max 3 tikken plus foto).
+
+#### Pakket C: menu
+Advies: niet doen, of pas na de proef als meer mensen erom vragen
+(melden kost dan een tik meer).
+- **29.** Melden en Meldingen samenvoegen onder één knop in het menu
+    (feedback eerste proefdag). Idee: één scherm "Meldingen" met bovenaan
+    een grote knop "+ Gebrek melden" (zoals "+ Nieuwe taak") en daaronder
+    de lijst. Let op: dan kost melden één tik meer (menu, + Gebrek melden,
+    plek, versturen = 4 tikken plus foto), terwijl de regel is: hooguit 3
+    tikken plus de foto. Die regel moet dan aangepast worden, of het
+    formulier moet bovenaan het scherm staan. Voordeel: het menu krijgt 3
+    knoppen in plaats van 4. Ook HANDLEIDING.md, hulp.js en het deelbare
+    document moeten mee. Geen databasewijziging.
+
+#### Pakket E: berichten aan mensen (na de proef)
+Hoort bij elkaar: pushberichten zouden alle vier gebruiken. Alternatief:
+4 en 12 per e-mail via Brevo. Eerst navragen of iemand dit mist.
+- **4.** Bericht aan de werkgroep als een taak is teruggegeven.
+- **12.** Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
+    aan iemand anders geeft. Hangt samen met punt 4.
+- **5.** WhatsApp-bericht bij een gevaarlijke melding (afgeraden: kosten, onderhoud, AVG).
+   Doel: de aangewezen personen worden bij een gevaarlijke melding direct
+   gewaarschuwd. Alternatief (eigen wens, november 2026): optie C, een
+   pushmelding in de app (zie ook punt 8). Gratis, maar op de iPhone alleen
+   als de app op het beginscherm staat (iOS 16.4 of nieuwer) en de ontvanger
+   toestemming heeft gegeven; toestemmingen kunnen stilletjes verlopen. Flinke
+   stap: geheime sleutels (VAPID) bij Supabase, tabel met aanmeldingen per
+   toestel, knop "Meldingen aanzetten" in de app, uitbreiding van de functie
+   gevaar-mail. Tekst gaat via Apple/Google: geen details, alleen "Gevaarlijke
+   melding, kijk in de app". Andere opties uit dezelfde afweging: (A) e-mail
+   met VIP/eigen meldgeluid voor app@ instellen op de telefoon (niets bouwen,
+   advies: eerst dit), (B) sms via Brevo naast de mail (een paar cent per sms,
+   telefoonnummer alleen van de ontvangers met toestemming; betrouwbaarst).
+   Na de proef beslissen. Push wordt interessanter als ook punt 4 en 12 komen.
+- **8.** Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
+   (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
+   en minder betrouwbaar dan e-mail).
+
+#### Pakket F: uitbreiden naar andere werkgroepen (na de proef)
+Geen pakket om in één keer te bouwen: per punt een besluit van het
+bestuur (deels privacy). Volgorde hangt af van welke werkgroep na
+Klussen meedoet.
+- **22.** Vrijwilligers zien alle taken (eigen wens, december 2026), niet alleen
+    die van hun eigen werkgroepen. Wijkt af van de regel bij Gebruikers en
+    rechten ("Vrijwilligers zien de taken van hun eigen werkgroepen"); die
+    regel moet dan mee, net als DATABASE.md. Nog beslissen: alleen zien, of
+    ook oppakken, gereed melden en weer openen bij andere werkgroepen
+    (advies: alleen zien). Let op: wie een taak ziet, ziet nu ook de foto,
+    de toelichting en de naam van de melder (besluit november 2026); bij
+    alle taken zien dus iedereen. Mogelijk: bij andere werkgroepen geen
+    meldingsfoto en geen naam van de melder. Werk: de zien-regel voor taken
+    in de database aanpassen (en foto's), plus het scherm Alle taken (knop
+    per werkgroep voor iedereen). Na de proef beslissen; in de proef vragen
+    of Klussen het mist.
+- **15.** Onderdelen van plekken in de app (bijv. Hummelhoeve > Nestschommel): kiezen bij
+    melden en bij taken, tonen op kaartjes, beheren per plek in het beheerscherm.
+    De database is er al op voorbereid (tabel onderdelen, kolommen bij taken en
+    meldingen), dus later toevoegen kost geen ombouw. Bewust uitgesteld (november
+    2026): voor de proef met Klussen weinig nut (vooral handig bij speeltoestellen,
+    dus Avontuurlijk spelen), het maakt melden langer, en het bestuur moet de lijst
+    met onderdelen bedenken en bijhouden. In de proef letten op meldingen waarbij
+    navragen nodig was ("welke schommel?"). Eerder doen als meldingen vaak
+    onduidelijk blijken, of als Avontuurlijk spelen direct na Klussen meedoet.
+- **10.** Frion toevoegen: rol Frion-begeleider (ziet Dieren, Klussen en Tuinen) en taken
+    toewijzen aan "Frion" als groep.
+- **17.** Vrijwilligerslijst (eigen wens, november 2026): nieuwe functie waarin
+    vrijwilligers elkaars naam, contactgegevens enz. kunnen vinden. Let op: botst
+    met "voornaam is genoeg" (AVG). Alleen met toestemming: ieder kiest zelf wat
+    zichtbaar is (bijv. telefoonnummer ja/nee). Vooraf privacyafweging en besluit
+    van het bestuur.
+
+#### Pakket G: beheer en bewaren
+Punt 9 moet af vóór december 2027 (eerste foto's 12 maanden oud);
+advies: voorjaar 2027. Punt 35 (adressen kopiëren) is klein en kan
+eerder. Punt 3 en 20 pas als er vraag naar is.
+- **9.** Exporteren en archiveren van taken en meldingen die meer dan 12 maanden geleden
+   zijn afgesloten, met foto's en voornamen, naar SharePoint van de stichting (ter
+   naslag), inclusief de opmerking na afloop en de vervallen taken. Daarna uit de app verwijderen. Nodig vóór de eerste foto's 12 maanden
+   oud zijn: foto's worden pas verwijderd nadat ze zijn geëxporteerd.
 - **35.** E-mail aan alle gebruikers vanuit het beheerscherm (eigen wens,
     december 2026), bijvoorbeeld bij een nieuwe versie van de app. Alleen
     voor beheerders. Kan via Brevo, net als de welkomstmail (actie in de
@@ -1205,6 +1230,18 @@ uitleg staat dan in de Stand van zaken.
     Edge Function, geen Brevo. Waarschuwing in de app: "Zet de adressen in
     BCC, niet in Aan". Klein; advies: dit eerst, de mail vanuit de app
     alleen als dit niet genoeg blijkt.
+- **3.** Geschiedenis per taak: wie wat wanneer deed.
+- **20.** Feedback over de app (eigen wens, november 2026): vrijwilligers kunnen in
+    de app aan de beheerder laten weten dat iets niet werkt, of een idee voor
+    een verbetering doorgeven. Besluiten (eigenaar, november 2026): komt
+    binnen als e-mail aan de beheerders (iedereen met is_beheerder; via
+    Brevo, zoals de gevaar-mail); een schermafdruk of foto mag mee; de naam
+    van de afzender gaat mee; de foto gaat als tijdelijke link mee (niet als
+    bijlage), zoals bij taken en meldingen. Let op: vrije tekst en
+    schermafdrukken kunnen persoonsgegevens bevatten; in de mail blijft het
+    zo lang als de mailbox het bewaart. Voor nu (november 2026): alleen een
+    zin in HANDLEIDING.md bij Handig om te weten ("Werkt iets niet of heb je
+    een idee? Mail naar info@"). In de proef kijken of dat genoeg is.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
