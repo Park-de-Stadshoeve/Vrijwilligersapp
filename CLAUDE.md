@@ -1058,11 +1058,17 @@ uitleg staat dan in de Stand van zaken.
 - **25.** Terugkerende taak: bij gereed melden een (nieuw) project kiezen
     voor de volgende keer (feedback eerste proefdag, 12 december 2026). Nu
     krijgt de volgende keer hetzelfde project, als dat nog loopt; anders
-    geen. Nog uitzoeken: wat precies de wens is (project kiezen bij gereed
-    melden, of de volgende keer daarna via Wijzigen in een ander project
-    zetten; dat laatste kan nu al voor het bestuur). Let op: gereed melden
-    mag geen extra verplichte tik worden (max 3 tikken plus foto), en
-    vrijwilligers kiezen nu geen projecten.
+    geen. Wat misging: een maandelijkse taak zat in project "Klusochtend
+    12 december"; na gereed melden kwam de taak terug voor januari, maar
+    nog in het decemberproject (dat liep nog). Oorzaak: een project dat bij
+    één datum hoort, past niet bij een terugkerende taak. Mogelijke
+    oplossingen: (a) de volgende keer krijgt nooit een project (klein,
+    alleen 21_herhaling aanpassen; nadeel bij doorlopende projecten);
+    (b) afspraak: projecten voor een thema, niet voor één klusochtend, en
+    het bestuur zet de volgende keer zo nodig via Wijzigen in een ander
+    project (niets bouwen); (c) project kiezen bij gereed melden (groter,
+    extra tik, vrijwilligers kiezen nu geen projecten). Let op: gereed
+    melden mag geen extra verplichte tik worden (max 3 tikken plus foto).
 - **26.** Gereed gemelde taken duidelijker en gegroepeerd (feedback eerste
     proefdag). Nu lijken ze te veel op open taken. Idee: onder Mijn taken
     en Alle taken eerst de open taken, daaronder dichtgeklapt "Gereed (N)",
