@@ -2189,7 +2189,7 @@ document.getElementById("knop-ongedaan").addEventListener("click", () => {
 
 let huidigScherm = "mijn";   // onthoudt welk scherm open is
 
-// Sommige knoppen blijven bij het scrollen net ONDER de groene kopbalk staan
+// Sommige knoppen blijven bij het scrollen net ONDER de blauwe kopbalk staan
 // (+ Nieuwe taak, de keuzeknoppen bij Beheer). De kopbalk is niet altijd even
 // hoog (een lange titel past soms niet op één regel), dus meten we hem en zetten
 // we de hoogte in --kopbalk-hoogte (gebruikt in stijl.css). Een ResizeObserver
@@ -2220,8 +2220,11 @@ function verversScherm() {
   toonScherm(huidigScherm);
 }
 
-// Laat in het menu zien welk scherm open is
+// Laat in het menu zien welk scherm open is. Zet ook de naam van het scherm
+// op <body data-tab="...">; stijl.css kiest daarmee de kleur van de streep
+// onder de kopbalk (elk tabblad een eigen kleur uit het logo).
 function markeerMenu(scherm) {
+  document.body.dataset.tab = scherm;
   document.querySelectorAll("nav button").forEach(knop => {
     if (knop.dataset.scherm === scherm) knop.setAttribute("aria-current", "page");
     else knop.removeAttribute("aria-current");

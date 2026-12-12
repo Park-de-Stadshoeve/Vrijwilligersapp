@@ -41,7 +41,9 @@ const APP_BESTANDEN = [
   "manifest.json",
   "iconen/icoon-180.png",
   "iconen/icoon-192.png",
-  "iconen/icoon-512.png"
+  "iconen/icoon-512.png",
+  "iconen/icoon-512-rond.png",
+  "iconen/woordlogo.jpg"
 ];
 
 // Bij de eerste keer: alle app-bestanden op de telefoon bewaren.

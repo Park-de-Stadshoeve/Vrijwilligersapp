@@ -10,8 +10,8 @@
   <!-- Installeerbaar maken (app-icoon op het beginscherm) -->
   <!-- manifest.json: naam, icoon en kleur van de app -->
   <link rel="manifest" href="manifest.json">
-  <!-- Kleur van de balk bovenin de telefoon (zelfde groen als in stijl.css) -->
-  <meta name="theme-color" content="#2e5d34">
+  <!-- Kleur van de balk bovenin de telefoon (zelfde blauw als --hoofdkleur in stijl.css) -->
+  <meta name="theme-color" content="#0b6aa3">
   <!-- Icoon in het tabblad van de browser -->
   <link rel="icon" href="iconen/icoon-192.png">
   <!-- iPhone leest het manifest maar half; daarom deze regels apart -->
@@ -20,7 +20,12 @@
 </head>
 <body>
   <header>
-    <h1 id="titel">Even geduld…</h1>
+    <!-- Kip uit het logo vóór de titel, op elk scherm (stijl.css: .kop-kip).
+         alt="": alleen versiering, de titel ernaast zegt waar je bent. -->
+    <div class="kop-titel">
+      <span class="kop-kip"><img src="iconen/icoon-192.png" alt=""></span>
+      <h1 id="titel">Even geduld…</h1>
+    </div>
     <div class="knoppen-boven">
       <!-- Altijd zichtbaar, ook bij het inloggen (zie hulp.js) -->
       <button id="knop-hulp" class="knop-uitloggen">Hulp</button>
