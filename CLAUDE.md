@@ -805,6 +805,12 @@ Klaar (inloggen, taken en meldingen werken met de database):
   goed. Testversie op de telefoon: goed. 26 in PROD uitgevoerd.
   Samengevoegd (december 2026). Deelbaar document: stap 2 van Zelf een
   taak maken aangevuld. Klaar.
+- Fout link in de gevaar-mail (later-lijst 31, gemeld in de proef, december
+  2026): de knop "Open de app" opende niet de app. Oorzaak: Secret
+  APP_ADRES in PROD had een verkeerde waarde (Digest begon met 6a7d70b6,
+  geen bekend adres). Opnieuw gezet op https://app.parkdestadshoeve.nl/
+  (Digest begint met dee0d8d4); getest met een welkomstmail aan jezelf:
+  link klopt. Geen codewijziging. BEHEER.md: controle via de Digest.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1101,19 +1107,6 @@ uitleg staat dan in de Stand van zaken.
     regel van 3 tikken aanpassen. "⚠ Te laat" blijft zichtbaar op het
     dichte kaartje. Samen bouwen met 26, 27 en 28 (zelfde schermen). Geen
     databasewijziging.
-- **31.** FOUT (gemeld in de proef, december 2026): de knop "Open de app"
-    in de mail bij een gevaarlijke melding opent de website, niet de app.
-    De functie gevaar-mail gebruikt Secret APP_ADRES (standaard
-    https://app.parkdestadshoeve.nl/). Twee mogelijke oorzaken: (a) in PROD
-    staat APP_ADRES op een verkeerd adres (bijv. de website
-    parkdestadshoeve.nl): Secret nakijken en goed zetten, ook bij de
-    welkomstmail (zelfde Secret); (b) het adres klopt, maar de telefoon
-    opent een link uit de mail altijd in de browser en niet in de
-    geïnstalleerde app (iPhone doet dat altijd; daarom inloggen met een
-    code). Bij (b) is de link niet te repareren: dan de tekst in de mail
-    aanpassen ("Open de app Stadshoeve op je telefoon, onder Meldingen")
-    en de knop weghalen of laten staan voor de computer. Eerst nagaan:
-    welk adres staat er in de adresbalk na het tikken op de knop?
 - **32.** Duidelijker onderscheid tussen taken die nu aan de beurt zijn
     (geprioriteerd) en de "backlog" (later, als er tijd is) (eigen wens,
     december 2026). Nog bepalen: hoe het bestuur dit aangeeft. Mogelijk:
@@ -1141,3 +1134,5 @@ Details per punt in de Stand van zaken.
 - **21.** Vrijwilligers maken zelf een taak (eigen werkgroep, op eigen naam of
     op niemands naam).
 - **23.** Taaknummer zichtbaar in de app, als "T123: titel".
+- **31.** Fout: link in de gevaar-mail opende niet de app (Secret APP_ADRES in
+    PROD verkeerd; opnieuw gezet, geen codewijziging).

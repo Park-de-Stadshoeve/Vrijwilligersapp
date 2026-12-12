@@ -270,6 +270,11 @@ WhatsApp naar het bestuur." De mail is dus niet voor acute nood.
    - `BREVO_API_KEY` = de sleutel uit stap 5
    - `AFZENDER_EMAIL` = `app@parkdestadshoeve.nl` (gedeelde mailbox)
    - `APP_ADRES` = `https://app.parkdestadshoeve.nl/` (de knop "Open de app" in de mail)
+
+   Controleren zonder de waarde te zien: de kolom **Digest** is een controlecode.
+   Bij het juiste adres `https://app.parkdestadshoeve.nl/` begint die met
+   `dee0d8d4`. Iets anders? Dan de waarde opnieuw invullen en testen met een
+   welkomstmail aan jezelf (Beheer > jezelf > Wijzigen > Welkomstmail sturen).
 7. Zet de Edge Function neer, net als bij "beheer", maar met de naam `gevaar-mail`
    en de code uit `supabase/functions/gevaar-mail/index.ts`. Vul de naam in **vóór**
    je op **Deploy** tikt: Supabase verzint anders zelf een adres (bijv.
