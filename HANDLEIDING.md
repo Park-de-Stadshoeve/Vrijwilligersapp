@@ -210,6 +210,9 @@ Onder **Meldingen** zie je alle meldingen. Bij een nieuwe melding kies je:
 - **Geen actie nodig.** Schrijf kort op waarom. De melder ziet die tekst.
   Toch nodig? Tik op **Weer openen**.
 
+Krijg je een e-mail over een gevaarlijke melding? Tik in de mail op
+**Open de app**. De app opent dan meteen op die melding.
+
 ### Overzicht
 
 Tik rechtsboven op **Overzicht** voor de cijfers, bijvoorbeeld voor de

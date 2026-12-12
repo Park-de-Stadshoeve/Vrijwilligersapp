@@ -124,6 +124,18 @@ function maakMail(melding: any, onderdeelNaam: string, melderNaam: string) {
   });
   const toelichting = melding.toelichting || "(geen toelichting)";
 
+  // Link naar de app MET het meldingnummer (bijv. ...nl/?melding=123): de app
+  // opent dan meteen op deze melding. Alleen het nummer, geen inhoud.
+  // Is APP_ADRES geen geldig adres, dan toch de mail sturen, met dat adres.
+  let appLink = APP_ADRES;
+  try {
+    const link = new URL(APP_ADRES);
+    link.searchParams.set("melding", String(melding.id));
+    appLink = link.toString();
+  } catch {
+    console.log("APP_ADRES is geen geldig adres: " + APP_ADRES);
+  }
+
   const tekst = [
     "Er is een gevaarlijke melding gedaan in de Vrijwilligersapp.",
     "",
@@ -132,7 +144,7 @@ function maakMail(melding: any, onderdeelNaam: string, melderNaam: string) {
     "Gemeld door: " + melderNaam,
     "Wanneer: " + wanneer,
     "",
-    "Bekijk de melding en de foto in de app (Meldingen): " + APP_ADRES,
+    "Bekijk de melding en de foto in de app: " + appLink,
   ].join("\n");
 
   // Alles wat een vrijwilliger heeft getypt, eerst "onschadelijk" maken
@@ -142,7 +154,7 @@ function maakMail(melding: any, onderdeelNaam: string, melderNaam: string) {
        <strong>Wat:</strong> ${veilig(toelichting)}<br>
        <strong>Gemeld door:</strong> ${veilig(melderNaam)}<br>
        <strong>Wanneer:</strong> ${veilig(wanneer)}</p>
-    <p><a href="${veilig(APP_ADRES)}" style="display:inline-block;padding:12px 20px;background:#2e5d34;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:bold">Open de app</a></p>
+    <p><a href="${veilig(appLink)}" style="display:inline-block;padding:12px 20px;background:#2e5d34;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:bold">Open de app</a></p>
     <p style="color:#555555">De foto zie je in de app, onder Meldingen.</p>`;
 
   return { tekst, html };

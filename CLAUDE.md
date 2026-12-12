@@ -811,6 +811,22 @@ Klaar (inloggen, taken en meldingen werken met de database):
   geen bekend adres). Opnieuw gezet op https://app.parkdestadshoeve.nl/
   (Digest begint met dee0d8d4); getest met een welkomstmail aan jezelf:
   link klopt. Geen codewijziging. BEHEER.md: controle via de Digest.
+- Gevaar-mail opent de app op de melding (later-lijst 33, eigen wens,
+  december 2026; branch gevaar-link). Functie gevaar-mail: link =
+  APP_ADRES + ?melding=<id> (new URL; ongeldig adres = mail toch, met
+  APP_ADRES). app.js: meldingUitLink uit de adresbalk (direct weggehaald
+  met history.replaceState), startApp opent dan toonMeldingUitLink:
+  Meldingen, kaartje (data-melding) in beeld en 4 s oplichten (.oplichten
+  in stijl.css); niet in de lijst = melding "Die melding staat niet in je
+  lijst…". Service worker vond de app al met ?…(ignoreSearch). Geen
+  databasewijziging. HANDLEIDING.md (bestuursdeel, Meldingen afhandelen),
+  BEHEER.md. Getest in de browser met nep-database (bestuur: melding
+  onderaan in beeld en opgelicht, adres schoon; vrijwilliger zonder die
+  melding: tekst; zonder link: Mijn taken). Niet lokaal te draaien: geen
+  Deno. Nog doen: functie gevaar-mail in DEV plakken, testversie, testen
+  met een gevaarlijke melding; dan functie in PROD plakken en samenvoegen
+  (volgorde maakt niet uit: oude app negeert ?melding=, oude functie
+  stuurt geen nummer).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
