@@ -848,7 +848,13 @@ Klaar (inloggen, taken en meldingen werken met de database):
   een wit rondje van 44px). Afgewezen: hele kopbalk per tabblad (oranje
   wordt bruin, hoofdknop niet meer herkenbaar) en woordlogo-strook op elk
   scherm (kost ruimte). Getest in de browser (telefoonbreedte, alle
-  tabbladen, inlogscherm): goed. Nog doen: testversie op de telefoon,
+  tabbladen, inlogscherm): goed. Bij de test op de telefoon: Uitloggen
+  bleef op hetzelfde scherm (vermoedelijk hing signOut bij Supabase; de
+  code was niet veranderd). Opgelost in inloggen.js: "Even geduld…" op de
+  knop, signOut({ scope: "local" }) met hooguit 4 s wachten, daarna zelf
+  de sleutels sb-…-auth-token uit localStorage halen en herladen. Getest
+  in de browser met een nagebootst hangend signOut: na 4 s uitgelogd.
+  Nog doen: testversie op de telefoon,
   samenvoegen, testers laten weten dat het icoon soms pas na opnieuw
   installeren verandert.
 

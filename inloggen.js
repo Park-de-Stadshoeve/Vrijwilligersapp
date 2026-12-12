@@ -252,8 +252,31 @@ async function haalProfiel(gebruikerId) {
 }
 
 // ===== UITLOGGEN =====
+// Afmelden bij Supabase kan soms blijven hangen (bijvoorbeeld bij slecht
+// bereik, of als supabase-js nog bezig is de inlog te verversen). Dan bleef
+// de app op hetzelfde scherm staan. Daarom:
+// - direct "Even geduld…" op de knop, zodat je ziet dat de tik gelukt is;
+// - hooguit 4 seconden wachten op Supabase;
+// - daarna altijd de inlog op DIT toestel zelf wissen en opnieuw starten.
+// scope "local": alleen dit toestel logt uit. Ben je ook op een ander
+// toestel ingelogd (bijv. laptop), dan blijf je daar ingelogd.
 async function uitloggen() {
-  if (database) await database.auth.signOut();
+  const knop = document.getElementById("knop-uitloggen");
+  knop.textContent = "Even geduld…";
+  knop.disabled = true;
+  if (database) {
+    const wachttijd = new Promise(klaar => setTimeout(klaar, 4000));
+    try {
+      await Promise.race([database.auth.signOut({ scope: "local" }), wachttijd]);
+    } catch { /* lukt het niet, dan wissen we de inlog hieronder zelf */ }
+  }
+  // Vangnet: Supabase bewaart de inlog op het toestel onder een naam als
+  // "sb-xxxx-auth-token". Die halen we zelf weg, ook als afmelden hing.
+  try {
+    Object.keys(localStorage)
+      .filter(naam => naam.startsWith("sb-") && naam.includes("-auth-token"))
+      .forEach(naam => localStorage.removeItem(naam));
+  } catch { /* niets */ }
   verwijderOpslag(OPSLAG_PROFIEL);
   verwijderOpslag(OPSLAG_TAKEN);   // taken horen bij deze persoon, dus ook weg
   location.reload();   // app opnieuw starten, dan verschijnt het inlogscherm
