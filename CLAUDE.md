@@ -1093,6 +1093,35 @@ uitleg staat dan in de Stand van zaken.
     formulier moet bovenaan het scherm staan. Voordeel: het menu krijgt 3
     knoppen in plaats van 4. Ook HANDLEIDING.md, hulp.js en het deelbare
     document moeten mee. Geen databasewijziging.
+- **30.** Kleinere taakkaartjes (eigen wens, december 2026): dicht alleen
+    titel (met taaknummer), plek, deadline en werkgroep; bij aantikken gaat
+    het kaartje open met de rest (omschrijving, foto's, melding, knoppen).
+    Let op: gereed melden kost dan één tik meer (kaartje openen); dus de
+    knop "✓ Gereed melden" (of een ✓) ook op het dichte kaartje, of de
+    regel van 3 tikken aanpassen. "⚠ Te laat" blijft zichtbaar op het
+    dichte kaartje. Samen bouwen met 26, 27 en 28 (zelfde schermen). Geen
+    databasewijziging.
+- **31.** FOUT (gemeld in de proef, december 2026): de knop "Open de app"
+    in de mail bij een gevaarlijke melding opent de website, niet de app.
+    De functie gevaar-mail gebruikt Secret APP_ADRES (standaard
+    https://app.parkdestadshoeve.nl/). Twee mogelijke oorzaken: (a) in PROD
+    staat APP_ADRES op een verkeerd adres (bijv. de website
+    parkdestadshoeve.nl): Secret nakijken en goed zetten, ook bij de
+    welkomstmail (zelfde Secret); (b) het adres klopt, maar de telefoon
+    opent een link uit de mail altijd in de browser en niet in de
+    geïnstalleerde app (iPhone doet dat altijd; daarom inloggen met een
+    code). Bij (b) is de link niet te repareren: dan de tekst in de mail
+    aanpassen ("Open de app Stadshoeve op je telefoon, onder Meldingen")
+    en de knop weghalen of laten staan voor de computer. Eerst nagaan:
+    welk adres staat er in de adresbalk na het tikken op de knop?
+- **32.** Duidelijker onderscheid tussen taken die nu aan de beurt zijn
+    (geprioriteerd) en de "backlog" (later, als er tijd is) (eigen wens,
+    december 2026). Nog bepalen: hoe het bestuur dit aangeeft. Mogelijk:
+    (a) keuze "Nu" / "Later" bij een taak (nieuwe kolom, keuzeknoppen in
+    het taakformulier, Later-taken onderaan dichtgeklapt "Later (N)",
+    filter in punt 28); (b) zonder bouwen: taken zonder datum gelden als
+    backlog. Advies: (a), twee keuzes, geen cijfers 1-5 (te veel gedoe).
+    Samen met 26/28 bekijken (indeling van de lijst).
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
