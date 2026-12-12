@@ -825,9 +825,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   melding: tekst; zonder link: Mijn taken). Niet lokaal te draaien: geen
   Deno. Functie gevaar-mail in DEV geplakt; getest via de testversie met
   een gevaarlijke melding (link opent de app op die melding): goed.
-  Samengevoegd. Nog doen: functie gevaar-mail in PROD plakken (volgorde
-  maakt niet uit: oude app negeert ?melding=, oude functie stuurt geen
-  nummer).
+  Samengevoegd. Functie gevaar-mail in PROD geplakt (december 2026). Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
