@@ -1179,7 +1179,7 @@ Details per punt in de Stand van zaken.
     op niemands naam).
 - **23.** Taaknummer zichtbaar in de app, als "T123: titel".
 - **24.** Huisstijl: blauw uit het logo, streep per tabblad, kip in de kopbalk,
-    het inlogscherm.
+    woordlogo op het inlogscherm.
 - **31.** Fout: link in de gevaar-mail opende niet de app (Secret APP_ADRES in
     PROD verkeerd; opnieuw gezet, geen codewijziging).
 - **33.** Gevaar-mail opent de app op de melding (?melding=123).
