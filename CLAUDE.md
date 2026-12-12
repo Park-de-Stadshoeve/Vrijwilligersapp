@@ -823,10 +823,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   BEHEER.md. Getest in de browser met nep-database (bestuur: melding
   onderaan in beeld en opgelicht, adres schoon; vrijwilliger zonder die
   melding: tekst; zonder link: Mijn taken). Niet lokaal te draaien: geen
-  Deno. Nog doen: functie gevaar-mail in DEV plakken, testversie, testen
-  met een gevaarlijke melding; dan functie in PROD plakken en samenvoegen
-  (volgorde maakt niet uit: oude app negeert ?melding=, oude functie
-  stuurt geen nummer).
+  Deno. Functie gevaar-mail in DEV geplakt; getest via de testversie met
+  een gevaarlijke melding (link opent de app op die melding): goed.
+  Samengevoegd. Nog doen: functie gevaar-mail in PROD plakken (volgorde
+  maakt niet uit: oude app negeert ?melding=, oude functie stuurt geen
+  nummer).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
