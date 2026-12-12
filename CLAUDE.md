@@ -1000,6 +1000,7 @@ uitleg staat dan in de Stand van zaken.
    telefoonnummer alleen van de ontvangers met toestemming; betrouwbaarst).
    Na de proef beslissen. Push wordt interessanter als ook punt 4 en 12 komen.
 - **6.** Filters op de schermen. Pas bepalen na een paar weken gebruik.
+   Concreet gemaakt in punt 27 en 28 (feedback eerste proefdag).
 - **8.** Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
    (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
    en minder betrouwbaar dan e-mail).
@@ -1054,6 +1055,29 @@ uitleg staat dan in de Stand van zaken.
     leesbaar in de zon); nieuw logo betekent ook nieuwe iconen (180, 192, 512)
     en manifest.json. Wie de app al heeft, ziet een nieuw icoon op het
     beginscherm soms pas na opnieuw installeren.
+- **25.** Terugkerende taak: bij gereed melden een (nieuw) project kiezen
+    voor de volgende keer (feedback eerste proefdag, 12 december 2026). Nu
+    krijgt de volgende keer hetzelfde project, als dat nog loopt; anders
+    geen. Nog uitzoeken: wat precies de wens is (project kiezen bij gereed
+    melden, of de volgende keer daarna via Wijzigen in een ander project
+    zetten; dat laatste kan nu al voor het bestuur). Let op: gereed melden
+    mag geen extra verplichte tik worden (max 3 tikken plus foto), en
+    vrijwilligers kiezen nu geen projecten.
+- **26.** Gereed gemelde taken duidelijker en gegroepeerd (feedback eerste
+    proefdag). Nu lijken ze te veel op open taken. Idee: onder Mijn taken
+    en Alle taken eerst de open taken, daaronder dichtgeklapt "Gereed (N)",
+    net als "Vervallen (N)"; gereed kaartje anders van uiterlijk (bijv.
+    grijze achtergrond en ✓ Gereed in tekst, niet alleen kleur). Klein,
+    geen databasewijziging.
+- **27.** Zoeken op taaknaam, omschrijving of taaknummer (feedback eerste
+    proefdag). Eén zoekvak bovenaan Mijn taken en Alle taken; "T17" of "17"
+    vindt taak T17. Zoekt in de lijst op de telefoon, dus werkt ook bij
+    slecht bereik. Geen databasewijziging.
+- **28.** Filters met een keuzelijst: Werkgroep, Project en Open/Gereed
+    (feedback eerste proefdag). Er is al een keuzelijst Project en
+    werkgroepknoppen onder Alle taken; die samenvoegen tot één rij
+    keuzelijsten, zodat het scherm niet voller wordt. Samen bouwen met 26 en
+    27 (zelfde schermen), en dan punt 6 afsluiten.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
