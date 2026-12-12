@@ -715,22 +715,36 @@ Foto's na afloop (bij taken):
 Alle kleuren staan bovenaan bij `:root`. Houd voldoende contrast, zodat alles buiten in
 de zon leesbaar blijft.
 
-De kleuren komen uit het logo van de Stadshoeve (december 2026):
-- `--hoofdkleur` (#0b6aa3): blauw, voor de kopbalk, knoppen en keuzeknoppen. Iets
-  donkerder dan het blauw in het logo, anders is witte tekst erop slecht leesbaar.
-- `--logo-lichtblauw`, `--logo-groen` en `--logo-oranje`: alleen voor de streep
-  onder de kopbalk en boven de menuknop waar je bent. Nooit voor tekst of knoppen:
-  te licht. Elk tabblad heeft een eigen streepkleur: Alle taken groen, Melden en
-  Meldingen oranje, al het andere lichtblauw. Dat staat in `stijl.css` onder
-  "STREEP PER TABBLAD"; app.js zet daarvoor de naam van het scherm op de pagina
-  (`markeerMenu`).
-- De kip vóór de titel in de kopbalk is `iconen/icoon-192.png` in een wit rondje
-  (`index.html` en `.kop-kip` in `stijl.css`).
+Elk tabblad heeft een eigen kleur uit het logo van de Stadshoeve (december 2026):
 
-Verander je `--hoofdkleur`, verander dan ook `theme_color` in `manifest.json` en
-`theme-color` in `index.html` (de kleur van de balk bovenin de telefoon). Controleer
-het contrast met witte tekst, bijvoorbeeld op webaim.org/resources/contrastchecker:
-minstens 4,5 : 1. De testversie houdt altijd een paarse balk.
+| Scherm | Kleur |
+|---|---|
+| Mijn taken | blauw |
+| Alle taken | groen |
+| Melden en Meldingen | oranje |
+| Hulp, Overzicht, Beheer, inloggen | zand (neutraal, geen werkscherm) |
+
+De kopbalk is wit, met daaronder een brede band in de kleur van het tabblad. Per
+tabblad zijn er vier kleuren (in `stijl.css`, onder "KLEUR PER TABBLAD"; zand staat
+bovenaan bij `:root`):
+- `--band`: de band onder de kopbalk en de streep boven de menuknop.
+- `--titel`: de titel en de knoppen rechtsboven, op wit.
+- `--knop`: de grote knoppen en de gekozen keuzeknop.
+- `--knop-tekst`: de tekst op die knoppen. Geen zwart, maar een heel donkere tint van
+  dezelfde kleur (bijvoorbeeld donkergroen op groen).
+
+app.js zet de naam van het scherm op de pagina (`markeerMenu`); daarmee kiest
+`stijl.css` de kleuren. Een formulier krijgt de kleur van het scherm waar je vandaan
+kwam. Rood blijft rood (Laten vervallen, Laten stoppen, Te laat).
+
+Kleur veranderen? Controleer het contrast, bijvoorbeeld op
+webaim.org/resources/contrastchecker: `--titel` op wit en `--knop-tekst` op `--knop`
+moeten minstens 4,5 : 1 halen. De kleur van de balk bovenin de telefoon is wit
+(`theme_color` in `manifest.json`, `theme-color` in `index.html`). De testversie
+houdt altijd een paarse kopbalk met witte tekst.
+
+De kip vóór de titel in de kopbalk is `iconen/icoon-192.png` in een rondje
+(`index.html` en `.kop-kip` in `stijl.css`).
 
 ## Supabase wakker houden
 Een gratis Supabase-project gaat op pauze na een week zonder activiteit. Daarom roept

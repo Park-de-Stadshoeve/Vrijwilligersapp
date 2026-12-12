@@ -3,21 +3,22 @@
 
 /* ===== KLEUREN: hier op één plek, zodat je ze makkelijk kunt aanpassen ===== */
 :root {
-  /* Huisstijl van Park de Stadshoeve: de kleuren komen uit het logo (de kip).
-     --hoofdkleur is het blauw van het logo, iets donkerder gemaakt, zodat witte
-     tekst erop goed leesbaar is, ook in de zon (contrast 5,8 : 1; nodig is
-     4,5 : 1). Het blauw uit het logo zelf (#1c7fb6) haalt dat net niet.
-     Andere hoofdkleur kiezen? Controleer het contrast met witte tekst eerst,
-     bijvoorbeeld op webaim.org/resources/contrastchecker. */
-  --hoofdkleur: #0b6aa3;
-  /* Lichtblauw, groen en oranje uit het logo. Te licht voor tekst of knoppen
-     (contrast ongeveer 2 : 1), dus ALLEEN voor streepjes ter versiering. */
-  --logo-lichtblauw: #a0b8e0;
-  --logo-groen: #98c058;
-  --logo-oranje: #f8a840;
-  /* Kleur van de streep onder de kopbalk en boven de menuknop: per tabblad
-     een andere logokleur (zie "STREEP PER TABBLAD" hieronder). */
-  --tab-kleur: var(--logo-lichtblauw);
+  /* Huisstijl van Park de Stadshoeve: elk tabblad heeft een eigen kleur uit
+     het logo (de kip). Per tabblad zijn er vier kleuren:
+       --band        brede band onder de witte kopbalk (de echte logokleur)
+       --titel       titel en knoppen rechtsboven, op wit (donkere tint)
+       --knop        achtergrond van de grote knoppen (de echte logokleur)
+       --knop-tekst  tekst op die knoppen (heel donkere tint van dezelfde kleur)
+     Hieronder de standaard: ZAND, voor Hulp, Overzicht, Beheer en inloggen
+     (geen werkscherm, dus neutraal). De kleuren van Mijn taken, Alle taken en
+     Melden/Meldingen staan bij "KLEUR PER TABBLAD".
+     Kleur veranderen? Controleer het contrast (webaim.org/resources/
+     contrastchecker): --titel op wit en --knop-tekst op --knop moeten
+     minstens 4,5 : 1 halen, anders is het in de zon slecht leesbaar. */
+  --band: #d8d2c4;
+  --titel: #5e584c;         /* 7,1 : 1 op wit */
+  --knop: #d8d2c4;
+  --knop-tekst: #3b372f;    /* 7,9 : 1 op --knop */
   --tekst: #1a1a1a;
   --grijs: #555555;
   --rand: #cccccc;
@@ -37,30 +38,41 @@ body {
   background: var(--achtergrond);
 }
 header {
-  background: var(--hoofdkleur); color: #ffffff; padding: 16px; position: sticky; top: 0; z-index: 1;
+  background: #ffffff; color: var(--titel); padding: 16px; position: sticky; top: 0; z-index: 1;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   /* Passen titel en knoppen niet naast elkaar (bijv. bestuurslid dat ook
      beheerder is: vier knoppen op een smalle telefoon)? Dan gaan de knoppen
      op een eigen regel onder de titel. */
   flex-wrap: wrap;
-  /* Op een breed scherm: blauwe balk over de hele breedte, maar titel en
+  /* Op een breed scherm: balk over de hele breedte, maar titel en
      knoppen in lijn met de smalle kolom eronder. max() kiest het grootste van
      de twee: op een telefoon gewoon 16px, op een laptop de lege ruimte opzij. */
   padding-left: max(16px, calc((100% - var(--app-breedte)) / 2 + 16px));
   padding-right: max(16px, calc((100% - var(--app-breedte)) / 2 + 16px));
-  border-bottom: 6px solid var(--tab-kleur);   /* streep in de kleur van het tabblad */
+  border-bottom: 8px solid var(--band);   /* brede band in de kleur van het tabblad */
 }
-/* ===== STREEP PER TABBLAD =====
+/* ===== KLEUR PER TABBLAD =====
    app.js (markeerMenu) zet de naam van het scherm op <body data-tab="...">.
-   Mijn taken, Hulp, Overzicht, Beheer en inloggen: lichtblauw (de standaard).
-   Alle taken: groen. Melden en Meldingen: oranje (allebei over gebreken).
-   De kopbalk en de knoppen blijven overal blauw; de titel zegt waar je bent,
-   de kleur is alleen een extra hulp. */
-body[data-tab="werkgroep"] { --tab-kleur: var(--logo-groen); }
-body[data-tab="melden"], body[data-tab="meldingen"] { --tab-kleur: var(--logo-oranje); }
+   Een formulier (bijv. Nieuwe taak) krijgt de kleur van het scherm waar je
+   vandaan kwam. Zonder data-tab (inloggen) en bij Hulp, Overzicht en Beheer
+   geldt de standaard (zand, zie bovenaan). De titel zegt altijd waar je bent;
+   de kleur is een extra hulp, nooit de enige aanwijzing. */
+/* Mijn taken: blauw uit het logo */
+body[data-tab="mijn"] {
+  --band: #5898d0; --titel: #0b6aa3; --knop: #5898d0; --knop-tekst: #06223a;   /* 5,8 en 5,3 : 1 */
+}
+/* Alle taken: groen uit het logo */
+body[data-tab="werkgroep"] {
+  --band: #98c058; --titel: #3d6b1f; --knop: #98c058; --knop-tekst: #1f3d0c;   /* 6,3 en 5,8 : 1 */
+}
+/* Melden en Meldingen (allebei over gebreken): oranje uit het logo */
+body[data-tab="melden"], body[data-tab="meldingen"] {
+  --band: #f8a840; --titel: #a35400; --knop: #f8a840; --knop-tekst: #5a2d00;   /* 5,5 en 5,9 : 1 */
+}
+/* Het venster Hulp ligt over een scherm heen, maar is altijd zand */
+.hulp-venster { --band: #d8d2c4; --titel: #5e584c; --knop: #d8d2c4; --knop-tekst: #3b372f; }
 
-/* Kip vóór de titel, op elk scherm (index.html): wit rondje, want het
-   icoon heeft een witte achtergrond en de kip zou wegvallen op blauw */
+/* Kip vóór de titel, op elk scherm (index.html), in een rondje */
 .kop-titel { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .kop-kip {
   flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
@@ -69,7 +81,8 @@ body[data-tab="melden"], body[data-tab="meldingen"] { --tab-kleur: var(--logo-or
 .kop-kip img { width: 44px; height: 44px; }
 /* Testversie (zie instellingen.js): paarse balk en een gele strook met tekst,
    zodat je altijd ziet dat je NIET in de echte app zit. */
-body.testversie header { background: #5b2a86; }
+body.testversie header { background: #5b2a86; color: #ffffff; }
+body.testversie .knop-uitloggen { color: #ffffff; border-color: #ffffff; }
 body.testversie::before {
   content: "TESTVERSIE – alleen testgegevens";
   display: block; padding: 4px 16px; text-align: center;
@@ -78,7 +91,7 @@ body.testversie::before {
 /* Knop "Uitloggen" rechtsboven: klein, want je hebt hem zelden nodig */
 .knop-uitloggen {
   min-height: 44px; padding: 0 8px; font-size: 16px;
-  background: none; color: #ffffff; border: 2px solid #ffffff; border-radius: 8px;
+  background: none; color: var(--titel); border: 2px solid var(--titel); border-radius: 8px;
 }
 /* Knoppen rechtsboven (Hulp, Overzicht, Beheer, Uitloggen) naast elkaar. Smal
    gehouden, zodat drie knoppen ook op een kleine telefoon naast de titel
@@ -104,14 +117,14 @@ main {
 .kiezer { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .kiezer button {
   min-height: 48px; padding: 0 16px; font-size: 16px;
-  border: 2px solid var(--hoofdkleur); border-radius: 24px;
-  background: #ffffff; color: var(--hoofdkleur);
+  border: 2px solid var(--titel); border-radius: 24px;
+  background: #ffffff; color: var(--titel);
 }
-.kiezer button[aria-pressed="true"] { background: var(--hoofdkleur); color: #ffffff; font-weight: bold; }
+.kiezer button[aria-pressed="true"] { background: var(--knop); color: var(--knop-tekst); border-color: var(--knop-tekst); font-weight: bold; }
 
 /* Keuzeknoppen bovenaan het beheerscherm (Gebruikers, Werkgroepen, Plekken,
    Back-up). Ze blijven staan als je naar beneden scrollt ("sticky"), net onder
-   de blauwe kopbalk; --kopbalk-hoogte meet app.js. Op een telefoon
+   de kopbalk; --kopbalk-hoogte meet app.js. Op een telefoon
    twee rijen van twee, op een breder scherm vier naast elkaar. De achtergrond
    is dicht, zodat de kaartjes er onderdoor schuiven. */
 .beheer-tabs {
@@ -178,7 +191,7 @@ main {
 .taak { background: #ffffff; border: 1px solid var(--rand); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
 /* Melding geopend via de link in de gevaar-mail: dikke rand die na een paar
    seconden verdwijnt (app.js: toonMeldingUitLink) */
-.taak.oplichten { outline: 4px solid var(--hoofdkleur); outline-offset: 2px; background: #fff7d6; }
+.taak.oplichten { outline: 4px solid var(--titel); outline-offset: 2px; background: #fff7d6; }
 .taak h2 { margin: 0 0 4px; font-size: 19px; }
 .taak p { margin: 4px 0; }
 .details { color: var(--grijs); font-size: 16px; }.te-laat { color: var(--rood); font-weight: bold; }
@@ -195,16 +208,16 @@ main {
 .knop-gereed {
   display: block; width: 100%; min-height: 56px; margin-top: 12px;
   font-size: 18px; font-weight: bold;
-  background: var(--hoofdkleur); color: #ffffff; border: none; border-radius: 8px;
+  background: var(--knop); color: var(--knop-tekst); border: none; border-radius: 8px;
 }
 
-/* Knop "Foto" (rand in de hoofdkleur) */
+/* Knop "Foto" (rand en tekst in de donkere tint van het tabblad) */
 .knop-foto {
   display: flex; align-items: center; justify-content: center;
   width: 100%; min-height: 48px; margin-top: 12px;
   font-size: 16px; font-weight: bold;
-  border: 2px solid var(--hoofdkleur); border-radius: 8px;
-  background: #ffffff; color: var(--hoofdkleur);
+  border: 2px solid var(--titel); border-radius: 8px;
+  background: #ffffff; color: var(--titel);
 }
 .foto-tip { font-size: 16px; color: var(--grijs); }
 /* Foutmelding bij een foto: rood én vetgedrukt (niet alleen kleur) */
@@ -220,7 +233,7 @@ main {
 .foto-label { margin-top: 12px; }
 
 /* Opmerking na afloop: met een streep links, zodat hij opvalt als aparte tekst */
-.opmerking { margin-top: 12px; padding: 8px 12px; border-left: 4px solid var(--hoofdkleur); background: #f4f4f2; }
+.opmerking { margin-top: 12px; padding: 8px 12px; border-left: 4px solid var(--band); background: #f4f4f2; }
 .opmerking-veld { margin: 12px 0 0; }
 
 /* Tweede knoppen: alleen een grijze rand */
@@ -242,8 +255,8 @@ main {
 /* Knop "Laten stoppen": rode rand en tekst, met ruimte erboven (de tekst zegt
    zelf wat hij doet, dus niet alleen de kleur) */
 .knop-tweede.knop-stoppen { margin-top: 32px; border-color: var(--rood); color: var(--rood); }
-/* Hoofdknop "Laten vervallen" (na het tekstvak): rood in plaats van blauw */
-.knop-gereed.knop-vervallen { background: var(--rood); }
+/* Hoofdknop "Laten vervallen" (na het tekstvak): rood met witte tekst */
+.knop-gereed.knop-vervallen { background: var(--rood); color: #ffffff; }
 
 /* Keuzelijst (bijv. "Toegewezen aan") */
 .toewijzen { display: block; margin-top: 12px; font-size: 16px; font-weight: bold; }
@@ -294,10 +307,10 @@ nav {
   padding-right: max(0px, calc((100% - var(--app-breedte)) / 2));
 }
 nav button { flex: 1; min-height: 64px; padding: 0 4px; font-size: 16px; border: none; background: none; color: var(--grijs); }
-/* Het scherm waar je bent: tekst in de hoofdkleur en vet, met een streep
+/* Het scherm waar je bent: tekst in de donkere tint en vet, met een streep
    erboven in de kleur van het tabblad (dezelfde als onder de kopbalk; de
    vette tekst maakt het ook zonder kleur duidelijk) */
-nav button[aria-current="page"] { color: var(--hoofdkleur); font-weight: bold; border-top: 4px solid var(--tab-kleur); }
+nav button[aria-current="page"] { color: var(--titel); font-weight: bold; border-top: 4px solid var(--band); }
 
 /* ===== HULP (zie hulp.js) ===== */
 /* Het venster vult het hele scherm (op een laptop: de smalle kolom). Bovenin
