@@ -854,7 +854,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   knop, signOut({ scope: "local" }) met hooguit 4 s wachten, daarna zelf
   de sleutels sb-…-auth-token uit localStorage halen en herladen. Getest
   in de browser met een nagebootst hangend signOut: na 4 s uitgelogd.
-  Nog doen: testversie op de telefoon,
+  Testversie op de telefoon (huisstijl, streep per tabblad, kip, uitloggen
+  en weer inloggen): alles goed (12 december 2026). Nog doen:
   samenvoegen, testers laten weten dat het icoon soms pas na opnieuw
   installeren verandert.
 
