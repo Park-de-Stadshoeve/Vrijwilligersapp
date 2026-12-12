@@ -1078,6 +1078,15 @@ uitleg staat dan in de Stand van zaken.
     werkgroepknoppen onder Alle taken; die samenvoegen tot één rij
     keuzelijsten, zodat het scherm niet voller wordt. Samen bouwen met 26 en
     27 (zelfde schermen), en dan punt 6 afsluiten.
+- **29.** Melden en Meldingen samenvoegen onder één knop in het menu
+    (feedback eerste proefdag). Idee: één scherm "Meldingen" met bovenaan
+    een grote knop "+ Gebrek melden" (zoals "+ Nieuwe taak") en daaronder
+    de lijst. Let op: dan kost melden één tik meer (menu, + Gebrek melden,
+    plek, versturen = 4 tikken plus foto), terwijl de regel is: hooguit 3
+    tikken plus de foto. Die regel moet dan aangepast worden, of het
+    formulier moet bovenaan het scherm staan. Voordeel: het menu krijgt 3
+    knoppen in plaats van 4. Ook HANDLEIDING.md, hulp.js en het deelbare
+    document moeten mee. Geen databasewijziging.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
