@@ -1203,7 +1203,8 @@ Klussen meedoet.
 #### Pakket G: beheer en bewaren
 Punt 9 moet af vóór december 2027 (eerste foto's 12 maanden oud);
 advies: voorjaar 2027. Punt 35 (adressen kopiëren) is klein en kan
-eerder. Punt 3 en 20 pas als er vraag naar is.
+eerder. Punt 3, 20 en 37 pas als er vraag naar is (37 bij voorkeur
+samen met of na punt 9: allebei foto's, back-up en bewaren).
 - **9.** Exporteren en archiveren van taken en meldingen die meer dan 12 maanden geleden
    zijn afgesloten, met foto's en voornamen, naar SharePoint van de stichting (ter
    naslag), inclusief de opmerking na afloop en de vervallen taken. Daarna uit de app verwijderen. Nodig vóór de eerste foto's 12 maanden
@@ -1242,6 +1243,21 @@ eerder. Punt 3 en 20 pas als er vraag naar is.
     zo lang als de mailbox het bewaart. Voor nu (november 2026): alleen een
     zin in HANDLEIDING.md bij Handig om te weten ("Werkt iets niet of heb je
     een idee? Mail naar info@"). In de proef kijken of dat genoeg is.
+- **37.** Meerdere foto's bij een taak of melding (eigen wens, december
+    2026). Aanleiding: de papieren checklist van de speeltuincontrole is 3
+    A4'tjes, dus 3 foto's. Nu heeft een taak één foto bij gereed melden en
+    één foto bij de taak, en een melding één foto; een nieuwe foto vervangt
+    de oude. Werk: nieuwe tabel voor foto's (koppeling met taak of melding,
+    soort, volgorde) met rechten, storage-regel "fotos: zien" en
+    fotos_zonder_koppeling aanpassen, back-up en terugzetten (nieuwe
+    BACKUP_VERSIE), schermen (toevoegen, weghalen, bekijken), Ongedaan
+    maken, en later het archiveren (punt 9). Let op: de app verkleint foto's
+    tot 1280 px; een volle A4 met kleine tekst is dan slecht leesbaar.
+    Eventueel een keuze "document" met minder verkleinen (grotere bestanden,
+    meer opslag). Voor nu (zonder bouwen): de ingevulde lijst met een
+    scan-app als één PDF naar SharePoint, en bij gereed melden een
+    opmerking; of drie terugkerende taken (blad 1, 2 en 3). Vervalt
+    grotendeels voor de speeltuin als punt 36 (checklist in de app) er komt.
 
 #### Pakket H: speeltuincontrole
 Nieuwe, zesde functie (valt buiten de vijf functies bovenaan dit bestand,
