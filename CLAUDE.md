@@ -1141,6 +1141,16 @@ uitleg staat dan in de Stand van zaken.
     als de link in de app opent (niet in de browser van de mail-app, zie
     punt 31), en alleen wie de melding mag zien (bestuur/coördinator) ziet
     hem. Privacy: alleen een nummer in de link, geen inhoud. Klein.
+- **34.** Meldingnummer zichtbaar in de app, als "M123" (eigen wens,
+    december 2026), net als het taaknummer "T123" (punt 23). M + kolom id
+    van meldingen; geen databasewijziging. Waar: op het meldingenkaartje
+    (bijv. "M45: Hek kapot bij de wei" of bovenaan het kaartje als er geen
+    titel is), bij een taak uit een melding ("Uit melding M45") en in de
+    melding na versturen ("Melding M45 verstuurd"). Mogelijk ook in de
+    gevaar-mail (dan functie gevaar-mail opnieuw plakken in DEV en PROD).
+    Handig om samen met punt 27 te bouwen: zoeken op "M45" vindt dan ook
+    de melding. HANDLEIDING.md: bullet bij Handig om te weten (ook in het
+    deelbare document). Klein.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
