@@ -858,6 +858,22 @@ Klaar (inloggen, taken en meldingen werken met de database):
   en weer inloggen): alles goed (12 december 2026). Samengevoegd (12
   december 2026). Nog doen: testers laten weten dat het icoon soms pas na
   opnieuw installeren verandert.
+  Daarna toch een kleur per tabblad (eigen wens, december 2026; branch
+  tabkleuren). Gekozen uit varianten A-F: F = witte kopbalk met brede band
+  (8px) in de logokleur, titel en knoppen rechtsboven in een donkere tint,
+  grote knoppen en gekozen keuzeknop in de echte logokleur met tekst in een
+  heel donkere tint van dezelfde kleur (geen zwart: eigenaar vond dat niet
+  mooi). Mijn taken blauw (#5898d0/#0b6aa3/#06223a), Alle taken groen
+  (#98c058/#3d6b1f/#1f3d0c), Melden en Meldingen oranje (#f8a840/#a35400/
+  #5a2d00), Hulp, Overzicht, Beheer en inloggen zand (#d8d2c4/#5e584c/
+  #3b372f; neutraal, niet uit het logo; ook .hulp-venster). Alles >= 5,3 : 1.
+  stijl.css: --hoofdkleur, --tab-kleur en --logo-* vervangen door --band,
+  --titel, --knop, --knop-tekst per body[data-tab]; knop-vervallen witte
+  tekst; testversie: paarse kopbalk met witte tekst en knoppen. theme_color
+  en theme-color nu wit. Menu onderaan blijft wit met streep (--band).
+  Getest in de browser (telefoonbreedte: Mijn taken, Alle taken, Melden met
+  keuzeknoppen, Overzicht, Hulp, inloggen, testversie): goed. Testversie
+  op de telefoon: alles goed (12 december 2026).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1185,7 +1201,7 @@ Details per punt in de Stand van zaken.
 - **21.** Vrijwilligers maken zelf een taak (eigen werkgroep, op eigen naam of
     op niemands naam).
 - **23.** Taaknummer zichtbaar in de app, als "T123: titel".
-- **24.** Huisstijl: blauw uit het logo, streep per tabblad, kip in de kopbalk,
+- **24.** Huisstijl: kleur per tabblad uit het logo (zand voor hulp en beheer), kip in de kopbalk,
     woordlogo op het inlogscherm.
 - **31.** Fout: link in de gevaar-mail opende niet de app (Secret APP_ADRES in
     PROD verkeerd; opnieuw gezet, geen codewijziging).
