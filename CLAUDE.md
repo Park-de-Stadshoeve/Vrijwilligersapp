@@ -1183,6 +1183,17 @@ uitleg staat dan in de Stand van zaken.
     Handig om samen met punt 27 te bouwen: zoeken op "M45" vindt dan ook
     de melding. HANDLEIDING.md: bullet bij Handig om te weten (ook in het
     deelbare document). Klein.
+- **35.** E-mail aan alle gebruikers vanuit het beheerscherm (eigen wens,
+    december 2026), bijvoorbeeld bij een nieuwe versie van de app. Alleen
+    voor beheerders. Kan via Brevo, net als de welkomstmail (actie in de
+    Edge Function beheer; functie opnieuw plakken in DEV en PROD). Let op:
+    elke ontvanger krijgt een eigen mail, zodat niemand de adressen van
+    anderen ziet (AVG); alleen actieve gebruikers. Gratis Brevo: 300 mails
+    per dag, ruim genoeg voor ~40 mensen. Nog beslissen: alleen tekst of ook
+    opmaak; eerst een proefmail aan jezelf; Ongedaan maken (een paar
+    seconden wachten, zoals bij de welkomstmail); eventueel kiezen per
+    werkgroep of rol. Alternatief zonder bouwen: een mail vanuit app@ met
+    alle adressen in BCC (adressen staan in Supabase, niet in de app).
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
