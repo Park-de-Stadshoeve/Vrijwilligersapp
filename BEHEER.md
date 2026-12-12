@@ -718,8 +718,14 @@ de zon leesbaar blijft.
 De kleuren komen uit het logo van de Stadshoeve (december 2026):
 - `--hoofdkleur` (#0b6aa3): blauw, voor de kopbalk, knoppen en keuzeknoppen. Iets
   donkerder dan het blauw in het logo, anders is witte tekst erop slecht leesbaar.
-- `--logo-groen` en `--logo-oranje`: alleen voor de streepjes (onder de kopbalk en
-  boven de menuknop waar je bent). Nooit voor tekst of knoppen: te licht.
+- `--logo-lichtblauw`, `--logo-groen` en `--logo-oranje`: alleen voor de streep
+  onder de kopbalk en boven de menuknop waar je bent. Nooit voor tekst of knoppen:
+  te licht. Elk tabblad heeft een eigen streepkleur: Alle taken groen, Melden en
+  Meldingen oranje, al het andere lichtblauw. Dat staat in `stijl.css` onder
+  "STREEP PER TABBLAD"; app.js zet daarvoor de naam van het scherm op de pagina
+  (`markeerMenu`).
+- De kip vóór de titel in de kopbalk is `iconen/icoon-192.png` in een wit rondje
+  (`index.html` en `.kop-kip` in `stijl.css`).
 
 Verander je `--hoofdkleur`, verander dan ook `theme_color` in `manifest.json` en
 `theme-color` in `index.html` (de kleur van de balk bovenin de telefoon). Controleer

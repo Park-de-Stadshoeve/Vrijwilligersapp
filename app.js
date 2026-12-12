@@ -2220,8 +2220,11 @@ function verversScherm() {
   toonScherm(huidigScherm);
 }
 
-// Laat in het menu zien welk scherm open is
+// Laat in het menu zien welk scherm open is. Zet ook de naam van het scherm
+// op <body data-tab="...">; stijl.css kiest daarmee de kleur van de streep
+// onder de kopbalk (elk tabblad een eigen kleur uit het logo).
 function markeerMenu(scherm) {
+  document.body.dataset.tab = scherm;
   document.querySelectorAll("nav button").forEach(knop => {
     if (knop.dataset.scherm === scherm) knop.setAttribute("aria-current", "page");
     else knop.removeAttribute("aria-current");

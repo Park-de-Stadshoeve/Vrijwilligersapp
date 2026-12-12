@@ -20,7 +20,12 @@
 </head>
 <body>
   <header>
-    <h1 id="titel">Even geduld…</h1>
+    <!-- Kip uit het logo vóór de titel, op elk scherm (stijl.css: .kop-kip).
+         alt="": alleen versiering, de titel ernaast zegt waar je bent. -->
+    <div class="kop-titel">
+      <span class="kop-kip"><img src="iconen/icoon-192.png" alt=""></span>
+      <h1 id="titel">Even geduld…</h1>
+    </div>
     <div class="knoppen-boven">
       <!-- Altijd zichtbaar, ook bij het inloggen (zie hulp.js) -->
       <button id="knop-hulp" class="knop-uitloggen">Hulp</button>

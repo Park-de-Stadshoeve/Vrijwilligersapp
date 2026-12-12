@@ -840,8 +840,17 @@ Klaar (inloggen, taken en meldingen werken met de database):
   service-worker.js: twee nieuwe bestanden in APP_BESTANDEN. BEHEER.md
   (iconen, kleuren). Status open blijft blauw en gereed groen (met tekst).
   Getest in de browser (inlogscherm, Mijn taken, Melden, telefoonbreedte):
-  goed. Nog doen: testversie op de telefoon, samenvoegen, testers laten
-  weten dat het icoon soms pas na opnieuw installeren verandert.
+  goed. Daarna (eigen wens): streep per tabblad (optie B: kopbalk en knoppen
+  blijven blauw; alleen de streep onder de kopbalk en boven de actieve
+  menuknop, 6px, --tab-kleur: Alle taken groen, Melden en Meldingen oranje,
+  de rest lichtblauw #a0b8e0; markeerMenu zet body data-tab) en kip vóór de
+  titel op elk scherm (optie C: .kop-titel met .kop-kip, icoon-192.png in
+  een wit rondje van 44px). Afgewezen: hele kopbalk per tabblad (oranje
+  wordt bruin, hoofdknop niet meer herkenbaar) en woordlogo-strook op elk
+  scherm (kost ruimte). Getest in de browser (telefoonbreedte, alle
+  tabbladen, inlogscherm): goed. Nog doen: testversie op de telefoon,
+  samenvoegen, testers laten weten dat het icoon soms pas na opnieuw
+  installeren verandert.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1169,7 +1178,7 @@ Details per punt in de Stand van zaken.
 - **21.** Vrijwilligers maken zelf een taak (eigen werkgroep, op eigen naam of
     op niemands naam).
 - **23.** Taaknummer zichtbaar in de app, als "T123: titel".
-- **24.** Huisstijl: blauw uit het logo, grotere kip als icoon, woordlogo op
+- **24.** Huisstijl: blauw uit het logo, streep per tabblad, kip in de kopbalk,
     het inlogscherm.
 - **31.** Fout: link in de gevaar-mail opende niet de app (Secret APP_ADRES in
     PROD verkeerd; opnieuw gezet, geen codewijziging).
