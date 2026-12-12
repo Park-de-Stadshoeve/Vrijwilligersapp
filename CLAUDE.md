@@ -855,9 +855,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   de sleutels sb-…-auth-token uit localStorage halen en herladen. Getest
   in de browser met een nagebootst hangend signOut: na 4 s uitgelogd.
   Testversie op de telefoon (huisstijl, streep per tabblad, kip, uitloggen
-  en weer inloggen): alles goed (12 december 2026). Nog doen:
-  samenvoegen, testers laten weten dat het icoon soms pas na opnieuw
-  installeren verandert.
+  en weer inloggen): alles goed (12 december 2026). Samengevoegd (12
+  december 2026). Nog doen: testers laten weten dat het icoon soms pas na
+  opnieuw installeren verandert.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
