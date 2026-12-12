@@ -872,7 +872,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   tekst; testversie: paarse kopbalk met witte tekst en knoppen. theme_color
   en theme-color nu wit. Menu onderaan blijft wit met streep (--band).
   Getest in de browser (telefoonbreedte: Mijn taken, Alle taken, Melden met
-  keuzeknoppen, Overzicht, Hulp, inloggen, testversie): goed.
+  keuzeknoppen, Overzicht, Hulp, inloggen, testversie): goed. Testversie
+  op de telefoon: alles goed (12 december 2026).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
