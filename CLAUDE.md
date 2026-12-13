@@ -1018,7 +1018,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Later zonder datum, Nu vult datum, opslaan op Later; bestuur Wijzigen
   Later -> Nu en Ongedaan maken, Maak taak standaard Nu). VOLGORDE: 27 +
   test_27 (en test_21) in DEV, testversie op de telefoon, 27 in PROD, dan
-  pas samenvoegen (de app vraagt de kolom later op).
+  pas samenvoegen (de app vraagt de kolom later op). 27 + test_27 en
+  test_21 in DEV: alles goed (13 december 2026).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
