@@ -986,8 +986,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   vrijwilliger, 2x2 op 375 px).
   Testversie op de telefoon: alles goed. Samengevoegd (13 december 2026).
   Nog doen: functie gevaar-mail opnieuw plakken in DEV en PROD (M-nummer
-  in de mail; tot dan een mail zonder nummer), deelbaar document (Gereed,
-  Taaknummer met M45, Zoeken, Kiezen wat je ziet, Een klus oppakken).
+  in de mail; tot dan een mail zonder nummer). Deelbaar document
+  bijgewerkt (13 december 2026: Een klus oppakken, Gereed, Taaknummer met
+  M45, Zoeken, Kiezen wat je ziet).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
