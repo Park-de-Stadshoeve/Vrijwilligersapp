@@ -22,7 +22,7 @@ const HULP_PER_SCHERM = {
   "werkgroep":      ["Taken"],
   "taak-formulier": ["Zelf een taak maken"],
   "melden":         ["Een gebrek melden"],
-  "meldingen":      ["Wat gebeurt er met je melding?"]
+  "meldingen":      ["Een gebrek melden"]   // met "Wat gebeurt er met je melding?" eronder
 };
 
 // Per scherm: kopjes die alleen bestuur en coördinator zien (komen bovenaan).

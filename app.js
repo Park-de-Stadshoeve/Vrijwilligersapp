@@ -846,7 +846,10 @@ function leegFormulier() {
 }
 let nieuweMelding = leegFormulier();
 
-// Het scherm "Melden"
+// Het formulier "Gebrek melden". Je komt hier via de knop "+ Nieuwe melding"
+// bovenaan Meldingen (er is geen eigen menuknop meer). Intern heet dit scherm
+// nog "melden". Ga je weg zonder te versturen (bijv. via het menu), dan blijft
+// wat je invulde bewaard tot je terugkomt; "Annuleren" maakt het leeg.
 function toonMelden() {
   huidigScherm = "melden";
   document.getElementById("titel").textContent = "Gebrek melden";
@@ -909,7 +912,11 @@ function toonMelden() {
   const versturen = maakHoofdKnop("Melding versturen", verstuurMelding);
   versturen.id = "knop-melding-versturen";
   inhoud.append(versturen);
-  markeerMenu("melden");
+  inhoud.append(maakTweedeKnop("Annuleren", () => {
+    nieuweMelding = leegFormulier();
+    toonMeldingen();
+  }));
+  markeerMenu("meldingen");   // in het menu blijft Meldingen oplichten
 }
 
 // Tip bij een gevaarlijke melding (in het formulier, als "Ja, gevaarlijk" gekozen is)
@@ -974,7 +981,10 @@ async function verstuurMelding() {
   meldingen.push(melding);
   nieuweMelding = leegFormulier();   // formulier leegmaken voor de volgende keer
   bewaarTakenOpToestel();
+  // Terug naar de lijst, met de nieuwe melding in beeld (gevaarlijke
+  // meldingen staan bovenaan, dus de nieuwe staat niet altijd helemaal boven)
   toonMeldingen();
+  zetMeldingInBeeld(melding.id);
   // Bij gevaar: zeggen dat er een mail gaat, maar alleen als dat echt zo is
   // (er moet iemand het vinkje "krijgt mail bij gevaar" hebben)
   const krijgtMail = melding.gevaarlijk && await gaatErEenGevaarMail();
@@ -1043,6 +1053,13 @@ function toonMeldingen() {
   document.getElementById("titel").textContent = alles ? "Alle meldingen" : "Mijn meldingen";
   const inhoud = document.getElementById("inhoud");
   inhoud.replaceChildren();
+
+  // Knop "+ Nieuwe melding", net als "+ Nieuwe taak": iedereen mag melden.
+  // Hij blijft bovenaan staan als je naar beneden scrollt (stijl.css, .vaste-knop).
+  const knopVak = document.createElement("div");
+  knopVak.className = "vaste-knop";
+  knopVak.append(maakHoofdKnop("+ Nieuwe melding", toonMelden));
+  inhoud.append(knopVak);
 
   // Geen verbinding? Zeg dat boven de lijst.
   if (takenUitleg) {
@@ -2476,16 +2493,22 @@ function toonMeldingUitLink() {
   const nummer = meldingUitLink;
   meldingUitLink = null;            // maar één keer
   toonMeldingen();
-  const kaart = document.querySelector('[data-melding="' + nummer + '"]');
-  if (!kaart) {
+  if (!zetMeldingInBeeld(nummer)) {
     // Niet in de lijst: geen bereik (oude lijst), of je mag hem niet zien
     toonMelding("Die melding staat niet in je lijst. Heb je geen bereik? Tik dan straks op Meldingen.");
-    return;
   }
-  // In beeld brengen en even laten oplichten (stijl.css: .oplichten)
+}
+
+// Brengt het kaartje van een melding in beeld en laat het even oplichten
+// (stijl.css: .oplichten). Gebruikt bij de link uit de gevaar-mail en na
+// het versturen van een nieuwe melding. Geeft false als het kaartje er niet is.
+function zetMeldingInBeeld(nummer) {
+  const kaart = document.querySelector('[data-melding="' + nummer + '"]');
+  if (!kaart) return false;
   kaart.scrollIntoView({ block: "center" });
   kaart.classList.add("oplichten");
   setTimeout(() => kaart.classList.remove("oplichten"), 4000);
+  return true;
 }
 
 // Eerst inloggen (of nagaan of je al bent ingelogd). Staat in inloggen.js.
