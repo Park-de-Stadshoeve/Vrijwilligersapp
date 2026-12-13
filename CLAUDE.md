@@ -894,9 +894,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   1 van melden), BEHEER.md (kleurentabel). Geen databasewijziging.
   Getest in de browser met nep-database (telefoonbreedte; vrijwilliger:
   knop, formulier, versturen met oplichten, Annuleren, bewaren via menu,
-  Hulp; bestuur: alle meldingen met knop). Nog doen: testversie op de
-  telefoon, samenvoegen, deelbaar document (vier knoppen -> drie, stap 1
-  van melden) en een korte mail aan de testers.
+  Hulp; bestuur: alle meldingen met knop). Testversie op de telefoon:
+  goed. Samengevoegd (december 2026). Nog doen: deelbaar document (vier
+  knoppen -> drie, stap 1 van melden) en een korte mail aan de testers.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
