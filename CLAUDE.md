@@ -1206,28 +1206,11 @@ zonder bouwen proberen (32 optie b, 25 optie b); bouwen na pakket A.
     melden mag geen extra verplichte tik worden (max 3 tikken plus foto).
 
 #### Pakket E: berichten aan mensen (na de proef)
-Hoort bij elkaar: pushberichten zouden alle vier gebruiken. Alternatief:
-4 en 12 per e-mail via Brevo. Eerst navragen of iemand dit mist.
+Hoort bij elkaar: pushberichten of e-mail via Brevo. Eerst navragen of
+iemand dit mist.
 - **4.** Bericht aan de werkgroep als een taak is teruggegeven.
 - **12.** Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
     aan iemand anders geeft. Hangt samen met punt 4.
-- **5.** WhatsApp-bericht bij een gevaarlijke melding (afgeraden: kosten, onderhoud, AVG).
-   Doel: de aangewezen personen worden bij een gevaarlijke melding direct
-   gewaarschuwd. Alternatief (eigen wens, november 2026): optie C, een
-   pushmelding in de app (zie ook punt 8). Gratis, maar op de iPhone alleen
-   als de app op het beginscherm staat (iOS 16.4 of nieuwer) en de ontvanger
-   toestemming heeft gegeven; toestemmingen kunnen stilletjes verlopen. Flinke
-   stap: geheime sleutels (VAPID) bij Supabase, tabel met aanmeldingen per
-   toestel, knop "Meldingen aanzetten" in de app, uitbreiding van de functie
-   gevaar-mail. Tekst gaat via Apple/Google: geen details, alleen "Gevaarlijke
-   melding, kijk in de app". Andere opties uit dezelfde afweging: (A) e-mail
-   met VIP/eigen meldgeluid voor app@ instellen op de telefoon (niets bouwen,
-   advies: eerst dit), (B) sms via Brevo naast de mail (een paar cent per sms,
-   telefoonnummer alleen van de ontvangers met toestemming; betrouwbaarst).
-   Na de proef beslissen. Push wordt interessanter als ook punt 4 en 12 komen.
-- **8.** Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
-   (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
-   en minder betrouwbaar dan e-mail).
 
 #### Pakket F: uitbreiden naar andere werkgroepen (na de proef)
 Geen pakket om in één keer te bouwen: per punt een besluit van het
@@ -1376,3 +1359,9 @@ Details per punt in de Stand van zaken.
 - **30.** Kleinere taakkaartjes op Alle taken (tik = open).
 - **34.** Meldingnummer zichtbaar in de app, als "M123".
 - **6.** Filters op de schermen: gebouwd via punt 27 en 28.
+
+### Vervallen
+Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
+- **5.** WhatsApp, push of sms bij een gevaarlijke melding (besluit eigenaar
+   december 2026: het blijft bij de e-mail).
+- **8.** Pushbericht bij een gevaarlijke melding (zelfde besluit als punt 5).
