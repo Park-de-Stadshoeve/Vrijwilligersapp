@@ -192,6 +192,9 @@ main {
 /* Melding geopend via de link in de gevaar-mail: dikke rand die na een paar
    seconden verdwijnt (app.js: toonMeldingUitLink) */
 .taak.oplichten { outline: 4px solid var(--titel); outline-offset: 2px; background: #fff7d6; }
+/* Gereed of vervallen: grijs kaartje, zodat het niet op een open taak lijkt
+   (app.js: maakTaakKaart). Het woord Gereed/Vervallen staat er ook in tekst. */
+.taak.taak-klaar { background: #ececea; border-color: #d6d6d2; }
 .taak h2 { margin: 0 0 4px; font-size: 19px; }
 .taak p { margin: 4px 0; }
 .details { color: var(--grijs); font-size: 16px; }.te-laat { color: var(--rood); font-weight: bold; }

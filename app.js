@@ -111,9 +111,17 @@ function vindTaak(id) {
 }
 
 
-// Volgorde taken: open eerst, daarna op deadline (vroegste bovenaan)
+// Gereed gemelde taken (zie "GEREED GEMELDE TAKEN" bij toonLijst)
+let gereedOpen = false;      // staat het kopje "Gereed (N)" open?
+const netGereed = new Set(); // nummers van taken die je net gereed meldde
+
+// Volgorde taken: open eerst, daarna op deadline (vroegste bovenaan).
+// Een taak die je net gereed hebt gemeld telt nog even als open, zodat hij
+// op zijn plek blijft staan (zie netGereed).
 function sorteerTaken(a, b) {
-  if (a.status !== b.status) return a.status === "open" ? -1 : 1;
+  const aOpen = a.status === "open" || netGereed.has(a.id);
+  const bOpen = b.status === "open" || netGereed.has(b.id);
+  if (aOpen !== bOpen) return aOpen ? -1 : 1;
   // Een taak zonder datum komt onderaan ("9999" komt na elke echte datum)
   return (a.deadline || "9999").localeCompare(b.deadline || "9999");
 }
@@ -362,10 +370,19 @@ function taakNummer(taak) {
   return "T" + taak.id;
 }
 
+// Hetzelfde voor een melding, bijv. "M45" (kolom id van meldingen). Staat
+// ook in de gevaar-mail (supabase/functions/gevaar-mail).
+function meldingNummer(melding) {
+  return "M" + melding.id;
+}
+
 // Maakt het "kaartje" voor één taak
 function maakTaakKaart(taak) {
   const kaart = document.createElement("article");
   kaart.className = "taak";
+  // Gereed of vervallen: grijs kaartje (stijl.css), zodat het niet lijkt op
+  // een open taak. Het woord "Gereed" of "Vervallen" staat er ook in tekst.
+  if (taak.status === "gereed" || taak.status === "vervallen") kaart.classList.add("taak-klaar");
 
   // De titel met het taaknummer ervoor, bijv. "T17: Hooi bestellen"
   const titel = document.createElement("h2");
@@ -449,7 +466,8 @@ function maakTaakKaart(taak) {
     }
     const herkomst = document.createElement("p");
     herkomst.className = "details";
-    herkomst.textContent = "Melding" + (taak.meldingDoor ? " van " + taak.meldingDoor : "") +
+    herkomst.textContent = "Melding" + (taak.meldingId ? " M" + taak.meldingId : "") +
+                           (taak.meldingDoor ? " van " + taak.meldingDoor : "") +
                            (taak.meldingTekst ? ": " + taak.meldingTekst : "");
     kaart.append(herkomst);
   }
@@ -562,6 +580,8 @@ async function meldGereed(taak, fotoPad = null, opmerking = null) {
   if (!await vraagDatabase("taak_gereed_melden", { taak_id: taak.id, foto: fotoPad })) return;
   taak.status = "gereed";
   taak.gereedGemeldDoor = mijnToewijsNaam;
+  taak.gereedOp = new Date().toISOString();
+  netGereed.add(taak.id);   // blijft op zijn plek, voor een foto of opmerking
   taak.fotoPad = fotoPad || "";
   taak.opmerking = "";
   taak.opmerkingDoor = "";
@@ -988,7 +1008,8 @@ async function verstuurMelding() {
   // Bij gevaar: zeggen dat er een mail gaat, maar alleen als dat echt zo is
   // (er moet iemand het vinkje "krijgt mail bij gevaar" hebben)
   const krijgtMail = melding.gevaarlijk && await gaatErEenGevaarMail();
-  toonMelding(krijgtMail ? "Melding verstuurd. De coördinator krijgt een e-mail." : "Melding verstuurd",
+  const verstuurd = "Melding " + meldingNummer(melding) + " verstuurd";
+  toonMelding(krijgtMail ? verstuurd + ". De coördinator krijgt een e-mail." : verstuurd,
               () => trekMeldingIn(melding));
 }
 
@@ -1123,7 +1144,7 @@ function maakMeldingKaart(melding) {
   }
 
   const titel = document.createElement("h2");
-  titel.textContent = melding.plek;
+  titel.textContent = meldingNummer(melding) + ": " + melding.plek;   // bijv. "M45: Stal"
   kaart.append(titel);
 
   if (melding.gevaarlijk) {
@@ -1672,17 +1693,30 @@ async function zetVervallenTaakTerug(taak, meldingId = null) {
 
 // Onderaan "Alle taken": de vervallen taken, dichtgeklapt
 function maakVervallenDeel(vervallen) {
-  const deel = document.createElement("section");
-  if (vervallen.length === 0) return deel;
-  const knop = maakTweedeKnop((vervallenOpen ? "▾ " : "▸ ") + "Vervallen (" + vervallen.length + ")", () => {
+  return maakDichtgeklaptDeel("Vervallen", vervallen, vervallenOpen, "vervallenOp", () => {
     vervallenOpen = !vervallenOpen;
+  });
+}
+
+// Een knop "▸ Naam (aantal)" met daaronder (als hij open staat) de kaartjes,
+// nieuwste eerst. Gebruikt voor "Gereed" en "Vervallen".
+//   naam      = tekst op de knop
+//   lijst     = de taken in dit deel
+//   isOpen    = staat het deel nu open?
+//   datumVeld = op welke datum we sorteren (bijv. "gereedOp")
+//   wissel    = zet open/dicht om (daarna tekenen we het scherm opnieuw)
+function maakDichtgeklaptDeel(naam, lijst, isOpen, datumVeld, wissel) {
+  const deel = document.createElement("section");
+  if (lijst.length === 0) return deel;
+  const knop = maakTweedeKnop((isOpen ? "▾ " : "▸ ") + naam + " (" + lijst.length + ")", () => {
+    wissel();
     verversScherm();
   });
-  knop.setAttribute("aria-expanded", vervallenOpen);
+  knop.setAttribute("aria-expanded", isOpen);
   deel.append(knop);
-  if (vervallenOpen) {
-    vervallen.sort((a, b) => (b.vervallenOp || "").localeCompare(a.vervallenOp || ""));   // nieuwste eerst
-    vervallen.forEach(taak => deel.append(maakTaakKaart(taak)));
+  if (isOpen) {
+    lijst.sort((a, b) => (b[datumVeld] || "").localeCompare(a[datumVeld] || ""));   // nieuwste eerst
+    lijst.forEach(taak => deel.append(maakTaakKaart(taak)));
   }
   return deel;
 }
@@ -1853,6 +1887,7 @@ async function maakTaakUitMelding(waarden, melding) {
     status: "open",
     gereedGemeldDoor: "",
     fotoPad: "",
+    meldingId: melding.id,
     meldingFotoPad: melding.fotoPad,
     meldingTekst: melding.tekst,
     meldingDoor: melding.gemeldDoor
@@ -2015,7 +2050,7 @@ async function vraagTakenOpBijDatabase() {
     //    naam op uit de tabel waar het nummer naar wijst.
     const takenVraag = database
       .from("taken")
-      .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, foto_na_afloop, " +
+      .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, gereed_gemeld_op, foto_na_afloop, " +
               "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, aangemaakt_door, " +
               "foto_vooraf, " +
               "plek_naam:plekken(naam), werkgroep_naam:werkgroepen(naam), " +
@@ -2133,6 +2168,7 @@ async function vraagTakenOpBijDatabase() {
         aangemaaktDoor: naamVan[rij.aangemaakt_door] || "",   // wie de taak heeft gemaakt
         status: rij.status,
         gereedGemeldDoor: naamVan[rij.gereed_gemeld_door] || "",
+        gereedOp: rij.gereed_gemeld_op || "",                       // wanneer gereed gemeld (voor de volgorde)
         vervallenDoor: naamVan[rij.vervallen_door] || "",          // bij status "vervallen"
         vervallenOp: rij.vervallen_op || "",
         opmerking: rij.opmerking || "",                          // opmerking na afloop
@@ -2140,6 +2176,7 @@ async function vraagTakenOpBijDatabase() {
         fotoPad: rij.foto_na_afloop || "",   // waar de foto na afloop in de fotomap staat
         fotoVoorafPad: rij.foto_vooraf || "",   // foto bij de taak (bij aanmaken), "" = geen
         // Van de melding (leeg als de taak niet uit een melding komt):
+        meldingId: melding ? melding.id : null,             // nummer van de melding (voor "M45")
         meldingFotoPad: melding ? melding.foto : "",
         meldingTekst: melding ? melding.toelichting || "" : "",
         meldingDoor: melding ? naamVan[melding.gemeld_door] || "" : ""
@@ -2261,16 +2298,30 @@ function toonLijst(lijst) {
     inhoud.append(uitleg);
   }
 
-  if (lijst.length === 0) {
+  // Eerst de open taken (en wat je net gereed meldde), daaronder dichtgeklapt
+  // "Gereed (N)". Vervallen taken komen hier niet in (zie toonWerkgroep).
+  const open = lijst.filter(taak => taak.status === "open" || netGereed.has(taak.id));
+  const gereed = lijst.filter(taak => taak.status === "gereed" && !netGereed.has(taak.id));
+
+  if (open.length === 0) {
     const leeg = document.createElement("p");
     leeg.className = "leeg";
-    leeg.textContent = "Er zijn hier geen taken.";
+    leeg.textContent = gereed.length > 0 ? "Er staan hier geen open taken." : "Er zijn hier geen taken.";
     inhoud.append(leeg);
-    return;
   }
-  lijst.sort(sorteerTaken);
-  lijst.forEach(taak => inhoud.append(maakTaakKaart(taak)));
+  open.sort(sorteerTaken);
+  open.forEach(taak => inhoud.append(maakTaakKaart(taak)));
+  inhoud.append(maakDichtgeklaptDeel("Gereed", gereed, gereedOpen, "gereedOp", () => {
+    gereedOpen = !gereedOpen;
+  }));
 }
+
+// ===== GEREED GEMELDE TAKEN =====
+// Gereed gemelde taken staan onderaan Mijn taken en Alle taken, dichtgeklapt
+// onder "Gereed (N)". Meld je zelf net een taak gereed, dan blijft die nog op
+// zijn plek staan (grijs), zodat je er meteen een foto of opmerking bij kunt
+// zetten. Tik je op een knop in het menu, dan verhuist hij naar "Gereed".
+// (De twee variabelen gereedOpen en netGereed staan bovenaan, bij sorteerTaken.)
 
 // ===== FILTER OP PROJECT =====
 // Bovenaan Mijn taken en Alle taken: een keuzelijst "Project". Je ziet dan
@@ -2447,6 +2498,7 @@ function toonWerkgroep() {
 document.querySelectorAll("nav button").forEach(knop => {
   knop.addEventListener("click", () => {
     const scherm = knop.dataset.scherm;
+    netGereed.clear();   // net gereed gemelde taken nu naar "Gereed (N)"
     toonScherm(scherm);
     if (scherm === "mijn" || scherm === "werkgroep" || scherm === "meldingen") ververs(scherm);
   });

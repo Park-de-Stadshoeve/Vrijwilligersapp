@@ -84,6 +84,9 @@ Je kunt ook een korte opmerking zetten met **Opmerking toevoegen**, bijvoorbeeld
 Per ongeluk gereed gemeld, of toch nog niet af? Tik op **Weer openen**. De foto
 kun je vervangen of verwijderen.
 
+Gereed gemelde taken zijn grijs. Ze staan onderaan, onder **Gereed**. Tik daarop
+om ze te zien.
+
 ### Zelf een taak maken
 
 Zie je een klus voor je eigen werkgroep? Dan kun je er zelf een taak van maken.
@@ -142,7 +145,7 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
   bezoekers of cliënten van Frion. Foto's blijven 12 maanden in de app.
 - **Taaknummer.** Elke taak heeft een eigen nummer, bijvoorbeeld **T123**. Het
   staat voor de titel. Handig als je iemand over een taak vertelt: "T123 is
-  klaar".
+  klaar". Een melding heeft ook een nummer, bijvoorbeeld **M45**.
 - **Wie ziet wat?** Je ziet de taken van je eigen werkgroep en je eigen
   meldingen. Het bestuur ziet alles.
 - **Lijst bijwerken.** Tik op **Mijn taken** of **Alle taken** om de nieuwste

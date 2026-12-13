@@ -238,7 +238,8 @@ gevaar". Wie gestopt is, staat onderaan.
 ## E-mail bij een gevaarlijke melding
 Meldt iemand iets als "gevaarlijk", dan krijgt iedereen met het vinkje **Krijgt mail
 bij gevaar** (beheerscherm > Wijzigen) binnen een halve minuut een e-mail. Daarin
-staan de plek, de toelichting, wie het meldde en wanneer, met een knop naar de app.
+staan het meldingnummer (bijv. M45, ook in het onderwerp), de plek, de toelichting,
+wie het meldde en wanneer, met een knop naar de app.
 De knop opent de app meteen op die melding (het meldingnummer staat in de link,
 bijv. `?melding=123`; verder niets). Opent de telefoon de link in een browser
 in plaats van in de app, dan moet je daar eerst inloggen.

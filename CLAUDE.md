@@ -895,8 +895,31 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Getest in de browser met nep-database (telefoonbreedte; vrijwilliger:
   knop, formulier, versturen met oplichten, Annuleren, bewaren via menu,
   Hulp; bestuur: alle meldingen met knop). Testversie op de telefoon:
-  goed. Samengevoegd (december 2026). Nog doen: deelbaar document (vier
-  knoppen -> drie, stap 1 van melden) en een korte mail aan de testers.
+  goed. Samengevoegd (december 2026). Deelbaar document bijgewerkt (drie
+  knoppen, stap 1 van melden). Nog doen: korte mail aan de testers.
+- Takenlijst overzichtelijker (pakket A: punten 26, 27, 28, 30, 34, en
+  daarmee 6; december 2026; branch takenlijst). Besluiten eigenaar:
+  kleinere kaartjes alleen op Alle taken (Mijn taken blijft volledig, zodat
+  gereed melden 3 tikken blijft); gereed taken dichtgeklapt, geen
+  keuzelijst Open/Gereed; zoekvak en keuzelijsten Werkgroep en Project
+  altijd zichtbaar, compact, alleen als er iets te kiezen is; zoekvak ook
+  op Meldingen; meldingnummer ook in de gevaar-mail. Drie stappen op één
+  branch, één testronde op de telefoon.
+  Stap 1 gebouwd (26 en 34): app.js: haalTakenOp haalt gereed_gemeld_op
+  (gereedOp); toonLijst toont open taken en daaronder dichtgeklapt
+  "Gereed (N)" (nieuwste eerst); maakDichtgeklaptDeel gedeeld met
+  "Vervallen (N)"; net gereed gemelde taak blijft op zijn plek (netGereed)
+  tot een tik in het menu, zodat je er een foto of opmerking bij kunt
+  zetten; gereed en vervallen kaartjes grijs (.taak-klaar, tekst blijft).
+  meldingNummer ("M45"): titel meldingenkaartje "M45: Stal", bij een taak
+  uit een melding "Melding M45 van …", "Melding M45 verstuurd". Functie
+  gevaar-mail: onderwerp "Gevaarlijke melding M45: Stal" en regel
+  "Melding: M45" (opnieuw plakken in DEV en PROD vóór samenvoegen; geen
+  probleem als dat later gebeurt: dan alleen zonder nummer).
+  HANDLEIDING.md (Gereed onderaan, bullet Taaknummer met M45; ook in het
+  deelbare document), BEHEER.md. Getest in de browser met nep-database
+  (telefoonbreedte: Gereed (N) dicht en open, volgorde, net gereed blijft
+  staan, na menutik naar Gereed, M-nummers, Alle taken).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
