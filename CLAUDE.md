@@ -945,6 +945,23 @@ Klaar (inloggen, taken en meldingen werken met de database):
   nep-database (375 px; typen houdt toetsenbord, Café/cafe, T17/17, t3 in
   Gereed, niets gevonden, filters naast elkaar, project + zoeken, bestuur
   met afrondknop, meldingen M205/203/naam/tekst).
+  Stap 3 gebouwd (30): app.js "KLEINE KAARTJES": op Alle taken (ook
+  Gereed en Vervallen) maakKleinKaartje: titel als knop met ▸
+  (maakKaartKop, h2 > button, aria-expanded), één regel "📍 plek ·
+  datum · werkgroep · wie" (wie erbij, eigen keuze: anders moet je
+  elk kaartje openen om een vrije taak te vinden) en "⚠ Te laat". Tik
+  op het kaartje = groot (maakTaakKaart(taak, true), titel met ▾ klapt
+  weer in); alleen dat kaartje wordt vervangen. openKaarten onthoudt wat
+  open staat (ook na een knop), leeg na een menutik. toonLijst,
+  maakDichtgeklaptDeel en maakVervallenDeel kregen parameter maakKaart.
+  Mijn taken blijft groot. HANDLEIDING.md: Een klus oppakken (ook in het
+  deelbare document). Getest in de browser met nep-database (375 px:
+  klein, te laat, openen, gereed melden houdt hem open, dichtklappen,
+  menutik, bestuur met keuzelijst in open kaartje, Mijn taken groot).
+  Nog doen: push, testversie op de telefoon, functie gevaar-mail in DEV
+  plakken en testen, dan in PROD plakken, samenvoegen, deelbaar document
+  (Gereed, Taaknummer met M45, Zoeken, Werkgroep en Project, Een klus
+  oppakken), later-lijst: pakket A naar Gebouwd.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in

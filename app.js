@@ -376,8 +376,74 @@ function meldingNummer(melding) {
   return "M" + melding.id;
 }
 
-// Maakt het "kaartje" voor één taak
-function maakTaakKaart(taak) {
+// ===== KLEINE KAARTJES (Alle taken) =====
+// Op Alle taken staan kleine kaartjes: alleen titel, plek, datum, werkgroep,
+// wie het doet en
+// (als het zo is) "⚠ Te laat". Tik je erop, dan gaat het kaartje open en zie
+// je alles, met de knoppen. Tik je op de titel van een open kaartje, dan gaat
+// het weer dicht. Mijn taken heeft altijd volledige kaartjes: daar wil je
+// direct op "Gereed melden" kunnen tikken.
+
+const openKaarten = new Set();   // nummers van taken waarvan het kaartje open staat
+
+// Kiest het juiste kaartje voor Alle taken: klein, of groot als hij open staat
+function maakKaartVoorAlleTaken(taak) {
+  return openKaarten.has(taak.id) ? maakTaakKaart(taak, true) : maakKleinKaartje(taak);
+}
+
+// De titel van een kaartje als knop (om open of dicht te klappen), met ▸ of ▾
+function maakKaartKop(taak, isOpen, bijTik) {
+  const kop = document.createElement("h2");
+  const knop = document.createElement("button");
+  knop.className = "kaart-kop";
+  knop.setAttribute("aria-expanded", isOpen);
+  const tekst = document.createElement("span");
+  tekst.textContent = taakNummer(taak) + ": " + taak.titel;
+  const pijl = document.createElement("span");
+  pijl.className = "kaart-pijl";
+  pijl.setAttribute("aria-hidden", "true");
+  pijl.textContent = isOpen ? "▾" : "▸";
+  knop.append(tekst, pijl);
+  knop.addEventListener("click", bijTik);
+  kop.append(knop);
+  return kop;
+}
+
+// Het kleine kaartje. Het hele kaartje is aan te tikken (niet alleen de titel).
+function maakKleinKaartje(taak) {
+  const kaart = document.createElement("article");
+  kaart.className = "taak taak-klein";
+  if (taak.status === "gereed" || taak.status === "vervallen") kaart.classList.add("taak-klaar");
+
+  const openKlappen = () => {
+    openKaarten.add(taak.id);
+    kaart.replaceWith(maakTaakKaart(taak, true));   // alleen dit kaartje, de rest blijft staan
+  };
+  kaart.append(maakKaartKop(taak, false, e => { e.stopPropagation(); openKlappen(); }));
+  kaart.addEventListener("click", openKlappen);
+
+  const details = document.createElement("p");
+  details.className = "details";
+  const wanneer = taak.deadline ? "Uiterlijk " + leesbareDatum(taak.deadline) : "Geen datum";
+  // Ook wie het doet: zo zie je zonder openklappen welke taken nog vrij zijn
+  details.textContent = "📍 " + taak.plek + " · " + wanneer + " · " + taak.werkgroep +
+                        " · " + (taak.toegewezenAan || "Nog niemand");
+  kaart.append(details);
+
+  // Waarschuwing in tekst én kleur (nooit alleen kleur)
+  if (taak.status === "open" && taak.deadline && taak.deadline < vandaag) {
+    const teLaat = document.createElement("p");
+    teLaat.className = "te-laat";
+    teLaat.textContent = "⚠ Te laat";
+    kaart.append(teLaat);
+  }
+  return kaart;
+}
+
+// Maakt het "kaartje" voor één taak.
+// inklapbaar = true: op Alle taken; de titel is dan een knop die het kaartje
+// weer klein maakt.
+function maakTaakKaart(taak, inklapbaar = false) {
   const kaart = document.createElement("article");
   kaart.className = "taak";
   // Gereed of vervallen: grijs kaartje (stijl.css), zodat het niet lijkt op
@@ -385,9 +451,16 @@ function maakTaakKaart(taak) {
   if (taak.status === "gereed" || taak.status === "vervallen") kaart.classList.add("taak-klaar");
 
   // De titel met het taaknummer ervoor, bijv. "T17: Hooi bestellen"
-  const titel = document.createElement("h2");
-  titel.textContent = taakNummer(taak) + ": " + taak.titel;
-  kaart.append(titel);
+  if (inklapbaar) {
+    kaart.append(maakKaartKop(taak, true, () => {
+      openKaarten.delete(taak.id);
+      kaart.replaceWith(maakKleinKaartje(taak));
+    }));
+  } else {
+    const titel = document.createElement("h2");
+    titel.textContent = taakNummer(taak) + ": " + taak.titel;
+    kaart.append(titel);
+  }
 
   // De plek
   const plek = document.createElement("p");
@@ -1722,10 +1795,10 @@ async function zetVervallenTaakTerug(taak, meldingId = null) {
 }
 
 // Onderaan "Alle taken": de vervallen taken, dichtgeklapt
-function maakVervallenDeel(vervallen) {
+function maakVervallenDeel(vervallen, maakKaart = maakTaakKaart) {
   return maakDichtgeklaptDeel("Vervallen", vervallen, vervallenOpen, "vervallenOp", () => {
     vervallenOpen = !vervallenOpen;
-  });
+  }, maakKaart);
 }
 
 // Een knop "▸ Naam (aantal)" met daaronder (als hij open staat) de kaartjes,
@@ -1735,9 +1808,10 @@ function maakVervallenDeel(vervallen) {
 //   isOpen    = staat het deel nu open?
 //   datumVeld = op welke datum we sorteren (bijv. "gereedOp")
 //   wissel    = zet open/dicht om (daarna tekenen we het scherm opnieuw)
+//   maakKaart = welk kaartje (Alle taken: klein, zie maakKaartVoorAlleTaken)
 // Ben je aan het zoeken, dan staat het deel altijd open (met een kopje in
 // plaats van een knop): wat je zoekt, wil je meteen zien.
-function maakDichtgeklaptDeel(naam, lijst, isOpen, datumVeld, wissel) {
+function maakDichtgeklaptDeel(naam, lijst, isOpen, datumVeld, wissel, maakKaart = maakTaakKaart) {
   const deel = document.createElement("section");
   if (lijst.length === 0) return deel;
   if (isAanHetZoeken(zoekTaken)) {
@@ -1756,7 +1830,7 @@ function maakDichtgeklaptDeel(naam, lijst, isOpen, datumVeld, wissel) {
   }
   if (isOpen) {
     lijst.sort((a, b) => (b[datumVeld] || "").localeCompare(a[datumVeld] || ""));   // nieuwste eerst
-    lijst.forEach(taak => deel.append(maakTaakKaart(taak)));
+    lijst.forEach(taak => deel.append(maakKaart(taak)));
   }
   return deel;
 }
@@ -2329,7 +2403,8 @@ function markeerMenu(scherm) {
 // "lijst" is al gefilterd op werkgroep, project en zoekwoord.
 // "elders" = hoeveel gevonden taken er nog ergens anders staan (bij Vervallen);
 // alleen nodig voor de juiste zin als er niets gevonden is.
-function toonLijst(lijst, doel, elders = 0) {
+// "maakKaart" = welk kaartje (Alle taken: klein, zie maakKaartVoorAlleTaken).
+function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
   // Geen verbinding? Zeg dat boven de lijst.
   if (takenUitleg) {
     const uitleg = document.createElement("p");
@@ -2356,10 +2431,10 @@ function toonLijst(lijst, doel, elders = 0) {
     doel.append(leeg);
   }
   open.sort(sorteerTaken);
-  open.forEach(taak => doel.append(maakTaakKaart(taak)));
+  open.forEach(taak => doel.append(maakKaart(taak)));
   doel.append(maakDichtgeklaptDeel("Gereed", gereed, gereedOpen, "gereedOp", () => {
     gereedOpen = !gereedOpen;
-  }));
+  }, maakKaart));
 }
 
 // ===== ZOEKEN EN FILTEREN =====
@@ -2635,8 +2710,8 @@ function toonWerkgroep() {
     lijstVak.replaceChildren();
     const lijst = filterOpProject(vanWerkgroep).filter(taakPastBijZoekwoord);
     const vervallen = lijst.filter(taak => taak.status === "vervallen");
-    toonLijst(lijst.filter(taak => taak.status !== "vervallen"), lijstVak, vervallen.length);
-    lijstVak.append(maakVervallenDeel(vervallen));
+    toonLijst(lijst.filter(taak => taak.status !== "vervallen"), lijstVak, vervallen.length, maakKaartVoorAlleTaken);
+    lijstVak.append(maakVervallenDeel(vervallen, maakKaartVoorAlleTaken));
   };
   tekenLijst();
   markeerMenu("werkgroep");
@@ -2650,6 +2725,7 @@ document.querySelectorAll("nav button").forEach(knop => {
   knop.addEventListener("click", () => {
     const scherm = knop.dataset.scherm;
     netGereed.clear();   // net gereed gemelde taken nu naar "Gereed (N)"
+    openKaarten.clear(); // kaartjes op Alle taken weer klein
     // Zoekvak leeg: wie op een menuknop tikt, wil de hele lijst zien.
     // (De keuzelijsten Werkgroep en Project blijven staan.)
     zoekTaken = "";

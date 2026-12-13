@@ -65,8 +65,10 @@ taak zie je ook wie hem gemaakt heeft (**Gemaakt door …**).
 
 ### Een klus oppakken
 
-1. Tik onderaan op **Alle taken**.
-2. Kies een taak waar nog niemand bij staat.
+1. Tik onderaan op **Alle taken**. Je ziet kleine kaartjes met de titel, de
+   plek, de datum en wie het doet.
+2. Kies een taak waar **Nog niemand** bij staat en tik erop. Het kaartje gaat
+   open en je ziet alles. Tik op de titel om het weer klein te maken.
 3. Tik op **Ik doe dit**. De taak staat nu ook onder **Mijn taken**.
 
 Kun je het toch niet doen? Tik op **Teruggeven**. Dan is de taak weer vrij voor

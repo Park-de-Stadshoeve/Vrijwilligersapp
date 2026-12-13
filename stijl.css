@@ -209,6 +209,17 @@ main {
    (app.js: maakTaakKaart). Het woord Gereed/Vervallen staat er ook in tekst. */
 .taak.taak-klaar { background: #ececea; border-color: #d6d6d2; }
 .taak h2 { margin: 0 0 4px; font-size: 19px; }
+/* Klein kaartje op Alle taken (app.js, "KLEINE KAARTJES"): minder ruimte, en
+   het hele kaartje is aan te tikken. De titel is een knop met ▸ (dicht) of
+   ▾ (open), groot genoeg voor een duim. */
+.taak-klein { padding: 8px 16px 12px; cursor: pointer; }
+.kaart-kop {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 44px; padding: 0; text-align: left;
+  font: inherit; font-weight: bold; color: inherit; background: none; border: none; cursor: pointer;
+}
+.kaart-pijl { flex: 0 0 auto; font-size: 30px; line-height: 1; color: var(--grijs); }
+.taak-klein .te-laat { margin-top: 2px; }
 .taak p { margin: 4px 0; }
 .details { color: var(--grijs); font-size: 16px; }.te-laat { color: var(--rood); font-weight: bold; }
 .status { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 4px; font-size: 16px; font-weight: bold; }
