@@ -182,17 +182,45 @@ main {
   header { position: static; }
 }
 
-/* Keuzelijst "Project" bovenaan Mijn taken en Alle taken (met eronder, voor
-   het bestuur, de knop Project afronden) */
-.project-filter { margin-bottom: 16px; }
-.project-filter .toewijzen { margin-top: 0; }
+/* Zoeken en filteren bovenaan Mijn taken, Alle taken en Meldingen (app.js,
+   "ZOEKEN EN FILTEREN"): zoekvak, daaronder de keuzelijsten Werkgroep en
+   Project naast elkaar (elk even breed), en voor het bestuur de knop
+   Project afronden. */
+.zoekvak { margin-bottom: 8px; }
+.zoekvak input {
+  display: block; width: 100%; min-height: 48px; padding: 0 12px;
+  font-family: inherit; font-size: 18px;   /* 16px of meer: anders zoomt de iPhone in */
+  border: 2px solid var(--grijs); border-radius: 8px;
+  background: #ffffff; color: var(--tekst);
+}
+/* Keuzelijsten twee per regel (Werkgroep en Project, daaronder Plek) */
+.filter-rij { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.filter-rij .toewijzen { min-width: 0; margin-top: 0; }
+.filter-rij select { text-overflow: ellipsis; }
+.knop-project-afronden { margin: -4px 0 16px; }
+/* "Gereed (3)" als kopje (in plaats van een knop) terwijl je zoekt */
+.deel-kop { margin: 16px 0 8px; font-size: 18px; }
 
 /* Eén taak of melding */
 .taak { background: #ffffff; border: 1px solid var(--rand); border-radius: 8px; padding: 16px; margin-bottom: 12px; }
 /* Melding geopend via de link in de gevaar-mail: dikke rand die na een paar
    seconden verdwijnt (app.js: toonMeldingUitLink) */
 .taak.oplichten { outline: 4px solid var(--titel); outline-offset: 2px; background: #fff7d6; }
+/* Gereed of vervallen: grijs kaartje, zodat het niet op een open taak lijkt
+   (app.js: maakTaakKaart). Het woord Gereed/Vervallen staat er ook in tekst. */
+.taak.taak-klaar { background: #ececea; border-color: #d6d6d2; }
 .taak h2 { margin: 0 0 4px; font-size: 19px; }
+/* Klein kaartje op Alle taken (app.js, "KLEINE KAARTJES"): minder ruimte, en
+   het hele kaartje is aan te tikken. De titel is een knop met ▸ (dicht) of
+   ▾ (open), groot genoeg voor een duim. */
+.taak-klein { padding: 8px 16px 12px; cursor: pointer; }
+.kaart-kop {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; min-height: 44px; padding: 0; text-align: left;
+  font: inherit; font-weight: bold; color: inherit; background: none; border: none; cursor: pointer;
+}
+.kaart-pijl { flex: 0 0 auto; font-size: 30px; line-height: 1; color: var(--grijs); }
+.taak-klein .te-laat { margin-top: 2px; }
 .taak p { margin: 4px 0; }
 .details { color: var(--grijs); font-size: 16px; }.te-laat { color: var(--rood); font-weight: bold; }
 .status { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 4px; font-size: 16px; font-weight: bold; }
@@ -248,8 +276,18 @@ main {
    plekken en werkgroepen). De brede knop neemt de ruimte die over is. */
 .knoppen-rij { display: flex; gap: 12px; margin-top: 12px; }
 .knoppen-rij .knop-tweede { margin-top: 0; flex: 1; }
+/* "Andere foto" en "Foto weghalen" naast elkaar (taakformulier) */
+.foto-knoppen .knop-foto, .foto-knoppen .knop-tweede { margin-top: 0; flex: 1 1 0; min-width: 0; padding: 0 8px; }
 /* De pijlknoppen: vierkant, groot genoeg voor een duim */
 .knoppen-rij .knop-pijl { flex: 0 0 56px; min-height: 48px; font-size: 20px; }
+/* Op een taakkaartje: [ Teruggeven ] [ ✓ Gereed melden ], allebei even breed
+   en even hoog (app.js: maakTaakKaart). Past de tekst niet, dan gaat hij op
+   twee regels in plaats van uit de knop te lopen. */
+.taak-knoppen .knop-gereed, .taak-knoppen .knop-tweede {
+  flex: 1 1 0; min-width: 0; margin-top: 0; padding: 4px 8px; line-height: 1.2;
+}
+/* De hoofdknop krijgt iets meer ruimte, zodat "✓ Gereed melden" op één regel past */
+.taak-knoppen .knop-gereed { flex-grow: 1.4; }
 .knop-tweede:disabled { opacity: 0.4; }
 
 /* Knop "Laten stoppen": rode rand en tekst, met ruimte erboven (de tekst zegt

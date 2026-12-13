@@ -88,7 +88,8 @@ Deno.serve(async (verzoek) => {
     const { data: melder } = await db.from("gebruikers_weergave")
       .select("naam").eq("id", melding.gemeld_door).maybeSingle();
 
-    const onderwerp = "⚠️ Gevaarlijke melding: " + (melding.plek?.naam || "onbekende plek");
+    // Met het meldingnummer zoals de app het toont, bijv. "M45"
+    const onderwerp = "⚠️ Gevaarlijke melding M" + melding.id + ": " + (melding.plek?.naam || "onbekende plek");
     const inhoud = maakMail(melding, onderdeelNaam, melder?.naam || "iemand");
 
     let gelukt = 0;
@@ -139,6 +140,7 @@ function maakMail(melding: any, onderdeelNaam: string, melderNaam: string) {
   const tekst = [
     "Er is een gevaarlijke melding gedaan in de Vrijwilligersapp.",
     "",
+    "Melding: M" + melding.id,
     "Waar: " + waar,
     "Wat: " + toelichting,
     "Gemeld door: " + melderNaam,
@@ -150,7 +152,8 @@ function maakMail(melding: any, onderdeelNaam: string, melderNaam: string) {
   // Alles wat een vrijwilliger heeft getypt, eerst "onschadelijk" maken
   const html = `
     <p>Er is een <strong>gevaarlijke melding</strong> gedaan in de Vrijwilligersapp.</p>
-    <p><strong>Waar:</strong> ${veilig(waar)}<br>
+    <p><strong>Melding:</strong> M${melding.id}<br>
+       <strong>Waar:</strong> ${veilig(waar)}<br>
        <strong>Wat:</strong> ${veilig(toelichting)}<br>
        <strong>Gemeld door:</strong> ${veilig(melderNaam)}<br>
        <strong>Wanneer:</strong> ${veilig(wanneer)}</p>

@@ -65,8 +65,10 @@ taak zie je ook wie hem gemaakt heeft (**Gemaakt door …**).
 
 ### Een klus oppakken
 
-1. Tik onderaan op **Alle taken**.
-2. Kies een taak waar nog niemand bij staat.
+1. Tik onderaan op **Alle taken**. Je ziet kleine kaartjes met de titel, de
+   plek, de datum en wie het doet.
+2. Kies een taak waar **Nog niemand** bij staat en tik erop. Het kaartje gaat
+   open en je ziet alles. Tik op de titel om het weer klein te maken.
 3. Tik op **Ik doe dit**. De taak staat nu ook onder **Mijn taken**.
 
 Kun je het toch niet doen? Tik op **Teruggeven**. Dan is de taak weer vrij voor
@@ -83,6 +85,9 @@ Je kunt ook een korte opmerking zetten met **Opmerking toevoegen**, bijvoorbeeld
 
 Per ongeluk gereed gemeld, of toch nog niet af? Tik op **Weer openen**. De foto
 kun je vervangen of verwijderen.
+
+Gereed gemelde taken zijn grijs. Ze staan onderaan, onder **Gereed**. Tik daarop
+om ze te zien.
 
 ### Zelf een taak maken
 
@@ -142,15 +147,21 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
   bezoekers of cliënten van Frion. Foto's blijven 12 maanden in de app.
 - **Taaknummer.** Elke taak heeft een eigen nummer, bijvoorbeeld **T123**. Het
   staat voor de titel. Handig als je iemand over een taak vertelt: "T123 is
-  klaar".
+  klaar". Een melding heeft ook een nummer, bijvoorbeeld **M45**.
 - **Wie ziet wat?** Je ziet de taken van je eigen werkgroep en je eigen
   meldingen. Het bestuur ziet alles.
 - **Lijst bijwerken.** Tik op **Mijn taken** of **Alle taken** om de nieuwste
   lijst te zien. Taken die niet meer nodig zijn, staan onderaan **Alle taken**
   onder **Vervallen**.
-- **Project.** Sommige taken horen bij een project, bijvoorbeeld een klusochtend.
-  Je ziet dat op de taak (📁). Kies bovenaan bij **Project** een project om alleen
-  die taken te zien. Kies **Alle projecten** om weer alles te zien.
+- **Zoeken.** Bovenaan staat een zoekvak. Typ een woord, bijvoorbeeld "hek", of
+  een nummer, bijvoorbeeld **T17** of **M45**. Je ziet dan alleen wat erbij past,
+  ook bij **Gereed**. Tik je onderaan op een knop, dan is het zoekvak weer leeg.
+- **Kiezen wat je ziet.** Onder het zoekvak staan keuzelijsten. Bij taken:
+  **Werkgroep**, **Project**, **Plek** en **Datum**. Een project is
+  bijvoorbeeld een klusochtend; je ziet het op de taak (📁). Met **Datum** zie je
+  wat bijvoorbeeld deze week af moet (ook wat al te laat is), of
+  juist de taken **zonder datum**. Bij meldingen: **Plek** en **Gevaarlijk**.
+  Kies **Alle …** om weer alles te zien.
 - **Terugkerende taak (🔁).** Meld je zo'n taak gereed, dan staat de volgende
   keer meteen klaar, met een nieuwe datum. Die is nog van niemand: wie hem
   oppakt, doet hem.

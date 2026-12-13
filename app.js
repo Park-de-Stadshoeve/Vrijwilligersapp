@@ -111,9 +111,17 @@ function vindTaak(id) {
 }
 
 
-// Volgorde taken: open eerst, daarna op deadline (vroegste bovenaan)
+// Gereed gemelde taken (zie "GEREED GEMELDE TAKEN" bij toonLijst)
+let gereedOpen = false;      // staat het kopje "Gereed (N)" open?
+const netGereed = new Set(); // nummers van taken die je net gereed meldde
+
+// Volgorde taken: open eerst, daarna op deadline (vroegste bovenaan).
+// Een taak die je net gereed hebt gemeld telt nog even als open, zodat hij
+// op zijn plek blijft staan (zie netGereed).
 function sorteerTaken(a, b) {
-  if (a.status !== b.status) return a.status === "open" ? -1 : 1;
+  const aOpen = a.status === "open" || netGereed.has(a.id);
+  const bOpen = b.status === "open" || netGereed.has(b.id);
+  if (aOpen !== bOpen) return aOpen ? -1 : 1;
   // Een taak zonder datum komt onderaan ("9999" komt na elke echte datum)
   return (a.deadline || "9999").localeCompare(b.deadline || "9999");
 }
@@ -362,15 +370,97 @@ function taakNummer(taak) {
   return "T" + taak.id;
 }
 
-// Maakt het "kaartje" voor één taak
-function maakTaakKaart(taak) {
+// Hetzelfde voor een melding, bijv. "M45" (kolom id van meldingen). Staat
+// ook in de gevaar-mail (supabase/functions/gevaar-mail).
+function meldingNummer(melding) {
+  return "M" + melding.id;
+}
+
+// ===== KLEINE KAARTJES (Alle taken) =====
+// Op Alle taken staan kleine kaartjes: alleen titel, plek, datum, werkgroep,
+// wie het doet en
+// (als het zo is) "⚠ Te laat". Tik je erop, dan gaat het kaartje open en zie
+// je alles, met de knoppen. Tik je op de titel van een open kaartje, dan gaat
+// het weer dicht. Mijn taken heeft altijd volledige kaartjes: daar wil je
+// direct op "Gereed melden" kunnen tikken.
+
+const openKaarten = new Set();   // nummers van taken waarvan het kaartje open staat
+
+// Kiest het juiste kaartje voor Alle taken: klein, of groot als hij open staat
+function maakKaartVoorAlleTaken(taak) {
+  return openKaarten.has(taak.id) ? maakTaakKaart(taak, true) : maakKleinKaartje(taak);
+}
+
+// De titel van een kaartje als knop (om open of dicht te klappen), met ▸ of ▾
+function maakKaartKop(taak, isOpen, bijTik) {
+  const kop = document.createElement("h2");
+  const knop = document.createElement("button");
+  knop.className = "kaart-kop";
+  knop.setAttribute("aria-expanded", isOpen);
+  const tekst = document.createElement("span");
+  tekst.textContent = taakNummer(taak) + ": " + taak.titel;
+  const pijl = document.createElement("span");
+  pijl.className = "kaart-pijl";
+  pijl.setAttribute("aria-hidden", "true");
+  pijl.textContent = isOpen ? "▾" : "▸";
+  knop.append(tekst, pijl);
+  knop.addEventListener("click", bijTik);
+  kop.append(knop);
+  return kop;
+}
+
+// Het kleine kaartje. Het hele kaartje is aan te tikken (niet alleen de titel).
+function maakKleinKaartje(taak) {
+  const kaart = document.createElement("article");
+  kaart.className = "taak taak-klein";
+  if (taak.status === "gereed" || taak.status === "vervallen") kaart.classList.add("taak-klaar");
+
+  const openKlappen = () => {
+    openKaarten.add(taak.id);
+    kaart.replaceWith(maakTaakKaart(taak, true));   // alleen dit kaartje, de rest blijft staan
+  };
+  kaart.append(maakKaartKop(taak, false, e => { e.stopPropagation(); openKlappen(); }));
+  kaart.addEventListener("click", openKlappen);
+
+  const details = document.createElement("p");
+  details.className = "details";
+  const wanneer = taak.deadline ? "Uiterlijk " + leesbareDatum(taak.deadline) : "Geen datum";
+  // Ook wie het doet: zo zie je zonder openklappen welke taken nog vrij zijn
+  details.textContent = "📍 " + taak.plek + " · " + wanneer + " · " + taak.werkgroep +
+                        " · " + (taak.toegewezenAan || "Nog niemand");
+  kaart.append(details);
+
+  // Waarschuwing in tekst én kleur (nooit alleen kleur)
+  if (taak.status === "open" && taak.deadline && taak.deadline < vandaag) {
+    const teLaat = document.createElement("p");
+    teLaat.className = "te-laat";
+    teLaat.textContent = "⚠ Te laat";
+    kaart.append(teLaat);
+  }
+  return kaart;
+}
+
+// Maakt het "kaartje" voor één taak.
+// inklapbaar = true: op Alle taken; de titel is dan een knop die het kaartje
+// weer klein maakt.
+function maakTaakKaart(taak, inklapbaar = false) {
   const kaart = document.createElement("article");
   kaart.className = "taak";
+  // Gereed of vervallen: grijs kaartje (stijl.css), zodat het niet lijkt op
+  // een open taak. Het woord "Gereed" of "Vervallen" staat er ook in tekst.
+  if (taak.status === "gereed" || taak.status === "vervallen") kaart.classList.add("taak-klaar");
 
   // De titel met het taaknummer ervoor, bijv. "T17: Hooi bestellen"
-  const titel = document.createElement("h2");
-  titel.textContent = taakNummer(taak) + ": " + taak.titel;
-  kaart.append(titel);
+  if (inklapbaar) {
+    kaart.append(maakKaartKop(taak, true, () => {
+      openKaarten.delete(taak.id);
+      kaart.replaceWith(maakKleinKaartje(taak));
+    }));
+  } else {
+    const titel = document.createElement("h2");
+    titel.textContent = taakNummer(taak) + ": " + taak.titel;
+    kaart.append(titel);
+  }
 
   // De plek
   const plek = document.createElement("p");
@@ -449,7 +539,8 @@ function maakTaakKaart(taak) {
     }
     const herkomst = document.createElement("p");
     herkomst.className = "details";
-    herkomst.textContent = "Melding" + (taak.meldingDoor ? " van " + taak.meldingDoor : "") +
+    herkomst.textContent = "Melding" + (taak.meldingId ? " M" + taak.meldingId : "") +
+                           (taak.meldingDoor ? " van " + taak.meldingDoor : "") +
                            (taak.meldingTekst ? ": " + taak.meldingTekst : "");
     kaart.append(herkomst);
   }
@@ -462,24 +553,36 @@ function maakTaakKaart(taak) {
     : "○ Open";
   kaart.append(status);
 
-  // Toewijzen (en wijzigen) bij open taken
+  // Knoppen bij open taken. Ze komen samen in "knoppen": zijn het er twee
+  // (bijv. Teruggeven en Gereed melden), dan staan ze naast elkaar, met de
+  // hoofdknop rechts (dichtst bij de duim).
+  const knoppen = [];
   if (taak.status === "open") {
     if (ingelogdeGebruiker.magAllesZien) {
       kaart.append(maakPersoonKeuzelijst("Toegewezen aan", taak.werkgroep,
         taak.toegewezenAanId, taak.toegewezenAan,
         persoonId => wijsToe(taak, persoonId)));
-      kaart.append(maakTweedeKnop("✏ Wijzigen", () => openTaakWijzigen(taak)));   // NIEUW
+      knoppen.push(maakTweedeKnop("✏ Wijzigen", () => openTaakWijzigen(taak)));
     } else if (magZelfOppakken(taak)) {
-      kaart.append(maakTweedeKnop("🙋 Ik doe dit", () => pakTaakOp(taak)));
+      knoppen.push(maakTweedeKnop("🙋 Ik doe dit", () => pakTaakOp(taak)));
     } else if (isMijnTaak(taak)) {
       // Je eigen taak: je kunt hem teruggeven
-      kaart.append(maakTweedeKnop("↩ Teruggeven", () => geefTaakTerug(taak)));
+      knoppen.push(maakTweedeKnop("↩ Teruggeven", () => geefTaakTerug(taak)));
     }
   }
 
   // Knop "Gereed melden" bij open taken die aan iemand zijn toegewezen
   if (taak.status === "open" && taak.toegewezenAan && magGereedMelden(taak)) {
-    kaart.append(maakHoofdKnop("✓ Gereed melden", () => meldGereed(taak)));
+    knoppen.push(maakHoofdKnop("✓ Gereed melden", () => meldGereed(taak)));
+  }
+
+  if (knoppen.length === 2) {
+    const rij = document.createElement("div");
+    rij.className = "knoppen-rij taak-knoppen";   // stijl.css
+    rij.append(...knoppen);
+    kaart.append(rij);
+  } else {
+    kaart.append(...knoppen);
   }
 
   // Foto en knoppen bij gereed gemelde taken
@@ -562,6 +665,8 @@ async function meldGereed(taak, fotoPad = null, opmerking = null) {
   if (!await vraagDatabase("taak_gereed_melden", { taak_id: taak.id, foto: fotoPad })) return;
   taak.status = "gereed";
   taak.gereedGemeldDoor = mijnToewijsNaam;
+  taak.gereedOp = new Date().toISOString();
+  netGereed.add(taak.id);   // blijft op zijn plek, voor een foto of opmerking
   taak.fotoPad = fotoPad || "";
   taak.opmerking = "";
   taak.opmerkingDoor = "";
@@ -983,12 +1088,14 @@ async function verstuurMelding() {
   bewaarTakenOpToestel();
   // Terug naar de lijst, met de nieuwe melding in beeld (gevaarlijke
   // meldingen staan bovenaan, dus de nieuwe staat niet altijd helemaal boven)
+  zoekMeldingen = "";   // zoekvak leeg, anders staat de nieuwe melding er misschien niet bij
   toonMeldingen();
   zetMeldingInBeeld(melding.id);
   // Bij gevaar: zeggen dat er een mail gaat, maar alleen als dat echt zo is
   // (er moet iemand het vinkje "krijgt mail bij gevaar" hebben)
   const krijgtMail = melding.gevaarlijk && await gaatErEenGevaarMail();
-  toonMelding(krijgtMail ? "Melding verstuurd. De coördinator krijgt een e-mail." : "Melding verstuurd",
+  const verstuurd = "Melding " + meldingNummer(melding) + " verstuurd";
+  toonMelding(krijgtMail ? verstuurd + ". De coördinator krijgt een e-mail." : verstuurd,
               () => trekMeldingIn(melding));
 }
 
@@ -1076,15 +1183,35 @@ function toonMeldingen() {
     ? [...meldingen]
     : meldingen.filter(m => m.gemeldDoorId === ingelogdeGebruiker.id);
 
-  if (lijst.length === 0) {
-    const leeg = document.createElement("p");
-    leeg.className = "leeg";
-    leeg.textContent = "Er zijn nog geen meldingen.";
-    inhoud.append(leeg);
-  } else {
-    lijst.sort(sorteerMeldingen);
-    lijst.forEach(m => inhoud.append(maakMeldingKaart(m)));
-  }
+  // Zoekvak en keuzelijsten Plek en Gevaarlijk (zie ZOEKEN EN FILTEREN),
+  // daaronder het vak met de lijst
+  inhoud.append(maakZoekvak(zoekMeldingen, "Zoek, bijv. hek of M45",
+    tekst => { zoekMeldingen = tekst; tekenLijst(); }));
+  const plekKeuze = maakPlekFilter(lijst, gekozenPlekMeldingen,
+    waarde => { gekozenPlekMeldingen = waarde; verversScherm(); });
+  const gevaarKeuze = maakFilterKeuzelijst("Gevaarlijk",
+    [{ waarde: "", tekst: "Alle meldingen" }, { waarde: "ja", tekst: "Alleen gevaarlijk" }],
+    alleenGevaarlijk ? "ja" : "", waarde => { alleenGevaarlijk = waarde === "ja"; verversScherm(); });
+  inhoud.append(maakFilterRij([plekKeuze, gevaarKeuze]));
+  const lijstVak = document.createElement("div");
+  inhoud.append(lijstVak);
+  lijst.sort(sorteerMeldingen);
+  tekenLijst = () => {
+    lijstVak.replaceChildren();
+    const gefilterd = filterOpPlek(lijst, gekozenPlekMeldingen)
+      .filter(m => !alleenGevaarlijk || m.gevaarlijk);
+    const gevonden = gefilterd.filter(meldingPastBijZoekwoord);
+    if (gevonden.length === 0) {
+      const leeg = document.createElement("p");
+      leeg.className = "leeg";
+      if (lijst.length === 0) leeg.textContent = "Er zijn nog geen meldingen.";
+      else if (isAanHetZoeken(zoekMeldingen)) leeg.textContent = "Niets gevonden. Probeer een ander woord, of een nummer zoals M45.";
+      else leeg.textContent = "Geen meldingen met deze keuze. Kies hierboven iets anders.";
+      lijstVak.append(leeg);
+    }
+    gevonden.forEach(m => lijstVak.append(maakMeldingKaart(m)));
+  };
+  tekenLijst();
   markeerMenu("meldingen");
 }
 
@@ -1123,7 +1250,7 @@ function maakMeldingKaart(melding) {
   }
 
   const titel = document.createElement("h2");
-  titel.textContent = melding.plek;
+  titel.textContent = meldingNummer(melding) + ": " + melding.plek;   // bijv. "M45: Stal"
   kaart.append(titel);
 
   if (melding.gevaarlijk) {
@@ -1292,18 +1419,24 @@ function maakTaakFotoVeld(formulier) {
     veld.append(uitleg);
   }
 
-  veld.append(maakFotoKnop(heeftFoto ? "📷 Andere foto" : "📷 Foto toevoegen", kleineFoto => {
+  const fotoBlok = maakFotoKnop(heeftFoto ? "📷 Andere foto" : "📷 Foto toevoegen", kleineFoto => {
     formulier.fotoVoorafBestand = kleineFoto;
     formulier.fotoVoorafAdres = URL.createObjectURL(kleineFoto);
     formulier.fotoVoorafPad = "";   // nieuwe foto: nog niet verstuurd
     verversScherm();
-  }));
+  });
+  veld.append(fotoBlok);
 
+  // Is er een foto? Dan "Andere foto" en "Foto weghalen" naast elkaar, met de
+  // privacy-tip eronder (die zit in fotoBlok, onder de knop).
   if (heeftFoto) {
-    veld.append(maakTweedeKnop("Foto weghalen", () => {
+    const rij = document.createElement("div");
+    rij.className = "knoppen-rij foto-knoppen";
+    rij.append(fotoBlok.querySelector(".knop-foto"), maakTweedeKnop("Foto weghalen", () => {
       Object.assign(formulier, geenTaakFoto());
       verversScherm();
     }));
+    fotoBlok.prepend(rij);
   }
   return veld;
 }
@@ -1671,18 +1804,42 @@ async function zetVervallenTaakTerug(taak, meldingId = null) {
 }
 
 // Onderaan "Alle taken": de vervallen taken, dichtgeklapt
-function maakVervallenDeel(vervallen) {
-  const deel = document.createElement("section");
-  if (vervallen.length === 0) return deel;
-  const knop = maakTweedeKnop((vervallenOpen ? "▾ " : "▸ ") + "Vervallen (" + vervallen.length + ")", () => {
+function maakVervallenDeel(vervallen, maakKaart = maakTaakKaart) {
+  return maakDichtgeklaptDeel("Vervallen", vervallen, vervallenOpen, "vervallenOp", () => {
     vervallenOpen = !vervallenOpen;
-    verversScherm();
-  });
-  knop.setAttribute("aria-expanded", vervallenOpen);
-  deel.append(knop);
-  if (vervallenOpen) {
-    vervallen.sort((a, b) => (b.vervallenOp || "").localeCompare(a.vervallenOp || ""));   // nieuwste eerst
-    vervallen.forEach(taak => deel.append(maakTaakKaart(taak)));
+  }, maakKaart);
+}
+
+// Een knop "▸ Naam (aantal)" met daaronder (als hij open staat) de kaartjes,
+// nieuwste eerst. Gebruikt voor "Gereed" en "Vervallen".
+//   naam      = tekst op de knop
+//   lijst     = de taken in dit deel
+//   isOpen    = staat het deel nu open?
+//   datumVeld = op welke datum we sorteren (bijv. "gereedOp")
+//   wissel    = zet open/dicht om (daarna tekenen we het scherm opnieuw)
+//   maakKaart = welk kaartje (Alle taken: klein, zie maakKaartVoorAlleTaken)
+// Ben je aan het zoeken, dan staat het deel altijd open (met een kopje in
+// plaats van een knop): wat je zoekt, wil je meteen zien.
+function maakDichtgeklaptDeel(naam, lijst, isOpen, datumVeld, wissel, maakKaart = maakTaakKaart) {
+  const deel = document.createElement("section");
+  if (lijst.length === 0) return deel;
+  if (isAanHetZoeken(zoekTaken)) {
+    const kop = document.createElement("h2");
+    kop.className = "deel-kop";
+    kop.textContent = naam + " (" + lijst.length + ")";
+    deel.append(kop);
+    isOpen = true;
+  } else {
+    const knop = maakTweedeKnop((isOpen ? "▾ " : "▸ ") + naam + " (" + lijst.length + ")", () => {
+      wissel();
+      verversScherm();
+    });
+    knop.setAttribute("aria-expanded", isOpen);
+    deel.append(knop);
+  }
+  if (isOpen) {
+    lijst.sort((a, b) => (b[datumVeld] || "").localeCompare(a[datumVeld] || ""));   // nieuwste eerst
+    lijst.forEach(taak => deel.append(maakKaart(taak)));
   }
   return deel;
 }
@@ -1853,6 +2010,7 @@ async function maakTaakUitMelding(waarden, melding) {
     status: "open",
     gereedGemeldDoor: "",
     fotoPad: "",
+    meldingId: melding.id,
     meldingFotoPad: melding.fotoPad,
     meldingTekst: melding.tekst,
     meldingDoor: melding.gemeldDoor
@@ -2015,7 +2173,7 @@ async function vraagTakenOpBijDatabase() {
     //    naam op uit de tabel waar het nummer naar wijst.
     const takenVraag = database
       .from("taken")
-      .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, foto_na_afloop, " +
+      .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, gereed_gemeld_op, foto_na_afloop, " +
               "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, aangemaakt_door, " +
               "foto_vooraf, " +
               "plek_naam:plekken(naam), werkgroep_naam:werkgroepen(naam), " +
@@ -2133,6 +2291,7 @@ async function vraagTakenOpBijDatabase() {
         aangemaaktDoor: naamVan[rij.aangemaakt_door] || "",   // wie de taak heeft gemaakt
         status: rij.status,
         gereedGemeldDoor: naamVan[rij.gereed_gemeld_door] || "",
+        gereedOp: rij.gereed_gemeld_op || "",                       // wanneer gereed gemeld (voor de volgorde)
         vervallenDoor: naamVan[rij.vervallen_door] || "",          // bij status "vervallen"
         vervallenOp: rij.vervallen_op || "",
         opmerking: rij.opmerking || "",                          // opmerking na afloop
@@ -2140,6 +2299,7 @@ async function vraagTakenOpBijDatabase() {
         fotoPad: rij.foto_na_afloop || "",   // waar de foto na afloop in de fotomap staat
         fotoVoorafPad: rij.foto_vooraf || "",   // foto bij de taak (bij aanmaken), "" = geen
         // Van de melding (leeg als de taak niet uit een melding komt):
+        meldingId: melding ? melding.id : null,             // nummer van de melding (voor "M45")
         meldingFotoPad: melding ? melding.foto : "",
         meldingTekst: melding ? melding.toelichting || "" : "",
         meldingDoor: melding ? naamVan[melding.gemeld_door] || "" : ""
@@ -2248,29 +2408,146 @@ function markeerMenu(scherm) {
   });
 }
 
-// Zet een lijst taken op het scherm
-function toonLijst(lijst) {
-  const inhoud = document.getElementById("inhoud");
-
+// Zet een lijst taken op het scherm, in "doel" (het vak onder het zoekvak).
+// "lijst" is al gefilterd op werkgroep, project en zoekwoord.
+// "elders" = hoeveel gevonden taken er nog ergens anders staan (bij Vervallen);
+// alleen nodig voor de juiste zin als er niets gevonden is.
+// "maakKaart" = welk kaartje (Alle taken: klein, zie maakKaartVoorAlleTaken).
+function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
   // Geen verbinding? Zeg dat boven de lijst.
   if (takenUitleg) {
     const uitleg = document.createElement("p");
     uitleg.className = "uitleg-bovenaan";
     uitleg.setAttribute("role", "status");
     uitleg.textContent = "📶 " + takenUitleg;
-    inhoud.append(uitleg);
+    doel.append(uitleg);
   }
 
-  if (lijst.length === 0) {
+  // Eerst de open taken (en wat je net gereed meldde), daaronder dichtgeklapt
+  // "Gereed (N)". Vervallen taken komen hier niet in (zie toonWerkgroep).
+  const open = lijst.filter(taak => taak.status === "open" || netGereed.has(taak.id));
+  const gereed = lijst.filter(taak => taak.status === "gereed" && !netGereed.has(taak.id));
+
+  if (open.length === 0) {
     const leeg = document.createElement("p");
     leeg.className = "leeg";
-    leeg.textContent = "Er zijn hier geen taken.";
-    inhoud.append(leeg);
-    return;
+    if (isAanHetZoeken(zoekTaken)) {
+      leeg.textContent = gereed.length + elders > 0 ? "Geen open taken gevonden."
+        : "Niets gevonden. Probeer een ander woord, of een nummer zoals T17.";
+    } else if (gekozenProjectId || gekozenPlekTaken || gekozenUiterlijk) {
+      // Er staat een filter aan: zeg dat, anders lijkt het alsof er niets is
+      leeg.textContent = gereed.length > 0 ? "Geen open taken met deze keuze."
+        : "Geen taken met deze keuze. Kies hierboven iets anders.";
+    } else {
+      leeg.textContent = gereed.length > 0 ? "Er staan hier geen open taken." : "Er zijn hier geen taken.";
+    }
+    doel.append(leeg);
   }
-  lijst.sort(sorteerTaken);
-  lijst.forEach(taak => inhoud.append(maakTaakKaart(taak)));
+  open.sort(sorteerTaken);
+  open.forEach(taak => doel.append(maakKaart(taak)));
+  doel.append(maakDichtgeklaptDeel("Gereed", gereed, gereedOpen, "gereedOp", () => {
+    gereedOpen = !gereedOpen;
+  }, maakKaart));
 }
+
+// ===== ZOEKEN EN FILTEREN =====
+// Bovenaan Mijn taken en Alle taken: een zoekvak, en daaronder de keuzelijsten
+// Werkgroep, Project, Plek en Datum (twee per regel). Op Meldingen een zoekvak met de
+// keuzelijsten Plek en Gevaarlijk. De keuzelijsten staan er altijd, ook als er
+// maar één keuze is, zodat elk scherm er hetzelfde uitziet (besluit eigenaar,
+// december 2026). Zoeken en filteren gebeurt op de telefoon zelf, in de lijst
+// die er al is: het werkt dus ook bij slecht bereik.
+//
+// Terwijl je typt, tekenen we alleen de lijst opnieuw (niet het zoekvak zelf),
+// anders zou het toetsenbord steeds verdwijnen. Elk scherm zet daarvoor in
+// "tekenLijst" de functie die zijn lijst tekent.
+
+let zoekTaken = "";          // zoekwoord op Mijn taken en Alle taken (geldt voor allebei)
+let zoekMeldingen = "";      // zoekwoord op Meldingen
+let alleenGevaarlijk = false;    // keuzelijst Gevaarlijk op Meldingen
+let gekozenWerkgroepMijn = "";   // keuzelijst Werkgroep op Mijn taken ("" = alle)
+let tekenLijst = () => {};   // tekent de lijst van het huidige scherm opnieuw
+
+// Is er iets ingetypt?
+function isAanHetZoeken(zoekwoord) {
+  return zoekwoord.trim() !== "";
+}
+
+// Tekst klaarmaken om te vergelijken: kleine letters, zonder accenten
+// ("Café" wordt "cafe"), zodat het niet uitmaakt hoe je typt.
+function maakZoekbaar(tekst) {
+  return (tekst || "").toLocaleLowerCase("nl").normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+// Past dit ding bij het zoekwoord?
+//   nummer  = het nummer (id) van de taak of melding
+//   letter  = "t" voor taken, "m" voor meldingen: "T17" en "17" vinden nummer 17
+//   teksten = de teksten waarin we zoeken (titel, omschrijving, …)
+function pastBijZoekwoord(zoekwoord, nummer, letter, teksten) {
+  const zoek = maakZoekbaar(zoekwoord).trim();
+  if (!zoek) return true;
+  const metNummer = zoek.match(new RegExp("^" + letter + "?\\s*(\\d+)$"));
+  if (metNummer && Number(metNummer[1]) === nummer) return true;
+  return teksten.some(tekst => maakZoekbaar(tekst).includes(zoek));
+}
+
+// Zoeken in taken: titel, omschrijving en taaknummer
+function taakPastBijZoekwoord(taak) {
+  return pastBijZoekwoord(zoekTaken, taak.id, "t", [taak.titel, taak.omschrijving]);
+}
+
+// Zoeken in meldingen: plek, toelichting, wie het meldde en meldingnummer
+function meldingPastBijZoekwoord(melding) {
+  return pastBijZoekwoord(zoekMeldingen, melding.id, "m", [melding.plek, melding.tekst, melding.gemeldDoor]);
+}
+
+// Het zoekvak. "bijTypen" krijgt na elke letter de nieuwe tekst.
+function maakZoekvak(waarde, voorbeeld, bijTypen) {
+  const vak = document.createElement("div");
+  vak.className = "zoekvak";
+  const invoer = document.createElement("input");
+  invoer.type = "search";                    // geeft op de meeste telefoons een ✕ om leeg te maken
+  invoer.value = waarde;
+  invoer.placeholder = "🔍 " + voorbeeld;
+  invoer.setAttribute("aria-label", "Zoeken");
+  invoer.setAttribute("enterkeyhint", "search");
+  invoer.autocomplete = "off";
+  invoer.addEventListener("input", () => bijTypen(invoer.value));
+  // Enter: toetsenbord weg, zodat je de lijst ziet
+  invoer.addEventListener("keydown", e => { if (e.key === "Enter") invoer.blur(); });
+  vak.append(invoer);
+  return vak;
+}
+
+// Een keuzelijst voor de filterrij. keuzes = [{ waarde, tekst }].
+function maakFilterKeuzelijst(labelTekst, keuzes, gekozen, bijKiezen) {
+  const label = document.createElement("label");
+  label.className = "toewijzen";
+  label.textContent = labelTekst;
+  const keuze = document.createElement("select");
+  keuzes.forEach(k => keuze.append(maakOptie(k.waarde, k.tekst, gekozen)));
+  keuze.addEventListener("change", () => bijKiezen(keuze.value));
+  label.append(keuze);
+  return label;
+}
+
+// De keuzelijsten, twee naast elkaar per regel (stijl.css, .filter-rij).
+// Lege plekken worden overgeslagen.
+function maakFilterRij(keuzelijsten) {
+  const aanwezig = keuzelijsten.filter(Boolean);
+  if (aanwezig.length === 0) return document.createDocumentFragment();
+  const rij = document.createElement("div");
+  rij.className = "filter-rij";
+  rij.append(...aanwezig);
+  return rij;
+}
+
+// ===== GEREED GEMELDE TAKEN =====
+// Gereed gemelde taken staan onderaan Mijn taken en Alle taken, dichtgeklapt
+// onder "Gereed (N)". Meld je zelf net een taak gereed, dan blijft die nog op
+// zijn plek staan (grijs), zodat je er meteen een foto of opmerking bij kunt
+// zetten. Tik je op een knop in het menu, dan verhuist hij naar "Gereed".
+// (De twee variabelen gereedOpen en netGereed staan bovenaan, bij sorteerTaken.)
 
 // ===== FILTER OP PROJECT =====
 // Bovenaan Mijn taken en Alle taken: een keuzelijst "Project". Je ziet dan
@@ -2286,41 +2563,119 @@ function filterOpProject(lijst) {
   return lijst.filter(taak => taak.projectId === gekozenProjectId);
 }
 
-// De keuzelijst. "takenOpScherm" = de taken van dit scherm, vóór het filter.
-// Geeft null als geen van die taken bij een project hoort (dan is er niets te kiezen).
+// De keuzelijst (staat in de filterrij, naast Werkgroep).
+// "takenOpScherm" = de taken van dit scherm, vóór het filter.
+// Staat er altijd, ook als geen enkele taak een project heeft (dan alleen
+// "Alle projecten").
 function maakProjectFilter(takenOpScherm) {
   // De projecten die op dit scherm voorkomen (elk één keer)
   const ids = [...new Set(takenOpScherm.map(taak => taak.projectId).filter(Boolean))];
   if (gekozenProjectId && !ids.includes(gekozenProjectId)) ids.push(gekozenProjectId);
-  if (ids.length === 0) return null;
-  const projecten = ids
+  const keuzes = ids
     .map(id => ({ id, naam: projectNaam(id), actief: projectLoopt(id) }))
-    .sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
+    .sort((a, b) => a.naam.localeCompare(b.naam, "nl"))
+    .map(p => ({ waarde: String(p.id), tekst: p.naam + (p.actief ? "" : " (afgerond)") }));
+  return maakFilterKeuzelijst("Project", [{ waarde: "", tekst: "Alle projecten" }, ...keuzes],
+    String(gekozenProjectId || ""), waarde => {
+      gekozenProjectId = waarde ? Number(waarde) : null;
+      verversScherm();
+    });
+}
 
-  const vak = document.createElement("div");
-  vak.className = "project-filter";
-  const label = document.createElement("label");
-  label.className = "toewijzen";
-  label.textContent = "Project";
-  const keuze = document.createElement("select");
-  keuze.append(maakOptie("", "Alle projecten", gekozenProjectId ? String(gekozenProjectId) : ""));
-  projecten.forEach(p => keuze.append(
-    maakOptie(String(p.id), p.naam + (p.actief ? "" : " (afgerond)"), String(gekozenProjectId || ""))));
-  keuze.addEventListener("change", () => {
-    gekozenProjectId = keuze.value ? Number(keuze.value) : null;
-    verversScherm();
-  });
-  label.append(keuze);
-  vak.append(label);
+// Bestuur en coördinator: onder de filterrij een knop om het gekozen project
+// af te ronden (of weer te openen). Geeft niets als er geen project gekozen is.
+function maakProjectAfrondKnop() {
+  if (!gekozenProjectId || !ingelogdeGebruiker.magAllesZien) return document.createDocumentFragment();
+  const loopt = projectLoopt(gekozenProjectId);
+  const id = gekozenProjectId;
+  const knop = maakTweedeKnop(loopt ? "Project afronden" : "Project weer openen",
+    () => zetProjectLopend(id, !loopt));
+  knop.classList.add("knop-project-afronden");
+  return knop;
+}
 
-  // Bestuur en coördinator: het gekozen project afronden of weer openen
-  if (gekozenProjectId && ingelogdeGebruiker.magAllesZien) {
-    const loopt = projectLoopt(gekozenProjectId);
-    const id = gekozenProjectId;
-    vak.append(maakTweedeKnop(loopt ? "Project afronden" : "Project weer openen",
-      () => zetProjectLopend(id, !loopt)));
+// ===== FILTER OP PLEK =====
+// Keuzelijst "Plek" op Mijn taken en Alle taken (geldt voor allebei, net als
+// Project) en een eigen keuze op Meldingen.
+
+let gekozenPlekTaken = "";      // "" = alle plekken
+let gekozenPlekMeldingen = "";  // "" = alle plekken
+
+// De keuzelijst Plek. "dingen" = de taken of meldingen op het scherm; alleen
+// plekken die daarin voorkomen worden een keuze, in de volgorde van het park
+// (zoals in het beheerscherm). "bijKiezen" krijgt de gekozen plek ("" = alle).
+function maakPlekFilter(dingen, gekozen, bijKiezen) {
+  const volgorde = (lijsten.plekken || []).map(p => p.naam);
+  const namen = [...new Set(dingen.map(ding => ding.plek).filter(Boolean))];
+  if (gekozen && !namen.includes(gekozen)) namen.push(gekozen);
+  const plaats = naam => volgorde.includes(naam) ? volgorde.indexOf(naam) : volgorde.length;
+  namen.sort((a, b) => plaats(a) - plaats(b) || a.localeCompare(b, "nl"));
+  return maakFilterKeuzelijst("Plek",
+    [{ waarde: "", tekst: "Alle plekken" }, ...namen.map(naam => ({ waarde: naam, tekst: naam }))],
+    gekozen, bijKiezen);
+}
+
+// Alleen de taken (of meldingen) van de gekozen plek
+function filterOpPlek(lijst, gekozen) {
+  return gekozen ? lijst.filter(ding => ding.plek === gekozen) : lijst;
+}
+
+// De keuzelijst Plek voor de takenschermen
+function maakPlekFilterTaken(takenOpScherm) {
+  return maakPlekFilter(takenOpScherm, gekozenPlekTaken,
+    waarde => { gekozenPlekTaken = waarde; verversScherm(); });
+}
+
+// ===== FILTER OP DATUM (keuzelijst "Datum") =====
+// Keuzelijst op Mijn taken en Alle taken (geldt voor allebei). Je ziet de taken
+// die uiterlijk op die dag klaar moeten zijn, dus ook taken die al te laat zijn.
+// Taken zonder datum vallen dan weg; met "Zonder datum" zie je juist alleen die.
+
+let gekozenUiterlijk = "";   // "" = alle datums
+
+// De keuzes, met de laatste dag die nog meetelt (null = geen grens)
+const UITERLIJK_KEUZES = [
+  { waarde: "",            tekst: "Alle datums" },
+  { waarde: "vandaag",     tekst: "Vandaag" },
+  { waarde: "week",        tekst: "Deze week" },
+  { waarde: "twee_weken",  tekst: "Komende 2 weken" },
+  { waarde: "maand",       tekst: "Deze maand" },
+  { waarde: "zonder",      tekst: "Zonder datum" }
+];
+
+// Datum als "2026-12-20", in Nederlandse tijd (de klok van de telefoon)
+function lokaleDatum(datum) {
+  const maand = String(datum.getMonth() + 1).padStart(2, "0");
+  const dag = String(datum.getDate()).padStart(2, "0");
+  return datum.getFullYear() + "-" + maand + "-" + dag;
+}
+
+// De laatste dag die meetelt bij een keuze
+function laatsteDagVoor(keuze) {
+  const dag = new Date();
+  if (keuze === "week") {
+    // t/m zondag van deze week (getDay: zondag = 0)
+    dag.setDate(dag.getDate() + (7 - dag.getDay()) % 7);
+  } else if (keuze === "twee_weken") {
+    dag.setDate(dag.getDate() + 14);
+  } else if (keuze === "maand") {
+    dag.setMonth(dag.getMonth() + 1, 0);   // dag 0 van volgende maand = laatste dag van deze
   }
-  return vak;
+  return lokaleDatum(dag);
+}
+
+// Alleen de taken die passen bij de gekozen datum
+function filterOpUiterlijk(lijst) {
+  if (!gekozenUiterlijk) return lijst;
+  if (gekozenUiterlijk === "zonder") return lijst.filter(taak => !taak.deadline);
+  const grens = laatsteDagVoor(gekozenUiterlijk);
+  return lijst.filter(taak => taak.deadline && taak.deadline <= grens);
+}
+
+// De keuzelijst zelf
+function maakUiterlijkFilter() {
+  return maakFilterKeuzelijst("Datum", UITERLIJK_KEUZES, gekozenUiterlijk,
+    waarde => { gekozenUiterlijk = waarde; verversScherm(); });
 }
 
 // Loopt dit project nog? (false = afgerond)
@@ -2381,9 +2736,30 @@ function toonMijnTaken() {
   inhoud.replaceChildren(); // scherm leegmaken
   inhoud.append(maakNieuweTaakKnop("mijn"));
   const mijn = taken.filter(taak => isMijnTaak(taak) && taak.status !== "vervallen");
-  const filter = maakProjectFilter(mijn);   // alleen als er taken met een project zijn
-  if (filter) inhoud.append(filter);
-  toonLijst(filterOpProject(mijn));
+
+  // Keuzelijst Werkgroep: de werkgroepen van jouw taken
+  const mijnGroepen = alleWerkgroepen.filter(naam => mijn.some(taak => taak.werkgroep === naam));
+  mijn.forEach(taak => { if (!mijnGroepen.includes(taak.werkgroep)) mijnGroepen.push(taak.werkgroep); });
+  if (!mijnGroepen.includes(gekozenWerkgroepMijn)) gekozenWerkgroepMijn = "";
+  const werkgroepKeuze = maakFilterKeuzelijst("Werkgroep",
+    [{ waarde: "", tekst: "Alle werkgroepen" }, ...mijnGroepen.map(naam => ({ waarde: naam, tekst: naam }))],
+    gekozenWerkgroepMijn, waarde => { gekozenWerkgroepMijn = waarde; verversScherm(); });
+  const vanWerkgroep = gekozenWerkgroepMijn
+    ? mijn.filter(taak => taak.werkgroep === gekozenWerkgroepMijn)
+    : mijn;
+
+  // Zoekvak, filterrij, en daaronder het vak met de lijst
+  inhoud.append(maakZoekvak(zoekTaken, "Zoek, bijv. hek of T17", tekst => { zoekTaken = tekst; tekenLijst(); }));
+  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep), maakUiterlijkFilter()]));
+  inhoud.append(maakProjectAfrondKnop());
+  const lijstVak = document.createElement("div");
+  inhoud.append(lijstVak);
+  tekenLijst = () => {
+    lijstVak.replaceChildren();
+    const lijst = filterOpUiterlijk(filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken));
+    toonLijst(lijst.filter(taakPastBijZoekwoord), lijstVak);
+  };
+  tekenLijst();
   markeerMenu("mijn");
 }
 
@@ -2402,41 +2778,41 @@ function toonWerkgroep() {
     ...alleWerkgroepen.filter(naam => ingelogdeGebruiker.werkgroepen.includes(naam)),
     ...ingelogdeGebruiker.werkgroepen.filter(naam => !alleWerkgroepen.includes(naam))
   ];
+  // "Alles" = alle werkgroepen die je mag zien (bestuur: alle; vrijwilliger:
+  // je eigen werkgroepen samen; de database stuurt ook alleen die taken)
   const keuzes = ingelogdeGebruiker.magAllesZien
     ? ["Alles", ...alleWerkgroepen]
-    : mijnWerkgroepen;
+    : ["Alles", ...mijnWerkgroepen];
   if (!keuzes.includes(gekozenWerkgroep)) gekozenWerkgroep = keuzes[0];
-
-  // Keuzeknoppen alleen tonen als er iets te kiezen valt
-  if (keuzes.length > 1) {
-    const kiezer = document.createElement("div");
-    kiezer.className = "kiezer";
-    keuzes.forEach(naam => {
-      const knop = document.createElement("button");
-      knop.textContent = naam;
-      knop.setAttribute("aria-pressed", naam === gekozenWerkgroep);
-      knop.addEventListener("click", () => {
-        gekozenWerkgroep = naam;
-        toonWerkgroep();
-      });
-      kiezer.append(knop);
-    });
-    inhoud.append(kiezer);
-  }
 
   // Hier kun je een nieuwe taak maken (bestuur: elke werkgroep; anderen: een eigen werkgroep)
   inhoud.append(maakNieuweTaakKnop("werkgroep"));
 
+  // Keuzelijst Werkgroep. "Alles" heet op het scherm "Alle werkgroepen"
+  // (intern blijft het "Alles").
+  const werkgroepKeuze = maakFilterKeuzelijst("Werkgroep",
+    keuzes.map(naam => ({ waarde: naam, tekst: naam === "Alles" ? "Alle werkgroepen" : naam })),
+    gekozenWerkgroep, waarde => { gekozenWerkgroep = waarde; verversScherm(); });
+
   const vanWerkgroep = gekozenWerkgroep === "Alles"
     ? [...taken]
     : taken.filter(taak => taak.werkgroep === gekozenWerkgroep);
-  // Filter op project (alleen als er taken met een project zijn); geldt ook
-  // voor de vervallen taken onderaan
-  const filter = maakProjectFilter(vanWerkgroep);
-  if (filter) inhoud.append(filter);
-  const lijst = filterOpProject(vanWerkgroep);
-  toonLijst(lijst.filter(taak => taak.status !== "vervallen"));
-  inhoud.append(maakVervallenDeel(lijst.filter(taak => taak.status === "vervallen")));
+
+  // Zoekvak, filterrij (Werkgroep, Project, Plek, Datum), en daaronder het vak met
+  // de lijst. De filters en het zoekwoord gelden ook voor Vervallen onderaan.
+  inhoud.append(maakZoekvak(zoekTaken, "Zoek, bijv. hek of T17", tekst => { zoekTaken = tekst; tekenLijst(); }));
+  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep), maakUiterlijkFilter()]));
+  inhoud.append(maakProjectAfrondKnop());
+  const lijstVak = document.createElement("div");
+  inhoud.append(lijstVak);
+  tekenLijst = () => {
+    lijstVak.replaceChildren();
+    const lijst = filterOpUiterlijk(filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken)).filter(taakPastBijZoekwoord);
+    const vervallen = lijst.filter(taak => taak.status === "vervallen");
+    toonLijst(lijst.filter(taak => taak.status !== "vervallen"), lijstVak, vervallen.length, maakKaartVoorAlleTaken);
+    lijstVak.append(maakVervallenDeel(vervallen, maakKaartVoorAlleTaken));
+  };
+  tekenLijst();
   markeerMenu("werkgroep");
 }
 
@@ -2447,6 +2823,12 @@ function toonWerkgroep() {
 document.querySelectorAll("nav button").forEach(knop => {
   knop.addEventListener("click", () => {
     const scherm = knop.dataset.scherm;
+    netGereed.clear();   // net gereed gemelde taken nu naar "Gereed (N)"
+    openKaarten.clear(); // kaartjes op Alle taken weer klein
+    // Zoekvak leeg: wie op een menuknop tikt, wil de hele lijst zien.
+    // (De keuzelijsten Werkgroep en Project blijven staan.)
+    zoekTaken = "";
+    zoekMeldingen = "";
     toonScherm(scherm);
     if (scherm === "mijn" || scherm === "werkgroep" || scherm === "meldingen") ververs(scherm);
   });
@@ -2492,6 +2874,7 @@ if (new URLSearchParams(location.search).has("melding")) {
 function toonMeldingUitLink() {
   const nummer = meldingUitLink;
   meldingUitLink = null;            // maar één keer
+  zoekMeldingen = "";
   toonMeldingen();
   if (!zetMeldingInBeeld(nummer)) {
     // Niet in de lijst: geen bereik (oude lijst), of je mag hem niet zien
@@ -2579,6 +2962,7 @@ function isRustigMoment() {
   return ingelogdeGebruiker.id !== null          // niet op het inlogscherm
       && rustigeSchermen.includes(huidigScherm)
       && opmerkingOpenBij === null && meldingMetRedenOpen === null
+      && !document.activeElement?.matches("input, textarea")   // niet terwijl je typt (bijv. zoeken)
       && !document.getElementById("hulp-venster").open;   // niet terwijl de hulp open is
 }
 
