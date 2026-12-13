@@ -182,10 +182,23 @@ main {
   header { position: static; }
 }
 
-/* Keuzelijst "Project" bovenaan Mijn taken en Alle taken (met eronder, voor
-   het bestuur, de knop Project afronden) */
-.project-filter { margin-bottom: 16px; }
-.project-filter .toewijzen { margin-top: 0; }
+/* Zoeken en filteren bovenaan Mijn taken, Alle taken en Meldingen (app.js,
+   "ZOEKEN EN FILTEREN"): zoekvak, daaronder de keuzelijsten Werkgroep en
+   Project naast elkaar (elk even breed), en voor het bestuur de knop
+   Project afronden. */
+.zoekvak { margin-bottom: 8px; }
+.zoekvak input {
+  display: block; width: 100%; min-height: 48px; padding: 0 12px;
+  font-family: inherit; font-size: 18px;   /* 16px of meer: anders zoomt de iPhone in */
+  border: 2px solid var(--grijs); border-radius: 8px;
+  background: #ffffff; color: var(--tekst);
+}
+.filter-rij { display: flex; gap: 8px; margin-bottom: 16px; }
+.filter-rij .toewijzen { flex: 1 1 0; min-width: 0; margin-top: 0; }
+.filter-rij select { text-overflow: ellipsis; }
+.knop-project-afronden { margin: -4px 0 16px; }
+/* "Gereed (3)" als kopje (in plaats van een knop) terwijl je zoekt */
+.deel-kop { margin: 16px 0 8px; font-size: 18px; }
 
 /* Eén taak of melding */
 .taak { background: #ffffff; border: 1px solid var(--rand); border-radius: 8px; padding: 16px; margin-bottom: 12px; }

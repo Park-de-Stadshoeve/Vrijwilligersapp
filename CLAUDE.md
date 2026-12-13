@@ -925,6 +925,26 @@ Klaar (inloggen, taken en meldingen werken met de database):
   iets breder; .taak-knoppen in stijl.css). Eén knop blijft over de hele
   breedte. Getest in de browser op 375 px (vrijwilliger en bestuur): past
   op één regel, 56 px hoog.
+  Stap 2 gebouwd (27 en 28): app.js "ZOEKEN EN FILTEREN": zoekvak
+  (maakZoekvak, type search) op Mijn taken en Alle taken (zoekTaken, geldt
+  voor allebei) en op Meldingen (zoekMeldingen); zoeken op de telefoon,
+  zonder hoofdletters en accenten (maakZoekbaar); taken: titel,
+  omschrijving, "T17"/"17"; meldingen: plek, toelichting, melder,
+  "M45"/"45". Tijdens het typen wordt alleen de lijst opnieuw getekend
+  (tekenLijst per scherm, lijst in een eigen vak), zodat het toetsenbord
+  blijft. Zoeken klapt Gereed en Vervallen open (kopje in plaats van
+  knop). Tik op een menuknop = zoekvak leeg; keuzelijsten blijven.
+  Filterrij (maakFilterRij, .filter-rij): Werkgroep en Project naast
+  elkaar. Alle taken: werkgroepknoppen vervangen door keuzelijst
+  ("Alles" heet "Alle werkgroepen"), alleen bij meer dan één keuze. Mijn
+  taken: Werkgroep alleen als je taken bij meer dan één werkgroep horen
+  (gekozenWerkgroepMijn). Project afronden is een losse knop onder de rij
+  (maakProjectAfrondKnop). Geen nieuwe versie laden terwijl je typt
+  (isRustigMoment). HANDLEIDING.md: bullets Zoeken en Werkgroep en
+  Project (ook in het deelbare document). Getest in de browser met
+  nep-database (375 px; typen houdt toetsenbord, Café/cafe, T17/17, t3 in
+  Gereed, niets gevonden, filters naast elkaar, project + zoeken, bestuur
+  met afrondknop, meldingen M205/203/naam/tekst).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in

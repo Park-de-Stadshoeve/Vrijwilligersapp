@@ -151,9 +151,12 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 - **Lijst bijwerken.** Tik op **Mijn taken** of **Alle taken** om de nieuwste
   lijst te zien. Taken die niet meer nodig zijn, staan onderaan **Alle taken**
   onder **Vervallen**.
-- **Project.** Sommige taken horen bij een project, bijvoorbeeld een klusochtend.
-  Je ziet dat op de taak (📁). Kies bovenaan bij **Project** een project om alleen
-  die taken te zien. Kies **Alle projecten** om weer alles te zien.
+- **Zoeken.** Bovenaan staat een zoekvak. Typ een woord, bijvoorbeeld "hek", of
+  een nummer, bijvoorbeeld **T17** of **M45**. Je ziet dan alleen wat erbij past,
+  ook bij **Gereed**. Tik je onderaan op een knop, dan is het zoekvak weer leeg.
+- **Werkgroep en Project.** Onder het zoekvak kies je een werkgroep of een
+  project. Een project is bijvoorbeeld een klusochtend; je ziet het op de taak
+  (📁). Kies **Alle werkgroepen** of **Alle projecten** om weer alles te zien.
 - **Terugkerende taak (🔁).** Meld je zo'n taak gereed, dan staat de volgende
   keer meteen klaar, met een nieuwe datum. Die is nog van niemand: wie hem
   oppakt, doet hem.
