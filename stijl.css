@@ -193,8 +193,9 @@ main {
   border: 2px solid var(--grijs); border-radius: 8px;
   background: #ffffff; color: var(--tekst);
 }
-.filter-rij { display: flex; gap: 8px; margin-bottom: 16px; }
-.filter-rij .toewijzen { flex: 1 1 0; min-width: 0; margin-top: 0; }
+/* Keuzelijsten twee per regel (Werkgroep en Project, daaronder Plek) */
+.filter-rij { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.filter-rij .toewijzen { min-width: 0; margin-top: 0; }
 .filter-rij select { text-overflow: ellipsis; }
 .knop-project-afronden { margin: -4px 0 16px; }
 /* "Gereed (3)" als kopje (in plaats van een knop) terwijl je zoekt */
@@ -275,6 +276,8 @@ main {
    plekken en werkgroepen). De brede knop neemt de ruimte die over is. */
 .knoppen-rij { display: flex; gap: 12px; margin-top: 12px; }
 .knoppen-rij .knop-tweede { margin-top: 0; flex: 1; }
+/* "Andere foto" en "Foto weghalen" naast elkaar (taakformulier) */
+.foto-knoppen .knop-foto, .foto-knoppen .knop-tweede { margin-top: 0; flex: 1 1 0; min-width: 0; padding: 0 8px; }
 /* De pijlknoppen: vierkant, groot genoeg voor een duim */
 .knoppen-rij .knop-pijl { flex: 0 0 56px; min-height: 48px; font-size: 20px; }
 /* Op een taakkaartje: [ Teruggeven ] [ ✓ Gereed melden ], allebei even breed

@@ -156,9 +156,10 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 - **Zoeken.** Bovenaan staat een zoekvak. Typ een woord, bijvoorbeeld "hek", of
   een nummer, bijvoorbeeld **T17** of **M45**. Je ziet dan alleen wat erbij past,
   ook bij **Gereed**. Tik je onderaan op een knop, dan is het zoekvak weer leeg.
-- **Werkgroep en Project.** Onder het zoekvak kies je een werkgroep of een
-  project. Een project is bijvoorbeeld een klusochtend; je ziet het op de taak
-  (📁). Kies **Alle werkgroepen** of **Alle projecten** om weer alles te zien.
+- **Kiezen wat je ziet.** Onder het zoekvak staan keuzelijsten. Bij taken:
+  **Werkgroep**, **Project** en **Plek**. Een project is bijvoorbeeld een
+  klusochtend; je ziet het op de taak (📁). Bij meldingen: **Plek** en
+  **Gevaarlijk**. Kies **Alle …** om weer alles te zien.
 - **Terugkerende taak (🔁).** Meld je zo'n taak gereed, dan staat de volgende
   keer meteen klaar, met een nieuwe datum. Die is nog van niemand: wie hem
   oppakt, doet hem.

@@ -958,9 +958,25 @@ Klaar (inloggen, taken en meldingen werken met de database):
   deelbare document). Getest in de browser met nep-database (375 px:
   klein, te laat, openen, gereed melden houdt hem open, dichtklappen,
   menutik, bestuur met keuzelijst in open kaartje, Mijn taken groot).
+  Na de eerste testronde op de telefoon (eigen wensen, december 2026):
+  keuzelijsten staan altijd, ook bij één keuze ("Alle …"; besluit:
+  uniform uiterlijk, vervangt "alleen als er iets te kiezen is");
+  vrijwilliger heeft op Alle taken ook "Alle werkgroepen" (= eigen
+  werkgroepen samen); nieuwe keuzelijst Plek op Mijn taken en Alle taken
+  (gekozenPlekTaken, geldt voor allebei) en op Meldingen
+  (gekozenPlekMeldingen), met alleen plekken die op het scherm voorkomen,
+  in parkvolgorde (maakPlekFilter, filterOpPlek); keuzelijst Gevaarlijk op
+  Meldingen (alleenGevaarlijk), voor iedereen; filterrij twee per regel
+  (grid; Plek op de tweede regel); "Andere foto" en "Foto weghalen" naast
+  elkaar in het taakformulier (.foto-knoppen). Antwoord op een vraag: een
+  vrijwilliger ziet niet alle taken, alleen die van de eigen werkgroepen
+  (later-lijst 22). HANDLEIDING.md: bullet "Kiezen wat je ziet" (vervangt
+  Werkgroep en Project). Getest in de browser met nep-database (375 px,
+  vrijwilliger en bestuur, plek, gevaarlijk, keuze blijft na menutik,
+  fotoknoppen even breed).
   Nog doen: push, testversie op de telefoon, functie gevaar-mail in DEV
   plakken en testen, dan in PROD plakken, samenvoegen, deelbaar document
-  (Gereed, Taaknummer met M45, Zoeken, Werkgroep en Project, Een klus
+  (Gereed, Taaknummer met M45, Zoeken, Kiezen wat je ziet, Een klus
   oppakken), later-lijst: pakket A naar Gebouwd.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,

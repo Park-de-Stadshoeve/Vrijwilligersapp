@@ -1183,32 +1183,35 @@ function toonMeldingen() {
     ? [...meldingen]
     : meldingen.filter(m => m.gemeldDoorId === ingelogdeGebruiker.id);
 
-  if (lijst.length === 0) {
-    const leeg = document.createElement("p");
-    leeg.className = "leeg";
-    leeg.textContent = "Er zijn nog geen meldingen.";
-    inhoud.append(leeg);
-    tekenLijst = () => {};
-  } else {
-    // Zoekvak (zie ZOEKEN EN FILTEREN), daaronder het vak met de lijst
-    inhoud.append(maakZoekvak(zoekMeldingen, "Zoek, bijv. hek of M45",
-      tekst => { zoekMeldingen = tekst; tekenLijst(); }));
-    const lijstVak = document.createElement("div");
-    inhoud.append(lijstVak);
-    lijst.sort(sorteerMeldingen);
-    tekenLijst = () => {
-      lijstVak.replaceChildren();
-      const gevonden = lijst.filter(meldingPastBijZoekwoord);
-      if (gevonden.length === 0) {
-        const leeg = document.createElement("p");
-        leeg.className = "leeg";
-        leeg.textContent = "Niets gevonden. Probeer een ander woord, of een nummer zoals M45.";
-        lijstVak.append(leeg);
-      }
-      gevonden.forEach(m => lijstVak.append(maakMeldingKaart(m)));
-    };
-    tekenLijst();
-  }
+  // Zoekvak en keuzelijsten Plek en Gevaarlijk (zie ZOEKEN EN FILTEREN),
+  // daaronder het vak met de lijst
+  inhoud.append(maakZoekvak(zoekMeldingen, "Zoek, bijv. hek of M45",
+    tekst => { zoekMeldingen = tekst; tekenLijst(); }));
+  const plekKeuze = maakPlekFilter(lijst, gekozenPlekMeldingen,
+    waarde => { gekozenPlekMeldingen = waarde; verversScherm(); });
+  const gevaarKeuze = maakFilterKeuzelijst("Gevaarlijk",
+    [{ waarde: "", tekst: "Alle meldingen" }, { waarde: "ja", tekst: "Alleen gevaarlijk" }],
+    alleenGevaarlijk ? "ja" : "", waarde => { alleenGevaarlijk = waarde === "ja"; verversScherm(); });
+  inhoud.append(maakFilterRij([plekKeuze, gevaarKeuze]));
+  const lijstVak = document.createElement("div");
+  inhoud.append(lijstVak);
+  lijst.sort(sorteerMeldingen);
+  tekenLijst = () => {
+    lijstVak.replaceChildren();
+    const gefilterd = filterOpPlek(lijst, gekozenPlekMeldingen)
+      .filter(m => !alleenGevaarlijk || m.gevaarlijk);
+    const gevonden = gefilterd.filter(meldingPastBijZoekwoord);
+    if (gevonden.length === 0) {
+      const leeg = document.createElement("p");
+      leeg.className = "leeg";
+      if (lijst.length === 0) leeg.textContent = "Er zijn nog geen meldingen.";
+      else if (isAanHetZoeken(zoekMeldingen)) leeg.textContent = "Niets gevonden. Probeer een ander woord, of een nummer zoals M45.";
+      else leeg.textContent = "Geen meldingen met deze keuze. Kies hierboven iets anders.";
+      lijstVak.append(leeg);
+    }
+    gevonden.forEach(m => lijstVak.append(maakMeldingKaart(m)));
+  };
+  tekenLijst();
   markeerMenu("meldingen");
 }
 
@@ -1416,18 +1419,24 @@ function maakTaakFotoVeld(formulier) {
     veld.append(uitleg);
   }
 
-  veld.append(maakFotoKnop(heeftFoto ? "📷 Andere foto" : "📷 Foto toevoegen", kleineFoto => {
+  const fotoBlok = maakFotoKnop(heeftFoto ? "📷 Andere foto" : "📷 Foto toevoegen", kleineFoto => {
     formulier.fotoVoorafBestand = kleineFoto;
     formulier.fotoVoorafAdres = URL.createObjectURL(kleineFoto);
     formulier.fotoVoorafPad = "";   // nieuwe foto: nog niet verstuurd
     verversScherm();
-  }));
+  });
+  veld.append(fotoBlok);
 
+  // Is er een foto? Dan "Andere foto" en "Foto weghalen" naast elkaar, met de
+  // privacy-tip eronder (die zit in fotoBlok, onder de knop).
   if (heeftFoto) {
-    veld.append(maakTweedeKnop("Foto weghalen", () => {
+    const rij = document.createElement("div");
+    rij.className = "knoppen-rij foto-knoppen";
+    rij.append(fotoBlok.querySelector(".knop-foto"), maakTweedeKnop("Foto weghalen", () => {
       Object.assign(formulier, geenTaakFoto());
       verversScherm();
     }));
+    fotoBlok.prepend(rij);
   }
   return veld;
 }
@@ -2438,10 +2447,12 @@ function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
 }
 
 // ===== ZOEKEN EN FILTEREN =====
-// Bovenaan Mijn taken en Alle taken: een zoekvak, en daaronder (als er iets te
-// kiezen is) de keuzelijsten Werkgroep en Project naast elkaar. Op Meldingen
-// alleen een zoekvak. Zoeken gebeurt op de telefoon zelf, in de lijst die er
-// al is: het werkt dus ook bij slecht bereik.
+// Bovenaan Mijn taken en Alle taken: een zoekvak, en daaronder de keuzelijsten
+// Werkgroep, Project en Plek (twee per regel). Op Meldingen een zoekvak met de
+// keuzelijsten Plek en Gevaarlijk. De keuzelijsten staan er altijd, ook als er
+// maar één keuze is, zodat elk scherm er hetzelfde uitziet (besluit eigenaar,
+// december 2026). Zoeken en filteren gebeurt op de telefoon zelf, in de lijst
+// die er al is: het werkt dus ook bij slecht bereik.
 //
 // Terwijl je typt, tekenen we alleen de lijst opnieuw (niet het zoekvak zelf),
 // anders zou het toetsenbord steeds verdwijnen. Elk scherm zet daarvoor in
@@ -2449,6 +2460,7 @@ function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
 
 let zoekTaken = "";          // zoekwoord op Mijn taken en Alle taken (geldt voor allebei)
 let zoekMeldingen = "";      // zoekwoord op Meldingen
+let alleenGevaarlijk = false;    // keuzelijst Gevaarlijk op Meldingen
 let gekozenWerkgroepMijn = "";   // keuzelijst Werkgroep op Mijn taken ("" = alle)
 let tekenLijst = () => {};   // tekent de lijst van het huidige scherm opnieuw
 
@@ -2515,8 +2527,8 @@ function maakFilterKeuzelijst(labelTekst, keuzes, gekozen, bijKiezen) {
   return label;
 }
 
-// De rij met keuzelijsten naast elkaar (lege plekken worden overgeslagen).
-// Geeft niets terug als er geen keuzelijst is.
+// De keuzelijsten, twee naast elkaar per regel (stijl.css, .filter-rij).
+// Lege plekken worden overgeslagen.
 function maakFilterRij(keuzelijsten) {
   const aanwezig = keuzelijsten.filter(Boolean);
   if (aanwezig.length === 0) return document.createDocumentFragment();
@@ -2549,12 +2561,12 @@ function filterOpProject(lijst) {
 
 // De keuzelijst (staat in de filterrij, naast Werkgroep).
 // "takenOpScherm" = de taken van dit scherm, vóór het filter.
-// Geeft null als geen van die taken bij een project hoort (dan is er niets te kiezen).
+// Staat er altijd, ook als geen enkele taak een project heeft (dan alleen
+// "Alle projecten").
 function maakProjectFilter(takenOpScherm) {
   // De projecten die op dit scherm voorkomen (elk één keer)
   const ids = [...new Set(takenOpScherm.map(taak => taak.projectId).filter(Boolean))];
   if (gekozenProjectId && !ids.includes(gekozenProjectId)) ids.push(gekozenProjectId);
-  if (ids.length === 0) return null;
   const keuzes = ids
     .map(id => ({ id, naam: projectNaam(id), actief: projectLoopt(id) }))
     .sort((a, b) => a.naam.localeCompare(b.naam, "nl"))
@@ -2576,6 +2588,38 @@ function maakProjectAfrondKnop() {
     () => zetProjectLopend(id, !loopt));
   knop.classList.add("knop-project-afronden");
   return knop;
+}
+
+// ===== FILTER OP PLEK =====
+// Keuzelijst "Plek" op Mijn taken en Alle taken (geldt voor allebei, net als
+// Project) en een eigen keuze op Meldingen.
+
+let gekozenPlekTaken = "";      // "" = alle plekken
+let gekozenPlekMeldingen = "";  // "" = alle plekken
+
+// De keuzelijst Plek. "dingen" = de taken of meldingen op het scherm; alleen
+// plekken die daarin voorkomen worden een keuze, in de volgorde van het park
+// (zoals in het beheerscherm). "bijKiezen" krijgt de gekozen plek ("" = alle).
+function maakPlekFilter(dingen, gekozen, bijKiezen) {
+  const volgorde = (lijsten.plekken || []).map(p => p.naam);
+  const namen = [...new Set(dingen.map(ding => ding.plek).filter(Boolean))];
+  if (gekozen && !namen.includes(gekozen)) namen.push(gekozen);
+  const plaats = naam => volgorde.includes(naam) ? volgorde.indexOf(naam) : volgorde.length;
+  namen.sort((a, b) => plaats(a) - plaats(b) || a.localeCompare(b, "nl"));
+  return maakFilterKeuzelijst("Plek",
+    [{ waarde: "", tekst: "Alle plekken" }, ...namen.map(naam => ({ waarde: naam, tekst: naam }))],
+    gekozen, bijKiezen);
+}
+
+// Alleen de taken (of meldingen) van de gekozen plek
+function filterOpPlek(lijst, gekozen) {
+  return gekozen ? lijst.filter(ding => ding.plek === gekozen) : lijst;
+}
+
+// De keuzelijst Plek voor de takenschermen
+function maakPlekFilterTaken(takenOpScherm) {
+  return maakPlekFilter(takenOpScherm, gekozenPlekTaken,
+    waarde => { gekozenPlekTaken = waarde; verversScherm(); });
 }
 
 // Loopt dit project nog? (false = afgerond)
@@ -2637,28 +2681,27 @@ function toonMijnTaken() {
   inhoud.append(maakNieuweTaakKnop("mijn"));
   const mijn = taken.filter(taak => isMijnTaak(taak) && taak.status !== "vervallen");
 
-  // Keuzelijst Werkgroep: alleen als jouw taken bij meer dan één werkgroep horen
+  // Keuzelijst Werkgroep: de werkgroepen van jouw taken
   const mijnGroepen = alleWerkgroepen.filter(naam => mijn.some(taak => taak.werkgroep === naam));
   mijn.forEach(taak => { if (!mijnGroepen.includes(taak.werkgroep)) mijnGroepen.push(taak.werkgroep); });
   if (!mijnGroepen.includes(gekozenWerkgroepMijn)) gekozenWerkgroepMijn = "";
-  const werkgroepKeuze = mijnGroepen.length > 1
-    ? maakFilterKeuzelijst("Werkgroep",
-        [{ waarde: "", tekst: "Alle werkgroepen" }, ...mijnGroepen.map(naam => ({ waarde: naam, tekst: naam }))],
-        gekozenWerkgroepMijn, waarde => { gekozenWerkgroepMijn = waarde; verversScherm(); })
-    : null;
+  const werkgroepKeuze = maakFilterKeuzelijst("Werkgroep",
+    [{ waarde: "", tekst: "Alle werkgroepen" }, ...mijnGroepen.map(naam => ({ waarde: naam, tekst: naam }))],
+    gekozenWerkgroepMijn, waarde => { gekozenWerkgroepMijn = waarde; verversScherm(); });
   const vanWerkgroep = gekozenWerkgroepMijn
     ? mijn.filter(taak => taak.werkgroep === gekozenWerkgroepMijn)
     : mijn;
 
   // Zoekvak, filterrij, en daaronder het vak met de lijst
   inhoud.append(maakZoekvak(zoekTaken, "Zoek, bijv. hek of T17", tekst => { zoekTaken = tekst; tekenLijst(); }));
-  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep)]));
+  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep)]));
   inhoud.append(maakProjectAfrondKnop());
   const lijstVak = document.createElement("div");
   inhoud.append(lijstVak);
   tekenLijst = () => {
     lijstVak.replaceChildren();
-    toonLijst(filterOpProject(vanWerkgroep).filter(taakPastBijZoekwoord), lijstVak);
+    const lijst = filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken);
+    toonLijst(lijst.filter(taakPastBijZoekwoord), lijstVak);
   };
   tekenLijst();
   markeerMenu("mijn");
@@ -2679,36 +2722,36 @@ function toonWerkgroep() {
     ...alleWerkgroepen.filter(naam => ingelogdeGebruiker.werkgroepen.includes(naam)),
     ...ingelogdeGebruiker.werkgroepen.filter(naam => !alleWerkgroepen.includes(naam))
   ];
+  // "Alles" = alle werkgroepen die je mag zien (bestuur: alle; vrijwilliger:
+  // je eigen werkgroepen samen; de database stuurt ook alleen die taken)
   const keuzes = ingelogdeGebruiker.magAllesZien
     ? ["Alles", ...alleWerkgroepen]
-    : mijnWerkgroepen;
+    : ["Alles", ...mijnWerkgroepen];
   if (!keuzes.includes(gekozenWerkgroep)) gekozenWerkgroep = keuzes[0];
 
   // Hier kun je een nieuwe taak maken (bestuur: elke werkgroep; anderen: een eigen werkgroep)
   inhoud.append(maakNieuweTaakKnop("werkgroep"));
 
-  // Keuzelijst Werkgroep alleen als er iets te kiezen valt. "Alles" heet op
-  // het scherm "Alle werkgroepen" (intern blijft het "Alles").
-  const werkgroepKeuze = keuzes.length > 1
-    ? maakFilterKeuzelijst("Werkgroep",
-        keuzes.map(naam => ({ waarde: naam, tekst: naam === "Alles" ? "Alle werkgroepen" : naam })),
-        gekozenWerkgroep, waarde => { gekozenWerkgroep = waarde; verversScherm(); })
-    : null;
+  // Keuzelijst Werkgroep. "Alles" heet op het scherm "Alle werkgroepen"
+  // (intern blijft het "Alles").
+  const werkgroepKeuze = maakFilterKeuzelijst("Werkgroep",
+    keuzes.map(naam => ({ waarde: naam, tekst: naam === "Alles" ? "Alle werkgroepen" : naam })),
+    gekozenWerkgroep, waarde => { gekozenWerkgroep = waarde; verversScherm(); });
 
   const vanWerkgroep = gekozenWerkgroep === "Alles"
     ? [...taken]
     : taken.filter(taak => taak.werkgroep === gekozenWerkgroep);
 
-  // Zoekvak, filterrij (Werkgroep en Project), en daaronder het vak met de lijst.
-  // Het filter op project en het zoekwoord gelden ook voor Vervallen onderaan.
+  // Zoekvak, filterrij (Werkgroep, Project en Plek), en daaronder het vak met
+  // de lijst. De filters en het zoekwoord gelden ook voor Vervallen onderaan.
   inhoud.append(maakZoekvak(zoekTaken, "Zoek, bijv. hek of T17", tekst => { zoekTaken = tekst; tekenLijst(); }));
-  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep)]));
+  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep)]));
   inhoud.append(maakProjectAfrondKnop());
   const lijstVak = document.createElement("div");
   inhoud.append(lijstVak);
   tekenLijst = () => {
     lijstVak.replaceChildren();
-    const lijst = filterOpProject(vanWerkgroep).filter(taakPastBijZoekwoord);
+    const lijst = filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken).filter(taakPastBijZoekwoord);
     const vervallen = lijst.filter(taak => taak.status === "vervallen");
     toonLijst(lijst.filter(taak => taak.status !== "vervallen"), lijstVak, vervallen.length, maakKaartVoorAlleTaken);
     lijstVak.append(maakVervallenDeel(vervallen, maakKaartVoorAlleTaken));
