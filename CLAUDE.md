@@ -1241,22 +1241,21 @@ iemand dit mist.
    en minder betrouwbaar dan e-mail). Weer op de lijst gezet (december 2026),
    nadat het eerst vervallen was; WhatsApp en sms (punt 5) blijven vervallen.
 
-#### Pakket F: uitbreiden naar andere werkgroepen (na de proef)
+#### Pakket F: uitbreiden naar andere werkgroepen en externen (na de proef)
 Geen pakket om in één keer te bouwen: per punt een besluit van het
 bestuur (deels privacy). Volgorde hangt af van welke werkgroep na
 Klussen meedoet.
 - **22.** Vrijwilligers zien alle taken (eigen wens, december 2026), niet alleen
-    die van hun eigen werkgroepen. Wijkt af van de regel bij Gebruikers en
-    rechten ("Vrijwilligers zien de taken van hun eigen werkgroepen"); die
-    regel moet dan mee, net als DATABASE.md. Nog beslissen: alleen zien, of
-    ook oppakken, gereed melden en weer openen bij andere werkgroepen
-    (advies: alleen zien). Let op: wie een taak ziet, ziet nu ook de foto,
-    de toelichting en de naam van de melder (besluit november 2026); bij
-    alle taken zien dus iedereen. Mogelijk: bij andere werkgroepen geen
-    meldingsfoto en geen naam van de melder. Werk: de zien-regel voor taken
-    in de database aanpassen (en foto's), plus het scherm Alle taken (knop
-    per werkgroep voor iedereen). Na de proef beslissen; in de proef vragen
-    of Klussen het mist.
+    die van hun eigen werkgroepen. Besluit eigenaar (13 december 2026):
+    vrijwilligers zien de hele taak, net als het bestuur (ook meldingsfoto,
+    toelichting en naam van de melder). Nog open: alleen zien, of ook
+    oppakken, gereed melden en weer openen bij andere werkgroepen (advies:
+    alleen zien). Externe partijen (punt 10) zien níet alles. De regel bij
+    Gebruikers en rechten ("Vrijwilligers zien de taken van hun eigen
+    werkgroepen") en DATABASE.md moeten mee. Werk: zien-regel voor taken (en
+    daarmee meldingen en foto's) in de database, scherm Alle taken (alle
+    werkgroepen in de keuzelijst; knoppen alleen bij eigen werkgroep).
+    Raakt dezelfde zien-regel als punt 10: bij voorkeur samen bouwen.
 - **15.** Onderdelen van plekken in de app (bijv. Hummelhoeve > Nestschommel): kiezen bij
     melden en bij taken, tonen op kaartjes, beheren per plek in het beheerscherm.
     De database is er al op voorbereid (tabel onderdelen, kolommen bij taken en
@@ -1266,8 +1265,18 @@ Klussen meedoet.
     met onderdelen bedenken en bijhouden. In de proef letten op meldingen waarbij
     navragen nodig was ("welke schommel?"). Eerder doen als meldingen vaak
     onduidelijk blijken, of als Avontuurlijk spelen direct na Klussen meedoet.
-- **10.** Frion toevoegen: rol Frion-begeleider (ziet Dieren, Klussen en Tuinen) en taken
-    toewijzen aan "Frion" als groep.
+- **10.** Externe partijen (eerst alleen Frion; algemener gemaakt door de
+    eigenaar, 13 december 2026). Soorten: (1) Frion: dagbesteding, elke
+    dag op het park, meerdere begeleiders om beurten; (2) een extern
+    klusbedrijf. Een taak wordt toegewezen aan de partij als geheel
+    ("Frion", "het klusbedrijf"); de partij wijst hem zelf toe aan een van
+    haar mensen. Een externe ziet alleen de taken van de eigen partij,
+    geen andere taken. Frion-cliënten loggen niet in. Nog geen contact met
+    Frion (december 2026). Privacy: afspraak met de partij over naam en
+    e-mailadres van hun mensen in de app, geen namen van cliënten, geen
+    mensen op foto's. Nog open: toewijzen binnen de partij (alleen aan
+    eigen mensen?), wat externen nog meer mogen (melden, taak maken),
+    of ze de melding bij hun taak zien, en welke partij eerst.
 - **17.** Vrijwilligerslijst (eigen wens, november 2026): nieuwe functie waarin
     vrijwilligers elkaars naam, contactgegevens enz. kunnen vinden. Let op: botst
     met "voornaam is genoeg" (AVG). Alleen met toestemming: ieder kiest zelf wat
@@ -1299,7 +1308,8 @@ samen met of na punt 9: allebei foto's, back-up en bewaren).
     gebruikers die op dat moment actief zijn. Idee: knop "E-mailadressen
     kopiëren" in het beheerscherm (Gebruikers), die de adressen van alle
     actieve gebruikers kopieert, gescheiden door ";" zodat je ze in Outlook
-    in het BCC-veld plakt (eventueel ook per werkgroep). Nodig: een vaste
+    in het BCC-veld plakt. Besluit eigenaar (13 december 2026): kiezen uit
+    Iedereen of één werkgroep. Nodig: een vaste
     actie in de database die alle adressen in één keer geeft (alleen
     beheerder; nu kan dat alleen per persoon via gebruiker_email). Geen
     Edge Function, geen Brevo. Waarschuwing in de app: "Zet de adressen in
