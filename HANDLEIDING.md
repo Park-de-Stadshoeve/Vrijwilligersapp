@@ -101,7 +101,7 @@ Zie je een klus voor je eigen werkgroep? Dan kun je er zelf een taak van maken.
    bijvoorbeeld hoe het er nu uitziet of waar het materiaal ligt? Tik op
    **📷 Foto toevoegen**. Dat hoeft niet.
 3. Kies bij **Wie doet het?** voor **Ik** of **Nog niemand**.
-4. Kies bij **Wanneer?** voor **Nu** of **Later** (als er tijd is). Bij **Nu**
+4. Kies bij **Wanneer?** voor **Nu** (is nu prioriteit) of **Later** (als er tijd is). Bij **Nu**
    kies je ook een datum. Tik op **Taak aanmaken**.
 
 Kies je **Nog niemand**, dan staat de taak onder **Alle taken** en kan iemand
@@ -207,7 +207,7 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
   klaar: zelfde taak, op niemands naam, datum een maand later dan de vorige.
   De volgende keer krijgt geen project; kies er zo nodig een via **Wijzigen**.
   Stoppen? Laat de taak vervallen, of kies **Niet herhalen** bij **Wijzigen**.
-- **Nu of Later?** Kies bij **Wanneer?** voor **Nu** (aan de beurt) of
+- **Nu of Later?** Kies bij **Wanneer?** voor **Nu** (is nu prioriteit) of
   **Later** (als er tijd is). Een nieuwe taak staat standaard op **Later**;
   dan is een datum niet verplicht. Later-taken staan onderaan, dichtgeklapt
   onder **Later**. Een taak uit een melding staat standaard op **Nu**.

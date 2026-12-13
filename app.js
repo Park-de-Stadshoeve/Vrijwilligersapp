@@ -1610,7 +1610,7 @@ function toonTaakFormulier() {
   }
 
   // Nu aan de beurt, of Later als er tijd is? Voor iedereen die een taak maakt.
-  inhoud.append(maakKeuzeVeld("Wanneer? (Later = als er tijd is)", ["Nu", "Later"],
+  inhoud.append(maakKeuzeVeld("Wanneer? (Nu = is nu prioriteit, Later = als er tijd is)", ["Nu", "Later"],
     formulier.later ? "Later" : "Nu", keuze => {
       formulier.later = keuze === "Later";
       // Nu heeft een datum nodig: vul alvast een datum in als die leeg is
