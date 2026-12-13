@@ -140,8 +140,14 @@ async function voegToe(beheer: any, vraag: any) {
   const letter = String(vraag.letter || "").trim();
   if (voornaam.length < 1 || voornaam.length > 40) throw new BeheerFout("Vul een voornaam in (hooguit 40 tekens).");
   if (letter.length < 1 || letter.length > 3) throw new BeheerFout("Vul de eerste letter van de achternaam in.");
-  if (!["vrijwilliger", "bestuur", "coordinator"].includes(vraag.rol)) throw new BeheerFout("Kies een rol.");
-  const werkgroepen: number[] = Array.isArray(vraag.werkgroepen) ? [...new Set(vraag.werkgroepen as number[])] : [];
+  if (!["vrijwilliger", "bestuur", "coordinator", "extern"].includes(vraag.rol)) throw new BeheerFout("Kies een rol.");
+  // Een externe (bijv. iemand van Frion) hoort bij één externe partij, zit in
+  // geen werkgroep en heeft geen vinkjes (database/29_externen.sql).
+  const isExtern = vraag.rol === "extern";
+  const externePartij = isExtern ? Number(vraag.externePartij) || null : null;
+  if (isExtern && !externePartij) throw new BeheerFout("Kies van welke organisatie deze persoon is.");
+  const werkgroepen: number[] = !isExtern && Array.isArray(vraag.werkgroepen)
+    ? [...new Set(vraag.werkgroepen as number[])] : [];
 
   // a. Het inlogaccount. "email_confirm" = het adres hoeft niet eerst bevestigd te worden.
   //    Er gaat GEEN mail naar de persoon; de beheerder laat het zelf weten.
@@ -159,8 +165,9 @@ async function voegToe(beheer: any, vraag: any) {
     voornaam,
     achternaam_letter: letter,
     rol: vraag.rol,
-    is_beheerder: vraag.isBeheerder === true,
-    krijgt_gevaar_mail: vraag.krijgtGevaarMail === true,
+    externe_partij: externePartij,
+    is_beheerder: !isExtern && vraag.isBeheerder === true,
+    krijgt_gevaar_mail: !isExtern && vraag.krijgtGevaarMail === true,
   });
   let ledenFout = null;
   if (!gebruikerFout && werkgroepen.length > 0) {
@@ -306,6 +313,7 @@ const BACKUP_TABELLEN: Record<string, string[]> = {
   werkgroepen: ["id"],
   plekken: ["id"],
   onderdelen: ["id"],
+  externe_partijen: ["id"], // sinds 29_externen.sql (vóór gebruikers: die wijzen ernaar)
   gebruikers: ["id"],
   lidmaatschappen: ["gebruiker", "werkgroep"],
   projecten: ["id"],        // sinds 19_projecten.sql
@@ -313,9 +321,10 @@ const BACKUP_TABELLEN: Record<string, string[]> = {
   meldingen: ["id"],
   back_ups: ["id"],
 };
-const BACKUP_VERSIE = 3;   // verhogen als de opbouw van de back-up verandert
+const BACKUP_VERSIE = 4;   // verhogen als de opbouw van de back-up verandert
                            // (1 = zonder foto's, 2 = met foto's,
-                           //  3 = met projecten; terugzetten: 20_herstel_projecten.sql)
+                           //  3 = met projecten; terugzetten: 20_herstel_projecten.sql,
+                           //  4 = met externe partijen; terugzetten: 29_externen.sql)
 const FOTO_MAP = "fotos";
 const FOTO_LINK_SECONDEN = 60 * 60;   // de links zijn een uur geldig
 

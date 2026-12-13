@@ -36,6 +36,7 @@ begin
   alter table gebruikers disable trigger altijd_een_beheerder;
   delete from gebruikers;
   alter table gebruikers enable trigger altijd_een_beheerder;
+  delete from externe_partijen;   -- sinds 29_externen.sql (na gebruikers: die wijzen ernaar)
   delete from auth.users;   -- alle inlogaccounts
 end $$;
 

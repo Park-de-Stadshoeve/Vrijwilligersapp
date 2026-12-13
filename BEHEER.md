@@ -324,10 +324,11 @@ Plekken. Tip: zet ook een maandelijkse
 herinnering in je agenda.
 
 **Wat zit erin?** Alle gegevens van de app (werkgroepen, plekken, gebruikers,
-projecten, taken, meldingen), de inlogaccounts (e-mailadressen) en alle foto's (map
-`fotos`). Het bestand bevat dus persoonsgegevens: zet het nooit op GitHub, in een
-mail of op een gedeelde plek. Sinds de projecten (november 2026) is het een back-up
-van versie 3; oudere back-ups (versie 1 en 2) kun je nog steeds terugzetten.
+projecten, externe partijen, taken, meldingen), de inlogaccounts (e-mailadressen) en
+alle foto's (map `fotos`). Het bestand bevat dus persoonsgegevens: zet het nooit op
+GitHub, in een mail of op een gedeelde plek. Sinds de externe partijen (december 2026)
+is het een back-up van versie 4; oudere back-ups (versie 1, 2 en 3) kun je nog steeds
+terugzetten.
 
 **Melding "… foto('s) ontbreken"?** Dan lukte het ophalen van een paar foto's niet,
 meestal door slecht internet. In `LEESMIJ.txt` in het zip-bestand staat welke.
@@ -683,6 +684,36 @@ Tik op **Beheer** en kies bovenaan **Werkgroepen** of **Plekken**.
 - Vrijwilligers zien een nieuwe plek of werkgroep de volgende keer dat hun lijst
   wordt ververst (bij een tik op Mijn taken of Alle taken).
 - **Onderdelen** (bijv. Hummelhoeve > Nestschommel) zitten nog niet in de app.
+
+## Externe partijen (bijv. Frion, een klusbedrijf)
+Een externe partij is een organisatie van buiten die taken doet op het park. Het
+bestuur geeft een taak aan de partij als geheel ("Iedereen van Frion"); de mensen van
+die partij verdelen hem zelf onder elkaar. Zij zien **alleen** de taken van hun eigen
+partij, geen andere taken en geen namen van vrijwilligers (wel die van het bestuur).
+Ze kunnen een taak oppakken, aan een collega geven, gereed melden (met foto en
+opmerking) en een gebrek melden. Ze maken geen taken.
+
+**Partij toevoegen:** Beheer > **Werkgroepen** > helemaal onderaan **+ Externe partij
+toevoegen**. Wijzigen en Uitzetten gaan zoals bij werkgroepen (geen volgorde: de
+partijen staan op alfabet).
+
+**Iemand van een partij toevoegen:** Beheer > Gebruikers > **+ Persoon toevoegen**,
+rol **Extern**, en kies bij **Van welke organisatie?** de partij. De keuze Extern staat
+er pas als er een partij is. Een externe zit niet in een werkgroep en kan geen
+beheerder zijn of de mail bij gevaar krijgen.
+
+**Taak aan een partij geven:** bij de taak, in de keuzelijst **Toegewezen aan**, staat
+per partij een kopje met **Iedereen van …** en de mensen van die partij. Kies je
+daarna een vrijwilliger of "Nog niemand", dan is de taak niet meer voor de partij.
+
+**Vrijwilligers en partijtaken:** vrijwilligers zien ze wel (op Alle taken, met de
+naam van de partij erbij), maar kunnen ze niet oppakken. Gereed melden kan wel als de
+taak bij hun werkgroep hoort.
+
+**Privacy:** maak eerst afspraken met de partij: alleen naam en e-mailadres van hun
+begeleiders of medewerkers in de app, geen namen van cliënten, geen mensen op foto's.
+
+**Back-up:** de partijen gaan mee in de back-up (versie 4).
 
 ## Knop "Hulp" en de handleiding
 Rechtsboven staat op elk scherm de knop **Hulp**, ook bij het inloggen. Die

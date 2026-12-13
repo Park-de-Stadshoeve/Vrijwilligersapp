@@ -24,8 +24,22 @@ const BEHEER_TABS = {
   gebruikers: "Gebruikers", werkgroepen: "Werkgroepen", plekken: "Plekken", backup: "Back-up"
 };
 
-// De werkgroepen en plekken zoals laatst opgehaald (ook de uitgezette)
-let beheerLijsten = { werkgroepen: [], plekken: [] };
+// De werkgroepen, plekken en externe partijen zoals laatst opgehaald (ook de uitgezette)
+let beheerLijsten = { werkgroepen: [], plekken: [], partijen: [] };
+
+// Per soort: de tabel in de database en het woord op het scherm
+const LIJST_SOORTEN = {
+  werkgroep: { tabel: "werkgroepen",      woord: "werkgroep" },
+  plek:      { tabel: "plekken",          woord: "plek" },
+  // Externe partijen (bijv. Frion, een klusbedrijf), database/29_externen.sql.
+  // Staan onder het tabblad Werkgroepen. Geen volgorde.
+  partij:    { tabel: "externe_partijen", woord: "externe partij" }
+};
+function lijstVanSoort(soort) {
+  return soort === "plek" ? beheerLijsten.plekken
+       : soort === "partij" ? beheerLijsten.partijen
+       : beheerLijsten.werkgroepen;
+}
 
 // Wanneer de laatste back-up is gemaakt (null = nooit, of niet op te halen).
 // Wordt bij elk beheerscherm opnieuw opgehaald, voor de waarschuwing bovenaan.
@@ -92,15 +106,18 @@ async function haalBeheerLijstenOp() {
   const stopper = new AbortController();
   const wekker = setTimeout(() => stopper.abort(), WACHTTIJD_DATABASE);
   try {
-    const [werkgroepen, plekken] = await Promise.all([
+    const [werkgroepen, plekken, partijen] = await Promise.all([
       database.from("werkgroepen").select("id, naam, actief, volgorde")
         .order("volgorde", { nullsFirst: false }).order("id").abortSignal(stopper.signal),
       database.from("plekken").select("id, naam, standaard_werkgroep, volgorde, actief")
-        .order("volgorde").order("id").abortSignal(stopper.signal)
+        .order("volgorde").order("id").abortSignal(stopper.signal),
+      database.from("externe_partijen").select("id, naam, actief")
+        .order("naam").abortSignal(stopper.signal)
     ]);
     if (werkgroepen.error) throw werkgroepen.error;
     if (plekken.error) throw plekken.error;
-    return { werkgroepen: werkgroepen.data, plekken: plekken.data };
+    if (partijen.error) throw partijen.error;
+    return { werkgroepen: werkgroepen.data, plekken: plekken.data, partijen: partijen.data };
   } finally {
     clearTimeout(wekker);
   }
@@ -136,6 +153,38 @@ function toonWerkgroepenLijst() {
     inhoud.append(maakBeheerKop("Uitgezet (" + uit.length + ")"));
     uit.forEach(w => inhoud.append(maakWerkgroepKaart(w, true, true)));
   }
+
+  // Daaronder: externe partijen (bijv. Frion, een klusbedrijf). Het bestuur
+  // kan een taak aan zo'n partij geven; mensen van die partij zien alleen
+  // die taken (database/29_externen.sql).
+  const deel = document.createElement("section");
+  deel.className = "email-lijst";   // zelfde ruimte erboven als "Mail aan iedereen"
+  const partijenAan = beheerLijsten.partijen.filter(p => p.actief);
+  const partijenUit = beheerLijsten.partijen.filter(p => !p.actief);
+  deel.append(maakBeheerKop("Externe partijen (" + partijenAan.length + ")"));
+  const uitleg = document.createElement("p");
+  uitleg.textContent = "Organisaties van buiten die taken doen, bijvoorbeeld Frion of een klusbedrijf. " +
+    "Hun mensen zien alleen de taken voor hun eigen organisatie.";
+  deel.append(uitleg);
+  deel.append(maakTweedeKnop("+ Externe partij toevoegen", () => openLijstFormulier("partij", null)));
+  partijenAan.forEach(p => deel.append(maakPartijKaart(p)));
+  if (partijenUit.length > 0) {
+    deel.append(maakBeheerKop("Uitgezet (" + partijenUit.length + ")"));
+    partijenUit.forEach(p => deel.append(maakPartijKaart(p)));
+  }
+  inhoud.append(deel);
+}
+
+function maakPartijKaart(partij) {
+  const kaart = document.createElement("article");
+  kaart.className = "taak";
+  kaart.dataset.kaart = "partij-" + partij.id;
+  const naam = document.createElement("h2");
+  naam.textContent = partij.naam;
+  kaart.append(naam);
+  if (!partij.actief) kaart.append(maakLabel("Uitgezet"));
+  kaart.append(maakTweedeKnop("Wijzigen", () => openLijstFormulier("partij", partij)));
+  return kaart;
 }
 
 function maakWerkgroepKaart(werkgroep, eerste, laatste) {
@@ -286,7 +335,7 @@ function toonLijstFormulier() {
   huidigScherm = "lijst-formulier";
   const formulier = lijstFormulier;
   const isPlek = formulier.soort === "plek";
-  const woord = isPlek ? "plek" : "werkgroep";
+  const woord = LIJST_SOORTEN[formulier.soort].woord;
   document.getElementById("titel").textContent =
     (formulier.item ? "Wijzigen: " : "Nieuwe ") + woord;
   const inhoud = document.getElementById("inhoud");
@@ -336,8 +385,8 @@ function toonLijstFormulier() {
 async function slaLijstItemOp() {
   const formulier = lijstFormulier;
   const isPlek = formulier.soort === "plek";
-  const tabel = isPlek ? "plekken" : "werkgroepen";
-  const lijst = isPlek ? beheerLijsten.plekken : beheerLijsten.werkgroepen;
+  const tabel = LIJST_SOORTEN[formulier.soort].tabel;
+  const lijst = lijstVanSoort(formulier.soort);
   const fout = document.getElementById("lijst-fout");
   const naam = formulier.naam.trim();
 
@@ -346,7 +395,7 @@ async function slaLijstItemOp() {
   const dubbel = lijst.find(x => x.naam.toLowerCase() === naam.toLowerCase()
                               && (!formulier.item || x.id !== formulier.item.id));
   if (dubbel) {
-    fout.textContent = "Er is al een " + (isPlek ? "plek" : "werkgroep") + " met deze naam" +
+    fout.textContent = "Er is al een " + LIJST_SOORTEN[formulier.soort].woord + " met deze naam" +
                        (dubbel.actief ? "." : " (uitgezet). Zet die weer aan in plaats van een nieuwe te maken.");
     return;
   }
@@ -359,7 +408,8 @@ async function slaLijstItemOp() {
 
   if (!formulier.item) {
     // Nieuw. Een nieuwe plek of werkgroep komt onderaan de volgorde.
-    rij.volgorde = Math.max(0, ...lijst.map(x => x.volgorde || 0)) + 10;
+    // (Externe partijen hebben geen volgorde: die staan op alfabet.)
+    if (formulier.soort !== "partij") rij.volgorde = Math.max(0, ...lijst.map(x => x.volgorde || 0)) + 10;
     const antwoord = await stuurNaarDatabase(signaal =>
       database.from(tabel).insert(rij).select("id").single().abortSignal(signaal));
     if (!antwoord.gelukt) { if (knop) knop.disabled = false; return; }
@@ -391,7 +441,7 @@ async function slaLijstItemOp() {
 
 // Uitzetten (aan = false) of weer aanzetten (aan = true), met Ongedaan maken
 async function zetLijstItemAan(soort, item, aan) {
-  const tabel = soort === "plek" ? "plekken" : "werkgroepen";
+  const tabel = LIJST_SOORTEN[soort].tabel;
 
   // Bij een werkgroep uitzetten: eerst tellen wat eraan hangt, voor de waarschuwing
   let waarschuwing = "";

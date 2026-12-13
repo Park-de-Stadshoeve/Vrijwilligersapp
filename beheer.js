@@ -19,8 +19,15 @@
 const ROL_TEKST = {
   vrijwilliger: "Vrijwilliger",
   bestuur: "Bestuur",
-  coordinator: "Coördinator onderhoud"
+  coordinator: "Coördinator onderhoud",
+  extern: "Extern"   // iemand van een externe partij, bijv. Frion (29_externen.sql)
 };
+
+// Naam van een externe partij bij zijn nummer (lijsten.externePartijen staat in app.js)
+function partijNaamBeheer(id) {
+  const partij = (lijsten.externePartijen || []).find(p => p.id === id);
+  return partij ? partij.naam : "Onbekende partij";
+}
 
 // Opent het beheerscherm: eerst "laden", dan de lijst uit de database
 async function toonBeheer() {
@@ -69,7 +76,7 @@ async function haalGebruikersOp() {
     // 1. Alle gebruikers. Een beheerder mag ze allemaal zien (03_rechten.sql).
     const gebruikersVraag = database
       .from("gebruikers")
-      .select("id, voornaam, achternaam_letter, rol, is_beheerder, krijgt_gevaar_mail, actief")
+      .select("id, voornaam, achternaam_letter, rol, externe_partij, is_beheerder, krijgt_gevaar_mail, actief")
       .order("voornaam")
       .abortSignal(stopper.signal);
 
@@ -96,6 +103,7 @@ async function haalGebruikersOp() {
         letter: rij.achternaam_letter,
         naam: rij.voornaam + " " + rij.achternaam_letter + ".",   // bijv. "Piet P."
         rol: rij.rol,
+        partijId: rij.externe_partij || null,   // alleen bij rol extern
         werkgroepen: leden.map(lid => lid.werkgroepen.naam).sort(),
         werkgroepIds: leden.map(lid => lid.werkgroep),
         isBeheerder: rij.is_beheerder,
@@ -224,15 +232,19 @@ function maakGebruikerKaart(gebruiker) {
   kaart.append(naam);
 
   const rol = document.createElement("p");
-  rol.textContent = ROL_TEKST[gebruiker.rol] || gebruiker.rol;
+  rol.textContent = (ROL_TEKST[gebruiker.rol] || gebruiker.rol) +
+    (gebruiker.partijId ? " · " + partijNaamBeheer(gebruiker.partijId) : "");
   kaart.append(rol);
 
-  const werkgroepen = document.createElement("p");
-  werkgroepen.className = "details";
-  werkgroepen.textContent = gebruiker.werkgroepen.length > 0
-    ? "Werkgroepen: " + gebruiker.werkgroepen.join(", ")
-    : "Nog geen werkgroep";
-  kaart.append(werkgroepen);
+  // Een externe zit in geen werkgroep; dan deze regel overslaan
+  if (gebruiker.rol !== "extern") {
+    const werkgroepen = document.createElement("p");
+    werkgroepen.className = "details";
+    werkgroepen.textContent = gebruiker.werkgroepen.length > 0
+      ? "Werkgroepen: " + gebruiker.werkgroepen.join(", ")
+      : "Nog geen werkgroep";
+    kaart.append(werkgroepen);
+  }
 
   // De vinkjes, alleen als ze aan staan. Met een icoon én tekst (niet alleen kleur).
   if (gebruiker.isBeheerder) kaart.append(maakLabel("🔑 Beheerder"));
@@ -281,6 +293,7 @@ function openNieuweGebruiker() {
     voornaam: "",
     letter: "",
     rol: "vrijwilliger",
+    partijId: null,   // alleen bij rol extern
     werkgroepIds: [],
     isBeheerder: false,
     krijgtGevaarMail: false,
@@ -300,6 +313,7 @@ function openGebruikerFormulier(gebruiker) {
     voornaam: gebruiker.voornaam,
     letter: gebruiker.letter,
     rol: gebruiker.rol,
+    partijId: gebruiker.partijId,
     werkgroepIds: [...gebruiker.werkgroepIds],   // een kopie, zodat het origineel blijft
     isBeheerder: gebruiker.isBeheerder,
     krijgtGevaarMail: gebruiker.krijgtGevaarMail,
@@ -359,22 +373,41 @@ function toonGebruikerFormulier() {
   inhoud.append(letterVeld);
 
   // Rol: één keuze. Op het scherm "Coördinator", in de database "coordinator".
-  const rollen = Object.keys(ROL_TEKST);   // ["vrijwilliger", "bestuur", "coordinator"]
+  // "Extern" alleen als er een externe partij is (Beheer > Werkgroepen), of
+  // als deze persoon al extern is. Jezelf kun je niet extern maken.
+  const partijen = (lijsten.externePartijen || []).filter(p => p.actief || p.id === formulier.partijId);
+  const rollen = Object.keys(ROL_TEKST).filter(rol => rol !== "extern" || formulier.rol === "extern"
+    || (partijen.length > 0 && formulier.id !== ingelogdeGebruiker.id));
   inhoud.append(maakKeuzeVeld("Rol", rollen.map(rol => ROL_TEKST[rol]), ROL_TEKST[formulier.rol],
     tekst => {
       formulier.rol = rollen.find(rol => ROL_TEKST[rol] === tekst);
+      // Maar één externe partij? Dan die alvast kiezen.
+      if (formulier.rol === "extern" && !formulier.partijId && partijen.length === 1) formulier.partijId = partijen[0].id;
       toonGebruikerFormulier();
     }));
 
-  inhoud.append(maakWerkgroepenVeld(formulier));
+  if (formulier.rol === "extern") {
+    // Een externe hoort bij één partij, zit in geen werkgroep, is geen
+    // beheerder en krijgt geen mail bij gevaar (de database bewaakt dat ook).
+    const gekozen = partijen.find(p => p.id === formulier.partijId);
+    inhoud.append(maakKeuzeVeld("Van welke organisatie?", partijen.map(p => p.naam), gekozen ? gekozen.naam : "",
+      naam => { formulier.partijId = partijen.find(p => p.naam === naam).id; toonGebruikerFormulier(); }));
+    const uitleg = document.createElement("p");
+    uitleg.className = "foto-tip";
+    uitleg.textContent = "Iemand van buiten ziet alleen de taken voor de eigen organisatie, en de eigen meldingen. " +
+      "Geen werkgroepen, geen beheer.";
+    inhoud.append(uitleg);
+  } else {
+    inhoud.append(maakWerkgroepenVeld(formulier));
 
-  inhoud.append(maakKeuzeVeld("Beheerder? (mag dit beheerscherm gebruiken)", ["Nee", "Ja"],
-    formulier.isBeheerder ? "Ja" : "Nee",
-    keuze => { formulier.isBeheerder = keuze === "Ja"; toonGebruikerFormulier(); }));
+    inhoud.append(maakKeuzeVeld("Beheerder? (mag dit beheerscherm gebruiken)", ["Nee", "Ja"],
+      formulier.isBeheerder ? "Ja" : "Nee",
+      keuze => { formulier.isBeheerder = keuze === "Ja"; toonGebruikerFormulier(); }));
 
-  inhoud.append(maakKeuzeVeld("Krijgt een e-mail bij een gevaarlijke melding?", ["Nee", "Ja"],
-    formulier.krijgtGevaarMail ? "Ja" : "Nee",
-    keuze => { formulier.krijgtGevaarMail = keuze === "Ja"; toonGebruikerFormulier(); }));
+    inhoud.append(maakKeuzeVeld("Krijgt een e-mail bij een gevaarlijke melding?", ["Nee", "Ja"],
+      formulier.krijgtGevaarMail ? "Ja" : "Nee",
+      keuze => { formulier.krijgtGevaarMail = keuze === "Ja"; toonGebruikerFormulier(); }));
+  }
 
   // Alleen bij toevoegen: meteen een welkomstmail met uitleg over inloggen?
   if (isNieuw) {
@@ -481,6 +514,7 @@ function controleerFormulier(formulier) {
   if (!formulier.voornaam.trim()) return "Vul een voornaam in.";
   if (!formulier.letter.trim())   return "Vul de letter(s) van de achternaam in, bijvoorbeeld P of vdP.";
   if (formulier.letter.trim().length > 3) return "Vul hooguit 3 letters in, bijvoorbeeld vdP.";
+  if (formulier.rol === "extern" && !formulier.partijId) return "Kies van welke organisatie deze persoon is.";
   return "";
 }
 
@@ -500,9 +534,11 @@ async function voegGebruikerToe() {
     voornaam: formulier.voornaam,
     letter: formulier.letter,
     rol: formulier.rol,
-    isBeheerder: formulier.isBeheerder,
-    krijgtGevaarMail: formulier.krijgtGevaarMail,
-    werkgroepen: formulier.werkgroepIds
+    // Een externe: wel een partij, geen werkgroepen en geen vinkjes
+    externePartij: formulier.rol === "extern" ? formulier.partijId : null,
+    isBeheerder: formulier.rol !== "extern" && formulier.isBeheerder,
+    krijgtGevaarMail: formulier.rol !== "extern" && formulier.krijgtGevaarMail,
+    werkgroepen: formulier.rol === "extern" ? [] : formulier.werkgroepIds
   });
   if (!antwoord.gelukt) {   // formulier blijft staan; de melding zegt wat er mis is
     if (knop) knop.disabled = false;
@@ -730,8 +766,11 @@ async function laatWeerMeedoen() {
 }
 
 // Stuurt de gegevens naar de database (vaste actie gebruiker_wijzigen in
-// database/08_beheer.sql). Geeft true als het gelukt is.
+// database/29_externen.sql). Geeft true als het gelukt is.
+// Een externe heeft een partij en geen werkgroepen; de database zet de
+// vinkjes bij een externe zelf uit.
 async function bewaarGebruiker(g) {
+  const isExtern = g.rol === "extern";
   return await vraagDatabase("gebruiker_wijzigen", {
     gebruiker_id: g.id,
     nieuwe_voornaam: g.voornaam,
@@ -739,7 +778,8 @@ async function bewaarGebruiker(g) {
     nieuwe_rol: g.rol,
     wordt_beheerder: g.isBeheerder,
     krijgt_mail_bij_gevaar: g.krijgtGevaarMail,
-    nieuwe_werkgroepen: g.werkgroepIds
+    nieuwe_werkgroepen: isExtern ? [] : g.werkgroepIds,
+    nieuwe_externe_partij: isExtern ? g.partijId : null
   });
 }
 
@@ -1105,7 +1145,9 @@ async function zetBackupTerug(bestand, knop) {
     const a = deel1.data.aantallen;
     // (het aantal projecten geeft de database pas sinds 20_herstel_projecten.sql)
     const projecten = a.projecten !== undefined ? a.projecten + " projecten, " : "";
-    stap1.textContent = "✓ Gegevens terug: " + projecten + a.taken + " taken, " + a.meldingen + " meldingen, " +
+    // (en het aantal externe partijen pas sinds 29_externen.sql)
+    const partijen = a.externe_partijen ? a.externe_partijen + " externe partijen, " : "";
+    stap1.textContent = "✓ Gegevens terug: " + projecten + partijen + a.taken + " taken, " + a.meldingen + " meldingen, " +
       a.gebruikers + " gebruikers. " + deel1.data.accountsTerug + " inlogaccounts terug.";
     if (deel1.data.nietGelukt.length > 0) {
       herstelStap("⚠️ Deze inlogaccounts konden niet terug: " + deel1.data.nietGelukt.join(", ") +

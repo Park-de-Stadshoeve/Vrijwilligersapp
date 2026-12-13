@@ -152,8 +152,10 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 - **Taaknummer.** Elke taak heeft een eigen nummer, bijvoorbeeld **T123**. Het
   staat voor de titel. Handig als je iemand over een taak vertelt: "T123 is
   klaar". Een melding heeft ook een nummer, bijvoorbeeld **M45**.
-- **Wie ziet wat?** Je ziet de taken van je eigen werkgroep en je eigen
-  meldingen. Het bestuur ziet alles.
+- **Wie ziet wat?** Onder **Alle taken** zie je de taken van alle werkgroepen.
+  Je begint bij **Mijn werkgroepen**; kies bij Werkgroep een andere als je wilt
+  kijken. Oppakken kan alleen bij je eigen werkgroep. Bij Meldingen zie je je
+  eigen meldingen. Het bestuur ziet alles.
 - **Lijst bijwerken.** Tik op **Mijn taken** of **Alle taken** om de nieuwste
   lijst te zien. Taken die niet meer nodig zijn, staan onderaan **Alle taken**
   onder **Vervallen**.
@@ -190,6 +192,11 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
   (**Foto weghalen**). Bij een taak uit een melding staat de foto van de
   melding er al bij. Bij een terugkerende taak gaat de foto niet mee naar de
   volgende keer.
+- **Taak voor een externe partij** (bijv. Frion of een klusbedrijf). Kies bij
+  **Toegewezen aan** (of bij **Wie gaat het doen?** in het formulier) onder het
+  kopje van de partij **Iedereen van …**. De partij verdeelt de taak zelf. Op
+  het kaartje staat dan de naam van de partij, of "Piet (Frion)" als iemand van
+  Frion hem doet. Mensen van een partij zien alleen hun eigen taken.
 - **Taken van vrijwilligers.** Vrijwilligers kunnen ook zelf een taak maken,
   voor hun eigen werkgroep, op eigen naam of op niemands naam. Op elke taak
   staat **Gemaakt door …**. Je kunt zo'n taak gewoon wijzigen, toewijzen of
