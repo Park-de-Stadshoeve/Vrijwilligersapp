@@ -1046,7 +1046,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   database/LEESMIJ.md. Getest in de browser met nep-database (375 px:
   iedereen, één werkgroep, lege werkgroep, klembord geweigerd).
   VOLGORDE: 28 + test_28 in DEV, testversie, 28 in PROD, dan samenvoegen.
-  28 + test_28 in DEV: alles goed (december 2026).
+  28 + test_28 in DEV: alles goed. Testversie: goed (na een storing bij
+  GitHub Pages waarbij bestanden leeg aankwamen; opnieuw neerzetten hielp).
+  28 in PROD uitgevoerd. Samengevoegd (13 december 2026). Klaar.
 
 - Vrijwilligers zien alle taken en externe partijen (later-lijst 22 en 10,
   december 2026; branch externen, gemaakt vanaf email-lijst, dus eerst die
@@ -1325,36 +1327,12 @@ Klussen meedoet.
 
 #### Pakket G: beheer en bewaren
 Punt 9 moet af vóór december 2027 (eerste foto's 12 maanden oud);
-advies: voorjaar 2027. Punt 35 (adressen kopiëren) is klein en kan
-eerder. Punt 3, 20 en 37 pas als er vraag naar is (37 bij voorkeur
+advies: voorjaar 2027. Punt 3, 20 en 37 pas als er vraag naar is (37 bij voorkeur
 samen met of na punt 9: allebei foto's, back-up en bewaren).
 - **9.** Exporteren en archiveren van taken en meldingen die meer dan 12 maanden geleden
    zijn afgesloten, met foto's en voornamen, naar SharePoint van de stichting (ter
    naslag), inclusief de opmerking na afloop en de vervallen taken. Daarna uit de app verwijderen. Nodig vóór de eerste foto's 12 maanden
    oud zijn: foto's worden pas verwijderd nadat ze zijn geëxporteerd.
-- **35.** E-mail aan alle gebruikers vanuit het beheerscherm (eigen wens,
-    december 2026), bijvoorbeeld bij een nieuwe versie van de app. Alleen
-    voor beheerders. Kan via Brevo, net als de welkomstmail (actie in de
-    Edge Function beheer; functie opnieuw plakken in DEV en PROD). Let op:
-    elke ontvanger krijgt een eigen mail, zodat niemand de adressen van
-    anderen ziet (AVG); alleen actieve gebruikers. Gratis Brevo: 300 mails
-    per dag, ruim genoeg voor ~40 mensen. Nog beslissen: alleen tekst of ook
-    opmaak; eerst een proefmail aan jezelf; Ongedaan maken (een paar
-    seconden wachten, zoals bij de welkomstmail); eventueel kiezen per
-    werkgroep of rol. Alternatief zonder bouwen: een mail vanuit app@ met
-    alle adressen in BCC (adressen staan in Supabase, niet in de app).
-    Aanvulling (eigen wens, december 2026): een mail vanuit app@ is ook
-    goed, als de beheerder snel en makkelijk een lijst kan maken van de
-    gebruikers die op dat moment actief zijn. Idee: knop "E-mailadressen
-    kopiëren" in het beheerscherm (Gebruikers), die de adressen van alle
-    actieve gebruikers kopieert, gescheiden door ";" zodat je ze in Outlook
-    in het BCC-veld plakt. Besluit eigenaar (13 december 2026): kiezen uit
-    Iedereen of één werkgroep. Nodig: een vaste
-    actie in de database die alle adressen in één keer geeft (alleen
-    beheerder; nu kan dat alleen per persoon via gebruiker_email). Geen
-    Edge Function, geen Brevo. Waarschuwing in de app: "Zet de adressen in
-    BCC, niet in Aan". Klein; advies: dit eerst, de mail vanuit de app
-    alleen als dit niet genoeg blijkt.
 - **3.** Geschiedenis per taak: wie wat wanneer deed.
 - **20.** Feedback over de app (eigen wens, november 2026): vrijwilligers kunnen in
     de app aan de beheerder laten weten dat iets niet werkt, of een idee voor
@@ -1443,6 +1421,8 @@ Details per punt in de Stand van zaken.
 - **22.** Vrijwilligers zien alle taken (oppakken alleen bij de eigen werkgroep).
 - **10.** Externe partijen (Frion, een klusbedrijf): taken aan de partij, die zelf
     verdeelt; externen zien alleen hun eigen taken.
+- **35.** E-mailadressen kopiëren in het beheerscherm (Iedereen of één werkgroep,
+    plakken in BCC). Mail vanuit de app zelf alleen als dit niet genoeg blijkt.
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
