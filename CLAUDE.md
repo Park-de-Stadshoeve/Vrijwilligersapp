@@ -1020,7 +1020,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   test_27 (en test_21) in DEV, testversie op de telefoon, 27 in PROD, dan
   pas samenvoegen (de app vraagt de kolom later op). 27 + test_27 en
   test_21 in DEV: alles goed (13 december 2026). Testversie op de
-  telefoon: alles goed. 27 in PROD uitgevoerd (13 december 2026). Nog
+  telefoon: alles goed. 27 in PROD uitgevoerd. Samengevoegd (13
+  december 2026). Nog
   doen: deelbaar document (Zelf een taak maken stap 4, zin over Later
   onder Gereed).
 
