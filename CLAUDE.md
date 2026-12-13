@@ -985,8 +985,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   nep-database (alle keuzes, zonder datum, keuze blijft op Mijn taken,
   vrijwilliger, 2x2 op 375 px).
   Testversie op de telefoon: alles goed. Samengevoegd (13 december 2026).
-  Nog doen: functie gevaar-mail opnieuw plakken in DEV en PROD (M-nummer
-  in de mail; tot dan een mail zonder nummer). Deelbaar document
+  Functie gevaar-mail (M-nummer) opnieuw geplakt in DEV en PROD (13
+  december 2026). Deelbaar document
   bijgewerkt (13 december 2026: Een klus oppakken, Gereed, Taaknummer met
   M45, Zoeken, Kiezen wat je ziet).
 
