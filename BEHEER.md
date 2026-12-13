@@ -231,6 +231,16 @@ gevaar". Wie gestopt is, staat onderaan.
   **Weer laten meedoen** en vul het e-mailadres in. De persoon krijgt dezelfde naam
   en zijn of haar oude taken en meldingen terug. Rol en werkgroepen staan zoals
   vroeger; pas ze aan met **Wijzigen**. De vinkjes staan uit.
+- **Mail aan iedereen (e-mailadressen kopiëren):** helemaal onderaan **Gebruikers**
+  staat **Mail aan iedereen**. Kies bij **Aan wie?** voor **Iedereen** of één
+  werkgroep en tik op **📋 E-mailadressen kopiëren**. De adressen van iedereen die
+  meedoet (niet van wie gestopt is) staan dan op het klembord, gescheiden door `;`.
+  Maak in Outlook een mail vanuit **app@**, en plak de adressen in **BCC**, niet in
+  **Aan**: dan ziet niemand de adressen van de anderen (privacy). Lukt kopiëren
+  niet vanzelf (sommige telefoons staan het niet toe), dan verschijnen de adressen
+  in een vak; kopieer ze daaruit. Dit werkt het makkelijkst op een computer. De
+  adressen komen uit de vaste actie `email_lijst` (`database/28_email_lijst.sql`,
+  alleen voor beheerders) en worden nergens bewaard.
 - **Foutmelding "Er ging iets mis" of "Geen verbinding" bij toevoegen, terwijl je
   wel bereik hebt?** Kijk dan of de Edge Function "beheer" bij Supabase staat (zie
   hieronder).

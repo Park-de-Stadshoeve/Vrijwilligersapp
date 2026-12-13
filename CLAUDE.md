@@ -1028,6 +1028,21 @@ Klaar (inloggen, taken en meldingen werken met de database):
   december 2026). Deelbaar document bijgewerkt (13 december 2026: Zelf
   een taak maken stap 4, zin over Later onder Gereed).
 
+- E-mailadressen kopiëren (later-lijst 35, december 2026; branch
+  email-lijst). Besluit eigenaar: knop in het beheerscherm in plaats van
+  mail vanuit de app; kiezen uit Iedereen of één werkgroep.
+  database/28_email_lijst.sql: email_lijst(werkgroep_id) (security
+  definer, alleen is_beheerder, adressen uit auth.users van actieve
+  gebruikers, kleine letters, zonder dubbele, op alfabet) en test_28 (5
+  tests, niet lokaal gedraaid: geen Postgres). beheer.js: onderaan
+  Gebruikers "Mail aan iedereen" (maakEmailLijstDeel, keuzelijst Aan wie?,
+  knop "📋 E-mailadressen kopiëren", kopieerEmailAdressen: klembord met
+  "; ", melding "N adressen gekopieerd. Plak ze in BCC, niet in Aan.";
+  weigert het klembord, dan een tekstvak). Niets bewaard. BEHEER.md,
+  database/LEESMIJ.md. Getest in de browser met nep-database (375 px:
+  iedereen, één werkgroep, lege werkgroep, klembord geweigerd).
+  VOLGORDE: 28 + test_28 in DEV, testversie, 28 in PROD, dan samenvoegen.
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1109,7 +1124,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 27 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 28 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare

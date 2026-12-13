@@ -132,6 +132,86 @@ function toonGebruikersLijst(gebruikers) {
     inhoud.append(kopGestopt);
     gestopt.forEach(gebruiker => inhoud.append(maakGebruikerKaart(gebruiker)));
   }
+
+  // Onderaan: alle e-mailadressen kopiëren (voor een mail vanuit app@)
+  inhoud.append(maakEmailLijstDeel());
+}
+
+// ===== E-MAILADRESSEN KOPIËREN =====
+// Voor een mail aan iedereen (of aan één werkgroep) vanuit de mailbox app@.
+// De beheerder kiest wie, tikt op de knop, en plakt de adressen in Outlook
+// in het BCC-veld. Zo ziet niemand de adressen van de anderen (AVG).
+// De adressen komen uit de vaste actie email_lijst (database/28_email_lijst.sql,
+// alleen voor beheerders). Ze worden nergens bewaard.
+
+let emailLijstKeuze = "";   // "" = iedereen, anders het nummer van een werkgroep
+
+function maakEmailLijstDeel() {
+  const deel = document.createElement("section");
+  deel.className = "email-lijst";
+
+  const kop = document.createElement("h2");
+  kop.className = "beheer-kop";
+  kop.textContent = "Mail aan iedereen";
+  deel.append(kop);
+
+  const uitleg = document.createElement("p");
+  uitleg.textContent = "Kopieer de e-mailadressen van wie meedoet. Plak ze in je mail in BCC, niet in Aan. Dan ziet niemand de adressen van de anderen.";
+  deel.append(uitleg);
+
+  // Keuzelijst: Iedereen, of één werkgroep (alleen werkgroepen die meedoen)
+  const keuzes = [{ waarde: "", tekst: "Iedereen" }].concat(
+    alleWerkgroepen.map(naam => ({ waarde: String(werkgroepNummer[naam]), tekst: "Werkgroep " + naam }))
+  );
+  if (!keuzes.some(k => k.waarde === emailLijstKeuze)) emailLijstKeuze = "";
+  deel.append(maakFilterKeuzelijst("Aan wie?", keuzes, emailLijstKeuze, waarde => {
+    emailLijstKeuze = waarde;
+  }));
+
+  const knop = maakTweedeKnop("📋 E-mailadressen kopiëren", () => kopieerEmailAdressen(knop, deel));
+  deel.append(knop);
+  return deel;
+}
+
+// Haalt de adressen op en zet ze op het klembord, gescheiden door "; "
+// (zo verwacht Outlook ze). Lukt het kopiëren niet (sommige telefoons
+// staan dat niet toe), dan komen ze in een tekstvak om zelf te kopiëren.
+async function kopieerEmailAdressen(knop, deel) {
+  knop.disabled = true;
+  const werkgroepId = emailLijstKeuze === "" ? null : Number(emailLijstKeuze);
+  const antwoord = await stuurNaarDatabase(signaal =>
+    database.rpc("email_lijst", { werkgroep_id: werkgroepId }).abortSignal(signaal),
+    "📶 Geen verbinding. Probeer het opnieuw als je bereik hebt.");
+  knop.disabled = false;
+  if (!antwoord.gelukt) return;   // stuurNaarDatabase heeft de fout al gemeld
+
+  const adressen = antwoord.data || [];
+  if (adressen.length === 0) {
+    toonMelding("Er is niemand met een e-mailadres in deze groep.");
+    return;
+  }
+  const tekst = adressen.join("; ");
+  const aantal = adressen.length === 1 ? "1 adres" : adressen.length + " adressen";
+
+  // Een eerder getoond tekstvak weghalen
+  deel.querySelector(".email-lijst-vak")?.remove();
+
+  try {
+    await navigator.clipboard.writeText(tekst);
+    toonMelding(aantal + " gekopieerd. Plak ze in BCC, niet in Aan.");
+  } catch (fout) {
+    console.warn("Kopiëren naar het klembord lukte niet:", fout);
+    const vak = document.createElement("textarea");
+    vak.className = "email-lijst-vak";
+    vak.readOnly = true;
+    vak.value = tekst;
+    vak.setAttribute("aria-label", "E-mailadressen");
+    deel.append(vak);
+    vak.focus();
+    vak.select();
+    const watKopieren = adressen.length === 1 ? "het adres" : "de " + aantal;
+    toonMelding("Kopiëren lukte niet vanzelf. Kopieer " + watKopieren + " uit het vak en plak in BCC.");
+  }
 }
 
 // Eén kaartje per persoon: naam, rol, werkgroepen en de vinkjes
