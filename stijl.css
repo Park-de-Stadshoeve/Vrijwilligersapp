@@ -315,6 +315,10 @@ textarea, input[type="text"], input[type="date"], input[type="email"] {
   background: #ffffff; color: var(--tekst);
 }
 textarea { min-height: 96px; }
+/* Beheer, "Mail aan iedereen": ruimte erboven; vak met adressen als kopiëren niet lukt */
+.email-lijst { margin-top: 32px; }
+.email-lijst .knop-tweede { margin-top: 12px; }
+.email-lijst-vak { font-size: 16px; min-height: 120px; }
 .fout { color: var(--rood); font-weight: bold; }
 
 /* Maakt iets onzichtbaar maar laat het wel werken (voor de foto-invoer) */
