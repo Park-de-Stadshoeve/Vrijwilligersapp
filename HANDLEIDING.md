@@ -19,14 +19,13 @@ je hem gereed. Een klus voor je eigen werkgroep kun je ook zelf toevoegen. Zie j
 iets kapot? Dan meld je dat met een foto. De proef met
 werkgroep Klussen duurt 8 weken. Wat je vindt van de app, horen we graag.
 
-Onderaan het scherm staan vier knoppen:
+Onderaan het scherm staan drie knoppen:
 
 | Knop       | Wat zie je                                            |
 | ---------- | ----------------------------------------------------- |
 | Mijn taken | De klussen die jij doet. Dit is het startscherm.      |
 | Alle taken | Alle klussen van Klussen, ook die nog niemand doet.   |
-| Melden     | Een gebrek melden met een foto.                       |
-| Meldingen  | Wat jij gemeld hebt, en wat ermee gebeurt.            |
+| Meldingen  | Een gebrek melden, en zien wat ermee gebeurt.         |
 
 ## De app op je telefoon zetten
 
@@ -105,7 +104,7 @@ Meld dan een gebrek.
 
 Zie je iets dat kapot is of gerepareerd moet worden? Meld het.
 
-1. Tik onderaan op **Melden**.
+1. Tik onderaan op **Meldingen** en dan bovenaan op **+ Nieuwe melding**.
 2. Tik op **Foto maken** en fotografeer het gebrek.
 3. Kies bij **Waar is het?** de plek.
 4. Tik op **Melding versturen**.

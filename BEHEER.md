@@ -721,7 +721,7 @@ Elk tabblad heeft een eigen kleur uit het logo van de Stadshoeve (december 2026)
 |---|---|
 | Mijn taken | blauw |
 | Alle taken | groen |
-| Melden en Meldingen | oranje |
+| Meldingen (en het formulier Gebrek melden) | oranje |
 | Hulp, Overzicht, Beheer, inloggen | zand (neutraal, geen werkscherm) |
 
 De kopbalk is wit, met daaronder een brede band in de kleur van het tabblad. Per

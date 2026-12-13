@@ -112,7 +112,9 @@ Ik bouw deze app zelf om te leren hoe je een app maakt. Claude schrijft code, ma
 - Tekst is minimaal 16 px en in eenvoudige taal (B1). Gebruik geen jargon.
 - Hoog contrast (WCAG AA) zodat alles leesbaar is in de zon. Gebruik nooit alleen
   kleur om iets duidelijk te maken.
-- Een taak gereed melden of een gebrek melden kost maximaal 3 tikken plus de foto.
+- Een taak gereed melden kost maximaal 3 tikken plus de foto. Een gebrek melden
+  maximaal 4 tikken plus de foto (besluit eigenaar december 2026: menu Meldingen,
+  "+ Nieuwe melding", plek, versturen).
   Formulieren zijn kort en hebben slimme standaardwaarden. Kies liever keuzeknoppen
   dan typen.
 - Elke actie geeft een melding met "Ongedaan maken", in plaats van "Weet je het zeker?".
@@ -158,7 +160,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   al had: eerst uitloggen, oude app verwijderen, opnieuw installeren. Afzender:
   gedeelde mailbox app@ (sinds december 2026; zie Volgende stappen 3).
 - Menu onderaan: Mijn taken, Alle taken (heette eerst Werkgroep; intern nog
-  "werkgroep"), Melden, Meldingen.
+  "werkgroep"), Meldingen (sinds december 2026 drie knoppen; zie pakket C).
 - Elke actie heeft "Ongedaan maken" (6 seconden).
 - De status van een melding wordt afgeleid van de gekoppelde taak (taakId), niet
   apart opgeslagen.
@@ -875,6 +877,26 @@ Klaar (inloggen, taken en meldingen werken met de database):
   keuzeknoppen, Overzicht, Hulp, inloggen, testversie): goed. Testversie
   op de telefoon: alles goed (12 december 2026). Samengevoegd (12
   december 2026).
+- Melden en Meldingen samen (later-lijst 29, pakket C, december 2026;
+  branch meldingen-scherm). Besluiten eigenaar: zelfde opzet als Alle
+  taken met "+ Nieuwe taak"; knop opent het formulier, niet meteen de
+  camera; één tik extra is goed (melden = 4 tikken plus de foto); na
+  versturen of Annuleren terug naar Meldingen; nu, tijdens de proef.
+  index.html: menuknop Melden weg (drie knoppen). app.js: toonMeldingen
+  begint met vaste knop "+ Nieuwe melding" (.vaste-knop) die toonMelden
+  opent (intern heet het formulier nog "melden"); formulier kreeg
+  Annuleren (maakt het leeg) en markeerMenu("meldingen"); na versturen
+  zetMeldingInBeeld (ook gebruikt door de link uit de gevaar-mail): de
+  nieuwe melding in beeld en 4 s opgelicht. Weg via het menu = ingevuld
+  blijft bewaard. Wie wat ziet is ongewijzigd (bestuur alles, vrijwilliger
+  eigen meldingen). hulp.js: Meldingen toont "Een gebrek melden" (met
+  "Wat gebeurt er met je melding?"). HANDLEIDING.md (drie knoppen, stap
+  1 van melden), BEHEER.md (kleurentabel). Geen databasewijziging.
+  Getest in de browser met nep-database (telefoonbreedte; vrijwilliger:
+  knop, formulier, versturen met oplichten, Annuleren, bewaren via menu,
+  Hulp; bestuur: alle meldingen met knop). Nog doen: testversie op de
+  telefoon, samenvoegen, deelbaar document (vier knoppen -> drie, stap 1
+  van melden) en een korte mail aan de testers.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1062,7 +1084,8 @@ zin over (bijv. "Pakket D (huisstijl) is gebouwd").
 
 ### Nog open
 Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
-getest worden (één branch per pakket). Pakket D (huisstijl) is gebouwd.
+getest worden (één branch per pakket). Pakket C (menu) en pakket D
+(huisstijl) zijn gebouwd.
 
 #### Pakket A: takenlijst overzichtelijker
 Alles op Mijn taken en Alle taken (en het meldingenkaartje); geen
@@ -1129,19 +1152,6 @@ zonder bouwen proberen (32 optie b, 25 optie b); bouwen na pakket A.
     project (niets bouwen); (c) project kiezen bij gereed melden (groter,
     extra tik, vrijwilligers kiezen nu geen projecten). Let op: gereed
     melden mag geen extra verplichte tik worden (max 3 tikken plus foto).
-
-#### Pakket C: menu
-Advies: niet doen, of pas na de proef als meer mensen erom vragen
-(melden kost dan een tik meer).
-- **29.** Melden en Meldingen samenvoegen onder één knop in het menu
-    (feedback eerste proefdag). Idee: één scherm "Meldingen" met bovenaan
-    een grote knop "+ Gebrek melden" (zoals "+ Nieuwe taak") en daaronder
-    de lijst. Let op: dan kost melden één tik meer (menu, + Gebrek melden,
-    plek, versturen = 4 tikken plus foto), terwijl de regel is: hooguit 3
-    tikken plus de foto. Die regel moet dan aangepast worden, of het
-    formulier moet bovenaan het scherm staan. Voordeel: het menu krijgt 3
-    knoppen in plaats van 4. Ook HANDLEIDING.md, hulp.js en het deelbare
-    document moeten mee. Geen databasewijziging.
 
 #### Pakket E: berichten aan mensen (na de proef)
 Hoort bij elkaar: pushberichten zouden alle vier gebruiken. Alternatief:
@@ -1304,4 +1314,6 @@ Details per punt in de Stand van zaken.
     woordlogo op het inlogscherm.
 - **31.** Fout: link in de gevaar-mail opende niet de app (Secret APP_ADRES in
     PROD verkeerd; opnieuw gezet, geen codewijziging).
+- **29.** Melden en Meldingen samen onder één menuknop "Meldingen", met
+    knop "+ Nieuwe melding".
 - **33.** Gevaar-mail opent de app op de melding (?melding=123).
