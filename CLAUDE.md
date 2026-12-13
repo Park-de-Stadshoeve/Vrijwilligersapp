@@ -1004,7 +1004,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   (26) laat later vrij, dus geen wijziging. test_27_later.sql (6 tests,
   niet lokaal gedraaid: geen Postgres); test_21 test 1 aangepast (geen
   project meer). Back-up ongewijzigd (select * en
-  jsonb_populate_recordset). app.js: formulier "Wanneer? (Nu = is nu prioriteit, Later = als er
+  jsonb_populate_recordset). app.js: formulier "Wanneer? (Nu = heeft prioriteit, Later = als er
   tijd is)" Nu/Later voor iedereen, datumlabel "(niet verplicht)" bij
   Later; taakNaarRij, haalTakenOp (later), wijzigTaak (Ongedaan maken zet
   later terug), maakTaakUitMelding (later in de update achteraf);
