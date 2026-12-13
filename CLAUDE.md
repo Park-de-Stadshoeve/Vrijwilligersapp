@@ -984,10 +984,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   met een filter aan: "Geen taken met deze keuze". Getest in de browser met
   nep-database (alle keuzes, zonder datum, keuze blijft op Mijn taken,
   vrijwilliger, 2x2 op 375 px).
-  Nog doen: push, testversie op de telefoon, functie gevaar-mail in DEV
-  plakken en testen, dan in PROD plakken, samenvoegen, deelbaar document
-  (Gereed, Taaknummer met M45, Zoeken, Kiezen wat je ziet, Een klus
-  oppakken), later-lijst: pakket A naar Gebouwd.
+  Testversie op de telefoon: alles goed. Samengevoegd (13 december 2026).
+  Nog doen: functie gevaar-mail opnieuw plakken in DEV en PROD (M-nummer
+  in de mail; tot dan een mail zonder nummer), deelbaar document (Gereed,
+  Taaknummer met M45, Zoeken, Kiezen wat je ziet, Een klus oppakken).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1175,48 +1175,8 @@ zin over (bijv. "Pakket D (huisstijl) is gebouwd").
 
 ### Nog open
 Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
-getest worden (één branch per pakket). Pakket C (menu) en pakket D
-(huisstijl) zijn gebouwd.
-
-#### Pakket A: takenlijst overzichtelijker
-Alles op Mijn taken en Alle taken (en het meldingenkaartje); geen
-databasewijziging. Feedback eerste proefdag. Samen bouwen en één keer
-testen; daarmee is ook punt 6 af.
-- **26.** Gereed gemelde taken duidelijker en gegroepeerd (feedback eerste
-    proefdag). Nu lijken ze te veel op open taken. Idee: onder Mijn taken
-    en Alle taken eerst de open taken, daaronder dichtgeklapt "Gereed (N)",
-    net als "Vervallen (N)"; gereed kaartje anders van uiterlijk (bijv.
-    grijze achtergrond en ✓ Gereed in tekst, niet alleen kleur). Klein,
-    geen databasewijziging.
-- **27.** Zoeken op taaknaam, omschrijving of taaknummer (feedback eerste
-    proefdag). Eén zoekvak bovenaan Mijn taken en Alle taken; "T17" of "17"
-    vindt taak T17. Zoekt in de lijst op de telefoon, dus werkt ook bij
-    slecht bereik. Geen databasewijziging.
-- **28.** Filters met een keuzelijst: Werkgroep, Project en Open/Gereed
-    (feedback eerste proefdag). Er is al een keuzelijst Project en
-    werkgroepknoppen onder Alle taken; die samenvoegen tot één rij
-    keuzelijsten, zodat het scherm niet voller wordt. Samen bouwen met 26 en
-    27 (zelfde schermen), en dan punt 6 afsluiten.
-- **30.** Kleinere taakkaartjes (eigen wens, december 2026): dicht alleen
-    titel (met taaknummer), plek, deadline en werkgroep; bij aantikken gaat
-    het kaartje open met de rest (omschrijving, foto's, melding, knoppen).
-    Let op: gereed melden kost dan één tik meer (kaartje openen); dus de
-    knop "✓ Gereed melden" (of een ✓) ook op het dichte kaartje, of de
-    regel van 3 tikken aanpassen. "⚠ Te laat" blijft zichtbaar op het
-    dichte kaartje. Samen bouwen met 26, 27 en 28 (zelfde schermen). Geen
-    databasewijziging.
-- **34.** Meldingnummer zichtbaar in de app, als "M123" (eigen wens,
-    december 2026), net als het taaknummer "T123" (punt 23). M + kolom id
-    van meldingen; geen databasewijziging. Waar: op het meldingenkaartje
-    (bijv. "M45: Hek kapot bij de wei" of bovenaan het kaartje als er geen
-    titel is), bij een taak uit een melding ("Uit melding M45") en in de
-    melding na versturen ("Melding M45 verstuurd"). Mogelijk ook in de
-    gevaar-mail (dan functie gevaar-mail opnieuw plakken in DEV en PROD).
-    Handig om samen met punt 27 te bouwen: zoeken op "M45" vindt dan ook
-    de melding. HANDLEIDING.md: bullet bij Handig om te weten (ook in het
-    deelbare document). Klein.
-- **6.** Filters op de schermen. Pas bepalen na een paar weken gebruik.
-   Concreet gemaakt in punt 27 en 28 (feedback eerste proefdag).
+getest worden (één branch per pakket). Pakket A (takenlijst), pakket C
+(menu) en pakket D (huisstijl) zijn gebouwd.
 
 #### Pakket B: wat nu aan de beurt is, en terugkerende taken
 Allebei de tabel taken (SQL in één keer in DEV en PROD). Advies: eerst
@@ -1408,3 +1368,10 @@ Details per punt in de Stand van zaken.
 - **29.** Melden en Meldingen samen onder één menuknop "Meldingen", met
     knop "+ Nieuwe melding".
 - **33.** Gevaar-mail opent de app op de melding (?melding=123).
+- **26.** Gereed gemelde taken grijs en dichtgeklapt onder "Gereed (N)".
+- **27.** Zoeken op taaknaam, omschrijving of nummer (ook op Meldingen).
+- **28.** Filters met keuzelijsten: Werkgroep, Project, Plek en Datum (taken),
+    Plek en Gevaarlijk (meldingen); geen Open/Gereed (Gereed staat onderaan).
+- **30.** Kleinere taakkaartjes op Alle taken (tik = open).
+- **34.** Meldingnummer zichtbaar in de app, als "M123".
+- **6.** Filters op de schermen: gebouwd via punt 27 en 28.
