@@ -97,7 +97,8 @@ begin
       coalesce(v.titel || ' / ' || v.deadline || ' / ' || coalesce(v.toegewezen_aan::text, 'vrij'), 'geen nieuwe taak'),
       case when v.id is not null and v.status = 'open' and v.toegewezen_aan is null
                 and v.deadline = (t.deadline + interval '1 month')::date
-                and v.herhaling = 'maand' and v.project = lopend
+                -- sinds 27_later.sql gaat het project nooit mee (vóór 27: v.project = lopend)
+                and v.herhaling = 'maand' and v.project is null
                 and v.omschrijving = 'Uitleg' and v.werkgroep = klussen and v.plek = plek
            then 'goed' else 'FOUT' end);
   exception when others then

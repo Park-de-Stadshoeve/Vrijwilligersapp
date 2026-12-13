@@ -89,6 +89,9 @@ kun je vervangen of verwijderen.
 Gereed gemelde taken zijn grijs. Ze staan onderaan, onder **Gereed**. Tik daarop
 om ze te zien.
 
+Taken die niet nu hoeven, maar als er tijd is, staan onderaan onder **Later**.
+Tik daarop om ze te zien. Je kunt ze gewoon oppakken en gereed melden.
+
 ### Zelf een taak maken
 
 Zie je een klus voor je eigen werkgroep? Dan kun je er zelf een taak van maken.
@@ -97,8 +100,9 @@ Zie je een klus voor je eigen werkgroep? Dan kun je er zelf een taak van maken.
 2. Vul de titel in en kies de plek en de werkgroep. Wil je een foto erbij,
    bijvoorbeeld hoe het er nu uitziet of waar het materiaal ligt? Tik op
    **📷 Foto toevoegen**. Dat hoeft niet.
-3. Kies bij **Wie doet het?** voor **Ik** of **Nog niemand**, en tik op
-   **Taak aanmaken**.
+3. Kies bij **Wie doet het?** voor **Ik** of **Nog niemand**.
+4. Kies bij **Wanneer?** voor **Nu** (heeft prioriteit) of **Later** (als er tijd is). Bij **Nu**
+   kies je ook een datum. Tik op **Taak aanmaken**.
 
 Kies je **Nog niemand**, dan staat de taak onder **Alle taken** en kan iemand
 uit de werkgroep hem oppakken. Vergist? Tik direct op **Ongedaan maken**. Later iets aanpassen kan alleen het
@@ -201,7 +205,12 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
 - **Komt de taak terug?** Kies bij **Herhalen?** hoe vaak, bijvoorbeeld
   **Elke maand**. Wordt de taak gereed gemeld, dan staat de volgende keer meteen
   klaar: zelfde taak, op niemands naam, datum een maand later dan de vorige.
+  De volgende keer krijgt geen project; kies er zo nodig een via **Wijzigen**.
   Stoppen? Laat de taak vervallen, of kies **Niet herhalen** bij **Wijzigen**.
+- **Nu of Later?** Kies bij **Wanneer?** voor **Nu** (heeft prioriteit) of
+  **Later** (als er tijd is). Een nieuwe taak staat standaard op **Later**;
+  dan is een datum niet verplicht. Later-taken staan onderaan, dichtgeklapt
+  onder **Later**. Een taak uit een melding staat standaard op **Nu**.
 - **Wie doet het?** Kies bij een taak bij **Toegewezen aan** een persoon. De
   taak staat dan bij die persoon onder **Mijn taken**.
 - **Wijzigen.** Tik bij een open taak op **Wijzigen**. Pas aan wat nodig is en

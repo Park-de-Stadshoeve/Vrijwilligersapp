@@ -990,6 +990,40 @@ Klaar (inloggen, taken en meldingen werken met de database):
   bijgewerkt (13 december 2026: Een klus oppakken, Gereed, Taaknummer met
   M45, Zoeken, Kiezen wat je ziet).
 
+- Nu of Later, en terugkerende taak zonder project (pakket B: punten 32 en
+  25; december 2026; branch pakket-b). Besluiten eigenaar: 32 optie (a),
+  nieuwe taak standaard op Later, ook vrijwilligers mogen Nu of Later
+  kiezen, Later-taken dichtgeklapt op Mijn taken én Alle taken; 25 optie
+  (a), de volgende keer krijgt nooit een project. Eigen keuzes (gemeld):
+  bij Later is de datum niet verplicht (nieuwe taak begint zonder datum;
+  Nu kiezen vult datum over 2 weken in); taak uit een melding standaard
+  Nu; in de database is de standaard Nu (bestaande taken, Excel-sjabloon,
+  taak_uit_melding). database/27_later.sql: kolom taken.later (boolean,
+  not null, default false); taak_gereed_melden opnieuw (volgende keer
+  zonder project, met dezelfde later). Regel "aanmaken: eigen werkgroep"
+  (26) laat later vrij, dus geen wijziging. test_27_later.sql (6 tests,
+  niet lokaal gedraaid: geen Postgres); test_21 test 1 aangepast (geen
+  project meer). Back-up ongewijzigd (select * en
+  jsonb_populate_recordset). app.js: formulier "Wanneer? (Nu = heeft prioriteit, Later = als er
+  tijd is)" Nu/Later voor iedereen, datumlabel "(niet verplicht)" bij
+  Later; taakNaarRij, haalTakenOp (later), wijzigTaak (Ongedaan maken zet
+  later terug), maakTaakUitMelding (later in de update achteraf);
+  toonLijst: open taken op Nu, daaronder dichtgeklapt "Later (N)"
+  (laterOpen, op datum) en "Gereed (N)"; na aanmaken op Later klapt Later
+  open. HANDLEIDING.md (Zelf een taak maken stap 4, zin onder Gereed,
+  bestuur: Nu of Later? en project bij herhaling; ook in het deelbare
+  document zetten), BEHEER.md ("Nu of Later", Terugkerende taken),
+  DATABASE.md, database/LEESMIJ.md. Getest in de browser met
+  nep-database (375 px: vrijwilliger Later dicht/open, formulier standaard
+  Later zonder datum, Nu vult datum, opslaan op Later; bestuur Wijzigen
+  Later -> Nu en Ongedaan maken, Maak taak standaard Nu). VOLGORDE: 27 +
+  test_27 (en test_21) in DEV, testversie op de telefoon, 27 in PROD, dan
+  pas samenvoegen (de app vraagt de kolom later op). 27 + test_27 en
+  test_21 in DEV: alles goed (13 december 2026). Testversie op de
+  telefoon: alles goed. 27 in PROD uitgevoerd (13 december 2026). Nog
+  doen: deelbaar document (Zelf een taak maken stap 4, zin over Later
+  onder Gereed).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1071,7 +1105,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 26 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 27 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1176,34 +1210,9 @@ zin over (bijv. "Pakket D (huisstijl) is gebouwd").
 
 ### Nog open
 Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
-getest worden (één branch per pakket). Pakket A (takenlijst), pakket C
-(menu) en pakket D (huisstijl) zijn gebouwd.
-
-#### Pakket B: wat nu aan de beurt is, en terugkerende taken
-Allebei de tabel taken (SQL in één keer in DEV en PROD). Advies: eerst
-zonder bouwen proberen (32 optie b, 25 optie b); bouwen na pakket A.
-- **32.** Duidelijker onderscheid tussen taken die nu aan de beurt zijn
-    (geprioriteerd) en de "backlog" (later, als er tijd is) (eigen wens,
-    december 2026). Nog bepalen: hoe het bestuur dit aangeeft. Mogelijk:
-    (a) keuze "Nu" / "Later" bij een taak (nieuwe kolom, keuzeknoppen in
-    het taakformulier, Later-taken onderaan dichtgeklapt "Later (N)",
-    filter in punt 28); (b) zonder bouwen: taken zonder datum gelden als
-    backlog. Advies: (a), twee keuzes, geen cijfers 1-5 (te veel gedoe).
-    Samen met 26/28 bekijken (indeling van de lijst).
-- **25.** Terugkerende taak: bij gereed melden een (nieuw) project kiezen
-    voor de volgende keer (feedback eerste proefdag, 12 december 2026). Nu
-    krijgt de volgende keer hetzelfde project, als dat nog loopt; anders
-    geen. Wat misging: een maandelijkse taak zat in project "Klusochtend
-    12 december"; na gereed melden kwam de taak terug voor januari, maar
-    nog in het decemberproject (dat liep nog). Oorzaak: een project dat bij
-    één datum hoort, past niet bij een terugkerende taak. Mogelijke
-    oplossingen: (a) de volgende keer krijgt nooit een project (klein,
-    alleen 21_herhaling aanpassen; nadeel bij doorlopende projecten);
-    (b) afspraak: projecten voor een thema, niet voor één klusochtend, en
-    het bestuur zet de volgende keer zo nodig via Wijzigen in een ander
-    project (niets bouwen); (c) project kiezen bij gereed melden (groter,
-    extra tik, vrijwilligers kiezen nu geen projecten). Let op: gereed
-    melden mag geen extra verplichte tik worden (max 3 tikken plus foto).
+getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
+(Nu/Later en terugkerende taken), pakket C (menu) en pakket D
+(huisstijl) zijn gebouwd.
 
 #### Pakket E: berichten aan mensen (na de proef)
 Hoort bij elkaar: pushberichten of e-mail via Brevo. Eerst navragen of
@@ -1375,6 +1384,8 @@ Details per punt in de Stand van zaken.
 - **30.** Kleinere taakkaartjes op Alle taken (tik = open).
 - **34.** Meldingnummer zichtbaar in de app, als "M123".
 - **6.** Filters op de schermen: gebouwd via punt 27 en 28.
+- **32.** Nu of Later bij een taak (Later-taken dichtgeklapt onder "Later (N)").
+- **25.** Terugkerende taak: de volgende keer krijgt geen project meer.
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.

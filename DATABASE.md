@@ -147,6 +147,7 @@ beheerder ziet de tabel zelf nooit. Dezelfde combinatie kan maar één keer voor
 | status | `open`, `gereed` of `vervallen` | ja (standaard open) |
 | foto_na_afloop | waar de foto bij het gereed melden staat | nee |
 | foto_vooraf | waar de foto bij de taak staat (bij aanmaken, bijv. hoe het er nu uitziet of waar het materiaal ligt; 26_foto_bij_taak.sql) | nee |
+| later | ja = Later (als er tijd is), nee = Nu aan de beurt (27_later.sql) | ja (standaard nee) |
 | gereed_gemeld_door | nummer uit gebruikers | alleen als status gereed is |
 | gereed_gemeld_op | datum en tijd | alleen als status gereed is |
 | opmerking | korte opmerking na afloop, of de reden van vervallen (hooguit 500 tekens) | nee, en alleen als status gereed of vervallen is |

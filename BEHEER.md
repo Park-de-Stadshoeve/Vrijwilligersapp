@@ -529,17 +529,35 @@ taak terugkomt: elke week, elke 2 weken, elke maand, elk kwartaal, elk half jaar
 of elk jaar. Op het kaartje staat dan bijvoorbeeld "🔁 Elke maand".
 
 - **Gereed melden:** de database zet meteen de volgende keer klaar, met dezelfde
-  titel, omschrijving, plek, werkgroep en hetzelfde project, op niemands naam.
+  titel, omschrijving, plek, werkgroep en dezelfde keuze Nu/Later, op niemands
+  naam, en **zonder project** (sinds `27_later.sql`: een project hoort vaak bij
+  één klusochtend; kies zo nodig een project via **Wijzigen**).
   De datum is de oude datum plus één keer de herhaling, dus het ritme blijft
   vast. Is die datum al voorbij (heel laat gereed gemeld), dan wordt het de
-  eerstvolgende datum in hetzelfde ritme. Een afgerond project gaat niet mee.
+  eerstvolgende datum in hetzelfde ritme.
 - **Weer openen of Ongedaan maken:** de volgende keer gaat weer weg, als nog
   niemand hem heeft opgepakt. Had iemand hem al opgepakt, dan blijft hij staan
   en herhaalt de heropende taak zelf niet meer (anders krijg je twee reeksen).
 - **Stoppen:** laat de taak vervallen, of kies **Niet herhalen** bij **Wijzigen**.
-- De regels staan in `database/21_herhaling.sql` (functies `taak_gereed_melden`,
-  `taak_heropenen` en `volgende_datum`). De keuzes in de app staan in `app.js`
+- De regels staan in `database/21_herhaling.sql` en `database/27_later.sql`
+  (nieuwste `taak_gereed_melden`); verder in 21 de functies
+  `taak_heropenen` en `volgende_datum`. De keuzes in de app staan in `app.js`
   (`HERHALING_TEKST`). Een keuze erbij? Op beide plekken aanpassen.
+
+## Nu of Later
+Elke taak is **Nu** (aan de beurt) of **Later** (als er tijd is, de "backlog").
+Kolom `later` in taken (`database/27_later.sql`).
+
+- In het taakformulier staat **Wanneer?** standaard op **Later**; dan is de datum
+  niet verplicht. Kies je **Nu**, dan vult de app een datum over twee weken in.
+- Een taak uit een melding staat standaard op **Nu**.
+- Iedereen die een taak mag maken, mag Nu of Later kiezen (ook vrijwilligers).
+  Wijzigen kan alleen het bestuur en de coördinator, via **Wijzigen**.
+- In de lijsten staan Later-taken onderaan, dichtgeklapt onder **Later (N)**, op
+  Mijn taken en Alle taken.
+- Taken die al bestonden, taken uit het Excel-sjabloon en taken uit een melding
+  zijn **Nu** (standaard in de database).
+- Een terugkerende taak houdt bij de volgende keer dezelfde keuze.
 
 ## Overzicht met cijfers (bestuur en coördinator)
 Bestuur en coördinator zien rechtsboven de knop **Overzicht**. Daar staan per
