@@ -1046,6 +1046,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   database/LEESMIJ.md. Getest in de browser met nep-database (375 px:
   iedereen, één werkgroep, lege werkgroep, klembord geweigerd).
   VOLGORDE: 28 + test_28 in DEV, testversie, 28 in PROD, dan samenvoegen.
+  28 + test_28 in DEV: alles goed (december 2026).
 
 - Vrijwilligers zien alle taken en externe partijen (later-lijst 22 en 10,
   december 2026; branch externen, gemaakt vanaf email-lijst, dus eerst die
