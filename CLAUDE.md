@@ -1218,11 +1218,15 @@ iemand dit mist.
     beginscherm, toestemming voor meldingen). (2) Zonder pushberichten
     verandert het getal alleen als je de app opent, en dan zie je de taken
     al; nuttig wordt het pas met push (dezelfde techniek als punt 4 en 12;
-    push bij gevaar is afgewezen, punt 5/8). Nog bepalen: wat telt als
+    en punt 8). Nog bepalen: wat telt als
     "nieuw" (aan jou toegewezen, of ook nieuw in je werkgroep) en wanneer
     het getal weer weggaat. Kleine tussenstap zonder push: bij het sluiten
     het aantal open taken onder Mijn taken op het icoon zetten (alleen
     iPhone, loopt achter).
+- **8.** Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
+   (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
+   en minder betrouwbaar dan e-mail). Weer op de lijst gezet (december 2026),
+   nadat het eerst vervallen was; WhatsApp en sms (punt 5) blijven vervallen.
 
 #### Pakket F: uitbreiden naar andere werkgroepen (na de proef)
 Geen pakket om in één keer te bouwen: per punt een besluit van het
@@ -1374,6 +1378,5 @@ Details per punt in de Stand van zaken.
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
-- **5.** WhatsApp, push of sms bij een gevaarlijke melding (besluit eigenaar
-   december 2026: het blijft bij de e-mail).
-- **8.** Pushbericht bij een gevaarlijke melding (zelfde besluit als punt 5).
+- **5.** WhatsApp of sms bij een gevaarlijke melding (besluit eigenaar
+   december 2026: niet doen; push staat als punt 8 in pakket E).
