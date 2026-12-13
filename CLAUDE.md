@@ -1019,7 +1019,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Later -> Nu en Ongedaan maken, Maak taak standaard Nu). VOLGORDE: 27 +
   test_27 (en test_21) in DEV, testversie op de telefoon, 27 in PROD, dan
   pas samenvoegen (de app vraagt de kolom later op). 27 + test_27 en
-  test_21 in DEV: alles goed (13 december 2026).
+  test_21 in DEV: alles goed (13 december 2026). Testversie op de
+  telefoon: alles goed. 27 in PROD uitgevoerd (13 december 2026). Nog
+  doen: deelbaar document (Zelf een taak maken stap 4, zin over Later
+  onder Gereed).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1207,35 +1210,9 @@ zin over (bijv. "Pakket D (huisstijl) is gebouwd").
 
 ### Nog open
 Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
-getest worden (één branch per pakket). Pakket A (takenlijst), pakket C
-(menu) en pakket D (huisstijl) zijn gebouwd.
-
-#### Pakket B: wat nu aan de beurt is, en terugkerende taken
-Allebei de tabel taken (SQL in één keer in DEV en PROD). Gebouwd op
-branch pakket-b (32 optie a, 25 optie a; zie Stand van zaken); nog
-testen in DEV en op de telefoon, dan PROD en samenvoegen.
-- **32.** Duidelijker onderscheid tussen taken die nu aan de beurt zijn
-    (geprioriteerd) en de "backlog" (later, als er tijd is) (eigen wens,
-    december 2026). Nog bepalen: hoe het bestuur dit aangeeft. Mogelijk:
-    (a) keuze "Nu" / "Later" bij een taak (nieuwe kolom, keuzeknoppen in
-    het taakformulier, Later-taken onderaan dichtgeklapt "Later (N)",
-    filter in punt 28); (b) zonder bouwen: taken zonder datum gelden als
-    backlog. Advies: (a), twee keuzes, geen cijfers 1-5 (te veel gedoe).
-    Samen met 26/28 bekijken (indeling van de lijst).
-- **25.** Terugkerende taak: bij gereed melden een (nieuw) project kiezen
-    voor de volgende keer (feedback eerste proefdag, 12 december 2026). Nu
-    krijgt de volgende keer hetzelfde project, als dat nog loopt; anders
-    geen. Wat misging: een maandelijkse taak zat in project "Klusochtend
-    12 december"; na gereed melden kwam de taak terug voor januari, maar
-    nog in het decemberproject (dat liep nog). Oorzaak: een project dat bij
-    één datum hoort, past niet bij een terugkerende taak. Mogelijke
-    oplossingen: (a) de volgende keer krijgt nooit een project (klein,
-    alleen 21_herhaling aanpassen; nadeel bij doorlopende projecten);
-    (b) afspraak: projecten voor een thema, niet voor één klusochtend, en
-    het bestuur zet de volgende keer zo nodig via Wijzigen in een ander
-    project (niets bouwen); (c) project kiezen bij gereed melden (groter,
-    extra tik, vrijwilligers kiezen nu geen projecten). Let op: gereed
-    melden mag geen extra verplichte tik worden (max 3 tikken plus foto).
+getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
+(Nu/Later en terugkerende taken), pakket C (menu) en pakket D
+(huisstijl) zijn gebouwd.
 
 #### Pakket E: berichten aan mensen (na de proef)
 Hoort bij elkaar: pushberichten of e-mail via Brevo. Eerst navragen of
@@ -1407,6 +1384,8 @@ Details per punt in de Stand van zaken.
 - **30.** Kleinere taakkaartjes op Alle taken (tik = open).
 - **34.** Meldingnummer zichtbaar in de app, als "M123".
 - **6.** Filters op de schermen: gebouwd via punt 27 en 28.
+- **32.** Nu of Later bij een taak (Later-taken dichtgeklapt onder "Later (N)").
+- **25.** Terugkerende taak: de volgende keer krijgt geen project meer.
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
