@@ -990,6 +990,36 @@ Klaar (inloggen, taken en meldingen werken met de database):
   bijgewerkt (13 december 2026: Een klus oppakken, Gereed, Taaknummer met
   M45, Zoeken, Kiezen wat je ziet).
 
+- Nu of Later, en terugkerende taak zonder project (pakket B: punten 32 en
+  25; december 2026; branch pakket-b). Besluiten eigenaar: 32 optie (a),
+  nieuwe taak standaard op Later, ook vrijwilligers mogen Nu of Later
+  kiezen, Later-taken dichtgeklapt op Mijn taken én Alle taken; 25 optie
+  (a), de volgende keer krijgt nooit een project. Eigen keuzes (gemeld):
+  bij Later is de datum niet verplicht (nieuwe taak begint zonder datum;
+  Nu kiezen vult datum over 2 weken in); taak uit een melding standaard
+  Nu; in de database is de standaard Nu (bestaande taken, Excel-sjabloon,
+  taak_uit_melding). database/27_later.sql: kolom taken.later (boolean,
+  not null, default false); taak_gereed_melden opnieuw (volgende keer
+  zonder project, met dezelfde later). Regel "aanmaken: eigen werkgroep"
+  (26) laat later vrij, dus geen wijziging. test_27_later.sql (6 tests,
+  niet lokaal gedraaid: geen Postgres); test_21 test 1 aangepast (geen
+  project meer). Back-up ongewijzigd (select * en
+  jsonb_populate_recordset). app.js: formulier "Wanneer? (Later = als er
+  tijd is)" Nu/Later voor iedereen, datumlabel "(niet verplicht)" bij
+  Later; taakNaarRij, haalTakenOp (later), wijzigTaak (Ongedaan maken zet
+  later terug), maakTaakUitMelding (later in de update achteraf);
+  toonLijst: open taken op Nu, daaronder dichtgeklapt "Later (N)"
+  (laterOpen, op datum) en "Gereed (N)"; na aanmaken op Later klapt Later
+  open. HANDLEIDING.md (Zelf een taak maken stap 4, zin onder Gereed,
+  bestuur: Nu of Later? en project bij herhaling; ook in het deelbare
+  document zetten), BEHEER.md ("Nu of Later", Terugkerende taken),
+  DATABASE.md, database/LEESMIJ.md. Getest in de browser met
+  nep-database (375 px: vrijwilliger Later dicht/open, formulier standaard
+  Later zonder datum, Nu vult datum, opslaan op Later; bestuur Wijzigen
+  Later -> Nu en Ongedaan maken, Maak taak standaard Nu). VOLGORDE: 27 +
+  test_27 (en test_21) in DEV, testversie op de telefoon, 27 in PROD, dan
+  pas samenvoegen (de app vraagt de kolom later op).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1071,7 +1101,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 26 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 27 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1180,8 +1210,9 @@ getest worden (één branch per pakket). Pakket A (takenlijst), pakket C
 (menu) en pakket D (huisstijl) zijn gebouwd.
 
 #### Pakket B: wat nu aan de beurt is, en terugkerende taken
-Allebei de tabel taken (SQL in één keer in DEV en PROD). Advies: eerst
-zonder bouwen proberen (32 optie b, 25 optie b); bouwen na pakket A.
+Allebei de tabel taken (SQL in één keer in DEV en PROD). Gebouwd op
+branch pakket-b (32 optie a, 25 optie a; zie Stand van zaken); nog
+testen in DEV en op de telefoon, dan PROD en samenvoegen.
 - **32.** Duidelijker onderscheid tussen taken die nu aan de beurt zijn
     (geprioriteerd) en de "backlog" (later, als er tijd is) (eigen wens,
     december 2026). Nog bepalen: hoe het bestuur dit aangeeft. Mogelijk:

@@ -113,6 +113,7 @@ function vindTaak(id) {
 
 // Gereed gemelde taken (zie "GEREED GEMELDE TAKEN" bij toonLijst)
 let gereedOpen = false;      // staat het kopje "Gereed (N)" open?
+let laterOpen = false;       // staat het kopje "Later (N)" open? (taken voor later, 27_later.sql)
 const netGereed = new Set(); // nummers van taken die je net gereed meldde
 
 // Volgorde taken: open eerst, daarna op deadline (vroegste bovenaan).
@@ -1467,9 +1468,13 @@ function openNieuweTaak(terugScherm) {
     werkgroep,
     projectId: null,   // null = geen project
     herhaling: "",     // "" = niet herhalen
+    // Nieuwe taak staat standaard op Later (besluit eigenaar december 2026),
+    // en dan zonder datum. Kies je Nu, dan komt er een datum (zie "Wanneer?"
+    // in toonTaakFormulier).
+    later: true,
     // Vrijwilliger: alvast op eigen naam ("Ik"). Bestuur: nog niemand.
     toegewezenAanId: ingelogdeGebruiker.magAllesZien ? "" : ingelogdeGebruiker.id,
-    deadline: datumOver(DAGEN_NORMAAL),
+    deadline: "",
     ...geenTaakFoto()
   };
   toonTaakFormulier();
@@ -1489,6 +1494,7 @@ function openTaakUitMelding(melding) {
     werkgroep: werkgroepBijPlek[melding.plek] || "",   // "" als er geen vaste werkgroep is
     projectId: null,
     herhaling: "",
+    later: false,   // een gebrek uit een melding is Nu aan de beurt
     toegewezenAanId: "",
     deadline: datumOver(melding.gevaarlijk ? DAGEN_GEVAARLIJK : DAGEN_NORMAAL),
     ...geenTaakFoto()   // de foto van de melding staat er al bij
@@ -1509,6 +1515,7 @@ function openTaakWijzigen(taak) {
     werkgroep: taak.werkgroep,
     projectId: taak.projectId || null,
     herhaling: taak.herhaling || "",
+    later: !!taak.later,
     toegewezenAanId: taak.toegewezenAanId || "",
     toegewezenAan: taak.toegewezenAan,   // naam, voor als iemand niet meer in de lijst staat
     deadline: taak.deadline,
@@ -1602,8 +1609,17 @@ function toonTaakFormulier() {
     inhoud.append(veld);
   }
 
-  inhoud.append(maakInvoerVeld("Uiterlijk klaar op", "datum", formulier.deadline,
-    waarde => { formulier.deadline = waarde; }));
+  // Nu aan de beurt, of Later als er tijd is? Voor iedereen die een taak maakt.
+  inhoud.append(maakKeuzeVeld("Wanneer? (Later = als er tijd is)", ["Nu", "Later"],
+    formulier.later ? "Later" : "Nu", keuze => {
+      formulier.later = keuze === "Later";
+      // Nu heeft een datum nodig: vul alvast een datum in als die leeg is
+      if (!formulier.later && !formulier.deadline) formulier.deadline = datumOver(DAGEN_NORMAAL);
+      verversScherm();
+    }));
+
+  inhoud.append(maakInvoerVeld(formulier.later ? "Uiterlijk klaar op (niet verplicht)" : "Uiterlijk klaar op",
+    "datum", formulier.deadline, waarde => { formulier.deadline = waarde; }));
 
   const fout = document.createElement("p");
   fout.id = "taak-fout";
@@ -1811,11 +1827,12 @@ function maakVervallenDeel(vervallen, maakKaart = maakTaakKaart) {
 }
 
 // Een knop "▸ Naam (aantal)" met daaronder (als hij open staat) de kaartjes,
-// nieuwste eerst. Gebruikt voor "Gereed" en "Vervallen".
+// nieuwste eerst. Gebruikt voor "Later", "Gereed" en "Vervallen".
 //   naam      = tekst op de knop
 //   lijst     = de taken in dit deel
 //   isOpen    = staat het deel nu open?
-//   datumVeld = op welke datum we sorteren (bijv. "gereedOp")
+//   datumVeld = op welke datum we sorteren (bijv. "gereedOp"); null = op
+//               "uiterlijk klaar op", vroegste eerst (voor Later)
 //   wissel    = zet open/dicht om (daarna tekenen we het scherm opnieuw)
 //   maakKaart = welk kaartje (Alle taken: klein, zie maakKaartVoorAlleTaken)
 // Ben je aan het zoeken, dan staat het deel altijd open (met een kopje in
@@ -1838,7 +1855,8 @@ function maakDichtgeklaptDeel(naam, lijst, isOpen, datumVeld, wissel, maakKaart 
     deel.append(knop);
   }
   if (isOpen) {
-    lijst.sort((a, b) => (b[datumVeld] || "").localeCompare(a[datumVeld] || ""));   // nieuwste eerst
+    if (datumVeld) lijst.sort((a, b) => (b[datumVeld] || "").localeCompare(a[datumVeld] || ""));   // nieuwste eerst
+    else lijst.sort(sorteerTaken);   // geen datumVeld (Later): zoals de open taken
     lijst.forEach(taak => deel.append(maakKaart(taak)));
   }
   return deel;
@@ -1851,7 +1869,8 @@ async function slaTaakOp() {
   if (!formulier.titel.trim()) { fout.textContent = "Geef de taak een titel."; return; }
   if (!formulier.plek)         { fout.textContent = "Kies waar het is."; return; }
   if (!formulier.werkgroep)    { fout.textContent = "Kies een werkgroep."; return; }
-  if (!formulier.deadline)     { fout.textContent = "Kies een datum."; return; }
+  // Een datum is verplicht bij Nu; bij Later mag hij leeg blijven
+  if (!formulier.deadline && !formulier.later) { fout.textContent = "Kies een datum, of kies Later."; return; }
 
   // De ingevulde waarden, netjes bij elkaar (zoals de app ze kent: met namen)
   const waarden = {
@@ -1861,6 +1880,7 @@ async function slaTaakOp() {
     werkgroep: formulier.werkgroep,
     projectId: formulier.projectId,
     herhaling: formulier.herhaling || "",
+    later: !!formulier.later,
     toegewezenAanId: formulier.toegewezenAanId,
     // De naam erbij. Een vrijwilliger heeft geen lijst met personen; die kan
     // alleen zichzelf kiezen.
@@ -1907,6 +1927,9 @@ async function slaTaakOp() {
   if (gekozenWerkgroep !== "Alles") {
     gekozenWerkgroep = waarden.werkgroep;
   }
+  // Een taak voor Later staat onder "Later (N)": klap dat open, anders lijkt
+  // de taak weg
+  if (waarden.later) laterOpen = true;
   huidigScherm = formulier.terugScherm;
   takenGewijzigd();
 }
@@ -1921,6 +1944,7 @@ function taakNaarRij(waarden) {
     werkgroep: werkgroepNummer[waarden.werkgroep],
     project: waarden.projectId || null,
     herhaling: waarden.herhaling || null,   // null = niet herhalen
+    later: !!waarden.later,                 // true = Later, false = Nu (27_later.sql)
     toegewezen_aan: waarden.toegewezenAanId || null,
     deadline: waarden.deadline || null,
     foto_vooraf: waarden.fotoVoorafPad || null   // foto bij de taak; null = geen
@@ -1991,15 +2015,17 @@ async function maakTaakUitMelding(waarden, melding) {
     }).abortSignal(signaal));
   if (!antwoord.gelukt) return false;
 
-  // Project en herhaling gaan niet mee in de vaste actie; die zetten we er
-  // meteen achteraan. Lukt dat niet, dan bestaat de taak wel, maar zonder.
+  // Project, herhaling en Later gaan niet mee in de vaste actie; die zetten we
+  // er meteen achteraan. Lukt dat niet, dan bestaat de taak wel, maar zonder
+  // (en op Nu).
   let projectId = waarden.projectId;
   let herhaling = waarden.herhaling;
-  if (projectId || herhaling) {
+  let later = waarden.later;
+  if (projectId || herhaling || later) {
     const erbij = await stuurNaarDatabase(signaal =>
-      database.from("taken").update({ project: projectId || null, herhaling: herhaling || null })
+      database.from("taken").update({ project: projectId || null, herhaling: herhaling || null, later: !!later })
         .eq("id", antwoord.data).select("id").abortSignal(signaal));
-    if (!erbij.gelukt || erbij.data.length === 0) { projectId = null; herhaling = ""; }
+    if (!erbij.gelukt || erbij.data.length === 0) { projectId = null; herhaling = ""; later = false; }
   }
 
   const taak = {
@@ -2007,6 +2033,7 @@ async function maakTaakUitMelding(waarden, melding) {
     ...waarden,
     projectId,
     herhaling,
+    later,
     status: "open",
     gereedGemeldDoor: "",
     fotoPad: "",
@@ -2018,8 +2045,8 @@ async function maakTaakUitMelding(waarden, melding) {
   taken.push(taak);
   melding.taakId = taak.id;
   melding.status = waarden.toegewezenAanId ? "Toegewezen" : "Taak gemaakt";
-  const tekst = (waarden.projectId && !projectId) || (waarden.herhaling && !herhaling)
-    ? "Taak " + taakNummer(taak) + " gemaakt, maar zonder project of herhaling. Kies die via Wijzigen."
+  const tekst = (waarden.projectId && !projectId) || (waarden.herhaling && !herhaling) || (waarden.later && !later)
+    ? "Taak " + taakNummer(taak) + " gemaakt, maar zonder project, herhaling of Later. Kies die via Wijzigen."
     : "Taak " + taakNummer(taak) + " gemaakt van de melding";
   toonMelding(tekst, async () => {
     if (await verwijderTaak(taak)) {
@@ -2041,6 +2068,7 @@ async function wijzigTaak(taak, waarden) {
     werkgroep: taak.werkgroep,
     projectId: taak.projectId || null,
     herhaling: taak.herhaling || "",
+    later: !!taak.later,
     toegewezenAanId: taak.toegewezenAanId || "",
     toegewezenAan: taak.toegewezenAan,
     deadline: taak.deadline,
@@ -2174,7 +2202,7 @@ async function vraagTakenOpBijDatabase() {
     const takenVraag = database
       .from("taken")
       .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, gereed_gemeld_op, foto_na_afloop, " +
-              "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, aangemaakt_door, " +
+              "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, later, aangemaakt_door, " +
               "foto_vooraf, " +
               "plek_naam:plekken(naam), werkgroep_naam:werkgroepen(naam), " +
               // de melding waar de taak uit komt (als die er is)
@@ -2285,6 +2313,7 @@ async function vraagTakenOpBijDatabase() {
         werkgroep: rij.werkgroep_naam.naam,
         projectId: rij.project || null,                     // nummer van het project (null = geen)
         herhaling: rij.herhaling || "",                     // "" = niet herhalen (zie HERHALING_TEKST)
+        later: !!rij.later,                                 // true = Later (als er tijd is), false = Nu
         toegewezenAanId: rij.toegewezen_aan || "",          // nummer, om te vergelijken
         toegewezenAan: naamVan[rij.toegewezen_aan] || "",   // naam, om te laten zien
         deadline: rij.deadline || "",
@@ -2423,21 +2452,27 @@ function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
     doel.append(uitleg);
   }
 
-  // Eerst de open taken (en wat je net gereed meldde), daaronder dichtgeklapt
-  // "Gereed (N)". Vervallen taken komen hier niet in (zie toonWerkgroep).
-  const open = lijst.filter(taak => taak.status === "open" || netGereed.has(taak.id));
+  // Eerst de open taken die Nu aan de beurt zijn (en wat je net gereed
+  // meldde), daaronder dichtgeklapt "Later (N)" en "Gereed (N)".
+  // Vervallen taken komen hier niet in (zie toonWerkgroep).
+  const allesOpen = lijst.filter(taak => taak.status === "open" || netGereed.has(taak.id));
+  const open = allesOpen.filter(taak => !taak.later);
+  const later = allesOpen.filter(taak => taak.later);
   const gereed = lijst.filter(taak => taak.status === "gereed" && !netGereed.has(taak.id));
 
   if (open.length === 0) {
     const leeg = document.createElement("p");
     leeg.className = "leeg";
+    const anders = later.length + gereed.length;   // staat er onderaan nog iets?
     if (isAanHetZoeken(zoekTaken)) {
-      leeg.textContent = gereed.length + elders > 0 ? "Geen open taken gevonden."
+      leeg.textContent = anders + elders > 0 ? "Geen taken voor nu gevonden."
         : "Niets gevonden. Probeer een ander woord, of een nummer zoals T17.";
     } else if (gekozenProjectId || gekozenPlekTaken || gekozenUiterlijk) {
       // Er staat een filter aan: zeg dat, anders lijkt het alsof er niets is
-      leeg.textContent = gereed.length > 0 ? "Geen open taken met deze keuze."
+      leeg.textContent = anders > 0 ? "Geen taken voor nu met deze keuze."
         : "Geen taken met deze keuze. Kies hierboven iets anders.";
+    } else if (later.length > 0) {
+      leeg.textContent = "Er staan hier geen taken voor nu. Kijk bij Later.";
     } else {
       leeg.textContent = gereed.length > 0 ? "Er staan hier geen open taken." : "Er zijn hier geen taken.";
     }
@@ -2445,6 +2480,10 @@ function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
   }
   open.sort(sorteerTaken);
   open.forEach(taak => doel.append(maakKaart(taak)));
+  // Later: op datum, zoals de open taken (zonder datum onderaan)
+  doel.append(maakDichtgeklaptDeel("Later", later, laterOpen, null, () => {
+    laterOpen = !laterOpen;
+  }, maakKaart));
   doel.append(maakDichtgeklaptDeel("Gereed", gereed, gereedOpen, "gereedOp", () => {
     gereedOpen = !gereedOpen;
   }, maakKaart));
