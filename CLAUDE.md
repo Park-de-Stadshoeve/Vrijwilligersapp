@@ -1042,6 +1042,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   database/LEESMIJ.md. Getest in de browser met nep-database (375 px:
   iedereen, één werkgroep, lege werkgroep, klembord geweigerd).
   VOLGORDE: 28 + test_28 in DEV, testversie, 28 in PROD, dan samenvoegen.
+  28 + test_28 in DEV: alles goed (december 2026).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
