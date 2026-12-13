@@ -1211,6 +1211,18 @@ iemand dit mist.
 - **4.** Bericht aan de werkgroep als een taak is teruggegeven.
 - **12.** Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
     aan iemand anders geeft. Hangt samen met punt 4.
+- **38.** Getal op het app-icoon op het beginscherm als er nieuwe taken
+    voor je zijn (eigen wens, december 2026). Kan technisch (Badging API),
+    maar: (1) Android toont geen getal vanuit een web-app, hooguit een
+    stipje bij een pushbericht; iPhone wel (iOS 16.4+, app op het
+    beginscherm, toestemming voor meldingen). (2) Zonder pushberichten
+    verandert het getal alleen als je de app opent, en dan zie je de taken
+    al; nuttig wordt het pas met push (dezelfde techniek als punt 4 en 12;
+    push bij gevaar is afgewezen, punt 5/8). Nog bepalen: wat telt als
+    "nieuw" (aan jou toegewezen, of ook nieuw in je werkgroep) en wanneer
+    het getal weer weggaat. Kleine tussenstap zonder push: bij het sluiten
+    het aantal open taken onder Mijn taken op het icoon zetten (alleen
+    iPhone, loopt achter).
 
 #### Pakket F: uitbreiden naar andere werkgroepen (na de proef)
 Geen pakket om in één keer te bouwen: per punt een besluit van het
