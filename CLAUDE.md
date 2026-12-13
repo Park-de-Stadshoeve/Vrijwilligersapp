@@ -104,6 +104,10 @@ Ik bouw deze app zelf om te leren hoe je een app maakt. Claude schrijft code, ma
   een niet-technische beheerder te doen zijn.
 - Lever bij elke opgeleverde stap een korte beheerhandleiding in gewone taal, en houd
   BEHEER.md in de repository bij.
+- Bij elke samenvoeging naar main (PROD) werkt Claude ook het deelbare Claude-document
+  "Handleiding vrijwilligersapp – proef Klussen" bij, zodat het gelijk loopt met
+  HANDLEIDING.md (besluit eigenaar december 2026). Het deel "Voor het bestuur"
+  staat daar niet in; alleen wat vrijwilligers zien. Datum bovenaan bijwerken.
 
 ## UI- en designregels
 - Mobile-first: ontwerp voor één hand en duimbereik. Belangrijke knoppen staan onderaan.
@@ -1021,9 +1025,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   pas samenvoegen (de app vraagt de kolom later op). 27 + test_27 en
   test_21 in DEV: alles goed (13 december 2026). Testversie op de
   telefoon: alles goed. 27 in PROD uitgevoerd. Samengevoegd (13
-  december 2026). Nog
-  doen: deelbaar document (Zelf een taak maken stap 4, zin over Later
-  onder Gereed).
+  december 2026). Deelbaar document bijgewerkt (13 december 2026: Zelf
+  een taak maken stap 4, zin over Later onder Gereed).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
