@@ -974,6 +974,16 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Werkgroep en Project). Getest in de browser met nep-database (375 px,
   vrijwilliger en bestuur, plek, gevaarlijk, keuze blijft na menutik,
   fotoknoppen even breed).
+  Daarna (eigen wens): keuzelijst "Datum" op Mijn taken en Alle
+  taken (gekozenUiterlijk, geldt voor allebei; UITERLIJK_KEUZES: Alle datums,
+  Vandaag, Deze week (t/m zondag), Komende 2 weken (vandaag + 14), Deze
+  maand, Zonder datum). Toont taken met datum op of vóór de grens, dus ook te
+  late; zonder datum valt weg, behalve bij "Zonder datum" (filterOpUiterlijk,
+  laatsteDagVoor, lokaleDatum: datum van de telefoon). Titel: eerst
+  "Uiterlijk klaar", op wens eigenaar "Datum" (korter). Lege lijst
+  met een filter aan: "Geen taken met deze keuze". Getest in de browser met
+  nep-database (alle keuzes, zonder datum, keuze blijft op Mijn taken,
+  vrijwilliger, 2x2 op 375 px).
   Nog doen: push, testversie op de telefoon, functie gevaar-mail in DEV
   plakken en testen, dan in PROD plakken, samenvoegen, deelbaar document
   (Gereed, Taaknummer met M45, Zoeken, Kiezen wat je ziet, Een klus

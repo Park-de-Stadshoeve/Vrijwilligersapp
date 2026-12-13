@@ -2434,6 +2434,10 @@ function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
     if (isAanHetZoeken(zoekTaken)) {
       leeg.textContent = gereed.length + elders > 0 ? "Geen open taken gevonden."
         : "Niets gevonden. Probeer een ander woord, of een nummer zoals T17.";
+    } else if (gekozenProjectId || gekozenPlekTaken || gekozenUiterlijk) {
+      // Er staat een filter aan: zeg dat, anders lijkt het alsof er niets is
+      leeg.textContent = gereed.length > 0 ? "Geen open taken met deze keuze."
+        : "Geen taken met deze keuze. Kies hierboven iets anders.";
     } else {
       leeg.textContent = gereed.length > 0 ? "Er staan hier geen open taken." : "Er zijn hier geen taken.";
     }
@@ -2448,7 +2452,7 @@ function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
 
 // ===== ZOEKEN EN FILTEREN =====
 // Bovenaan Mijn taken en Alle taken: een zoekvak, en daaronder de keuzelijsten
-// Werkgroep, Project en Plek (twee per regel). Op Meldingen een zoekvak met de
+// Werkgroep, Project, Plek en Datum (twee per regel). Op Meldingen een zoekvak met de
 // keuzelijsten Plek en Gevaarlijk. De keuzelijsten staan er altijd, ook als er
 // maar één keuze is, zodat elk scherm er hetzelfde uitziet (besluit eigenaar,
 // december 2026). Zoeken en filteren gebeurt op de telefoon zelf, in de lijst
@@ -2622,6 +2626,58 @@ function maakPlekFilterTaken(takenOpScherm) {
     waarde => { gekozenPlekTaken = waarde; verversScherm(); });
 }
 
+// ===== FILTER OP DATUM (keuzelijst "Datum") =====
+// Keuzelijst op Mijn taken en Alle taken (geldt voor allebei). Je ziet de taken
+// die uiterlijk op die dag klaar moeten zijn, dus ook taken die al te laat zijn.
+// Taken zonder datum vallen dan weg; met "Zonder datum" zie je juist alleen die.
+
+let gekozenUiterlijk = "";   // "" = alle datums
+
+// De keuzes, met de laatste dag die nog meetelt (null = geen grens)
+const UITERLIJK_KEUZES = [
+  { waarde: "",            tekst: "Alle datums" },
+  { waarde: "vandaag",     tekst: "Vandaag" },
+  { waarde: "week",        tekst: "Deze week" },
+  { waarde: "twee_weken",  tekst: "Komende 2 weken" },
+  { waarde: "maand",       tekst: "Deze maand" },
+  { waarde: "zonder",      tekst: "Zonder datum" }
+];
+
+// Datum als "2026-12-20", in Nederlandse tijd (de klok van de telefoon)
+function lokaleDatum(datum) {
+  const maand = String(datum.getMonth() + 1).padStart(2, "0");
+  const dag = String(datum.getDate()).padStart(2, "0");
+  return datum.getFullYear() + "-" + maand + "-" + dag;
+}
+
+// De laatste dag die meetelt bij een keuze
+function laatsteDagVoor(keuze) {
+  const dag = new Date();
+  if (keuze === "week") {
+    // t/m zondag van deze week (getDay: zondag = 0)
+    dag.setDate(dag.getDate() + (7 - dag.getDay()) % 7);
+  } else if (keuze === "twee_weken") {
+    dag.setDate(dag.getDate() + 14);
+  } else if (keuze === "maand") {
+    dag.setMonth(dag.getMonth() + 1, 0);   // dag 0 van volgende maand = laatste dag van deze
+  }
+  return lokaleDatum(dag);
+}
+
+// Alleen de taken die passen bij de gekozen datum
+function filterOpUiterlijk(lijst) {
+  if (!gekozenUiterlijk) return lijst;
+  if (gekozenUiterlijk === "zonder") return lijst.filter(taak => !taak.deadline);
+  const grens = laatsteDagVoor(gekozenUiterlijk);
+  return lijst.filter(taak => taak.deadline && taak.deadline <= grens);
+}
+
+// De keuzelijst zelf
+function maakUiterlijkFilter() {
+  return maakFilterKeuzelijst("Datum", UITERLIJK_KEUZES, gekozenUiterlijk,
+    waarde => { gekozenUiterlijk = waarde; verversScherm(); });
+}
+
 // Loopt dit project nog? (false = afgerond)
 function projectLoopt(id) {
   const project = (lijsten.projecten || []).find(p => p.id === id);
@@ -2694,13 +2750,13 @@ function toonMijnTaken() {
 
   // Zoekvak, filterrij, en daaronder het vak met de lijst
   inhoud.append(maakZoekvak(zoekTaken, "Zoek, bijv. hek of T17", tekst => { zoekTaken = tekst; tekenLijst(); }));
-  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep)]));
+  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep), maakUiterlijkFilter()]));
   inhoud.append(maakProjectAfrondKnop());
   const lijstVak = document.createElement("div");
   inhoud.append(lijstVak);
   tekenLijst = () => {
     lijstVak.replaceChildren();
-    const lijst = filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken);
+    const lijst = filterOpUiterlijk(filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken));
     toonLijst(lijst.filter(taakPastBijZoekwoord), lijstVak);
   };
   tekenLijst();
@@ -2742,16 +2798,16 @@ function toonWerkgroep() {
     ? [...taken]
     : taken.filter(taak => taak.werkgroep === gekozenWerkgroep);
 
-  // Zoekvak, filterrij (Werkgroep, Project en Plek), en daaronder het vak met
+  // Zoekvak, filterrij (Werkgroep, Project, Plek, Datum), en daaronder het vak met
   // de lijst. De filters en het zoekwoord gelden ook voor Vervallen onderaan.
   inhoud.append(maakZoekvak(zoekTaken, "Zoek, bijv. hek of T17", tekst => { zoekTaken = tekst; tekenLijst(); }));
-  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep)]));
+  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep), maakUiterlijkFilter()]));
   inhoud.append(maakProjectAfrondKnop());
   const lijstVak = document.createElement("div");
   inhoud.append(lijstVak);
   tekenLijst = () => {
     lijstVak.replaceChildren();
-    const lijst = filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken).filter(taakPastBijZoekwoord);
+    const lijst = filterOpUiterlijk(filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken)).filter(taakPastBijZoekwoord);
     const vervallen = lijst.filter(taak => taak.status === "vervallen");
     toonLijst(lijst.filter(taak => taak.status !== "vervallen"), lijstVak, vervallen.length, maakKaartVoorAlleTaken);
     lijstVak.append(maakVervallenDeel(vervallen, maakKaartVoorAlleTaken));
