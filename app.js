@@ -480,24 +480,36 @@ function maakTaakKaart(taak) {
     : "○ Open";
   kaart.append(status);
 
-  // Toewijzen (en wijzigen) bij open taken
+  // Knoppen bij open taken. Ze komen samen in "knoppen": zijn het er twee
+  // (bijv. Teruggeven en Gereed melden), dan staan ze naast elkaar, met de
+  // hoofdknop rechts (dichtst bij de duim).
+  const knoppen = [];
   if (taak.status === "open") {
     if (ingelogdeGebruiker.magAllesZien) {
       kaart.append(maakPersoonKeuzelijst("Toegewezen aan", taak.werkgroep,
         taak.toegewezenAanId, taak.toegewezenAan,
         persoonId => wijsToe(taak, persoonId)));
-      kaart.append(maakTweedeKnop("✏ Wijzigen", () => openTaakWijzigen(taak)));   // NIEUW
+      knoppen.push(maakTweedeKnop("✏ Wijzigen", () => openTaakWijzigen(taak)));
     } else if (magZelfOppakken(taak)) {
-      kaart.append(maakTweedeKnop("🙋 Ik doe dit", () => pakTaakOp(taak)));
+      knoppen.push(maakTweedeKnop("🙋 Ik doe dit", () => pakTaakOp(taak)));
     } else if (isMijnTaak(taak)) {
       // Je eigen taak: je kunt hem teruggeven
-      kaart.append(maakTweedeKnop("↩ Teruggeven", () => geefTaakTerug(taak)));
+      knoppen.push(maakTweedeKnop("↩ Teruggeven", () => geefTaakTerug(taak)));
     }
   }
 
   // Knop "Gereed melden" bij open taken die aan iemand zijn toegewezen
   if (taak.status === "open" && taak.toegewezenAan && magGereedMelden(taak)) {
-    kaart.append(maakHoofdKnop("✓ Gereed melden", () => meldGereed(taak)));
+    knoppen.push(maakHoofdKnop("✓ Gereed melden", () => meldGereed(taak)));
+  }
+
+  if (knoppen.length === 2) {
+    const rij = document.createElement("div");
+    rij.className = "knoppen-rij taak-knoppen";   // stijl.css
+    rij.append(...knoppen);
+    kaart.append(rij);
+  } else {
+    kaart.append(...knoppen);
   }
 
   // Foto en knoppen bij gereed gemelde taken

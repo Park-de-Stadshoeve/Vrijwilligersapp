@@ -253,6 +253,14 @@ main {
 .knoppen-rij .knop-tweede { margin-top: 0; flex: 1; }
 /* De pijlknoppen: vierkant, groot genoeg voor een duim */
 .knoppen-rij .knop-pijl { flex: 0 0 56px; min-height: 48px; font-size: 20px; }
+/* Op een taakkaartje: [ Teruggeven ] [ ✓ Gereed melden ], allebei even breed
+   en even hoog (app.js: maakTaakKaart). Past de tekst niet, dan gaat hij op
+   twee regels in plaats van uit de knop te lopen. */
+.taak-knoppen .knop-gereed, .taak-knoppen .knop-tweede {
+  flex: 1 1 0; min-width: 0; margin-top: 0; padding: 4px 8px; line-height: 1.2;
+}
+/* De hoofdknop krijgt iets meer ruimte, zodat "✓ Gereed melden" op één regel past */
+.taak-knoppen .knop-gereed { flex-grow: 1.4; }
 .knop-tweede:disabled { opacity: 0.4; }
 
 /* Knop "Laten stoppen": rode rand en tekst, met ruimte erboven (de tekst zegt

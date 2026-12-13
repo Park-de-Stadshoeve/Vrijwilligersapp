@@ -920,6 +920,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   deelbare document), BEHEER.md. Getest in de browser met nep-database
   (telefoonbreedte: Gereed (N) dicht en open, volgorde, net gereed blijft
   staan, na menutik naar Gereed, M-nummers, Alle taken).
+  Daarna (eigen wens): op een open taakkaartje staan twee knoppen naast
+  elkaar (Teruggeven / Ik doe dit / Wijzigen links, ✓ Gereed melden rechts,
+  iets breder; .taak-knoppen in stijl.css). Eén knop blijft over de hele
+  breedte. Getest in de browser op 375 px (vrijwilliger en bestuur): past
+  op één regel, 56 px hoog.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
