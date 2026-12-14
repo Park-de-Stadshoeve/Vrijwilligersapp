@@ -140,7 +140,9 @@ async function voegToe(beheer: any, vraag: any) {
   const letter = String(vraag.letter || "").trim();
   if (voornaam.length < 1 || voornaam.length > 40) throw new BeheerFout("Vul een voornaam in (hooguit 40 tekens).");
   if (letter.length < 1 || letter.length > 3) throw new BeheerFout("Vul de eerste letter van de achternaam in.");
-  if (!["vrijwilliger", "bestuur", "coordinator"].includes(vraag.rol)) throw new BeheerFout("Kies een rol.");
+  // "extern" = iemand van een externe partij, bijv. Frion (database/29_externen.sql)
+  if (!["vrijwilliger", "bestuur", "coordinator", "extern"].includes(vraag.rol)) throw new BeheerFout("Kies een rol.");
+  const isExtern = vraag.rol === "extern";
   const werkgroepen: number[] = Array.isArray(vraag.werkgroepen) ? [...new Set(vraag.werkgroepen as number[])] : [];
 
   // a. Het inlogaccount. "email_confirm" = het adres hoeft niet eerst bevestigd te worden.
@@ -159,8 +161,9 @@ async function voegToe(beheer: any, vraag: any) {
     voornaam,
     achternaam_letter: letter,
     rol: vraag.rol,
-    is_beheerder: vraag.isBeheerder === true,
-    krijgt_gevaar_mail: vraag.krijgtGevaarMail === true,
+    // een externe is nooit beheerder en krijgt geen mail bij gevaar
+    is_beheerder: !isExtern && vraag.isBeheerder === true,
+    krijgt_gevaar_mail: !isExtern && vraag.krijgtGevaarMail === true,
   });
   let ledenFout = null;
   if (!gebruikerFout && werkgroepen.length > 0) {

@@ -19,7 +19,11 @@
 const ROL_TEKST = {
   vrijwilliger: "Vrijwilliger",
   bestuur: "Bestuur",
-  coordinator: "Coördinator onderhoud"
+  coordinator: "Coördinator onderhoud",
+  // Iemand van een externe partij (bijv. Frion of een klusbedrijf). Zet die
+  // in de werkgroep van die partij. Ziet alleen de taken van de eigen
+  // werkgroep(en) (database/29_externen.sql).
+  extern: "Extern"
 };
 
 // Opent het beheerscherm: eerst "laden", dan de lijst uit de database
@@ -359,22 +363,41 @@ function toonGebruikerFormulier() {
   inhoud.append(letterVeld);
 
   // Rol: één keuze. Op het scherm "Coördinator", in de database "coordinator".
-  const rollen = Object.keys(ROL_TEKST);   // ["vrijwilliger", "bestuur", "coordinator"]
+  // "Extern" kun je jezelf niet geven (dan ben je geen beheerder meer).
+  const rollen = Object.keys(ROL_TEKST)   // ["vrijwilliger", "bestuur", "coordinator", "extern"]
+    .filter(rol => rol !== "extern" || formulier.id !== ingelogdeGebruiker.id);
   inhoud.append(maakKeuzeVeld("Rol", rollen.map(rol => ROL_TEKST[rol]), ROL_TEKST[formulier.rol],
     tekst => {
       formulier.rol = rollen.find(rol => ROL_TEKST[rol] === tekst);
+      // Een externe is nooit beheerder en krijgt geen mail bij gevaar
+      if (formulier.rol === "extern") {
+        formulier.isBeheerder = false;
+        formulier.krijgtGevaarMail = false;
+      }
       toonGebruikerFormulier();
     }));
 
+  if (formulier.rol === "extern") {
+    const uitleg = document.createElement("p");
+    uitleg.className = "foto-tip";
+    uitleg.textContent = "Iemand van buiten (bijv. Frion of een klusbedrijf) ziet alleen de taken van de " +
+      "eigen werkgroep. Zet hem of haar in de werkgroep van die organisatie.";
+    inhoud.append(uitleg);
+  }
+
   inhoud.append(maakWerkgroepenVeld(formulier));
 
-  inhoud.append(maakKeuzeVeld("Beheerder? (mag dit beheerscherm gebruiken)", ["Nee", "Ja"],
-    formulier.isBeheerder ? "Ja" : "Nee",
-    keuze => { formulier.isBeheerder = keuze === "Ja"; toonGebruikerFormulier(); }));
+  // Een externe is nooit beheerder en krijgt geen mail bij gevaar (de
+  // database bewaakt dat ook); dan deze twee vragen niet tonen.
+  if (formulier.rol !== "extern") {
+    inhoud.append(maakKeuzeVeld("Beheerder? (mag dit beheerscherm gebruiken)", ["Nee", "Ja"],
+      formulier.isBeheerder ? "Ja" : "Nee",
+      keuze => { formulier.isBeheerder = keuze === "Ja"; toonGebruikerFormulier(); }));
 
-  inhoud.append(maakKeuzeVeld("Krijgt een e-mail bij een gevaarlijke melding?", ["Nee", "Ja"],
-    formulier.krijgtGevaarMail ? "Ja" : "Nee",
-    keuze => { formulier.krijgtGevaarMail = keuze === "Ja"; toonGebruikerFormulier(); }));
+    inhoud.append(maakKeuzeVeld("Krijgt een e-mail bij een gevaarlijke melding?", ["Nee", "Ja"],
+      formulier.krijgtGevaarMail ? "Ja" : "Nee",
+      keuze => { formulier.krijgtGevaarMail = keuze === "Ja"; toonGebruikerFormulier(); }));
+  }
 
   // Alleen bij toevoegen: meteen een welkomstmail met uitleg over inloggen?
   if (isNieuw) {
@@ -730,7 +753,8 @@ async function laatWeerMeedoen() {
 }
 
 // Stuurt de gegevens naar de database (vaste actie gebruiker_wijzigen in
-// database/08_beheer.sql). Geeft true als het gelukt is.
+// database/08_beheer.sql, sinds 29_externen.sql ook met rol "extern").
+// Geeft true als het gelukt is.
 async function bewaarGebruiker(g) {
   return await vraagDatabase("gebruiker_wijzigen", {
     gebruiker_id: g.id,

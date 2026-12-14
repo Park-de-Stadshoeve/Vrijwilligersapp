@@ -105,8 +105,13 @@ wijzigen, kan zichzelf overal toegang toe geven; daarom zo weinig mogelijk mense
 Advies: twee beheerders, zodat er altijd een reserve is. Dit vinkje staat los van de
 technische beheeraccounts van Supabase en GitHub.
 
-Frion valt voorlopig buiten de app (zie later-lijst in CLAUDE.md). Er is dus nog geen
-rol voor Frion-begeleiders en een taak kan nog niet aan Frion worden toegewezen.
+**Externe partijen** (sinds december 2026, `29_externen.sql`): organisaties van
+buiten, zoals Frion of een klusbedrijf, zijn gewone **werkgroepen** (bijv. werkgroep
+"Frion"). Er is geen aparte tabel. Iemand van zo'n partij heeft rol `extern` en zit
+in de werkgroep van de partij. Een externe heeft nooit de vinkjes beheerder of mail
+bij gevaar (regel `extern_geen_vinkjes`). Een externe ziet alleen de taken van de
+eigen werkgroep(en) en de taken op eigen naam; verder gelden dezelfde regels als voor
+een vrijwilliger.
 
 ## 5. lidmaatschappen (koppeltabel)
 Wie zit in welke werkgroep. Eén regel per persoon per werkgroep.
@@ -259,20 +264,26 @@ de app omzeilt, krijgt niets te zien wat niet mag.
 |---|---|---|
 | Werkgroepen, plekken en onderdelen zien | ja | ja |
 | Beheerscherm (gebruikers, werkgroepen, plekken, onderdelen) | alleen met vinkje is_beheerder | alleen met vinkje is_beheerder |
-| Taken zien | eigen werkgroepen, en taken die aan hem/haar zijn toegewezen | alle |
+| Taken zien | alle (sinds 29_externen.sql, besluit december 2026) | alle |
 | Taak aanmaken | alleen open, voor een eigen werkgroep die meedoet, op eigen naam of op niemands naam, zonder project of herhaling (25_vrijwilliger_taak.sql); een foto bij de taak mag, alleen een eigen foto (26_foto_bij_taak.sql) | ja |
 | Eigen nieuwe taak weghalen (Ongedaan maken) | alleen binnen 10 minuten na aanmaken, zolang open | ja, zolang open |
 | Taak wijzigen | nee | ja |
 | Namen van projecten zien | ja, alle | ja |
 | Project aanmaken, wijzigen of afronden | nee | ja |
 | Taak oppakken ("Ik doe dit") of teruggeven | alleen voor zichzelf, eigen werkgroepen | ja, aan iedereen |
-| Gereed melden, heropenen, foto aanpassen | taken die hij/zij mag zien | ja |
+| Gereed melden, heropenen, foto aanpassen | taken van eigen werkgroepen en taken op eigen naam (mag_taak_bewerken) | ja |
 | Melding doen | ja | ja |
 | Meldingen zien | eigen meldingen, en meldingen waar een taak van is gemaakt die hij/zij mag zien | alle |
 | Melding afhandelen (taak maken, geen actie) | nee | ja |
 | Namen van andere gebruikers zien ("Piet P.") | ja, van iedereen | ja |
 | Rol en vinkjes van anderen zien | nee, alleen van zichzelf | alleen beheerders |
 | Eigen melding intrekken | zolang de status "Nieuw" is | ja, altijd |
+
+**Iemand van een externe partij** (rol extern, bijv. Frion): mag hetzelfde als een
+vrijwilliger, maar ziet alleen de taken van de eigen werkgroep(en) en de taken op
+eigen naam (en de melding en foto's daarbij). Ziet alleen de namen van zichzelf, van
+bestuur en coördinator, van collega's uit dezelfde werkgroep en van wie er bij een
+eigen taak staat (`gebruikers_weergave`). De app toont niet wie een melding deed.
 
 
 **Vaste acties voor vrijwilligers.** Vrijwilligers wijzigen een taak nooit rechtstreeks,
@@ -337,7 +348,10 @@ voorstel is geen juridisch advies.
 2. Wie een melding of taak mag zien, mag ook de foto zien. De werkgroep van een taak
    ziet ook de melding waar de taak uit komt.
 3. Bewaren en verwijderen: zie hierboven. Voornamen blijven bewaard in het archief.
-4. Frion valt voorlopig buiten de app.
+4. Externe partijen (Frion, een klusbedrijf) zijn werkgroepen; elke medewerker heeft
+   een eigen login met rol extern. Externen zien alleen de taken van hun eigen
+   werkgroep en mogen verder hetzelfde als een vrijwilliger. Vrijwilligers zien alle
+   taken, maar pakken alleen taken van hun eigen werkgroep op (besluit december 2026).
 5. Plekken hebben twee lagen: plek en onderdeel. Het onderdeel is niet verplicht.
 6. Beheerder is een vinkje, geen rol. Alleen beheerders gebruiken het beheerscherm.
 7. Bij een dubbele voornaam toont de app de letter van de achternaam: "Piet P.".

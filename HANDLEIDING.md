@@ -152,8 +152,10 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 - **Taaknummer.** Elke taak heeft een eigen nummer, bijvoorbeeld **T123**. Het
   staat voor de titel. Handig als je iemand over een taak vertelt: "T123 is
   klaar". Een melding heeft ook een nummer, bijvoorbeeld **M45**.
-- **Wie ziet wat?** Je ziet de taken van je eigen werkgroep en je eigen
-  meldingen. Het bestuur ziet alles.
+- **Wie ziet wat?** Onder **Alle taken** zie je de taken van alle werkgroepen.
+  Je begint bij **Mijn werkgroepen**; kies bij Werkgroep een andere als je wilt
+  kijken. Oppakken kan alleen bij je eigen werkgroep. Bij Meldingen zie je je
+  eigen meldingen. Het bestuur ziet alles.
 - **Lijst bijwerken.** Tik op **Mijn taken** of **Alle taken** om de nieuwste
   lijst te zien. Taken die niet meer nodig zijn, staan onderaan **Alle taken**
   onder **Vervallen**.
@@ -190,6 +192,12 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
   (**Foto weghalen**). Bij een taak uit een melding staat de foto van de
   melding er al bij. Bij een terugkerende taak gaat de foto niet mee naar de
   volgende keer.
+- **Taak voor een externe partij** (bijv. Frion of een klusbedrijf). Een
+  externe partij is een eigen werkgroep, bijv. **Frion**. Kies die bij
+  **Werkgroep**. Laat de taak op **Nog niemand** staan als de partij zelf
+  verdeelt, of kies iemand van de partij. Bij **Maak taak** vanuit een melding
+  vult de app de werkgroep van de plek in: kies dan zelf de partij. Mensen van
+  een partij zien alleen de taken van hun eigen werkgroep.
 - **Taken van vrijwilligers.** Vrijwilligers kunnen ook zelf een taak maken,
   voor hun eigen werkgroep, op eigen naam of op niemands naam. Op elke taak
   staat **Gemaakt door …**. Je kunt zo'n taak gewoon wijzigen, toewijzen of
@@ -275,8 +283,10 @@ De app is van Stichting de Stadshoeve. We bewaren zo weinig mogelijk over jou.
 
 **Wie ziet wat?**
 
-- Je werkgroep ziet je voornaam bij de taken die je doet, en bij een melding
-  waar een taak van is gemaakt.
+- Alle vrijwilligers zien je voornaam bij de taken die je doet, en bij een
+  melding waar een taak van is gemaakt.
+- Mensen van een externe partij (bijv. Frion) zien je voornaam alleen bij de
+  taken van hun eigen werkgroep, en niet wie een melding deed.
 - Het bestuur en de coördinator zien alles.
 - Een foto zie je alleen als je de taak of melding mag zien waar hij bij hoort.
 - Bij een gevaarlijke melding krijgt de coördinator een e-mail met de plek, de

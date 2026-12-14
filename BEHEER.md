@@ -684,6 +684,38 @@ Tik op **Beheer** en kies bovenaan **Werkgroepen** of **Plekken**.
   wordt ververst (bij een tik op Mijn taken of Alle taken).
 - **Onderdelen** (bijv. Hummelhoeve > Nestschommel) zitten nog niet in de app.
 
+## Externe partijen (bijv. Frion, een klusbedrijf)
+Een externe partij is een organisatie van buiten die taken doet op het park. In de
+app is zo'n partij gewoon een **werkgroep** (bijv. werkgroep "Frion"). Elke medewerker
+krijgt een eigen login met de rol **Extern**.
+
+Iemand met rol Extern mag hetzelfde als een vrijwilliger (Ik doe dit, teruggeven,
+gereed melden met foto en opmerking, zelf een taak maken voor de eigen werkgroep, een
+gebrek melden), met twee verschillen:
+- Hij of zij ziet **alleen** de taken van de eigen werkgroep en de taken op eigen
+  naam. Geen taken van andere werkgroepen.
+- Hij of zij ziet alleen de namen van collega's uit de eigen werkgroep, van het
+  bestuur, en van wie er bij een eigen taak staat. Niet wie een melding deed.
+
+**Partij toevoegen:** Beheer > **Werkgroepen** > **+ Toevoegen**, bijv. "Frion".
+
+**Iemand van een partij toevoegen:** Beheer > Gebruikers > **+ Persoon toevoegen**,
+rol **Extern**, en zet bij Werkgroepen een vinkje bij de werkgroep van de partij.
+Zet een externe **niet** in een gewone werkgroep (zoals Klussen): dan ziet hij of
+zij ook die taken. Een externe kan geen beheerder zijn en krijgt geen mail bij gevaar.
+
+**Taak voor een partij:** maak de taak in de werkgroep van de partij. Wijs hem toe
+aan iemand van die partij, of laat hem op "Nog niemand": dan pakt een medewerker hem
+zelf op. Let op bij **Maak taak** vanuit een melding: de app vult de standaardwerkgroep
+van de plek in; kies zelf de werkgroep van de partij.
+
+**Vrijwilligers en taken van een partij:** vrijwilligers zien ze wel (op Alle taken),
+maar kunnen ze niet oppakken: het is niet hun werkgroep.
+
+**Privacy:** maak eerst afspraken met de partij: alleen voornaam en e-mailadres van
+hun begeleiders of medewerkers in de app, geen namen van cliënten, geen cliënten op
+foto's.
+
 ## Knop "Hulp" en de handleiding
 Rechtsboven staat op elk scherm de knop **Hulp**, ook bij het inloggen. Die
 opent een venster met het stuk uit `HANDLEIDING.md` dat bij dat scherm hoort.

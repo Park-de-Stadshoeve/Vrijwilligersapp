@@ -13,7 +13,11 @@ const ingelogdeGebruiker = {
   werkgroepen: [],
   magAllesZien: false,  // true = bestuur of coördinator
   isBeheerder: false,
-  isFrion: false        // Frion valt voorlopig buiten de app
+  // Iemand van een externe partij (bijv. Frion of een klusbedrijf)? Die zit
+  // in de werkgroep van die partij en ziet alleen de taken van de eigen
+  // werkgroep(en) en de taken op eigen naam (database/29_externen.sql).
+  // Verder mag een externe hetzelfde als een vrijwilliger.
+  isExtern: false
 };
 
 // Alle werkgroepen. Komen uit de database (zie haalTakenOp).
@@ -144,6 +148,9 @@ function naamVanPersoon(id) {
 }
 
 // Mag de ingelogde gebruiker deze taak gereed melden?
+// (Geldt voor vrijwilligers en externen op dezelfde manier: de eigen
+// werkgroep, of de taak staat op je naam. De database controleert hetzelfde,
+// zie mag_taak_bewerken in database/03_rechten.sql.)
 function magGereedMelden(taak) {
   return ingelogdeGebruiker.magAllesZien
     || ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep)
@@ -151,9 +158,11 @@ function magGereedMelden(taak) {
 }
 
 // Mag ik deze taak zelf oppakken met "Ik doe dit"?
+// Een vrije, open taak van een eigen werkgroep. Een vrijwilliger ziet ook
+// de taken van andere werkgroepen (bijv. Frion), maar pakt die niet op.
 function magZelfOppakken(taak) {
   return taak.status === "open"
-    && !taak.toegewezenAan
+    && !taak.toegewezenAanId
     && ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep);
 }
 
@@ -1924,7 +1933,9 @@ async function slaTaakOp() {
   // ziet. Ook als je vanuit Mijn taken begon (anders lijkt de taak weg).
   // Bekijkt het bestuur "Alles", dan blijft dat zo.
   taakFormulier = null;
-  if (gekozenWerkgroep !== "Alles") {
+  // ("Mijn werkgroepen" blijft ook staan: een vrijwilliger maakt alleen
+  // taken voor een eigen werkgroep, die zie je daar dus.)
+  if (gekozenWerkgroep !== "Alles" && gekozenWerkgroep !== "Mijn") {
     gekozenWerkgroep = waarden.werkgroep;
   }
   // Een taak voor Later staat onder "Later (N)": klap dat open, anders lijkt
@@ -2331,7 +2342,8 @@ async function vraagTakenOpBijDatabase() {
         meldingId: melding ? melding.id : null,             // nummer van de melding (voor "M45")
         meldingFotoPad: melding ? melding.foto : "",
         meldingTekst: melding ? melding.toelichting || "" : "",
-        meldingDoor: melding ? naamVan[melding.gemeld_door] || "" : ""
+        meldingDoor: melding && !ingelogdeGebruiker.isExtern   // externen zien niet wie het meldde
+          ? naamVan[melding.gemeld_door] || "" : ""
       };
     });
 
@@ -2817,11 +2829,21 @@ function toonWerkgroep() {
     ...alleWerkgroepen.filter(naam => ingelogdeGebruiker.werkgroepen.includes(naam)),
     ...ingelogdeGebruiker.werkgroepen.filter(naam => !alleWerkgroepen.includes(naam))
   ];
-  // "Alles" = alle werkgroepen die je mag zien (bestuur: alle; vrijwilliger:
-  // je eigen werkgroepen samen; de database stuurt ook alleen die taken)
-  const keuzes = ingelogdeGebruiker.magAllesZien
-    ? ["Alles", ...alleWerkgroepen]
-    : ["Alles", ...mijnWerkgroepen];
+  // "Alles" = alle taken die je mag zien. Iedereen ziet alle taken (besluit
+  // december 2026, database/29_externen.sql), behalve een externe: die
+  // krijgt alleen de taken van de eigen werkgroep(en).
+  //  - bestuur: Alles en elke werkgroep;
+  //  - vrijwilliger: eerst "Mijn werkgroepen" (intern "Mijn"), dan Alles en
+  //    elke werkgroep;
+  //  - externe: Alles en de eigen werkgroep(en).
+  let keuzes;
+  if (ingelogdeGebruiker.isExtern) {
+    keuzes = ["Alles", ...mijnWerkgroepen];
+  } else if (!ingelogdeGebruiker.magAllesZien && mijnWerkgroepen.length > 0) {
+    keuzes = ["Mijn", "Alles", ...alleWerkgroepen];
+  } else {
+    keuzes = ["Alles", ...alleWerkgroepen];
+  }
   if (!keuzes.includes(gekozenWerkgroep)) gekozenWerkgroep = keuzes[0];
 
   // Hier kun je een nieuwe taak maken (bestuur: elke werkgroep; anderen: een eigen werkgroep)
@@ -2830,11 +2852,12 @@ function toonWerkgroep() {
   // Keuzelijst Werkgroep. "Alles" heet op het scherm "Alle werkgroepen"
   // (intern blijft het "Alles").
   const werkgroepKeuze = maakFilterKeuzelijst("Werkgroep",
-    keuzes.map(naam => ({ waarde: naam, tekst: naam === "Alles" ? "Alle werkgroepen" : naam })),
+    keuzes.map(naam => ({ waarde: naam,
+      tekst: naam === "Alles" ? "Alle werkgroepen" : naam === "Mijn" ? "Mijn werkgroepen" : naam })),
     gekozenWerkgroep, waarde => { gekozenWerkgroep = waarde; verversScherm(); });
 
-  const vanWerkgroep = gekozenWerkgroep === "Alles"
-    ? [...taken]
+  const vanWerkgroep = gekozenWerkgroep === "Alles" ? [...taken]
+    : gekozenWerkgroep === "Mijn" ? taken.filter(taak => ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep))
     : taken.filter(taak => taak.werkgroep === gekozenWerkgroep);
 
   // Zoekvak, filterrij (Werkgroep, Project, Plek, Datum), en daaronder het vak met
@@ -2882,6 +2905,7 @@ async function startApp(profiel) {
   ingelogdeGebruiker.werkgroepen = profiel.werkgroepen;
   ingelogdeGebruiker.magAllesZien = profiel.rol === "bestuur" || profiel.rol === "coordinator";
   ingelogdeGebruiker.isBeheerder = profiel.isBeheerder;
+  ingelogdeGebruiker.isExtern = profiel.rol === "extern";
   // Knop "Beheer" bovenin alleen voor beheerders (het scherm staat in beheer.js)
   document.getElementById("knop-beheer").hidden = !profiel.isBeheerder;
   // Knop "Overzicht" bovenin alleen voor bestuur en coördinator (rapportage.js)

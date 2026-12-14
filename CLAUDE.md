@@ -38,15 +38,21 @@ Bouw niets buiten deze vijf functies zonder dat ik dat expliciet vraag. Nieuwe i
 zet je op de later-lijst onderaan dit bestand.
 
 ## Gebruikers en rechten
-- Rollen: vrijwilliger, bestuur, coördinator onderhoud, Frion-begeleider.
+- Rollen: vrijwilliger, bestuur, coördinator onderhoud, extern (iemand van een
+  externe partij, bijv. een Frion-begeleider of een klusbedrijf).
   Iedereen logt in. Frion-cliënten loggen niet in.
 - Rol en werkgroep zijn twee aparte dingen. Iemand kan in meerdere werkgroepen zitten.
   Een bestuurslid kan ook gewoon lid zijn van werkgroepen.
-- Vrijwilligers zien de taken van hun eigen werkgroepen en hun eigen meldingen.
+- Vrijwilligers zien alle taken (besluit december 2026) en hun eigen meldingen.
+  Oppakken alleen bij de eigen werkgroepen.
 - Bestuur en coördinator zien alles, maken en wijzigen taken, wijzen toe en handelen
   meldingen af.
-- Frion-begeleiders zien Dieren, Klussen en Tuinen. Taken voor Frion worden aan
-  "Frion" als groep toegewezen; elke Frion-begeleider ziet ze onder "Mijn taken".
+- Externe partijen (Frion, een klusbedrijf) zijn gewone werkgroepen (besluit
+  december 2026). Elke medewerker heeft een eigen login met rol extern en zit in
+  de werkgroep van de partij. Een externe ziet alleen de taken van de eigen
+  werkgroep(en) en de taken op eigen naam, en mag verder hetzelfde als een
+  vrijwilliger (oppakken, gereed melden, zelf een taak maken, melden). Een externe
+  is nooit beheerder en krijgt geen mail bij gevaar.
 - Gereed melden, heropenen en foto's aanpassen mag iedereen uit de werkgroep, de
   persoon aan wie de taak is toegewezen, het bestuur en de coördinator.
 - Rechten worden afgedwongen in de database, niet alleen door knoppen te verbergen.
@@ -1049,6 +1055,45 @@ Klaar (inloggen, taken en meldingen werken met de database):
   2026 opnieuw gestart via Actions > Re-run all jobs: live en
   gecontroleerd (knop aanwezig, geen lege bestanden). Klaar.
 
+- Vrijwilligers zien alle taken en externe partijen (later-lijst 22 en 10,
+  december 2026; branch externen, gemaakt vanaf email-lijst, dus eerst die
+  samenvoegen). Besluiten eigenaar: vrijwilligers zien de hele taak.
+  Eerste ontwerp (tabel externe_partijen, taak "voor een partij",
+  "Iedereen van Frion") is vóór DEV vervangen door een eenvoudiger
+  ontwerp (besluit eigenaar 14 december 2026): een externe partij is een
+  gewone werkgroep; rol extern = ziet alleen de taken van de eigen
+  werkgroep(en) en op eigen naam, en mag verder precies hetzelfde als een
+  vrijwilliger (ook zelf een taak maken); vrijwilligers zien de taken van
+  Frion wel maar pakken ze niet op (niet hun werkgroep); geen vinkje
+  "extern" bij een werkgroep. database/29_externen.sql (opnieuw
+  geschreven): rol extern in gebruikers_rol_check, regel
+  extern_geen_vinkjes, is_extern(), zien-regel taken "iedereen,
+  externen alleen eigen werkgroep" (not is_extern of toegewezen aan jou
+  of eigen werkgroep), gebruikers_weergave (externe: zichzelf, bestuur,
+  collega's uit dezelfde werkgroep, en wie bij een eigen taak staat),
+  gebruiker_wijzigen (zelfde 7 parameters, rol extern mag, vinkjes uit bij
+  extern, jezelf niet extern). Oppakken, gereed melden, taak maken:
+  ongewijzigd (kijken al naar mijn_werkgroepen). Geen nieuwe tabel,
+  back-up blijft versie 3. test_29 (14 tests, niet lokaal gedraaid: geen
+  Postgres). Edge Function beheer: rol extern mag bij toevoegen, vinkjes
+  uit. beheer.js: rol Extern (niet voor jezelf) met uitleg, vragen
+  Beheerder en Mail bij gevaar verborgen bij extern. app.js: isExtern;
+  Alle taken voor vrijwilligers "Mijn werkgroepen" (standaard), Alle
+  werkgroepen en elke werkgroep; externe alleen Alles en de eigen
+  werkgroep(en); magZelfOppakken kijkt naar toegewezenAanId; externen zien
+  niet wie een melding deed. DATABASE.md, BEHEER.md (Externe partijen),
+  HANDLEIDING.md (Wie ziet wat?, privacy, bestuur: Taak voor een externe
+  partij), database/LEESMIJ.md. VOLGORDE: 29 + test_29 in DEV, functie
+  beheer in DEV plakken, testversie, 29 in PROD, functie beheer in PROD
+  plakken, dan samenvoegen. Deelbaar document: "Wie ziet wat?" en
+  privacy bijwerken. Getest in de browser met nep-database (375 px:
+  externe ziet alleen Frion en eigen taken, Ik doe dit, formulier alleen
+  Frion, geen melder; vrijwilliger ziet Frion zonder Ik doe dit;
+  beheerformulier Extern zonder vinkjes). 29 + test_29 in DEV: alles
+  goed. Functie beheer in DEV geplakt. Testversie op de telefoon
+  (vrijwilliger ziet alle werkgroepen, externe in werkgroep Frion): alles
+  goed (14 december 2026).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1083,7 +1128,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   from" blijft main (die toont alleen branches van Vrijwilligersapp-test).
 
 Besluiten (november 2026):
-- Frion valt voorlopig buiten de app (zie later-lijst).
+- Frion valt voorlopig buiten de app (zie later-lijst). Vervangen in december
+  2026: externe partijen zijn werkgroepen met rol extern (later-lijst 10).
 - Inloggen met een code uit de mail in plaats van een link (iPhone-probleem).
 - Alleen vooraf toegevoegde e-mailadressen kunnen inloggen.
 - Voorlopig de ingebouwde mail van Supabase; eigen e-maildienst (Brevo) vóór de
@@ -1130,7 +1176,7 @@ zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkom
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 28 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 29 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1266,17 +1312,6 @@ iemand dit mist.
 Geen pakket om in één keer te bouwen: per punt een besluit van het
 bestuur (deels privacy). Volgorde hangt af van welke werkgroep na
 Klussen meedoet.
-- **22.** Vrijwilligers zien alle taken (eigen wens, december 2026), niet alleen
-    die van hun eigen werkgroepen. Besluit eigenaar (13 december 2026):
-    vrijwilligers zien de hele taak, net als het bestuur (ook meldingsfoto,
-    toelichting en naam van de melder). Nog open: alleen zien, of ook
-    oppakken, gereed melden en weer openen bij andere werkgroepen (advies:
-    alleen zien). Externe partijen (punt 10) zien níet alles. De regel bij
-    Gebruikers en rechten ("Vrijwilligers zien de taken van hun eigen
-    werkgroepen") en DATABASE.md moeten mee. Werk: zien-regel voor taken (en
-    daarmee meldingen en foto's) in de database, scherm Alle taken (alle
-    werkgroepen in de keuzelijst; knoppen alleen bij eigen werkgroep).
-    Raakt dezelfde zien-regel als punt 10: bij voorkeur samen bouwen.
 - **15.** Onderdelen van plekken in de app (bijv. Hummelhoeve > Nestschommel): kiezen bij
     melden en bij taken, tonen op kaartjes, beheren per plek in het beheerscherm.
     De database is er al op voorbereid (tabel onderdelen, kolommen bij taken en
@@ -1286,18 +1321,6 @@ Klussen meedoet.
     met onderdelen bedenken en bijhouden. In de proef letten op meldingen waarbij
     navragen nodig was ("welke schommel?"). Eerder doen als meldingen vaak
     onduidelijk blijken, of als Avontuurlijk spelen direct na Klussen meedoet.
-- **10.** Externe partijen (eerst alleen Frion; algemener gemaakt door de
-    eigenaar, 13 december 2026). Soorten: (1) Frion: dagbesteding, elke
-    dag op het park, meerdere begeleiders om beurten; (2) een extern
-    klusbedrijf. Een taak wordt toegewezen aan de partij als geheel
-    ("Frion", "het klusbedrijf"); de partij wijst hem zelf toe aan een van
-    haar mensen. Een externe ziet alleen de taken van de eigen partij,
-    geen andere taken. Frion-cliënten loggen niet in. Nog geen contact met
-    Frion (december 2026). Privacy: afspraak met de partij over naam en
-    e-mailadres van hun mensen in de app, geen namen van cliënten, geen
-    mensen op foto's. Nog open: toewijzen binnen de partij (alleen aan
-    eigen mensen?), wat externen nog meer mogen (melden, taak maken),
-    of ze de melding bij hun taak zien, en welke partij eerst.
 - **17.** Vrijwilligerslijst (eigen wens, november 2026): nieuwe functie waarin
     vrijwilligers elkaars naam, contactgegevens enz. kunnen vinden. Let op: botst
     met "voornaam is genoeg" (AVG). Alleen met toestemming: ieder kiest zelf wat
@@ -1397,6 +1420,9 @@ Details per punt in de Stand van zaken.
 - **6.** Filters op de schermen: gebouwd via punt 27 en 28.
 - **32.** Nu of Later bij een taak (Later-taken dichtgeklapt onder "Later (N)").
 - **25.** Terugkerende taak: de volgende keer krijgt geen project meer.
+- **22.** Vrijwilligers zien alle taken (oppakken alleen bij de eigen werkgroep).
+- **10.** Externe partijen (Frion, een klusbedrijf) als werkgroep met rol extern;
+    externen zien alleen de taken van hun eigen werkgroep.
 - **35.** E-mailadressen kopiëren in het beheerscherm (Iedereen of één werkgroep,
     plakken in BCC). Mail vanuit de app zelf alleen als dit niet genoeg blijkt.
 
