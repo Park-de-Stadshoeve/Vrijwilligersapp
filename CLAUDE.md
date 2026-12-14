@@ -1390,6 +1390,20 @@ en punt 1 (terugkerende taken).
     Mogelijke kleine eerste stap: een terugkerende taak "Speeltuincontrole"
     (elke maand) met de papieren lijst als foto bij gereed melden.
 
+#### Pakket I: handleidingen
+Alleen tekst, geen code. Geen ander pakket raakt dezelfde bestanden.
+- **39.** Handleidingen voor bestuur en beheerder (eigen wens, december
+    2026). Nu: HANDLEIDING.md heeft een deel "Voor het bestuur" (alleen
+    in de app via Hulp, niet in het deelbare document); BEHEER.md is vooral
+    technisch (Supabase, GitHub, SQL) en lang. Nog bepalen: voor wie
+    precies (bestuur/coördinator, beheerder in de app, technisch beheerder
+    of opvolger), in welke vorm (deelbaar Claude-document zoals de
+    handleiding voor vrijwilligers, en/of in de app via Hulp), en wat erin
+    moet (bijv. bestuur: taken maken, toewijzen, meldingen afhandelen,
+    projecten, Overzicht; beheerder: mensen toevoegen en laten stoppen,
+    werkgroepen en plekken, externe partijen, back-up). Bijhouden zoals
+    het deelbare document voor vrijwilligers (bij elke samenvoeging).
+
 ### Gebouwd
 Details per punt in de Stand van zaken.
 - **1.** Terugkerende taken (wens van het bestuur).
