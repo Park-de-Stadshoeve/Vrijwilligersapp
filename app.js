@@ -13,10 +13,11 @@ const ingelogdeGebruiker = {
   werkgroepen: [],
   magAllesZien: false,  // true = bestuur of coördinator
   isBeheerder: false,
-  // Iemand van een externe partij (bijv. Frion of een klusbedrijf)?
-  // Die ziet alleen de taken voor de eigen partij (database/29_externen.sql).
-  isExtern: false,
-  externePartij: null   // nummer van de partij (alleen bij een externe)
+  // Iemand van een externe partij (bijv. Frion of een klusbedrijf)? Die zit
+  // in de werkgroep van die partij en ziet alleen de taken van de eigen
+  // werkgroep(en) en de taken op eigen naam (database/29_externen.sql).
+  // Verder mag een externe hetzelfde als een vrijwilliger.
+  isExtern: false
 };
 
 // Alle werkgroepen. Komen uit de database (zie haalTakenOp).
@@ -140,34 +141,6 @@ function isMijnTaak(taak) {
   return Boolean(taak.toegewezenAanId) && taak.toegewezenAanId === ingelogdeGebruiker.id;
 }
 
-// Is deze taak voor mijn externe partij? (alleen bij iemand van een partij)
-function isVoorMijnPartij(taak) {
-  return ingelogdeGebruiker.isExtern && taak.partijId === ingelogdeGebruiker.externePartij;
-}
-
-// Hoort deze taak onder Mijn taken? Taken op mijn naam, en voor iemand van
-// een externe partij ook de taken voor die partij die nog niemand doet.
-function staatOnderMijnTaken(taak) {
-  return isMijnTaak(taak) || (isVoorMijnPartij(taak) && !taak.toegewezenAanId);
-}
-
-// Naam van een externe partij bij zijn nummer
-function partijNaam(id) {
-  const partij = (lijsten.externePartijen || []).find(p => p.id === id);
-  return partij ? partij.naam : "Externe partij";
-}
-
-// Wie doet de taak? Voor op het kaartje, bijv. "Piet", "Frion",
-// "Anna (Frion)" of "Nog niemand". (Iemand van Frion zelf ziet gewoon "Anna".)
-function wieDoetHet(taak) {
-  if (taak.toegewezenAan && taak.partijId && !ingelogdeGebruiker.isExtern) {
-    return taak.toegewezenAan + " (" + partijNaam(taak.partijId) + ")";
-  }
-  if (taak.toegewezenAan) return taak.toegewezenAan;
-  if (taak.partijId) return partijNaam(taak.partijId);
-  return "Nog niemand";
-}
-
 // De naam van iemand uit de lijst personen ("" als we hem niet kennen)
 function naamVanPersoon(id) {
   const persoon = personen.find(p => p.id === id);
@@ -175,21 +148,22 @@ function naamVanPersoon(id) {
 }
 
 // Mag de ingelogde gebruiker deze taak gereed melden?
-// (Ook: weer openen, foto en opmerking. De database controleert hetzelfde,
-// zie mag_taak_bewerken in database/29_externen.sql.)
+// (Geldt voor vrijwilligers en externen op dezelfde manier: de eigen
+// werkgroep, of de taak staat op je naam. De database controleert hetzelfde,
+// zie mag_taak_bewerken in database/03_rechten.sql.)
 function magGereedMelden(taak) {
-  if (ingelogdeGebruiker.magAllesZien) return true;
-  if (ingelogdeGebruiker.isExtern) return isVoorMijnPartij(taak);
-  return ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep) || isMijnTaak(taak);
+  return ingelogdeGebruiker.magAllesZien
+    || ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep)
+    || isMijnTaak(taak);
 }
 
 // Mag ik deze taak zelf oppakken met "Ik doe dit"?
-// Een vrijwilliger: een vrije taak van de eigen werkgroep, die niet voor een
-// externe partij is. Iemand van een partij: een vrije taak voor die partij.
+// Een vrije, open taak van een eigen werkgroep. Een vrijwilliger ziet ook
+// de taken van andere werkgroepen (bijv. Frion), maar pakt die niet op.
 function magZelfOppakken(taak) {
-  if (taak.status !== "open" || taak.toegewezenAanId) return false;
-  if (ingelogdeGebruiker.isExtern) return isVoorMijnPartij(taak);
-  return !taak.partijId && ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep);
+  return taak.status === "open"
+    && !taak.toegewezenAanId
+    && ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep);
 }
 
 // Maakt een eenvoudige tweede knop (met rand)
@@ -353,81 +327,39 @@ function maakInvoerVeld(labelTekst, soort, waarde, bijWijzigen) {
   return veld;
 }
 
-// Maakt een keuzelijst (select) "wie doet het?".
-//
-// Voor bestuur en coördinator: bovenaan "Nog niemand", dan de leden van de
-// werkgroep, dan alle anderen, en dan per externe partij (bijv. Frion) eerst
-// "Iedereen van Frion" en daarna de mensen van Frion.
-// Voor iemand van een externe partij: "Nog niemand (iedereen van Frion)" en
-// de collega's van die partij.
-//
-// gekozenId/gekozenNaam = wie het nu doet; gekozenPartij = nummer van de
-// partij als de taak voor een partij is.
-// bijKiezen krijgt de gekozen waarde: het nummer van een persoon, "partij:3"
-// voor een hele partij, of "" voor nog niemand (zie leesWieKeuze).
-function maakPersoonKeuzelijst(labelTekst, werkgroep, gekozenId, gekozenNaam, bijKiezen, gekozenPartij = null) {
+// Maakt een keuzelijst (select) met namen. "" wordt getoond als "Nog niemand".
+// Keuzelijst "wie doet het?" voor bestuur en coördinator.
+// Bovenaan "Nog niemand", dan de leden van de werkgroep, dan alle anderen.
+// gekozenId/gekozenNaam = wie het nu doet. bijKiezen krijgt het nummer
+// van de gekozen persoon ("" = nog niemand).
+function maakPersoonKeuzelijst(labelTekst, werkgroep, gekozenId, gekozenNaam, bijKiezen) {
   const label = document.createElement("label");
   label.className = "toewijzen";
   label.textContent = labelTekst;
 
-  const gekozen = gekozenId || (gekozenPartij ? "partij:" + gekozenPartij : "");
   const keuze = document.createElement("select");
-  // <optgroup> = een kopje in de keuzelijst
-  const voegGroepToe = (kopje, opties) => {
-    if (opties.length === 0) return;
+  keuze.append(maakOptie("", "Nog niemand", gekozenId));
+
+  // Twee groepjes. <optgroup> = een kopje in de keuzelijst.
+  const leden = personen.filter(p => p.werkgroepen.includes(werkgroep));
+  const anderen = personen.filter(p => !p.werkgroepen.includes(werkgroep));
+  [["Werkgroep " + werkgroep, leden], ["Anderen", anderen]].forEach(([kopje, groep]) => {
+    if (groep.length === 0) return;
     const groepje = document.createElement("optgroup");
     groepje.label = kopje;
-    opties.forEach(optie => groepje.append(optie));
+    groep.forEach(p => groepje.append(maakOptie(p.id, p.naam, gekozenId)));
     keuze.append(groepje);
-  };
-
-  if (ingelogdeGebruiker.isExtern) {
-    // Iemand van een partij: alleen de eigen collega's (personen bevat alleen die)
-    keuze.append(maakOptie("", "Nog niemand (iedereen van " + partijNaam(ingelogdeGebruiker.externePartij) + ")", gekozen));
-    personen.forEach(p => keuze.append(maakOptie(p.id, p.naam, gekozen)));
-  } else {
-    keuze.append(maakOptie("", "Nog niemand", gekozen));
-    const intern = personen.filter(p => !p.partijId);
-    const leden = intern.filter(p => p.werkgroepen.includes(werkgroep));
-    const anderen = intern.filter(p => !p.werkgroepen.includes(werkgroep));
-    voegGroepToe("Werkgroep " + werkgroep, leden.map(p => maakOptie(p.id, p.naam, gekozen)));
-    voegGroepToe("Anderen", anderen.map(p => maakOptie(p.id, p.naam, gekozen)));
-    // Externe partijen die meedoen (en de partij van deze taak, ook als die uit staat)
-    (lijsten.externePartijen || [])
-      .filter(partij => partij.actief || partij.id === gekozenPartij)
-      .forEach(partij => {
-        voegGroepToe(partij.naam + " (extern)", [
-          maakOptie("partij:" + partij.id, "Iedereen van " + partij.naam, gekozen),
-          ...personen.filter(p => p.partijId === partij.id).map(p => maakOptie(p.id, p.naam, gekozen))
-        ]);
-      });
-  }
+  });
 
   // Staat de taak op naam van iemand die niet in de lijst staat (bijv. gestopt)?
   // Laat die naam dan toch zien, anders lijkt het alsof niemand hem doet.
   if (gekozenId && !personen.some(p => p.id === gekozenId)) {
-    keuze.append(maakOptie(gekozenId, gekozenNaam || "Onbekend", gekozen));
+    keuze.append(maakOptie(gekozenId, gekozenNaam || "Onbekend", gekozenId));
   }
 
   keuze.addEventListener("change", () => bijKiezen(keuze.value));
   label.append(keuze);
   return label;
-}
-
-// Zet de waarde uit de keuzelijst "wie doet het?" om in persoon en partij.
-// "" = nog niemand; "partij:3" = iedereen van partij 3; anders een persoon
-// (de partij is dan die van de persoon, of geen).
-function leesWieKeuze(waarde) {
-  if (waarde.startsWith("partij:")) {
-    return { toegewezenAanId: "", toegewezenAan: "", partijId: Number(waarde.slice(7)) };
-  }
-  if (!waarde) return { toegewezenAanId: "", toegewezenAan: "", partijId: null };
-  const persoon = personen.find(p => p.id === waarde);
-  return {
-    toegewezenAanId: waarde,
-    toegewezenAan: persoon ? persoon.naam : "",
-    partijId: persoon ? persoon.partijId || null : null
-  };
 }
 
 // Eén regel in een keuzelijst
@@ -505,7 +437,7 @@ function maakKleinKaartje(taak) {
   const wanneer = taak.deadline ? "Uiterlijk " + leesbareDatum(taak.deadline) : "Geen datum";
   // Ook wie het doet: zo zie je zonder openklappen welke taken nog vrij zijn
   details.textContent = "📍 " + taak.plek + " · " + wanneer + " · " + taak.werkgroep +
-                        " · " + wieDoetHet(taak);
+                        " · " + (taak.toegewezenAan || "Nog niemand");
   kaart.append(details);
 
   // Waarschuwing in tekst én kleur (nooit alleen kleur)
@@ -568,7 +500,7 @@ function maakTaakKaart(taak, inklapbaar = false) {
 
   const details = document.createElement("p");
   details.className = "details";
-  const wie = wieDoetHet(taak);
+  const wie = taak.toegewezenAan || "Nog niemand";
   const wanneer = taak.deadline ? "Uiterlijk " + leesbareDatum(taak.deadline) : "Geen datum";
   details.textContent = wanneer + " · " + taak.werkgroep + " · " + wie;
   kaart.append(details);
@@ -639,15 +571,8 @@ function maakTaakKaart(taak, inklapbaar = false) {
     if (ingelogdeGebruiker.magAllesZien) {
       kaart.append(maakPersoonKeuzelijst("Toegewezen aan", taak.werkgroep,
         taak.toegewezenAanId, taak.toegewezenAan,
-        waarde => wijsToe(taak, waarde), taak.partijId));
+        persoonId => wijsToe(taak, persoonId)));
       knoppen.push(maakTweedeKnop("✏ Wijzigen", () => openTaakWijzigen(taak)));
-    } else if (isVoorMijnPartij(taak) && personen.length > 1) {
-      // Iemand van een externe partij geeft de taak aan een collega (of
-      // pakt hem zelf: dan staat de eigen naam in de lijst)
-      kaart.append(maakPersoonKeuzelijst("Wie doet het?", taak.werkgroep,
-        taak.toegewezenAanId, taak.toegewezenAan,
-        waarde => wijsToe(taak, waarde), taak.partijId));
-      if (magZelfOppakken(taak)) knoppen.push(maakTweedeKnop("🙋 Ik doe dit", () => pakTaakOp(taak)));
     } else if (magZelfOppakken(taak)) {
       knoppen.push(maakTweedeKnop("🙋 Ik doe dit", () => pakTaakOp(taak)));
     } else if (isMijnTaak(taak)) {
@@ -907,30 +832,20 @@ function isVerbindingsFout(fout) {
 }
 
 // 👤 Toewijzen met de keuzelijst (bestuur en coördinator).
-// Ook voor iemand van een externe partij, binnen de eigen partij.
-// waarde = wat er in de keuzelijst gekozen is: het nummer van een persoon,
-// "partij:3" (iedereen van een externe partij) of "" (aan niemand).
-async function wijsToe(taak, waarde) {
-  // Hoe het was, voor "Ongedaan maken"
-  const vorigeWaarde = taak.toegewezenAanId || (taak.partijId ? "partij:" + taak.partijId : "");
-  const vorigeWie = wieDoetHet(taak);
-  const nieuw = leesWieKeuze(waarde);
-  const gelukt = waarde.startsWith("partij:")
-    ? await vraagDatabase("taak_aan_partij", { taak_id: taak.id, partij: nieuw.partijId })
-    : await vraagDatabase("taak_toewijzen", { taak_id: taak.id, persoon: nieuw.toegewezenAanId || null });
-  if (!gelukt) {
+// persoonId = nummer van de gekozen persoon ("" = aan niemand).
+async function wijsToe(taak, persoonId) {
+  const vorigeId = taak.toegewezenAanId || "";   // onthouden voor "Ongedaan maken"
+  const vorigeNaam = taak.toegewezenAan;
+  if (!await vraagDatabase("taak_toewijzen", { taak_id: taak.id, persoon: persoonId || null })) {
     verversScherm();   // keuzelijst terugzetten op wat er echt bewaard is
     return;
   }
-  taak.toegewezenAanId = nieuw.toegewezenAanId;
-  taak.toegewezenAan = nieuw.toegewezenAan;
-  // "Nog niemand" door iemand van een partij: de taak blijft voor de partij.
-  // Door het bestuur: de taak is daarna ook niet meer voor een partij.
-  if (waarde || !ingelogdeGebruiker.isExtern) taak.partijId = nieuw.partijId;
+  taak.toegewezenAanId = persoonId;
+  taak.toegewezenAan = naamVanPersoon(persoonId);
   takenGewijzigd();
-  let tekst = waarde ? "Toegewezen aan " + wieDoetHet(taak) : "Taak is weer vrij";
-  if (waarde && vorigeWie !== "Nog niemand") tekst += " (was: " + vorigeWie + ")";
-  toonMelding(tekst, () => wijsToe(taak, vorigeWaarde));
+  let tekst = persoonId ? "Toegewezen aan " + taak.toegewezenAan : "Taak is weer vrij";
+  if (persoonId && vorigeNaam) tekst += " (was: " + vorigeNaam + ")";
+  toonMelding(tekst, () => wijsToe(taak, vorigeId));
 }
 
 // ===== FOTO NA AFLOOP =====
@@ -1568,7 +1483,6 @@ function openNieuweTaak(terugScherm) {
     later: true,
     // Vrijwilliger: alvast op eigen naam ("Ik"). Bestuur: nog niemand.
     toegewezenAanId: ingelogdeGebruiker.magAllesZien ? "" : ingelogdeGebruiker.id,
-    partijId: null,    // null = niet voor een externe partij
     deadline: "",
     ...geenTaakFoto()
   };
@@ -1591,7 +1505,6 @@ function openTaakUitMelding(melding) {
     herhaling: "",
     later: false,   // een gebrek uit een melding is Nu aan de beurt
     toegewezenAanId: "",
-    partijId: null,
     deadline: datumOver(melding.gevaarlijk ? DAGEN_GEVAARLIJK : DAGEN_NORMAAL),
     ...geenTaakFoto()   // de foto van de melding staat er al bij
   };
@@ -1614,7 +1527,6 @@ function openTaakWijzigen(taak) {
     later: !!taak.later,
     toegewezenAanId: taak.toegewezenAanId || "",
     toegewezenAan: taak.toegewezenAan,   // naam, voor als iemand niet meer in de lijst staat
-    partijId: taak.partijId || null,     // voor een externe partij? (bijv. Frion)
     deadline: taak.deadline,
     ...geenTaakFoto(),
     fotoVoorafPad: taak.fotoVoorafPad || "",   // de foto die er nu bij staat
@@ -1700,15 +1612,9 @@ function toonTaakFormulier() {
     // Bestuur: persoon kiezen kan pas als de werkgroep bekend is
     const veld = document.createElement("div");
     veld.className = "veld";
-    // (ook een externe partij, bijv. "Iedereen van Frion")
     veld.append(maakPersoonKeuzelijst("Wie gaat het doen? (niet verplicht)", formulier.werkgroep,
       formulier.toegewezenAanId, formulier.toegewezenAan,
-      waarde => {
-        const wie = leesWieKeuze(waarde);
-        formulier.toegewezenAanId = wie.toegewezenAanId;
-        formulier.toegewezenAan = wie.toegewezenAan;
-        formulier.partijId = wie.partijId;
-      }, formulier.partijId));
+      persoonId => { formulier.toegewezenAanId = persoonId; }));
     inhoud.append(veld);
   }
 
@@ -1989,11 +1895,6 @@ async function slaTaakOp() {
     // alleen zichzelf kiezen.
     toegewezenAan: formulier.toegewezenAanId === ingelogdeGebruiker.id ? mijnToewijsNaam
       : naamVanPersoon(formulier.toegewezenAanId) || formulier.toegewezenAan || "",
-    // Voor een externe partij? Bij een persoon: de partij van die persoon
-    // (de database doet dat ook zelf, zie 29_externen.sql).
-    partijId: formulier.toegewezenAanId
-      ? leesWieKeuze(formulier.toegewezenAanId).partijId
-      : formulier.partijId || null,
     deadline: formulier.deadline
   };
 
@@ -2056,7 +1957,6 @@ function taakNaarRij(waarden) {
     herhaling: waarden.herhaling || null,   // null = niet herhalen
     later: !!waarden.later,                 // true = Later, false = Nu (27_later.sql)
     toegewezen_aan: waarden.toegewezenAanId || null,
-    externe_partij: waarden.partijId || null,  // voor een externe partij (29_externen.sql)
     deadline: waarden.deadline || null,
     foto_vooraf: waarden.fotoVoorafPad || null   // foto bij de taak; null = geen
   };
@@ -2126,24 +2026,18 @@ async function maakTaakUitMelding(waarden, melding) {
     }).abortSignal(signaal));
   if (!antwoord.gelukt) return false;
 
-  // Project, herhaling, Later en een externe partij gaan niet mee in de vaste
-  // actie; die zetten we er meteen achteraan. Lukt dat niet, dan bestaat de
-  // taak wel, maar zonder (en op Nu).
-  // (Is de taak voor een persoon van een partij, dan zet de database de
-  // partij al zelf; alleen "Iedereen van …" moet er nog bij.)
+  // Project, herhaling en Later gaan niet mee in de vaste actie; die zetten we
+  // er meteen achteraan. Lukt dat niet, dan bestaat de taak wel, maar zonder
+  // (en op Nu).
   let projectId = waarden.projectId;
   let herhaling = waarden.herhaling;
   let later = waarden.later;
-  let partijId = waarden.toegewezenAanId ? null : waarden.partijId;
-  if (projectId || herhaling || later || partijId) {
+  if (projectId || herhaling || later) {
     const erbij = await stuurNaarDatabase(signaal =>
-      database.from("taken").update({ project: projectId || null, herhaling: herhaling || null, later: !!later,
-                                      ...(partijId ? { externe_partij: partijId } : {}) })
+      database.from("taken").update({ project: projectId || null, herhaling: herhaling || null, later: !!later })
         .eq("id", antwoord.data).select("id").abortSignal(signaal));
-    if (!erbij.gelukt || erbij.data.length === 0) { projectId = null; herhaling = ""; later = false; partijId = null; }
+    if (!erbij.gelukt || erbij.data.length === 0) { projectId = null; herhaling = ""; later = false; }
   }
-  const partijMislukt = !waarden.toegewezenAanId && waarden.partijId && !partijId;
-  if (!waarden.toegewezenAanId) waarden.partijId = partijId;
 
   const taak = {
     id: antwoord.data,   // het nummer van de nieuwe taak
@@ -2163,8 +2057,7 @@ async function maakTaakUitMelding(waarden, melding) {
   melding.taakId = taak.id;
   melding.status = waarden.toegewezenAanId ? "Toegewezen" : "Taak gemaakt";
   const tekst = (waarden.projectId && !projectId) || (waarden.herhaling && !herhaling) || (waarden.later && !later)
-                || partijMislukt
-    ? "Taak " + taakNummer(taak) + " gemaakt, maar zonder project, herhaling, Later of externe partij. Kies die via Wijzigen."
+    ? "Taak " + taakNummer(taak) + " gemaakt, maar zonder project, herhaling of Later. Kies die via Wijzigen."
     : "Taak " + taakNummer(taak) + " gemaakt van de melding";
   toonMelding(tekst, async () => {
     if (await verwijderTaak(taak)) {
@@ -2189,7 +2082,6 @@ async function wijzigTaak(taak, waarden) {
     later: !!taak.later,
     toegewezenAanId: taak.toegewezenAanId || "",
     toegewezenAan: taak.toegewezenAan,
-    partijId: taak.partijId || null,
     deadline: taak.deadline,
     fotoVoorafPad: taak.fotoVoorafPad || ""   // de oude foto staat nog in de fotomap
   };
@@ -2268,8 +2160,8 @@ function bewaarTakenOpToestel() {
   });
 }
 
-// Werkgroepen, plekken, projecten en externe partijen zoals laatst opgehaald (met hun nummers)
-let lijsten = { werkgroepen: [], plekken: [], projecten: [], externePartijen: [] };
+// Werkgroepen, plekken en projecten zoals laatst opgehaald (met hun nummers)
+let lijsten = { werkgroepen: [], plekken: [], projecten: [] };
 
 // Naam van een project bij zijn nummer (ook van een afgerond project)
 function projectNaam(id) {
@@ -2322,7 +2214,7 @@ async function vraagTakenOpBijDatabase() {
       .from("taken")
       .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, gereed_gemeld_op, foto_na_afloop, " +
               "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, later, aangemaakt_door, " +
-              "foto_vooraf, externe_partij, " +
+              "foto_vooraf, " +
               "plek_naam:plekken(naam), werkgroep_naam:werkgroepen(naam), " +
               // de melding waar de taak uit komt (als die er is)
               "melding:meldingen(id, foto, toelichting, gemeld_door)")
@@ -2330,11 +2222,9 @@ async function vraagTakenOpBijDatabase() {
 
     // 2. De namen van alle gebruikers ("Piet", of "Piet P." bij een dubbele voornaam).
     //    Ook van wie gestopt is: die naam blijft bij oude taken staan.
-    //    (Iemand van een externe partij krijgt alleen de namen van collega's
-    //    en van het bestuur, zie 29_externen.sql.)
     const namenVraag = database
       .from("gebruikers_weergave")
-      .select("id, naam, actief, externe_partij")
+      .select("id, naam, actief")
       .abortSignal(stopper.signal);
 
     // 3. Alleen voor bestuur en coördinator: wie zit in welke werkgroep
@@ -2380,27 +2270,17 @@ async function vraagTakenOpBijDatabase() {
       .order("naam")
       .abortSignal(stopper.signal);
 
-    // 8. Alle externe partijen (bijv. Frion), ook uitgezette, op alfabet.
-    //    Zie database/29_externen.sql.
-    const partijenVraag = database
-      .from("externe_partijen")
-      .select("id, naam, actief")
-      .order("naam")
-      .abortSignal(stopper.signal);
-
     // Alle vragen tegelijk versturen, en wachten tot ze allemaal klaar zijn
     const antwoorden = await Promise.all(
-      [takenVraag, namenVraag, ledenVraag, werkgroepenVraag, plekkenVraag, meldingenVraag, projectenVraag,
-       partijenVraag]);
+      [takenVraag, namenVraag, ledenVraag, werkgroepenVraag, plekkenVraag, meldingenVraag, projectenVraag]);
     for (const antwoord of antwoorden) {
       if (antwoord.error) throw antwoord.error;
     }
     const [takenAntwoord, namenAntwoord, ledenAntwoord, werkgroepenAntwoord, plekkenAntwoord,
-           meldingenAntwoord, projectenAntwoord, partijenAntwoord] = antwoorden;
+           meldingenAntwoord, projectenAntwoord] = antwoorden;
 
-    // Werkgroepen, plekken, projecten en externe partijen, in een eenvoudige vorm
+    // Werkgroepen, plekken en projecten, in een eenvoudige vorm
     const lijsten = {
-      externePartijen: partijenAntwoord.data.map(p => ({ id: p.id, naam: p.naam, actief: p.actief })),
       projecten: projectenAntwoord.data.map(p => ({ id: p.id, naam: p.naam, actief: p.actief })),
       werkgroepen: werkgroepenAntwoord.data.map(w => ({ id: w.id, naam: w.naam })),
       plekken: plekkenAntwoord.data.map(p => ({
@@ -2417,18 +2297,13 @@ async function vraagTakenOpBijDatabase() {
     const naamVan = {};
     namenAntwoord.data.forEach(persoon => { naamVan[persoon.id] = persoon.naam; });
 
-    // De lijst personen voor de keuzelijst: alleen wie actief is, op alfabet.
-    // Bestuur en coördinator: iedereen. Iemand van een externe partij: de
-    // collega's van die partij (om een taak aan door te geven). Anderen: niemand.
-    const nieuwePersonen = ingelogdeGebruiker.magAllesZien || ingelogdeGebruiker.isExtern
+    // De lijst personen voor de keuzelijst: alleen wie actief is, op alfabet
+    const nieuwePersonen = ingelogdeGebruiker.magAllesZien
       ? namenAntwoord.data
           .filter(persoon => persoon.actief)
-          .filter(persoon => !ingelogdeGebruiker.isExtern
-                             || persoon.externe_partij === ingelogdeGebruiker.externePartij)
           .map(persoon => ({
             id: persoon.id,
             naam: persoon.naam,
-            partijId: persoon.externe_partij || null,   // null = geen externe
             werkgroepen: ledenAntwoord.data
               .filter(lid => lid.gebruiker === persoon.id)
               .map(lid => lid.werkgroepen.naam)
@@ -2452,7 +2327,6 @@ async function vraagTakenOpBijDatabase() {
         later: !!rij.later,                                 // true = Later (als er tijd is), false = Nu
         toegewezenAanId: rij.toegewezen_aan || "",          // nummer, om te vergelijken
         toegewezenAan: naamVan[rij.toegewezen_aan] || "",   // naam, om te laten zien
-        partijId: rij.externe_partij || null,               // voor een externe partij (null = nee)
         deadline: rij.deadline || "",
         aangemaaktDoor: naamVan[rij.aangemaakt_door] || "",   // wie de taak heeft gemaakt
         status: rij.status,
@@ -2912,8 +2786,7 @@ function toonMijnTaken() {
   const inhoud = document.getElementById("inhoud");
   inhoud.replaceChildren(); // scherm leegmaken
   inhoud.append(maakNieuweTaakKnop("mijn"));
-  // Taken op mijn naam (en bij een externe: ook de vrije taken voor mijn partij)
-  const mijn = taken.filter(taak => staatOnderMijnTaken(taak) && taak.status !== "vervallen");
+  const mijn = taken.filter(taak => isMijnTaak(taak) && taak.status !== "vervallen");
 
   // Keuzelijst Werkgroep: de werkgroepen van jouw taken
   const mijnGroepen = alleWerkgroepen.filter(naam => mijn.some(taak => taak.werkgroep === naam));
@@ -2956,18 +2829,16 @@ function toonWerkgroep() {
     ...alleWerkgroepen.filter(naam => ingelogdeGebruiker.werkgroepen.includes(naam)),
     ...ingelogdeGebruiker.werkgroepen.filter(naam => !alleWerkgroepen.includes(naam))
   ];
-  // Iedereen ziet alle taken (besluit december 2026, 29_externen.sql), behalve
-  // iemand van een externe partij: die krijgt alleen de taken voor de eigen
-  // partij. "Alles" = alle taken die je ziet.
+  // "Alles" = alle taken die je mag zien. Iedereen ziet alle taken (besluit
+  // december 2026, database/29_externen.sql), behalve een externe: die
+  // krijgt alleen de taken van de eigen werkgroep(en).
   //  - bestuur: Alles en elke werkgroep;
   //  - vrijwilliger: eerst "Mijn werkgroepen" (intern "Mijn"), dan Alles en
   //    elke werkgroep;
-  //  - externe: Alles en de werkgroepen waar zijn of haar taken bij horen.
+  //  - externe: Alles en de eigen werkgroep(en).
   let keuzes;
   if (ingelogdeGebruiker.isExtern) {
-    const groepen = alleWerkgroepen.filter(naam => taken.some(taak => taak.werkgroep === naam));
-    taken.forEach(taak => { if (!groepen.includes(taak.werkgroep)) groepen.push(taak.werkgroep); });
-    keuzes = ["Alles", ...groepen];
+    keuzes = ["Alles", ...mijnWerkgroepen];
   } else if (!ingelogdeGebruiker.magAllesZien && mijnWerkgroepen.length > 0) {
     keuzes = ["Mijn", "Alles", ...alleWerkgroepen];
   } else {
@@ -3035,7 +2906,6 @@ async function startApp(profiel) {
   ingelogdeGebruiker.magAllesZien = profiel.rol === "bestuur" || profiel.rol === "coordinator";
   ingelogdeGebruiker.isBeheerder = profiel.isBeheerder;
   ingelogdeGebruiker.isExtern = profiel.rol === "extern";
-  ingelogdeGebruiker.externePartij = profiel.externePartij || null;
   // Knop "Beheer" bovenin alleen voor beheerders (het scherm staat in beheer.js)
   document.getElementById("knop-beheer").hidden = !profiel.isBeheerder;
   // Knop "Overzicht" bovenin alleen voor bestuur en coördinator (rapportage.js)

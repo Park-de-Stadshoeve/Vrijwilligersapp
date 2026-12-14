@@ -47,10 +47,12 @@ zet je op de later-lijst onderaan dit bestand.
   Oppakken alleen bij de eigen werkgroepen.
 - Bestuur en coördinator zien alles, maken en wijzigen taken, wijzen toe en handelen
   meldingen af.
-- Externe partijen (Frion, een klusbedrijf): een taak gaat naar de partij als geheel
-  en de partij verdeelt hem onder de eigen mensen. Een externe ziet alleen de taken
-  van de eigen partij (onder "Mijn taken" ook de vrije taken van de partij), maakt
-  geen taken en mag wel melden.
+- Externe partijen (Frion, een klusbedrijf) zijn gewone werkgroepen (besluit
+  december 2026). Elke medewerker heeft een eigen login met rol extern en zit in
+  de werkgroep van de partij. Een externe ziet alleen de taken van de eigen
+  werkgroep(en) en de taken op eigen naam, en mag verder hetzelfde als een
+  vrijwilliger (oppakken, gereed melden, zelf een taak maken, melden). Een externe
+  is nooit beheerder en krijgt geen mail bij gevaar.
 - Gereed melden, heropenen en foto's aanpassen mag iedereen uit de werkgroep, de
   persoon aan wie de taak is toegewezen, het bestuur en de coördinator.
 - Rechten worden afgedwongen in de database, niet alleen door knoppen te verbergen.
@@ -1052,46 +1054,36 @@ Klaar (inloggen, taken en meldingen werken met de database):
 
 - Vrijwilligers zien alle taken en externe partijen (later-lijst 22 en 10,
   december 2026; branch externen, gemaakt vanaf email-lijst, dus eerst die
-  samenvoegen). Besluiten eigenaar: vrijwilligers zien de hele taak;
-  externen (Frion, een klusbedrijf) krijgen een taak als partij en
-  verdelen hem zelf; externen zien alleen eigen taken. Eigen keuzes
-  (gemeld): vrijwilligers pakken alleen taken van de eigen werkgroep op en
-  geen partijtaken; externen geven alleen door aan collega's van dezelfde
-  partij, maken geen taken, mogen wel melden, zien foto en toelichting van
-  de melding maar niet de naam van de melder. database/29_externen.sql:
-  tabel externe_partijen (naam, actief; zien is_actief, beheren
-  is_beheerder), rol extern met gebruikers.externe_partij (regels
-  extern_heeft_partij, extern_geen_vinkjes), taken.externe_partij;
-  is_extern, mijn_externe_partij, mijn_werkgroepen (leeg voor externen),
-  mag_taak_bewerken; zien-regel taken "iedereen, externen alleen eigen
-  partij"; trigger partij_volgt_persoon; taak_oppakken, taak_toewijzen
-  (bestuur: null maakt ook de partij leeg; externe: null houdt de partij),
-  nieuw taak_aan_partij (alleen bestuur), taak_gereed_melden (volgende keer
-  houdt een actieve partij), gebruikers_weergave (externen alleen
-  collega's en bestuur), gebruiker_wijzigen (8 parameters, oude versie
-  weg), herstel_backup versie 4. test_29 (17 tests, niet lokaal gedraaid:
-  geen Postgres). Edge Function beheer: toevoegen met rol extern en
-  externePartij, BACKUP_TABELLEN met externe_partijen, BACKUP_VERSIE 4.
-  herstel_leegmaken.sql haalt partijen weg. beheer.js: rol Extern (alleen
-  als er partijen zijn), "Van welke organisatie?", kaartje "Extern ·
-  Frion". beheer-lijsten.js: onder Werkgroepen "Externe partijen" met
-  toevoegen, wijzigen, uitzetten (LIJST_SOORTEN). inloggen.js: profiel met
-  externePartij. app.js: isExtern/externePartij, 8e vraag
-  externe_partijen, taak.partijId, staatOnderMijnTaken, magZelfOppakken en
-  magGereedMelden zoals de database, wieDoetHet ("Frion", "Piet (Frion)"),
-  keuzelijst met per partij "Iedereen van …" (waarde "partij:3",
-  leesWieKeuze), wijsToe met taak_aan_partij, formulier en Maak taak met
-  partij; Alle taken voor vrijwilligers: "Mijn werkgroepen" (standaard),
-  Alle werkgroepen en elke werkgroep. DATABASE.md, BEHEER.md (Externe
-  partijen, back-up versie 4), HANDLEIDING.md (Wie ziet wat?; bestuur:
-  Taak voor een externe partij), database/LEESMIJ.md. Getest in de browser
-  met nep-database (375 px: vrijwilliger ziet alles en pakt geen
-  partijtaak op; externe ziet alleen eigen taken, Ik doe dit, doorgeven en
-  Ongedaan maken; bestuur geeft aan partij en terug, formulier met partij;
-  beheer: Extern toevoegen, partijenlijst). VOLGORDE: 29 + test_29 in DEV,
-  functie beheer in DEV plakken, testversie, 29 in PROD, functie beheer in
-  PROD plakken, dan samenvoegen. Deelbaar document: "Wie ziet wat?"
-  bijwerken.
+  samenvoegen). Besluiten eigenaar: vrijwilligers zien de hele taak.
+  Eerste ontwerp (tabel externe_partijen, taak "voor een partij",
+  "Iedereen van Frion") is vóór DEV vervangen door een eenvoudiger
+  ontwerp (besluit eigenaar 14 december 2026): een externe partij is een
+  gewone werkgroep; rol extern = ziet alleen de taken van de eigen
+  werkgroep(en) en op eigen naam, en mag verder precies hetzelfde als een
+  vrijwilliger (ook zelf een taak maken); vrijwilligers zien de taken van
+  Frion wel maar pakken ze niet op (niet hun werkgroep); geen vinkje
+  "extern" bij een werkgroep. database/29_externen.sql (opnieuw
+  geschreven): rol extern in gebruikers_rol_check, regel
+  extern_geen_vinkjes, is_extern(), zien-regel taken "iedereen,
+  externen alleen eigen werkgroep" (not is_extern of toegewezen aan jou
+  of eigen werkgroep), gebruikers_weergave (externe: zichzelf, bestuur,
+  collega's uit dezelfde werkgroep, en wie bij een eigen taak staat),
+  gebruiker_wijzigen (zelfde 7 parameters, rol extern mag, vinkjes uit bij
+  extern, jezelf niet extern). Oppakken, gereed melden, taak maken:
+  ongewijzigd (kijken al naar mijn_werkgroepen). Geen nieuwe tabel,
+  back-up blijft versie 3. test_29 (14 tests, niet lokaal gedraaid: geen
+  Postgres). Edge Function beheer: rol extern mag bij toevoegen, vinkjes
+  uit. beheer.js: rol Extern (niet voor jezelf) met uitleg, vragen
+  Beheerder en Mail bij gevaar verborgen bij extern. app.js: isExtern;
+  Alle taken voor vrijwilligers "Mijn werkgroepen" (standaard), Alle
+  werkgroepen en elke werkgroep; externe alleen Alles en de eigen
+  werkgroep(en); magZelfOppakken kijkt naar toegewezenAanId; externen zien
+  niet wie een melding deed. DATABASE.md, BEHEER.md (Externe partijen),
+  HANDLEIDING.md (Wie ziet wat?, privacy, bestuur: Taak voor een externe
+  partij), database/LEESMIJ.md. VOLGORDE: 29 + test_29 in DEV, functie
+  beheer in DEV plakken, testversie, 29 in PROD, functie beheer in PROD
+  plakken, dan samenvoegen. Deelbaar document: "Wie ziet wat?" en
+  privacy bijwerken.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1127,7 +1119,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   from" blijft main (die toont alleen branches van Vrijwilligersapp-test).
 
 Besluiten (november 2026):
-- Frion valt voorlopig buiten de app (zie later-lijst).
+- Frion valt voorlopig buiten de app (zie later-lijst). Vervangen in december
+  2026: externe partijen zijn werkgroepen met rol extern (later-lijst 10).
 - Inloggen met een code uit de mail in plaats van een link (iPhone-probleem).
 - Alleen vooraf toegevoegde e-mailadressen kunnen inloggen.
 - Voorlopig de ingebouwde mail van Supabase; eigen e-maildienst (Brevo) vóór de
@@ -1419,8 +1412,8 @@ Details per punt in de Stand van zaken.
 - **32.** Nu of Later bij een taak (Later-taken dichtgeklapt onder "Later (N)").
 - **25.** Terugkerende taak: de volgende keer krijgt geen project meer.
 - **22.** Vrijwilligers zien alle taken (oppakken alleen bij de eigen werkgroep).
-- **10.** Externe partijen (Frion, een klusbedrijf): taken aan de partij, die zelf
-    verdeelt; externen zien alleen hun eigen taken.
+- **10.** Externe partijen (Frion, een klusbedrijf) als werkgroep met rol extern;
+    externen zien alleen de taken van hun eigen werkgroep.
 - **35.** E-mailadressen kopiëren in het beheerscherm (Iedereen of één werkgroep,
     plakken in BCC). Mail vanuit de app zelf alleen als dit niet genoeg blijkt.
 

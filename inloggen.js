@@ -229,7 +229,7 @@ async function haalProfielEnStart(gebruikerId) {
 async function haalProfiel(gebruikerId) {
   const { data: gebruiker, error } = await database
     .from("gebruikers")
-    .select("id, voornaam, rol, externe_partij, is_beheerder, actief")
+    .select("id, voornaam, rol, is_beheerder, actief")
     .eq("id", gebruikerId)
     .maybeSingle();
   if (error) throw error;
@@ -246,7 +246,6 @@ async function haalProfiel(gebruikerId) {
     id: gebruiker.id,
     naam: gebruiker.voornaam,
     rol: gebruiker.rol,
-    externePartij: gebruiker.externe_partij || null,   // alleen bij rol extern (bijv. Frion)
     isBeheerder: gebruiker.is_beheerder,
     werkgroepen: leden.map(lid => lid.werkgroepen.naam)
   };
