@@ -1044,7 +1044,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   VOLGORDE: 28 + test_28 in DEV, testversie, 28 in PROD, dan samenvoegen.
   28 + test_28 in DEV: alles goed. Testversie: goed (na een storing bij
   GitHub Pages waarbij bestanden leeg aankwamen; opnieuw neerzetten hielp).
-  28 in PROD uitgevoerd. Samengevoegd (13 december 2026). Klaar.
+  28 in PROD uitgevoerd. Samengevoegd (13 december 2026). Publicatie
+  van main mislukte drie keer (storing bij GitHub Pages); op 14 december
+  2026 opnieuw gestart via Actions > Re-run all jobs: live en
+  gecontroleerd (knop aanwezig, geen lege bestanden). Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
