@@ -1083,7 +1083,13 @@ Klaar (inloggen, taken en meldingen werken met de database):
   partij), database/LEESMIJ.md. VOLGORDE: 29 + test_29 in DEV, functie
   beheer in DEV plakken, testversie, 29 in PROD, functie beheer in PROD
   plakken, dan samenvoegen. Deelbaar document: "Wie ziet wat?" en
-  privacy bijwerken.
+  privacy bijwerken. Getest in de browser met nep-database (375 px:
+  externe ziet alleen Frion en eigen taken, Ik doe dit, formulier alleen
+  Frion, geen melder; vrijwilliger ziet Frion zonder Ik doe dit;
+  beheerformulier Extern zonder vinkjes). 29 + test_29 in DEV: alles
+  goed. Functie beheer in DEV geplakt. Testversie op de telefoon
+  (vrijwilliger ziet alle werkgroepen, externe in werkgroep Frion): alles
+  goed (14 december 2026).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
