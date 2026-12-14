@@ -779,8 +779,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   taak (behalve als "Alles" gekozen is). 25 + test_25 in DEV: goed.
   Testversie op de telefoon: goed. 25 in PROD uitgevoerd. Samengevoegd
   (december 2026). Deelbaar Claude-document bijgewerkt (Zelf een taak
-  maken, Gemaakt door, inleiding, datum). Nog doen: korte aanvulling aan
-  de testers.
+  maken, Gemaakt door, inleiding, datum). Geen mail aan de testers
+  (besluit eigenaar 14 december 2026: wijst zich vanzelf).
 - Taaknummer zichtbaar (later-lijst 23, eigen wens, december 2026; branch
   taaknummer). Besluit: vorm "T123" (T + kolom id; geen databasewijziging).
   app.js: taakNummer(taak); op het kaartje in de titel, bijv. "T17: Hooi
@@ -868,8 +868,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   in de browser met een nagebootst hangend signOut: na 4 s uitgelogd.
   Testversie op de telefoon (huisstijl, streep per tabblad, kip, uitloggen
   en weer inloggen): alles goed (12 december 2026). Samengevoegd (12
-  december 2026). Nog doen: testers laten weten dat het icoon soms pas na
-  opnieuw installeren verandert.
+  december 2026). Geen mail aan de testers over het icoon
+  (besluit eigenaar 14 december 2026).
   Daarna toch een kleur per tabblad (eigen wens, december 2026; branch
   tabkleuren). Gekozen uit varianten A-F: F = witte kopbalk met brede band
   (8px) in de logokleur, titel en knoppen rechtsboven in een donkere tint,
@@ -906,7 +906,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   knop, formulier, versturen met oplichten, Annuleren, bewaren via menu,
   Hulp; bestuur: alle meldingen met knop). Testversie op de telefoon:
   goed. Samengevoegd (december 2026). Deelbaar document bijgewerkt (drie
-  knoppen, stap 1 van melden). Nog doen: korte mail aan de testers.
+  knoppen, stap 1 van melden). Geen mail aan de testers (besluit 14 december 2026).
 - Takenlijst overzichtelijker (pakket A: punten 26, 27, 28, 30, 34, en
   daarmee 6; december 2026; branch takenlijst). Besluiten eigenaar:
   kleinere kaartjes alleen op Alle taken (Mijn taken blijft volledig, zodat
@@ -1094,9 +1094,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   (vrijwilliger ziet alle werkgroepen, externe in werkgroep Frion): alles
   goed (14 december 2026). 29 in PROD uitgevoerd, functie beheer in PROD
   geplakt. Samengevoegd (14 december 2026). Deelbaar document bijgewerkt
-  (Wie ziet wat?, privacy: voornaam en externe partijen, datum). Nog
-  doen: testers laten weten dat ze nu alle taken zien (Mijn werkgroepen /
-  Alle werkgroepen). Klaar.
+  (Wie ziet wat?, privacy: voornaam en externe partijen, datum). Geen
+  mail aan de testers: de veranderingen wijzen zich vanzelf (besluit
+  eigenaar 14 december 2026). Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
