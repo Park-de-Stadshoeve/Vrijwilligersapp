@@ -1092,7 +1092,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   beheerformulier Extern zonder vinkjes). 29 + test_29 in DEV: alles
   goed. Functie beheer in DEV geplakt. Testversie op de telefoon
   (vrijwilliger ziet alle werkgroepen, externe in werkgroep Frion): alles
-  goed (14 december 2026).
+  goed (14 december 2026). 29 in PROD uitgevoerd, functie beheer in PROD
+  geplakt. Samengevoegd (14 december 2026). Deelbaar document bijgewerkt
+  (Wie ziet wat?, privacy: voornaam en externe partijen, datum). Nog
+  doen: testers laten weten dat ze nu alle taken zien (Mijn werkgroepen /
+  Alle werkgroepen). Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
