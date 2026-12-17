@@ -1295,10 +1295,11 @@ iemand dit mist.
 - **4.** Bericht aan de werkgroep als een taak is teruggegeven.
 - **12.** Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
     aan iemand anders geeft. Hangt samen met punt 4.
-- **49.** Bericht aan de melder als een melding op "Geen actie nodig" is
-    gezet, met de reden (vraag eigenaar, december 2026). Nu ziet de melder
-    het alleen als hij zelf onder Meldingen kijkt. Eventueel ook bij Taak
-    gemaakt of Gereed. Via mail (Brevo, zoals de gevaar-mail) of push.
+- **49.** Bericht aan de melder als de status van zijn melding verandert
+    (vraag eigenaar, december 2026): bij Taak gemaakt, Gereed en Geen actie
+    nodig (met de reden). Toegewezen bewust niet (te veel berichten; zegt
+    de melder weinig). Nu ziet de melder het alleen als hij zelf onder
+    Meldingen kijkt. Via mail (Brevo, zoals de gevaar-mail) of push.
     Let op: Ongedaan maken (6 s) moet het bericht tegenhouden, zoals bij
     de welkomstmail. Eerst in de proef navragen of melders dit missen.
 - **38.** Getal op het app-icoon op het beginscherm als er nieuwe taken
