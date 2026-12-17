@@ -1438,9 +1438,12 @@ het grootste; 41-43 zijn klein en kunnen eerst.
     besluit eigenaar nodig, want dat draait een eerder besluit om). Alleen
     voor bestuur en coördinator, dus geen extra tikken voor vrijwilligers.
     Klein: formulier en eventueel een regel in de database.
-- **43.** Van een melding naar de taak tikken (en terug). Aanleiding: een
-    bestuurslid zocht bij een melding (M50) naar "toewijzing wijzigen";
-    toewijzen gebeurt bij de taak. "Taak T123" op het meldingenkaartje
+- **43.** Van een melding naar de taak tikken (en terug), zodat je vanaf
+    een melding snel bij de taak bent om iets te wijzigen of toe te wijzen.
+    (Een bestuurslid dacht dat "Geen actie nodig" niet meer om te zetten
+    was in een taak; dat kan al: Weer openen, dan Maak taak. Eén knop
+    daarvoor is niet nodig, besluit eigenaar december 2026.)
+    "Taak T123" op het meldingenkaartje
     wordt een knop die Alle taken opent met die taak open en in beeld
     (zoals de link uit de gevaar-mail).
 
