@@ -1340,13 +1340,12 @@ Klussen meedoet.
 
 #### Pakket G: beheer en bewaren
 Punt 9 moet af vóór december 2027 (eerste foto's 12 maanden oud);
-advies: voorjaar 2027. Punt 3, 20 en 37 pas als er vraag naar is (37 bij voorkeur
+advies: voorjaar 2027. Punt 20 en 37 pas als er vraag naar is (37 bij voorkeur
 samen met of na punt 9: allebei foto's, back-up en bewaren).
 - **9.** Exporteren en archiveren van taken en meldingen die meer dan 12 maanden geleden
    zijn afgesloten, met foto's en voornamen, naar SharePoint van de stichting (ter
    naslag), inclusief de opmerking na afloop en de vervallen taken. Daarna uit de app verwijderen. Nodig vóór de eerste foto's 12 maanden
    oud zijn: foto's worden pas verwijderd nadat ze zijn geëxporteerd.
-- **3.** Geschiedenis per taak: wie wat wanneer deed.
 - **20.** Feedback over de app (eigen wens, november 2026): vrijwilligers kunnen in
     de app aan de beheerder laten weten dat iets niet werkt, of een idee voor
     een verbetering doorgeven. Besluiten (eigenaar, november 2026): komt
@@ -1519,3 +1518,5 @@ Details per punt in de Stand van zaken.
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
 - **5.** WhatsApp of sms bij een gevaarlijke melding (besluit eigenaar
    december 2026: niet doen; push staat als punt 8 in pakket E).
+- **3.** Geschiedenis per taak: wie wat wanneer deed (besluit eigenaar
+   december 2026: niet doen).
