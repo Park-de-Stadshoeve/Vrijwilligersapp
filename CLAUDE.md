@@ -1448,6 +1448,15 @@ taken, de afdrukstijl (@media print in stijl.css) en rapportage.js.
     een persoonsgegeven op papier (AVG: niet laten slingeren).
 - **46.** Overzicht klikbaar: een tik op een getal (bijv. Klussen, 3 te
     laat) opent Alle taken met die keuzes al ingevuld.
+- **47.** Sorteren (suggestie bestuurslid, uitgebreid door eigenaar,
+    december 2026): de gebruiker kiest zelf de volgorde van een lijst, op
+    nummer, naam (titel), datum, werkgroep, project of plek. Nu vast: taken
+    op datum (zonder datum onderaan), meldingen eerst open, dan gevaarlijk,
+    dan nieuwste. Werk: keuzelijst "Volgorde" (bijv. in de filterrij, of
+    als kolomkop in de tabel van punt 45), keuze onthouden zoals de
+    filters; geldt ook voor Gereed, Later en Vervallen. Let op: niet te
+    veel keuzelijsten bovenaan op de telefoon (ruimte); eventueel alleen
+    op de computer of in de afdruk.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
