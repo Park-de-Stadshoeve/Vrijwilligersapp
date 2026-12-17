@@ -1302,6 +1302,18 @@ iemand dit mist.
     Meldingen kijkt. Via mail (Brevo, zoals de gevaar-mail) of push.
     Let op: Ongedaan maken (6 s) moet het bericht tegenhouden, zoals bij
     de welkomstmail. Eerst in de proef navragen of melders dit missen.
+- **50.** Bericht aan de werkgroep als er een nieuwe taak voor die
+    werkgroep is aangemaakt (eigen wens, december 2026). Let op: bij veel
+    taken tegelijk (Excel-sjabloon, punt 19) niet tientallen berichten;
+    liever bundelen, of alleen bij taken op Nu en op niemands naam.
+    Iedereen moet het kunnen uitzetten (anders gaat men berichten negeren).
+- **51.** Vast bericht aan de werkgroep (bijv. elke week) met de taken
+    die in de komende 2 weken af moeten en nog van niemand zijn (eigen
+    wens, december 2026). Zelfde selectie als "Van niemand" in het
+    Overzicht, maar 14 dagen. Niet sturen als er niets in staat. Werk: een
+    vaste taak die op tijd draait (pg_cron in Supabase of een GitHub
+    Action, gratis) en mail via Brevo. Kan punt 4 grotendeels vervangen
+    (een teruggegeven taak staat er dan vanzelf in).
 - **38.** Getal op het app-icoon op het beginscherm als er nieuwe taken
     voor je zijn (eigen wens, december 2026). Kan technisch (Badging API),
     maar: (1) Android toont geen getal vanuit een web-app, hooguit een
