@@ -1372,6 +1372,13 @@ samen met of na punt 9: allebei foto's, back-up en bewaren).
     tabblad Projecten in Beheer; dubbele naam weigeren zoals bij
     werkgroepen. Afgeronde projecten verwijderen of archiveren: afronden
     bestaat al; echt weghalen pas samen met punt 9 (archiveren).
+- **48.** Veld "Letter(s) van de achternaam" duidelijker (gemeld door een
+    bestuurslid, december 2026): bij toevoegen werd de hele achternaam
+    ingevuld, en de foutmelding "Vul hooguit 3 letters in" stond onderaan
+    zonder te zeggen welk veld. Voorstel (beheer.js): kopje "Eerste
+    letter(s) van de achternaam (niet de hele achternaam)", vakje laat
+    hooguit 3 tekens toe (maxlength), foutmelding noemt het veld. Klein,
+    geen databasewijziging.
 
 #### Pakket H: speeltuincontrole
 Nieuwe, zesde functie (valt buiten de vijf functies bovenaan dit bestand,
