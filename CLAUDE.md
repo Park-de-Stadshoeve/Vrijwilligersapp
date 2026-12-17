@@ -1366,6 +1366,12 @@ samen met of na punt 9: allebei foto's, back-up en bewaren).
     scan-app als één PDF naar SharePoint, en bij gereed melden een
     opmerking; of drie terugkerende taken (blad 1, 2 en 3). Vervalt
     grotendeels voor de speeltuin als punt 36 (checklist in de app) er komt.
+- **44.** Projectnaam wijzigen (suggestie bestuurslid, december 2026):
+    tikfouten in een projectnaam verbeteren. Kan nu alleen in Supabase.
+    Klein: knop bij het project (bijv. naast "Project afronden") of een
+    tabblad Projecten in Beheer; dubbele naam weigeren zoals bij
+    werkgroepen. Afgeronde projecten verwijderen of archiveren: afronden
+    bestaat al; echt weghalen pas samen met punt 9 (archiveren).
 
 #### Pakket H: speeltuincontrole
 Nieuwe, zesde functie (valt buiten de vijf functies bovenaan dit bestand,
@@ -1403,6 +1409,45 @@ Alleen tekst, geen code. Geen ander pakket raakt dezelfde bestanden.
     projecten, Overzicht; beheerder: mensen toevoegen en laten stoppen,
     werkgroepen en plekken, externe partijen, back-up). Bijhouden zoals
     het deelbare document voor vrijwilligers (bij elke samenvoeging).
+
+#### Pakket J: meldingen en taken
+Suggesties van een bestuurslid (december 2026). Raakt het scherm
+Meldingen, het taakformulier en de koppeling melding-taak (tabellen
+meldingen en taken, taak_uit_melding, meldingen_met_status). Punt 40 is
+het grootste; 41-43 zijn klein en kunnen eerst.
+- **40.** Meer taken uit één melding (max 3). Voorbeeld: defecte
+    cameramast, taak 1 noodreparatie door Klussen, taak 2 bedieningsluik
+    bestellen door het bestuur. Nu zit een melding aan één taak vast
+    (kolom meldingen.taak) en de status van de melding volgt die taak.
+    Werk: koppeling omdraaien of een koppeltabel, status van de melding
+    bepalen uit meerdere taken (bijv. Gereed pas als alle taken gereed
+    zijn), taak_uit_melding, "Weer openen"/"Geen actie nodig", back-up en
+    terugzetten. Tot die tijd: tweede taak met de hand maken met "zie M50"
+    in de omschrijving.
+- **41.** Afgehandelde meldingen (Gereed en Geen actie nodig) dichtgeklapt
+    onderaan Meldingen, zoals "Gereed (N)" bij taken, zodat bovenaan alleen
+    staat wat nog aandacht nodig heeft. Klein, alleen app.js.
+- **42.** Reden verplicht bij "Laten vervallen" (nu "niet verplicht";
+    besluit eigenaar nodig, want dat draait een eerder besluit om). Alleen
+    voor bestuur en coördinator, dus geen extra tikken voor vrijwilligers.
+    Klein: formulier en eventueel een regel in de database.
+- **43.** Van een melding naar de taak tikken (en terug). Aanleiding: een
+    bestuurslid zocht bij een melding (M50) naar "toewijzing wijzigen";
+    toewijzen gebeurt bij de taak. "Taak T123" op het meldingenkaartje
+    wordt een knop die Alle taken opent met die taak open en in beeld
+    (zoals de link uit de gevaar-mail).
+
+#### Pakket K: printen en overzichten
+Suggesties van een bestuurslid (december 2026). Raakt de lijsten op Alle
+taken, de afdrukstijl (@media print in stijl.css) en rapportage.js.
+- **45.** Nette afdruk van een takenlijst (en meldingenlijst): als tabel
+    in plaats van kaartjes met knoppen, met de gekozen filters, printdatum
+    en paginanummers; ook te bewaren als PDF via het afdrukvenster. Plus
+    een keuzelijst "Wie" (toegewezen aan, of "Van niemand") naast
+    Werkgroep, Project, Plek en Datum. Let op: een afdruk met namen is
+    een persoonsgegeven op papier (AVG: niet laten slingeren).
+- **46.** Overzicht klikbaar: een tik op een getal (bijv. Klussen, 3 te
+    laat) opent Alle taken met die keuzes al ingevuld.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
