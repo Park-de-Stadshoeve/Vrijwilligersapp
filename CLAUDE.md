@@ -1108,6 +1108,39 @@ Klaar (inloggen, taken en meldingen werken met de database):
   zonder testversie (besluit eigenaar: klein, alleen beheerscherm; 19
   december 2026). Klaar.
 
+- Meldingen en taken, kleine punten (later-lijst 41, 42, 43 uit pakket J
+  en 44 uit pakket G; december 2026; branch meldingen-projecten). Geen
+  databasewijziging.
+  41: op Meldingen staan Gereed en Geen actie nodig dichtgeklapt onderaan,
+  elk onder een eigen kopje "Gereed (N)" en "Geen actie nodig (N)" (eigen
+  wens; maakAfgehandeldDeel(status, lijst), afgehandeldOpen per status;
+  nieuwste eerst; zoeken klapt open; geen open meldingen = "Er staan geen
+  meldingen open."). 42: reden verplicht bij Laten vervallen (besluit eigenaar 19
+  december 2026, draait "niet verplicht" om; alleen in de app gecontroleerd,
+  taak_laten_vervallen accepteert nog null). 43: op het meldingenkaartje
+  knop "➜ Bekijk taak T17: titel" (openTaakOpAlleTaken: Werkgroep = die van
+  de taak of Alles, Project/Plek/Datum/zoekvak leeg, Later/Gereed/Vervallen
+  open, kaartje groot, in beeld en opgelicht); op het taakkaartje "➜ Bekijk
+  melding M45" als de melding in je lijst staat (openMeldingOpScherm, ook
+  gebruikt door de link uit de gevaar-mail: filters uit, juiste kopje open).
+  maakLinkKnop (.link-knop, 48 px hoog, onderstreept), zetKaartInBeeld;
+  kaartjes hebben data-taak. Regel "Melding M45 van …" staat nu ook bij een
+  melding zonder foto. 44: naast "Project afronden" de knop "Naam wijzigen"
+  (besluit eigenaar: knop, niet tikken op de naam; maakProjectAfrondKnop
+  geeft nu een rij met twee knoppen, of het tekstvak met Annuleren/Opslaan
+  als projectNaamBezig; wijzigProjectNaam: update in projecten, regels uit
+  19, dubbele naam ook met andere hoofdletters geweigerd, Ongedaan maken =
+  oude naam; menutik sluit het tekstvak). HANDLEIDING.md (Wat gebeurt er
+  met je melding?, Niet meer nodig?, Meldingen afhandelen, Tikfout in de
+  naam?), BEHEER.md (Laten vervallen). Getest in de browser met
+  nep-database (375 px: Gereed en Geen actie nodig apart dicht/open,
+  zoeken, Bekijk taak met filters aan, terug naar melding, afgehandelde
+  melding, reden leeg geweigerd en met reden verstuurd, vrijwilliger zonder
+  knop bij andermans melding; naam wijzigen, Ongedaan maken, dubbele en
+  lege naam). Samengevoegd zonder testversie (besluit eigenaar, 19
+  december 2026). Deelbaar document bijgewerkt (alinea over Gereed/Geen
+  actie nodig en Bekijk taak onder "Wat gebeurt er met je melding?").
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1368,6 +1401,7 @@ samen met of na punt 9: allebei foto's, back-up en bewaren).
    zijn afgesloten, met foto's en voornamen, naar SharePoint van de stichting (ter
    naslag), inclusief de opmerking na afloop en de vervallen taken. Daarna uit de app verwijderen. Nodig vóór de eerste foto's 12 maanden
    oud zijn: foto's worden pas verwijderd nadat ze zijn geëxporteerd.
+   Ook afgeronde projecten zonder taken in de app weghalen (uit punt 44).
 - **20.** Feedback over de app (eigen wens, november 2026): vrijwilligers kunnen in
     de app aan de beheerder laten weten dat iets niet werkt, of een idee voor
     een verbetering doorgeven. Besluiten (eigenaar, november 2026): komt
@@ -1394,12 +1428,6 @@ samen met of na punt 9: allebei foto's, back-up en bewaren).
     scan-app als één PDF naar SharePoint, en bij gereed melden een
     opmerking; of drie terugkerende taken (blad 1, 2 en 3). Vervalt
     grotendeels voor de speeltuin als punt 36 (checklist in de app) er komt.
-- **44.** Projectnaam wijzigen (suggestie bestuurslid, december 2026):
-    tikfouten in een projectnaam verbeteren. Kan nu alleen in Supabase.
-    Klein: knop bij het project (bijv. naast "Project afronden") of een
-    tabblad Projecten in Beheer; dubbele naam weigeren zoals bij
-    werkgroepen. Afgeronde projecten verwijderen of archiveren: afronden
-    bestaat al; echt weghalen pas samen met punt 9 (archiveren).
 
 #### Pakket H: speeltuincontrole
 Nieuwe, zesde functie (valt buiten de vijf functies bovenaan dit bestand,
@@ -1441,8 +1469,8 @@ Alleen tekst, geen code. Geen ander pakket raakt dezelfde bestanden.
 #### Pakket J: meldingen en taken
 Suggesties van een bestuurslid (december 2026). Raakt het scherm
 Meldingen, het taakformulier en de koppeling melding-taak (tabellen
-meldingen en taken, taak_uit_melding, meldingen_met_status). Punt 40 is
-het grootste; 41-43 zijn klein en kunnen eerst.
+meldingen en taken, taak_uit_melding, meldingen_met_status). De kleine
+punten 41-43 zijn gebouwd; alleen punt 40 is nog open.
 - **40.** Meer taken uit één melding (max 3). Voorbeeld: defecte
     cameramast, taak 1 noodreparatie door Klussen, taak 2 bedieningsluik
     bestellen door het bestuur. Nu zit een melding aan één taak vast
@@ -1452,21 +1480,6 @@ het grootste; 41-43 zijn klein en kunnen eerst.
     zijn), taak_uit_melding, "Weer openen"/"Geen actie nodig", back-up en
     terugzetten. Tot die tijd: tweede taak met de hand maken met "zie M50"
     in de omschrijving.
-- **41.** Afgehandelde meldingen (Gereed en Geen actie nodig) dichtgeklapt
-    onderaan Meldingen, zoals "Gereed (N)" bij taken, zodat bovenaan alleen
-    staat wat nog aandacht nodig heeft. Klein, alleen app.js.
-- **42.** Reden verplicht bij "Laten vervallen" (nu "niet verplicht";
-    besluit eigenaar nodig, want dat draait een eerder besluit om). Alleen
-    voor bestuur en coördinator, dus geen extra tikken voor vrijwilligers.
-    Klein: formulier en eventueel een regel in de database.
-- **43.** Van een melding naar de taak tikken (en terug), zodat je vanaf
-    een melding snel bij de taak bent om iets te wijzigen of toe te wijzen.
-    (Een bestuurslid dacht dat "Geen actie nodig" niet meer om te zetten
-    was in een taak; dat kan al: Weer openen, dan Maak taak. Eén knop
-    daarvoor is niet nodig, besluit eigenaar december 2026.)
-    "Taak T123" op het meldingenkaartje
-    wordt een knop die Alle taken opent met die taak open en in beeld
-    (zoals de link uit de gevaar-mail).
 
 #### Pakket K: printen en overzichten
 Suggesties van een bestuurslid (december 2026). Raakt de lijsten op Alle
@@ -1530,6 +1543,12 @@ Details per punt in de Stand van zaken.
     plakken in BCC). Mail vanuit de app zelf alleen als dit niet genoeg blijkt.
 - **48.** Veld "Letter(s) van de achternaam" duidelijker (kopje, hooguit 3
     tekens, foutmelding noemt het veld).
+- **41.** Afgehandelde meldingen dichtgeklapt onderaan Meldingen, onder
+    "Gereed (N)" en "Geen actie nodig (N)".
+- **42.** Reden verplicht bij "Laten vervallen" (alleen in de app).
+- **43.** Van een melding naar de taak tikken en terug ("Bekijk taak",
+    "Bekijk melding").
+- **44.** Projectnaam wijzigen (knop "Naam wijzigen" naast "Project afronden").
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
