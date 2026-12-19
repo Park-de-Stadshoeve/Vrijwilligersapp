@@ -1098,6 +1098,15 @@ Klaar (inloggen, taken en meldingen werken met de database):
   mail aan de testers: de veranderingen wijzen zich vanzelf (besluit
   eigenaar 14 december 2026). Klaar.
 
+- Veld "Letter(s) van de achternaam" duidelijker (later-lijst 48, december
+  2026; branch letter-veld). beheer.js: kopje "Eerste letter(s) van de
+  achternaam (niet de hele achternaam)", vakje maxLength 3, foutzinnen
+  noemen het veld (foutmelding blijft onderaan, zoals bij de andere
+  velden; besluit eigenaar). BEHEER.md bijgewerkt. Geen databasewijziging.
+  Getest in de browser met nep-database (375 px: kopje op twee regels,
+  "Pietersen" wordt "Pie", leeg vakje geeft de nieuwe foutzin). Nog: testversie
+  op de telefoon, samenvoegen.
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
