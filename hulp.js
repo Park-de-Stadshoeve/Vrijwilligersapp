@@ -59,6 +59,9 @@ knopHeleHandleiding.addEventListener("click", () => openHulp(true));
 async function openHulp(heleHandleiding) {
   if (!hulpVenster.open) hulpVenster.showModal();   // showModal = venster bovenop alles
   knopHeleHandleiding.hidden = heleHandleiding;
+  // Versienummer onderaan (APP_VERSIE staat bovenaan app.js)
+  document.getElementById("hulp-versie").textContent = "Versie " + APP_VERSIE +
+    (heleHandleiding ? "" : " · Wat er nieuw is, staat onder Hele handleiding.");
 
   // Eerste keer: de handleiding ophalen. Zonder bereik komt hij uit de kopie
   // op het toestel (de service worker bewaart HANDLEIDING.md mee).
