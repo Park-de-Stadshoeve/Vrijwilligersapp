@@ -423,6 +423,7 @@ function maakKaartKop(taak, isOpen, bijTik) {
 function maakKleinKaartje(taak) {
   const kaart = document.createElement("article");
   kaart.className = "taak taak-klein";
+  kaart.dataset.taak = taak.id;   // om hem terug te vinden (knop "Bekijk taak")
   if (taak.status === "gereed" || taak.status === "vervallen") kaart.classList.add("taak-klaar");
 
   const openKlappen = () => {
@@ -456,6 +457,7 @@ function maakKleinKaartje(taak) {
 function maakTaakKaart(taak, inklapbaar = false) {
   const kaart = document.createElement("article");
   kaart.className = "taak";
+  kaart.dataset.taak = taak.id;   // om hem terug te vinden (knop "Bekijk taak")
   // Gereed of vervallen: grijs kaartje (stijl.css), zodat het niet lijkt op
   // een open taak. Het woord "Gereed" of "Vervallen" staat er ook in tekst.
   if (taak.status === "gereed" || taak.status === "vervallen") kaart.classList.add("taak-klaar");
@@ -537,11 +539,11 @@ function maakTaakKaart(taak, inklapbaar = false) {
 
   // Komt de taak uit een melding? Dan de "voor"-foto, de toelichting en wie
   // het meldde (voor als er meer informatie nodig is).
-  if (taak.meldingFotoPad) {
+  if (taak.meldingId || taak.meldingFotoPad) {
     const link = geldigeFotoLink(taak.meldingFotoPad);
     if (link) {
       kaart.append(maakFotoMetLabel(link, "Foto bij melding", "Foto bij de melding: " + taak.titel));
-    } else {
+    } else if (taak.meldingFotoPad) {
       const zonder = document.createElement("p");
       zonder.className = "details foto-label";
       zonder.textContent = "📷 Er is een foto bij de melding. Die zie je als je weer bereik hebt.";
@@ -553,6 +555,13 @@ function maakTaakKaart(taak, inklapbaar = false) {
                            (taak.meldingDoor ? " van " + taak.meldingDoor : "") +
                            (taak.meldingTekst ? ": " + taak.meldingTekst : "");
     kaart.append(herkomst);
+    // Staat de melding in je lijst (bestuur: altijd; vrijwilliger: als je
+    // hem zelf deed)? Dan een knop terug naar die melding (later-lijst 43).
+    const melding = meldingen.find(m => m.id === taak.meldingId);
+    if (melding) {
+      kaart.append(maakLinkKnop("Bekijk melding " + meldingNummer(melding),
+        () => openMeldingOpScherm(melding)));
+    }
   }
 
   const status = document.createElement("span");
@@ -1211,18 +1220,57 @@ function toonMeldingen() {
     const gefilterd = filterOpPlek(lijst, gekozenPlekMeldingen)
       .filter(m => !alleenGevaarlijk || m.gevaarlijk);
     const gevonden = gefilterd.filter(meldingPastBijZoekwoord);
-    if (gevonden.length === 0) {
+    // Bovenaan wat nog aandacht nodig heeft; Gereed en Geen actie nodig
+    // dichtgeklapt onderaan onder "Afgehandeld (N)" (later-lijst 41)
+    const open = gevonden.filter(m => !isMeldingKlaar(m));
+    const afgehandeld = gevonden.filter(isMeldingKlaar);
+    if (open.length === 0) {
       const leeg = document.createElement("p");
       leeg.className = "leeg";
       if (lijst.length === 0) leeg.textContent = "Er zijn nog geen meldingen.";
+      else if (afgehandeld.length > 0) leeg.textContent = "Er staan geen meldingen open.";
       else if (isAanHetZoeken(zoekMeldingen)) leeg.textContent = "Niets gevonden. Probeer een ander woord, of een nummer zoals M45.";
       else leeg.textContent = "Geen meldingen met deze keuze. Kies hierboven iets anders.";
       lijstVak.append(leeg);
     }
-    gevonden.forEach(m => lijstVak.append(maakMeldingKaart(m)));
+    open.forEach(m => lijstVak.append(maakMeldingKaart(m)));
+    lijstVak.append(maakAfgehandeldDeel(afgehandeld));
   };
   tekenLijst();
   markeerMenu("meldingen");
+}
+
+// ===== AFGEHANDELDE MELDINGEN (later-lijst 41) =====
+// Meldingen met status Gereed of Geen actie nodig staan dichtgeklapt onderaan,
+// net als "Gereed (N)" bij de taken. Tijdens het zoeken staan ze open (met een
+// kopje in plaats van een knop), zodat je ze ook vindt.
+let afgehandeldOpen = false;   // staat het kopje "Afgehandeld (N)" open?
+
+function maakAfgehandeldDeel(afgehandeld) {
+  const deel = document.createElement("section");
+  if (afgehandeld.length === 0) return deel;
+  const tekst = "Afgehandeld (" + afgehandeld.length + ")";
+  let isOpen = afgehandeldOpen;
+  if (isAanHetZoeken(zoekMeldingen)) {
+    const kop = document.createElement("h2");
+    kop.className = "deel-kop";
+    kop.textContent = tekst;
+    deel.append(kop);
+    isOpen = true;
+  } else {
+    const knop = maakTweedeKnop((isOpen ? "▾ " : "▸ ") + tekst, () => {
+      afgehandeldOpen = !afgehandeldOpen;
+      verversScherm();
+    });
+    knop.setAttribute("aria-expanded", isOpen);
+    deel.append(knop);
+  }
+  if (isOpen) {
+    // Nieuwste melding bovenaan
+    [...afgehandeld].sort((a, b) => b.datum.localeCompare(a.datum))
+      .forEach(m => deel.append(maakMeldingKaart(m)));
+  }
+  return deel;
 }
 
 // Volgorde meldingen: openstaande eerst, daarin gevaarlijk eerst, dan nieuwste bovenaan
@@ -1282,11 +1330,15 @@ function maakMeldingKaart(melding) {
   kaart.append(details);
 
   // Is er een taak van gemaakt? Laat zien welke en bij wie.
+  // De taak staat alleen in je lijst als je hem mag zien; tik = naar die taak
+  // op Alle taken (later-lijst 43).
   const taak = vindTaak(melding.taakId);
   if (taak) {
+    kaart.append(maakLinkKnop("Bekijk taak " + taakNummer(taak) + ": " + taak.titel,
+      () => openTaakOpAlleTaken(taak)));
     const taakInfo = document.createElement("p");
     taakInfo.className = "details";
-    taakInfo.textContent = "Taak " + taakNummer(taak) + ": " + taak.titel + " · " + taak.werkgroep + " · " + (taak.toegewezenAan || "Nog niemand");
+    taakInfo.textContent = taak.werkgroep + " · " + (taak.toegewezenAan || "Nog niemand");
     kaart.append(taakInfo);
   }
 
@@ -1783,13 +1835,26 @@ function maakVervalDeel(formulier) {
     deel.append(knop);
     return deel;
   }
-  const veld = maakInvoerVeld("Waarom vervalt de taak? (niet verplicht)", "lang", formulier.vervalReden,
+  // De reden is verplicht (later-lijst 42, besluit eigenaar december 2026):
+  // de werkgroep ziet hem op het kaartje onder "Vervallen". Alleen in de app
+  // gecontroleerd; de database staat een lege reden nog toe.
+  const veld = maakInvoerVeld("Waarom vervalt de taak?", "lang", formulier.vervalReden,
     waarde => { formulier.vervalReden = waarde; });
   veld.classList.add("opmerking-veld");
   veld.querySelector("textarea").maxLength = OPMERKING_MAX;
   veld.querySelector("textarea").placeholder = "Bijv. het hek wordt in het voorjaar vervangen";
   deel.append(veld);
-  const doe = maakHoofdKnop("Laten vervallen", () => laatTaakVervallen(formulier.taak, formulier.vervalReden.trim()));
+  const fout = document.createElement("p");
+  fout.className = "fout";
+  fout.setAttribute("role", "alert");
+  deel.append(fout);
+  const doe = maakHoofdKnop("Laten vervallen", () => {
+    if (!formulier.vervalReden.trim()) {
+      fout.textContent = "Schrijf kort op waarom de taak vervalt.";
+      return;
+    }
+    laatTaakVervallen(formulier.taak, formulier.vervalReden.trim());
+  });
   doe.classList.add("knop-vervallen");
   deel.append(doe);
   deel.append(maakTweedeKnop("Toch niet", () => {
@@ -2937,24 +3002,77 @@ if (new URLSearchParams(location.search).has("melding")) {
 function toonMeldingUitLink() {
   const nummer = meldingUitLink;
   meldingUitLink = null;            // maar één keer
+  const melding = meldingen.find(m => m.id === nummer);
+  if (melding && openMeldingOpScherm(melding)) return;
+  // Niet in de lijst: geen bereik (oude lijst), of je mag hem niet zien
   zoekMeldingen = "";
   toonMeldingen();
-  if (!zetMeldingInBeeld(nummer)) {
-    // Niet in de lijst: geen bereik (oude lijst), of je mag hem niet zien
-    toonMelding("Die melding staat niet in je lijst. Heb je geen bereik? Tik dan straks op Meldingen.");
-  }
+  toonMelding("Die melding staat niet in je lijst. Heb je geen bereik? Tik dan straks op Meldingen.");
 }
 
 // Brengt het kaartje van een melding in beeld en laat het even oplichten
 // (stijl.css: .oplichten). Gebruikt bij de link uit de gevaar-mail en na
 // het versturen van een nieuwe melding. Geeft false als het kaartje er niet is.
 function zetMeldingInBeeld(nummer) {
-  const kaart = document.querySelector('[data-melding="' + nummer + '"]');
+  return zetKaartInBeeld('[data-melding="' + nummer + '"]');
+}
+
+// Zelfde voor elk kaartje (melding of taak), via een "selector": een
+// zoekopdracht naar een stukje van de pagina, bijv. [data-taak="17"].
+function zetKaartInBeeld(selector) {
+  const kaart = document.querySelector(selector);
   if (!kaart) return false;
   kaart.scrollIntoView({ block: "center" });
   kaart.classList.add("oplichten");
   setTimeout(() => kaart.classList.remove("oplichten"), 4000);
   return true;
+}
+
+// ===== VAN MELDING NAAR TAAK EN TERUG (later-lijst 43) =====
+// Een knop die eruitziet als een onderstreepte tekst met een pijl ervoor
+// (stijl.css: .link-knop). Toch 48 px hoog, zodat hij makkelijk te raken is.
+function maakLinkKnop(tekst, actie) {
+  const knop = document.createElement("button");
+  knop.className = "link-knop";
+  knop.textContent = "➜ " + tekst;
+  knop.addEventListener("click", actie);
+  return knop;
+}
+
+// Opent Alle taken met deze taak open en in beeld. Filters die de taak
+// zouden verbergen gaan uit: Werkgroep = de werkgroep van de taak (of Alle
+// werkgroepen als je die werkgroep niet kunt kiezen), Project, Plek, Datum en
+// het zoekvak leeg. Staat de taak onder Later, Gereed of Vervallen, dan klapt
+// dat deel open.
+function openTaakOpAlleTaken(taak) {
+  zoekTaken = "";
+  gekozenProjectId = null;
+  gekozenPlekTaken = "";
+  gekozenUiterlijk = "";
+  const magWerkgroepKiezen = ingelogdeGebruiker.isExtern
+    ? ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep)
+    : alleWerkgroepen.includes(taak.werkgroep);
+  gekozenWerkgroep = magWerkgroepKiezen ? taak.werkgroep : "Alles";
+  if (taak.status === "gereed") gereedOpen = true;
+  if (taak.status === "vervallen") vervallenOpen = true;
+  if (taak.status === "open" && taak.later) laterOpen = true;
+  openKaarten.add(taak.id);
+  toonWerkgroep();
+  if (!zetKaartInBeeld('[data-taak="' + taak.id + '"]')) {
+    toonMelding("Die taak staat niet in de lijst. Tik op Alle taken om de lijst te verversen.");
+  }
+}
+
+// Opent Meldingen met deze melding in beeld. Zoekvak en filters gaan uit;
+// is de melding afgehandeld, dan klapt "Afgehandeld (N)" open.
+// Geeft false als het kaartje er toch niet is.
+function openMeldingOpScherm(melding) {
+  zoekMeldingen = "";
+  gekozenPlekMeldingen = "";
+  alleenGevaarlijk = false;
+  if (isMeldingKlaar(melding)) afgehandeldOpen = true;
+  toonMeldingen();
+  return zetMeldingInBeeld(melding.id);
 }
 
 // Eerst inloggen (of nagaan of je al bent ingelogd). Staat in inloggen.js.

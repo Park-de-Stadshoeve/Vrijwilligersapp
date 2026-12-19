@@ -453,7 +453,8 @@ niet doorging (ook later in het archief).
 - **Wie?** Alleen bestuur en coördinator, en alleen bij een **open** taak. Een gereed
   gemelde taak zet je eerst weer open.
 - **Hoe?** Tik bij de taak op **✏ Wijzigen**, helemaal onderaan op **Laten
-  vervallen**, vul eventueel in waarom (niet verplicht) en tik nog een keer op
+  vervallen**, vul in waarom (verplicht sinds december 2026; alleen de app
+  controleert dit, de database niet) en tik nog een keer op
   **Laten vervallen**. Vergist? Tik meteen op **Ongedaan maken**.
 - **Komt de taak uit een melding?** Dan staat de melding daarna weer op "Nieuw". Je
   kunt er opnieuw een taak van maken of hem op "Geen actie nodig" zetten.
