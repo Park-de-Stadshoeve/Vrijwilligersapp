@@ -1098,6 +1098,16 @@ Klaar (inloggen, taken en meldingen werken met de database):
   mail aan de testers: de veranderingen wijzen zich vanzelf (besluit
   eigenaar 14 december 2026). Klaar.
 
+- Veld "Letter(s) van de achternaam" duidelijker (later-lijst 48, december
+  2026; branch letter-veld). beheer.js: kopje "Eerste letter(s) van de
+  achternaam (niet de hele achternaam)", vakje maxLength 3, foutzinnen
+  noemen het veld (foutmelding blijft onderaan, zoals bij de andere
+  velden; besluit eigenaar). BEHEER.md bijgewerkt. Geen databasewijziging.
+  Getest in de browser met nep-database (375 px: kopje op twee regels,
+  "Pietersen" wordt "Pie", leeg vakje geeft de nieuwe foutzin). Samengevoegd
+  zonder testversie (besluit eigenaar: klein, alleen beheerscherm; 19
+  december 2026). Klaar.
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1390,13 +1400,6 @@ samen met of na punt 9: allebei foto's, back-up en bewaren).
     tabblad Projecten in Beheer; dubbele naam weigeren zoals bij
     werkgroepen. Afgeronde projecten verwijderen of archiveren: afronden
     bestaat al; echt weghalen pas samen met punt 9 (archiveren).
-- **48.** Veld "Letter(s) van de achternaam" duidelijker (gemeld door een
-    bestuurslid, december 2026): bij toevoegen werd de hele achternaam
-    ingevuld, en de foutmelding "Vul hooguit 3 letters in" stond onderaan
-    zonder te zeggen welk veld. Voorstel (beheer.js): kopje "Eerste
-    letter(s) van de achternaam (niet de hele achternaam)", vakje laat
-    hooguit 3 tekens toe (maxlength), foutmelding noemt het veld. Klein,
-    geen databasewijziging.
 
 #### Pakket H: speeltuincontrole
 Nieuwe, zesde functie (valt buiten de vijf functies bovenaan dit bestand,
@@ -1525,6 +1528,8 @@ Details per punt in de Stand van zaken.
     externen zien alleen de taken van hun eigen werkgroep.
 - **35.** E-mailadressen kopiëren in het beheerscherm (Iedereen of één werkgroep,
     plakken in BCC). Mail vanuit de app zelf alleen als dit niet genoeg blijkt.
+- **48.** Veld "Letter(s) van de achternaam" duidelijker (kopje, hooguit 3
+    tekens, foutmelding noemt het veld).
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.

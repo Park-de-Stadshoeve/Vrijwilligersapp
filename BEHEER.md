@@ -188,9 +188,10 @@ gevaar". Wie gestopt is, staat onderaan.
   telefoon bewaard.
 - Zie je de knop niet, terwijl je wel beheerder bent? Log uit en weer in.
 - **Iemand toevoegen:** tik op **+ Iemand toevoegen**. Vul het e-mailadres, de
-  voornaam en de letter(s) van de achternaam in, kies rol en werkgroepen en tik
-  op **Toevoegen**. Bij een achternaam met tussenvoegsel mag je tot 3 letters
-  invullen, bijvoorbeeld **vdP** voor van der Pol. De letters zie je alleen als
+  voornaam en de eerste letter(s) van de achternaam in (niet de hele
+  achternaam), kies rol en werkgroepen en tik op **Toevoegen**. Bij een
+  achternaam met tussenvoegsel mag je tot 3 letters invullen, bijvoorbeeld
+  **vdP** voor van der Pol; meer passen er niet in het vakje. De letters zie je alleen als
   twee mensen dezelfde voornaam hebben ("Piet vdP."). Vergist? Tik meteen op **Ongedaan maken** (kan tot 10 minuten
   na het toevoegen, zolang de persoon nog niets heeft gedaan).
   Bij **Welkomstmail sturen?** staat standaard **Ja**: de persoon krijgt een mail

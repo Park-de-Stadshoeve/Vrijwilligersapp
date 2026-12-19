@@ -354,8 +354,11 @@ function toonGebruikerFormulier() {
   // Letter(s) van de achternaam: alleen te zien als twee mensen dezelfde
   // voornaam hebben ("Piet P."). Bij een achternaam met tussenvoegsel mag
   // het ook "vdP" zijn (van der Pol). De database staat 1 tot 3 tekens toe.
-  const letterVeld = maakInvoerVeld("Letter(s) van de achternaam", "tekst", formulier.letter,
-    waarde => { formulier.letter = waarde; });
+  // Het kopje zegt er expres bij "niet de hele achternaam": dat ging eerder
+  // mis (later-lijst 48). maxLength = er passen hooguit 3 tekens in het vakje.
+  const letterVeld = maakInvoerVeld("Eerste letter(s) van de achternaam (niet de hele achternaam)",
+    "tekst", formulier.letter, waarde => { formulier.letter = waarde; });
+  letterVeld.querySelector("input").maxLength = 3;
   const letterVoorbeeld = document.createElement("p");
   letterVoorbeeld.className = "foto-tip";   // zelfde grijze uitlegtekst als bij de foto
   letterVoorbeeld.textContent = "Bijvoorbeeld P, of vdP bij van der Pol.";
@@ -502,8 +505,13 @@ function controleerFormulier(formulier) {
     return "Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.";
   }
   if (!formulier.voornaam.trim()) return "Vul een voornaam in.";
-  if (!formulier.letter.trim())   return "Vul de letter(s) van de achternaam in, bijvoorbeeld P of vdP.";
-  if (formulier.letter.trim().length > 3) return "Vul hooguit 3 letters in, bijvoorbeeld vdP.";
+  // De foutzinnen noemen het veld, want ze staan onderaan het formulier.
+  if (!formulier.letter.trim()) {
+    return "Vul bij 'Letter(s) van de achternaam' iets in, bijvoorbeeld P of vdP.";
+  }
+  if (formulier.letter.trim().length > 3) {
+    return "Bij 'Letter(s) van de achternaam' passen hooguit 3 letters, bijvoorbeeld vdP.";
+  }
   return "";
 }
 
