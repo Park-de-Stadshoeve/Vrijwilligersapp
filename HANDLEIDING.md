@@ -137,9 +137,9 @@ Onder **Meldingen** zie je hoe het ervoor staat:
 | Gereed           | Het is opgelost.                                         |
 | Geen actie nodig | Er gebeurt niets mee. Je ziet erbij waarom.              |
 
-Meldingen die **Gereed** of **Geen actie nodig** zijn, staan onderaan onder
-**Afgehandeld**. Tik daarop om ze te zien. Is er een taak van gemaakt, tik dan
-op **Bekijk taak** om die taak te zien.
+Meldingen die **Gereed** of **Geen actie nodig** zijn, staan onderaan, elk
+onder een eigen kopje. Tik daarop om ze te zien. Is er een taak van gemaakt,
+tik dan op **Bekijk taak** om die taak te zien.
 
 Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 
@@ -214,6 +214,9 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
 - **Project klaar?** Kies het bovenaan bij **Project** en tik op **Project
   afronden**. Het staat dan niet meer bij de keuzes; de taken houden hun project.
   Per ongeluk? Tik op **Project weer openen**.
+- **Tikfout in de naam?** Kies het project bovenaan bij **Project** en tik op
+  **Naam wijzigen**. Typ de nieuwe naam en tik op **Opslaan**. Een naam die al
+  bestaat kan niet.
 - **Komt de taak terug?** Kies bij **Herhalen?** hoe vaak, bijvoorbeeld
   **Elke maand**. Wordt de taak gereed gemeld, dan staat de volgende keer meteen
   klaar: zelfde taak, op niemands naam, datum een maand later dan de vorige.
@@ -243,7 +246,7 @@ Onder **Meldingen** zie je alle meldingen. Bij een nieuwe melding kies je:
 - **Bekijk taak.** Is er al een taak van gemaakt? Tik op **Bekijk taak** om
   hem te wijzigen of toe te wijzen. Bij de taak staat **Bekijk melding** om
   terug te gaan.
-- Afgehandelde meldingen staan onderaan onder **Afgehandeld**.
+- Afgehandelde meldingen staan onderaan onder **Gereed** en **Geen actie nodig**.
 
 Krijg je een e-mail over een gevaarlijke melding? Tik in de mail op
 **Open de app**. De app opent dan meteen op die melding.

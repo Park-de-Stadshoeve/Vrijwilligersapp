@@ -1221,9 +1221,11 @@ function toonMeldingen() {
       .filter(m => !alleenGevaarlijk || m.gevaarlijk);
     const gevonden = gefilterd.filter(meldingPastBijZoekwoord);
     // Bovenaan wat nog aandacht nodig heeft; Gereed en Geen actie nodig
-    // dichtgeklapt onderaan onder "Afgehandeld (N)" (later-lijst 41)
+    // dichtgeklapt onderaan, elk onder een eigen kopje (later-lijst 41)
     const open = gevonden.filter(m => !isMeldingKlaar(m));
     const afgehandeld = gevonden.filter(isMeldingKlaar);
+    const gereed = afgehandeld.filter(m => meldingStatus(m) === "Gereed");
+    const geenActie = afgehandeld.filter(m => meldingStatus(m) === "Geen actie nodig");
     if (open.length === 0) {
       const leeg = document.createElement("p");
       leeg.className = "leeg";
@@ -1234,23 +1236,26 @@ function toonMeldingen() {
       lijstVak.append(leeg);
     }
     open.forEach(m => lijstVak.append(maakMeldingKaart(m)));
-    lijstVak.append(maakAfgehandeldDeel(afgehandeld));
+    lijstVak.append(maakAfgehandeldDeel("Gereed", gereed));
+    lijstVak.append(maakAfgehandeldDeel("Geen actie nodig", geenActie));
   };
   tekenLijst();
   markeerMenu("meldingen");
 }
 
 // ===== AFGEHANDELDE MELDINGEN (later-lijst 41) =====
-// Meldingen met status Gereed of Geen actie nodig staan dichtgeklapt onderaan,
-// net als "Gereed (N)" bij de taken. Tijdens het zoeken staan ze open (met een
-// kopje in plaats van een knop), zodat je ze ook vindt.
-let afgehandeldOpen = false;   // staat het kopje "Afgehandeld (N)" open?
+// Meldingen met status Gereed en Geen actie nodig staan dichtgeklapt onderaan,
+// elk onder een eigen kopje ("Gereed (N)" en "Geen actie nodig (N)"), net als
+// "Gereed (N)" bij de taken. Tijdens het zoeken staan ze open (met een kopje
+// in plaats van een knop), zodat je ze ook vindt.
+// Welke kopjes staan open? Per status, bijv. { "Gereed": true }.
+const afgehandeldOpen = { "Gereed": false, "Geen actie nodig": false };
 
-function maakAfgehandeldDeel(afgehandeld) {
+function maakAfgehandeldDeel(status, lijst) {
   const deel = document.createElement("section");
-  if (afgehandeld.length === 0) return deel;
-  const tekst = "Afgehandeld (" + afgehandeld.length + ")";
-  let isOpen = afgehandeldOpen;
+  if (lijst.length === 0) return deel;
+  const tekst = status + " (" + lijst.length + ")";
+  let isOpen = afgehandeldOpen[status];
   if (isAanHetZoeken(zoekMeldingen)) {
     const kop = document.createElement("h2");
     kop.className = "deel-kop";
@@ -1259,7 +1264,7 @@ function maakAfgehandeldDeel(afgehandeld) {
     isOpen = true;
   } else {
     const knop = maakTweedeKnop((isOpen ? "▾ " : "▸ ") + tekst, () => {
-      afgehandeldOpen = !afgehandeldOpen;
+      afgehandeldOpen[status] = !afgehandeldOpen[status];
       verversScherm();
     });
     knop.setAttribute("aria-expanded", isOpen);
@@ -1267,7 +1272,7 @@ function maakAfgehandeldDeel(afgehandeld) {
   }
   if (isOpen) {
     // Nieuwste melding bovenaan
-    [...afgehandeld].sort((a, b) => b.datum.localeCompare(a.datum))
+    [...lijst].sort((a, b) => b.datum.localeCompare(a.datum))
       .forEach(m => deel.append(maakMeldingKaart(m)));
   }
   return deel;
@@ -2698,16 +2703,83 @@ function maakProjectFilter(takenOpScherm) {
     });
 }
 
-// Bestuur en coördinator: onder de filterrij een knop om het gekozen project
-// af te ronden (of weer te openen). Geeft niets als er geen project gekozen is.
+// Bestuur en coördinator: onder de filterrij twee knoppen naast elkaar voor
+// het gekozen project: "Naam wijzigen" (later-lijst 44) en "Project afronden"
+// (of "Project weer openen"). Geeft niets als er geen project gekozen is.
+// Na een tik op "Naam wijzigen" staat er een tekstvak met Opslaan en Annuleren.
+let projectNaamBezig = null;   // nummer van het project waarvan de naam gewijzigd wordt
+let nieuweProjectNaam = "";    // wat er in het tekstvak staat
+
 function maakProjectAfrondKnop() {
   if (!gekozenProjectId || !ingelogdeGebruiker.magAllesZien) return document.createDocumentFragment();
   const loopt = projectLoopt(gekozenProjectId);
   const id = gekozenProjectId;
-  const knop = maakTweedeKnop(loopt ? "Project afronden" : "Project weer openen",
-    () => zetProjectLopend(id, !loopt));
-  knop.classList.add("knop-project-afronden");
-  return knop;
+
+  // Bezig met de naam? Dan het tekstvak in plaats van de twee knoppen
+  if (projectNaamBezig === id) {
+    const deel = document.createElement("div");
+    deel.className = "knop-project-afronden";
+    const veld = maakInvoerVeld("Nieuwe naam van het project", "tekst", nieuweProjectNaam,
+      waarde => { nieuweProjectNaam = waarde; });
+    veld.querySelector("input").maxLength = PROJECT_NAAM_MAX;
+    deel.append(veld);
+    const rij = document.createElement("div");
+    rij.className = "knoppen-rij";
+    rij.append(
+      maakTweedeKnop("Annuleren", () => { projectNaamBezig = null; verversScherm(); }),
+      maakTweedeKnop("Opslaan", () => wijzigProjectNaam(id, nieuweProjectNaam)));
+    deel.append(rij);
+    return deel;
+  }
+
+  const rij = document.createElement("div");
+  rij.className = "knoppen-rij knop-project-afronden";
+  rij.append(
+    maakTweedeKnop("Naam wijzigen", () => {
+      projectNaamBezig = id;
+      nieuweProjectNaam = projectNaam(id);
+      verversScherm();
+    }),
+    maakTweedeKnop(loopt ? "Project afronden" : "Project weer openen",
+      () => zetProjectLopend(id, !loopt)));
+  return rij;
+}
+
+// ✏ Naam van een project wijzigen, met "Ongedaan maken" (later-lijst 44).
+// Direct in de tabel projecten: alleen bestuur en coördinator mogen dat
+// (regels in database/19_projecten.sql). Een naam die al bestaat (ook met
+// andere hoofdletters) wordt geweigerd; de database bewaakt dat ook.
+async function wijzigProjectNaam(id, naam) {
+  naam = (naam || "").trim();
+  const oudeNaam = projectNaam(id);
+  if (!naam) { toonMelding("Vul een naam in voor het project."); return; }
+  if (naam.length > PROJECT_NAAM_MAX) {
+    toonMelding("De naam is te lang (hooguit " + PROJECT_NAAM_MAX + " tekens). Maak hem korter.");
+    return;
+  }
+  if (naam === oudeNaam) { projectNaamBezig = null; verversScherm(); return; }   // niets veranderd
+  const dubbel = (lijsten.projecten || []).find(p =>
+    p.id !== id && p.naam.trim().toLowerCase() === naam.toLowerCase());
+  if (dubbel) {
+    toonMelding("Er is al een project met de naam " + dubbel.naam + ". Kies een andere naam.");
+    return;
+  }
+
+  const antwoord = await stuurNaarDatabase(signaal =>
+    database.from("projecten").update({ naam }).eq("id", id).select("id").abortSignal(signaal));
+  if (!antwoord.gelukt) return;   // het tekstvak blijft staan; de melding zegt wat er mis is
+  if (antwoord.data.length === 0) {
+    toonMelding("Dit project kon niet worden gewijzigd. Ververs het scherm.");
+    return;
+  }
+  const project = (lijsten.projecten || []).find(p => p.id === id);
+  if (project) project.naam = naam;
+  (lijsten.projecten || []).sort((a, b) => a.naam.localeCompare(b.naam, "nl"));
+  projectNaamBezig = null;
+  bewaarTakenOpToestel();
+  verversScherm();
+  toonMelding("Project heet nu " + naam + " (was: " + oudeNaam + ")",
+    () => wijzigProjectNaam(id, oudeNaam));
 }
 
 // ===== FILTER OP PLEK =====
@@ -2952,6 +3024,7 @@ document.querySelectorAll("nav button").forEach(knop => {
     const scherm = knop.dataset.scherm;
     netGereed.clear();   // net gereed gemelde taken nu naar "Gereed (N)"
     openKaarten.clear(); // kaartjes op Alle taken weer klein
+    projectNaamBezig = null;   // tekstvak "Nieuwe naam van het project" dicht
     // Zoekvak leeg: wie op een menuknop tikt, wil de hele lijst zien.
     // (De keuzelijsten Werkgroep en Project blijven staan.)
     zoekTaken = "";
@@ -3064,13 +3137,13 @@ function openTaakOpAlleTaken(taak) {
 }
 
 // Opent Meldingen met deze melding in beeld. Zoekvak en filters gaan uit;
-// is de melding afgehandeld, dan klapt "Afgehandeld (N)" open.
+// is de melding afgehandeld, dan klapt "Gereed (N)" of "Geen actie nodig (N)" open.
 // Geeft false als het kaartje er toch niet is.
 function openMeldingOpScherm(melding) {
   zoekMeldingen = "";
   gekozenPlekMeldingen = "";
   alleenGevaarlijk = false;
-  if (isMeldingKlaar(melding)) afgehandeldOpen = true;
+  if (isMeldingKlaar(melding)) afgehandeldOpen[meldingStatus(melding)] = true;
   toonMeldingen();
   return zetMeldingInBeeld(melding.id);
 }

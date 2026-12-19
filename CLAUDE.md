@@ -1108,29 +1108,38 @@ Klaar (inloggen, taken en meldingen werken met de database):
   zonder testversie (besluit eigenaar: klein, alleen beheerscherm; 19
   december 2026). Klaar.
 
-- Meldingen en taken, kleine punten (later-lijst 41, 42, 43 uit pakket J;
-  december 2026; branch meldingen-projecten). Geen databasewijziging.
-  41: op Meldingen staan Gereed en Geen actie nodig dichtgeklapt onderaan
-  onder "Afgehandeld (N)" (maakAfgehandeldDeel, afgehandeldOpen; nieuwste
-  eerst; zoeken klapt open; geen open meldingen = "Er staan geen meldingen
-  open."). 42: reden verplicht bij Laten vervallen (besluit eigenaar 19
+- Meldingen en taken, kleine punten (later-lijst 41, 42, 43 uit pakket J
+  en 44 uit pakket G; december 2026; branch meldingen-projecten). Geen
+  databasewijziging.
+  41: op Meldingen staan Gereed en Geen actie nodig dichtgeklapt onderaan,
+  elk onder een eigen kopje "Gereed (N)" en "Geen actie nodig (N)" (eigen
+  wens; maakAfgehandeldDeel(status, lijst), afgehandeldOpen per status;
+  nieuwste eerst; zoeken klapt open; geen open meldingen = "Er staan geen
+  meldingen open."). 42: reden verplicht bij Laten vervallen (besluit eigenaar 19
   december 2026, draait "niet verplicht" om; alleen in de app gecontroleerd,
   taak_laten_vervallen accepteert nog null). 43: op het meldingenkaartje
   knop "➜ Bekijk taak T17: titel" (openTaakOpAlleTaken: Werkgroep = die van
   de taak of Alles, Project/Plek/Datum/zoekvak leeg, Later/Gereed/Vervallen
   open, kaartje groot, in beeld en opgelicht); op het taakkaartje "➜ Bekijk
   melding M45" als de melding in je lijst staat (openMeldingOpScherm, ook
-  gebruikt door de link uit de gevaar-mail: filters uit, Afgehandeld open).
+  gebruikt door de link uit de gevaar-mail: filters uit, juiste kopje open).
   maakLinkKnop (.link-knop, 48 px hoog, onderstreept), zetKaartInBeeld;
   kaartjes hebben data-taak. Regel "Melding M45 van …" staat nu ook bij een
-  melding zonder foto. HANDLEIDING.md (Wat gebeurt er met je melding?,
-  Niet meer nodig?, Meldingen afhandelen), BEHEER.md (Laten vervallen).
-  Getest in de browser met nep-database (375 px: Afgehandeld dicht/open,
+  melding zonder foto. 44: naast "Project afronden" de knop "Naam wijzigen"
+  (besluit eigenaar: knop, niet tikken op de naam; maakProjectAfrondKnop
+  geeft nu een rij met twee knoppen, of het tekstvak met Annuleren/Opslaan
+  als projectNaamBezig; wijzigProjectNaam: update in projecten, regels uit
+  19, dubbele naam ook met andere hoofdletters geweigerd, Ongedaan maken =
+  oude naam; menutik sluit het tekstvak). HANDLEIDING.md (Wat gebeurt er
+  met je melding?, Niet meer nodig?, Meldingen afhandelen, Tikfout in de
+  naam?), BEHEER.md (Laten vervallen). Getest in de browser met
+  nep-database (375 px: Gereed en Geen actie nodig apart dicht/open,
   zoeken, Bekijk taak met filters aan, terug naar melding, afgehandelde
   melding, reden leeg geweigerd en met reden verstuurd, vrijwilliger zonder
-  knop bij andermans melding). Nog: punt 44 (wacht op keuze eigenaar),
-  testversie, samenvoegen, deelbaar document (alinea Afgehandeld en Bekijk
-  taak onder "Wat gebeurt er met je melding?").
+  knop bij andermans melding; naam wijzigen, Ongedaan maken, dubbele en
+  lege naam). Nog: testversie, samenvoegen, deelbaar document (alinea over
+  Gereed/Geen actie nodig en Bekijk taak onder "Wat gebeurt er met je
+  melding?").
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
