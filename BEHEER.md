@@ -738,6 +738,24 @@ blijft gewoon staan.
   alinea's. Links en plaatjes werken niet.
 - **Beheerscherm:** daar zegt de hulp alleen dat de uitleg in BEHEER.md staat.
 
+## Versienummer en "Wat is er nieuw"
+Onderaan het venster van **Hulp** staat het versienummer, bijvoorbeeld
+"Versie 19 december 2026". Het nummer is de datum waarop de nieuwe versie
+naar main ging. Meldt iemand een probleem, vraag dan welke versie hij of zij
+ziet. Staat er een oudere datum dan de nieuwste, dan heeft de telefoon de
+nieuwe versie nog niet: app helemaal afsluiten en opnieuw openen.
+
+Bij **elke** samenvoeging naar main:
+1. In `app.js` bovenaan `APP_VERSIE` op de datum van vandaag zetten.
+2. In `HANDLEIDING.md` onder **Wat is er nieuw** bovenaan een kopje
+   `### Versie <datum>` met in gewone taal wat er nieuw is. Wat alleen voor
+   het bestuur of de beheerder is: "(bestuur)" of "(beheer)" erachter.
+3. In het deelbare document hetzelfde kopje, zonder de regels voor bestuur en
+   beheer.
+
+Er zijn twee versies op één dag? Dan blijft de datum gelijk en komen de
+nieuwe regels onder hetzelfde kopje.
+
 ## Veelvoorkomende aanpassingen (in `app.js`)
 - **Standaard deadline bij een melding:** `DAGEN_GEVAARLIJK` en `DAGEN_NORMAAL`.
 - **Hoe lang "Ongedaan maken" zichtbaar is:** `MELDING_DUUR` (in milliseconden).

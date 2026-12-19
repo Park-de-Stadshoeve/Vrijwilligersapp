@@ -114,6 +114,11 @@ Ik bouw deze app zelf om te leren hoe je een app maakt. Claude schrijft code, ma
   "Handleiding vrijwilligersapp – proef Klussen" bij, zodat het gelijk loopt met
   HANDLEIDING.md (besluit eigenaar december 2026). Het deel "Voor het bestuur"
   staat daar niet in; alleen wat vrijwilligers zien. Datum bovenaan bijwerken.
+- Bij elke samenvoeging naar main zet Claude ook APP_VERSIE (bovenaan app.js)
+  op de datum van die dag en schrijft een kopje "### Versie <datum>" onder
+  "Wat is er nieuw" in HANDLEIDING.md (nieuwste bovenaan; bestuur/beheer met
+  "(bestuur)"/"(beheer)"); in het deelbare document alleen de regels voor
+  vrijwilligers (besluit eigenaar 19 december 2026; uitleg in BEHEER.md).
 
 ## UI- en designregels
 - Mobile-first: ontwerp voor één hand en duimbereik. Belangrijke knoppen staan onderaan.
@@ -1140,6 +1145,21 @@ Klaar (inloggen, taken en meldingen werken met de database):
   lege naam). Samengevoegd zonder testversie (besluit eigenaar, 19
   december 2026). Deelbaar document bijgewerkt (alinea over Gereed/Geen
   actie nodig en Bekijk taak onder "Wat gebeurt er met je melding?").
+
+- Versienummer en "Wat is er nieuw" (eigen wens, 19 december 2026; branch
+  versie). Besluit eigenaar: versie = datum van samenvoegen naar main.
+  app.js: APP_VERSIE bovenaan; index.html: p#hulp-versie boven de knoppen
+  van het Hulp-venster; hulp.js vult "Versie … · Wat er nieuw is, staat
+  onder Hele handleiding." (bij Hele handleiding alleen het nummer);
+  stijl.css .hulp-versie. HANDLEIDING.md: "## Wat is er nieuw" vóór
+  Privacy, versies 12, 13, 14 en 19 december 2026 (uit de samenvoegingen
+  in GitHub), en bij "Vragen of iets werkt niet?" de versie noemen.
+  BEHEER.md: "Versienummer en Wat is er nieuw". Geen databasewijziging.
+  Getest in de browser (375 px: nummer onderaan Hulp, Hele handleiding
+  met Wat is er nieuw, vrijwilliger zonder bestuursdeel, uitleg-commentaar
+  niet zichtbaar). Samengevoegd zonder testversie (besluit eigenaar, 19
+  december 2026). Deelbaar document: Wat is er nieuw (zonder
+  bestuur/beheer) en de zin over de versie bij Vragen.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in

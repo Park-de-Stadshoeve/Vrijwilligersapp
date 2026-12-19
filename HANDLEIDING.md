@@ -279,6 +279,52 @@ bestuursvergadering. Het werkt het fijnst op een computer.
 - Er staan geen namen in het overzicht, alleen aantallen.
 - Afdrukken kan met de printknop van de browser (op een computer: Ctrl+P).
 
+## Wat is er nieuw
+
+<!-- Uitleg voor de beheerder: bij elke nieuwe versie bovenaan een kopje met de
+     datum (dezelfde als APP_VERSIE in app.js) en in gewone taal wat er nieuw
+     is. Nieuwste bovenaan. Wat alleen voor het bestuur is: "(bestuur)" erachter.
+     In het deelbare document alleen wat vrijwilligers zien. -->
+
+Welke versie je hebt, zie je onderaan het venster van **Hulp**.
+
+### Versie 19 december 2026
+
+- Meldingen die **Gereed** of **Geen actie nodig** zijn, staan dichtgeklapt
+  onderaan Meldingen, elk onder een eigen kopje.
+- Bij een melding met een taak staat **Bekijk taak**. Bij die taak staat
+  **Bekijk melding** om terug te gaan.
+- Het versienummer staat onderaan Hulp, en dit overzicht is erbij gekomen.
+- Laten vervallen kan alleen nog met een reden (bestuur).
+- De naam van een project kun je wijzigen met **Naam wijzigen** (bestuur).
+- Bij iemand toevoegen is het veld voor de achternaam duidelijker (beheer).
+
+### Versie 14 december 2026
+
+- Iedereen ziet alle taken. Een klus oppakken kan alleen bij je eigen
+  werkgroep.
+- Externe partijen, zoals Frion of een klusbedrijf, kunnen meedoen als
+  werkgroep. Zij zien alleen de taken van hun eigen werkgroep.
+
+### Versie 13 december 2026
+
+- Onderaan staan nog drie knoppen: **Meldingen** heeft nu de knop
+  **+ Nieuwe melding**.
+- Gereed gemelde taken zijn grijs en staan dichtgeklapt onder **Gereed**.
+- Een **zoekvak** en keuzelijsten voor werkgroep, project, plek en datum.
+- Op **Alle taken** staan kleine kaartjes. Tik erop om de taak te openen.
+- Meldingen hebben een nummer, zoals **M45**.
+- Bij een taak kies je **Nu** of **Later**. Later-taken staan dichtgeklapt
+  onder **Later**.
+- E-mailadressen kopiëren om iedereen of één werkgroep te mailen (beheer).
+
+### Versie 12 december 2026 (start van de proef)
+
+- Nieuwe kleuren uit het logo, met een eigen kleur per scherm.
+- Elke taak heeft een nummer, zoals **T17**.
+- Je kunt zelf een taak maken, met een foto erbij.
+- De e-mail bij een gevaarlijke melding opent de app op die melding (bestuur).
+
 ## Privacy
 
 De app is van Stichting de Stadshoeve. We bewaren zo weinig mogelijk over jou.
@@ -327,4 +373,5 @@ niet eens met hoe we met je gegevens omgaan? Dan kun je een klacht indienen bij
 de Autoriteit Persoonsgegevens.
 
 **Vragen of iets werkt niet?** Vraag het aan de beheerder van de app. Vertel wat
-je deed en wat er op het scherm stond. Een schermafbeelding helpt.
+je deed en wat er op het scherm stond. Een schermafbeelding helpt. Noem ook de
+versie: die staat onderaan het venster van **Hulp**.

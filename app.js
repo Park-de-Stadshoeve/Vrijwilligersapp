@@ -1,6 +1,14 @@
 // Logica van de Vrijwilligersapp: gegevens, schermen en wat er gebeurt na een tik.
 // Dit bestand wordt geladen door index.html, helemaal onderaan.
 
+// ===== VERSIE =====
+// Het versienummer is de datum waarop de nieuwe versie naar main ging.
+// Het staat onderaan het Hulp-venster (hulp.js), zodat iemand die een probleem
+// meldt kan zeggen welke versie hij of zij heeft.
+// BIJ ELKE SAMENVOEGING NAAR MAIN: deze datum aanpassen, en in HANDLEIDING.md
+// onder "Wat is er nieuw" een kopje met dezelfde datum en wat er nieuw is.
+const APP_VERSIE = "19 december 2026";
+
 // ===== VOORBEELDGEGEVENS =====
 // Tijdelijk: later komen deze uit de database.
 // Gebruik hier NOOIT echte namen: deze code is openbaar.
