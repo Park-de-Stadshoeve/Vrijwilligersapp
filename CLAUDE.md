@@ -1157,8 +1157,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   BEHEER.md: "Versienummer en Wat is er nieuw". Geen databasewijziging.
   Getest in de browser (375 px: nummer onderaan Hulp, Hele handleiding
   met Wat is er nieuw, vrijwilliger zonder bestuursdeel, uitleg-commentaar
-  niet zichtbaar). Nog: testversie of meteen samenvoegen (keuze
-  eigenaar), daarna deelbaar document: Wat is er nieuw (zonder
+  niet zichtbaar). Samengevoegd zonder testversie (besluit eigenaar, 19
+  december 2026). Deelbaar document: Wat is er nieuw (zonder
   bestuur/beheer) en de zin over de versie bij Vragen.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
