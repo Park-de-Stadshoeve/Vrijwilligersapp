@@ -296,6 +296,15 @@ bestuursvergadering. Het werkt het fijnst op een computer.
 
 Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 
+### Versie 21 december 2026
+
+- Bij **Datum** kun je nu ook kiezen voor **Te laat** en **Komende 30 dagen
+  (niet te laat)**.
+- Op **Alle taken** staat een nieuwe keuzelijst **Wie**. Met **Van niemand**
+  zie je de taken die nog niemand doet.
+- In het **Overzicht** kun je op een onderstreept getal tikken. Je ziet dan
+  die taken of meldingen (bestuur).
+
 ### Versie 19 december 2026
 
 - Meldingen die **Gereed** of **Geen actie nodig** zijn, staan dichtgeklapt

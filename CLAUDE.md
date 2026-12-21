@@ -1190,6 +1190,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   "5 van 8" klikbaar via klaar_aantal, openMeldingenVanuitOverzicht.
   Getest in de browser met nep-database (alle 32 getallen tonen evenveel
   taken/meldingen, gereed buiten de periode valt weg, Weghalen, menutik).
+  Eerste deel getest op de testversie; uitbreiding samengevoegd zonder
+  nieuwe testversie (besluit eigenaar, 21 december 2026). Versie 21
+  december 2026. Deelbaar document: Kiezen wat je ziet (Te laat, Wie) en
+  Wat is er nieuw.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
