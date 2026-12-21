@@ -1177,6 +1177,19 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Getest in de browser met nep-database (375 px: alle 12 getallen tonen
   evenveel open taken als het getal, filterrij met Wie, persoon kiezen,
   Mijn taken zonder Wie, vrijwilliger zonder Overzicht met Wie).
+  Bij de testversie (eigen wens): alle tabellen klikbaar, behalve "Hoe
+  snel?" (besluit eigenaar: app zou uren moeten narekenen). Vakjes,
+  Projecten (Open, Te laat, Klaar: Project gekozen, Klaar klapt Gereed
+  open), Taken in de periode en Meldingen per plek. Periode past niet in
+  een keuzelijst: geel balkje boven de lijst (overzichtFilter in app.js:
+  scherm, soort gereed/vervallen/gemeld/nieuw, van, tot;
+  filterOpOverzicht, maakOverzichtBalk, knop "✕ Weghalen"; weg bij een
+  menutik, Bekijk taak/melding). Datum in de periode = datum op de
+  telefoon (zelfde als Nederlandse tijd in de database). rapportage.js:
+  maakGetalKnop, maakOverzichtVakje(…, tik), bijTik krijgt de hele regel,
+  "5 van 8" klikbaar via klaar_aantal, openMeldingenVanuitOverzicht.
+  Getest in de browser met nep-database (alle 32 getallen tonen evenveel
+  taken/meldingen, gereed buiten de periode valt weg, Weghalen, menutik).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1593,8 +1606,9 @@ Details per punt in de Stand van zaken.
 - **43.** Van een melding naar de taak tikken en terug ("Bekijk taak",
     "Bekijk melding").
 - **44.** Projectnaam wijzigen (knop "Naam wijzigen" naast "Project afronden").
-- **46.** Overzicht klikbaar: tik op een getal opent Alle taken met die keuzes
-    (nieuw: Datum "Te laat" en "Komende 30 dagen (niet te laat)", keuzelijst Wie).
+- **46.** Overzicht klikbaar: tik op een getal opent Alle taken of Meldingen met
+    die keuzes (nieuw: Datum "Te laat" en "Komende 30 dagen (niet te laat)",
+    keuzelijst Wie, geel balkje voor een periode); niet bij "Hoe snel?".
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.

@@ -266,9 +266,12 @@ bestuursvergadering. Het werkt het fijnst op een computer.
   zijn. **Van niemand** zegt hoeveel daarvan nog niemand doet: daar moet je
   misschien iemand voor vragen. Van een terugkerende taak telt alleen de
   eerstvolgende keer.
-- **Tik op een getal** in de tabel "Taken nu en de komende 30 dagen", en je
-  ziet die taken onder **Alle taken**. Bijvoorbeeld bij Klussen op het getal
-  onder Te laat: dan staan Werkgroep op Klussen en Datum op Te laat.
+- **Tik op een onderstreept getal**, en je ziet die taken onder **Alle taken**
+  (of die meldingen onder **Meldingen**). Bijvoorbeeld bij Klussen op het
+  getal onder Te laat: dan staan Werkgroep op Klussen en Datum op Te laat.
+  Gaat het getal over de gekozen periode (zoals Gereed of Gemeld), dan staat
+  er een geel balkje boven de lijst met die periode. Tik op **✕ Weghalen**
+  om weer alles te zien. De tabellen "Hoe snel?" kun je niet aantikken.
 - **Gereed** en **Vervallen** tellen wat er in de gekozen periode gebeurde.
 - **Meldingen.** **Nog nieuw** gaat over nu: met die meldingen is nog niets
   gedaan. Twee tabellen laten zien hoe snel het ging: tot er een taak van
