@@ -167,11 +167,13 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
   een nummer, bijvoorbeeld **T17** of **M45**. Je ziet dan alleen wat erbij past,
   ook bij **Gereed**. Tik je onderaan op een knop, dan is het zoekvak weer leeg.
 - **Kiezen wat je ziet.** Onder het zoekvak staan keuzelijsten. Bij taken:
-  **Werkgroep**, **Project**, **Plek** en **Datum**. Een project is
-  bijvoorbeeld een klusochtend; je ziet het op de taak (📁). Met **Datum** zie je
-  wat bijvoorbeeld deze week af moet (ook wat al te laat is), of
-  juist de taken **zonder datum**. Bij meldingen: **Plek** en **Gevaarlijk**.
-  Kies **Alle …** om weer alles te zien.
+  **Werkgroep**, **Project**, **Plek** en **Datum**, en op Alle taken ook
+  **Wie** (bijvoorbeeld **Van niemand**: taken die nog niemand doet). Een
+  project is bijvoorbeeld een klusochtend; je ziet het op de taak (📁). Met
+  **Datum** zie je wat bijvoorbeeld deze week af moet (ook wat al te laat is),
+  alleen wat **te laat** is, of juist de taken **zonder datum**. Bij meldingen:
+  **Plek** en **Gevaarlijk**.
+  Kies **Alle …** (of **Iedereen**) om weer alles te zien.
 - **Terugkerende taak (🔁).** Meld je zo'n taak gereed, dan staat de volgende
   keer meteen klaar, met een nieuwe datum. Die is nog van niemand: wie hem
   oppakt, doet hem.
@@ -264,6 +266,9 @@ bestuursvergadering. Het werkt het fijnst op een computer.
   zijn. **Van niemand** zegt hoeveel daarvan nog niemand doet: daar moet je
   misschien iemand voor vragen. Van een terugkerende taak telt alleen de
   eerstvolgende keer.
+- **Tik op een getal** in de tabel "Taken nu en de komende 30 dagen", en je
+  ziet die taken onder **Alle taken**. Bijvoorbeeld bij Klussen op het getal
+  onder Te laat: dan staan Werkgroep op Klussen en Datum op Te laat.
 - **Gereed** en **Vervallen** tellen wat er in de gekozen periode gebeurde.
 - **Meldingen.** **Nog nieuw** gaat over nu: met die meldingen is nog niets
   gedaan. Twee tabellen laten zien hoe snel het ging: tot er een taak van

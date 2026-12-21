@@ -2557,7 +2557,8 @@ function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
     if (isAanHetZoeken(zoekTaken)) {
       leeg.textContent = anders + elders > 0 ? "Geen taken voor nu gevonden."
         : "Niets gevonden. Probeer een ander woord, of een nummer zoals T17.";
-    } else if (gekozenProjectId || gekozenPlekTaken || gekozenUiterlijk) {
+    } else if (gekozenProjectId || gekozenPlekTaken || gekozenUiterlijk ||
+               (huidigScherm === "werkgroep" && gekozenWie)) {
       // Er staat een filter aan: zeg dat, anders lijkt het alsof er niets is
       leeg.textContent = anders > 0 ? "Geen taken voor nu met deze keuze."
         : "Geen taken met deze keuze. Kies hierboven iets anders.";
@@ -2826,16 +2827,22 @@ function maakPlekFilterTaken(takenOpScherm) {
 // Keuzelijst op Mijn taken en Alle taken (geldt voor allebei). Je ziet de taken
 // die uiterlijk op die dag klaar moeten zijn, dus ook taken die al te laat zijn.
 // Taken zonder datum vallen dan weg; met "Zonder datum" zie je juist alleen die.
+// Twee keuzes werken anders (later-lijst 46, zodat een tik in het Overzicht
+// precies dezelfde taken laat zien als het getal daar):
+//   "Te laat"                         = de datum is voorbij;
+//   "Komende 30 dagen (niet te laat)" = vandaag t/m 29 dagen verder.
 
 let gekozenUiterlijk = "";   // "" = alle datums
 
-// De keuzes, met de laatste dag die nog meetelt (null = geen grens)
+// De keuzes
 const UITERLIJK_KEUZES = [
   { waarde: "",            tekst: "Alle datums" },
+  { waarde: "te_laat",     tekst: "Te laat" },
   { waarde: "vandaag",     tekst: "Vandaag" },
   { waarde: "week",        tekst: "Deze week" },
   { waarde: "twee_weken",  tekst: "Komende 2 weken" },
   { waarde: "maand",       tekst: "Deze maand" },
+  { waarde: "dertig",      tekst: "Komende 30 dagen (niet te laat)" },
   { waarde: "zonder",      tekst: "Zonder datum" }
 ];
 
@@ -2864,6 +2871,16 @@ function laatsteDagVoor(keuze) {
 function filterOpUiterlijk(lijst) {
   if (!gekozenUiterlijk) return lijst;
   if (gekozenUiterlijk === "zonder") return lijst.filter(taak => !taak.deadline);
+  const vandaag = lokaleDatum(new Date());
+  if (gekozenUiterlijk === "te_laat") {
+    return lijst.filter(taak => taak.deadline && taak.deadline < vandaag);
+  }
+  if (gekozenUiterlijk === "dertig") {
+    const dag = new Date();
+    dag.setDate(dag.getDate() + 29);
+    const grens = lokaleDatum(dag);
+    return lijst.filter(taak => taak.deadline && taak.deadline >= vandaag && taak.deadline <= grens);
+  }
   const grens = laatsteDagVoor(gekozenUiterlijk);
   return lijst.filter(taak => taak.deadline && taak.deadline <= grens);
 }
@@ -2872,6 +2889,38 @@ function filterOpUiterlijk(lijst) {
 function maakUiterlijkFilter() {
   return maakFilterKeuzelijst("Datum", UITERLIJK_KEUZES, gekozenUiterlijk,
     waarde => { gekozenUiterlijk = waarde; verversScherm(); });
+}
+
+// ===== FILTER OP PERSOON (keuzelijst "Wie") =====
+// Alleen op Alle taken (op Mijn taken staan toch al alleen jouw taken).
+// Keuzes: "Iedereen", "Van niemand" (nog niet toegewezen) en de mensen die op
+// dit scherm een taak hebben, op alfabet. Bewaard wordt het nummer van de
+// persoon, niet de naam (twee mensen kunnen dezelfde naam hebben).
+// (later-lijst 46; ook bedoeld voor de afdruk van later-lijst 45)
+
+let gekozenWie = "";   // "" = iedereen, "niemand" = van niemand, anders het nummer
+
+// Alleen de taken van de gekozen persoon
+function filterOpWie(lijst) {
+  if (!gekozenWie) return lijst;
+  if (gekozenWie === "niemand") return lijst.filter(taak => !taak.toegewezenAanId);
+  return lijst.filter(taak => String(taak.toegewezenAanId) === gekozenWie);
+}
+
+// De keuzelijst. "takenOpScherm" = de taken van dit scherm, vóór het filter.
+function maakWieFilter(takenOpScherm) {
+  const mensen = new Map();   // nummer -> naam
+  takenOpScherm.forEach(taak => {
+    if (taak.toegewezenAanId) mensen.set(String(taak.toegewezenAanId), taak.toegewezenAan || "?");
+  });
+  // Iemand gekozen die hier geen taak meer heeft? Dan terug naar Iedereen.
+  if (gekozenWie && gekozenWie !== "niemand" && !mensen.has(gekozenWie)) gekozenWie = "";
+  const keuzes = [...mensen]
+    .sort((a, b) => a[1].localeCompare(b[1], "nl"))
+    .map(([id, naam]) => ({ waarde: id, tekst: naam }));
+  return maakFilterKeuzelijst("Wie",
+    [{ waarde: "", tekst: "Iedereen" }, { waarde: "niemand", tekst: "Van niemand" }, ...keuzes],
+    gekozenWie, waarde => { gekozenWie = waarde; verversScherm(); });
 }
 
 // Loopt dit project nog? (false = afgerond)
@@ -3005,16 +3054,18 @@ function toonWerkgroep() {
     : gekozenWerkgroep === "Mijn" ? taken.filter(taak => ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep))
     : taken.filter(taak => taak.werkgroep === gekozenWerkgroep);
 
-  // Zoekvak, filterrij (Werkgroep, Project, Plek, Datum), en daaronder het vak met
+  // Zoekvak, filterrij (Werkgroep, Project, Plek, Datum, Wie), en daaronder het vak met
   // de lijst. De filters en het zoekwoord gelden ook voor Vervallen onderaan.
   inhoud.append(maakZoekvak(zoekTaken, "Zoek, bijv. hek of T17", tekst => { zoekTaken = tekst; tekenLijst(); }));
-  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep), maakUiterlijkFilter()]));
+  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep),
+    maakUiterlijkFilter(), maakWieFilter(vanWerkgroep)]));
   inhoud.append(maakProjectAfrondKnop());
   const lijstVak = document.createElement("div");
   inhoud.append(lijstVak);
   tekenLijst = () => {
     lijstVak.replaceChildren();
-    const lijst = filterOpUiterlijk(filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken)).filter(taakPastBijZoekwoord);
+    const lijst = filterOpWie(filterOpUiterlijk(filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken)))
+      .filter(taakPastBijZoekwoord);
     const vervallen = lijst.filter(taak => taak.status === "vervallen");
     toonLijst(lijst.filter(taak => taak.status !== "vervallen"), lijstVak, vervallen.length, maakKaartVoorAlleTaken);
     lijstVak.append(maakVervallenDeel(vervallen, maakKaartVoorAlleTaken));
@@ -3130,6 +3181,7 @@ function openTaakOpAlleTaken(taak) {
   gekozenProjectId = null;
   gekozenPlekTaken = "";
   gekozenUiterlijk = "";
+  gekozenWie = "";
   const magWerkgroepKiezen = ingelogdeGebruiker.isExtern
     ? ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep)
     : alleWerkgroepen.includes(taak.werkgroep);

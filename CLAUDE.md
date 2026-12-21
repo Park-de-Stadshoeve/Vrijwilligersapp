@@ -1161,6 +1161,23 @@ Klaar (inloggen, taken en meldingen werken met de database):
   december 2026). Deelbaar document: Wat is er nieuw (zonder
   bestuur/beheer) en de zin over de versie bij Vragen.
 
+- Overzicht klikbaar (later-lijst 46, pakket K, december 2026; branch
+  overzicht-klikbaar). Besluit (advies, door eigenaar overgenomen):
+  alleen de tabel "Taken nu en de komende 30 dagen" (ook de regel
+  Totaal); getallen > 0 zijn knoppen (.overzicht-getal-knop, 44 px);
+  uitgezette werkgroepen niet. rapportage.js: maakOverzichtTabel en
+  maakTabelRegel kregen bijTik/tik, openTakenVanuitOverzicht zet de
+  keuzes (zoekvak, Project en Plek leeg, Later open) en opent Alle taken.
+  app.js: Datum kreeg "Te laat" (datum voorbij) en "Komende 30 dagen
+  (niet te laat)" (vandaag t/m +29, zelfde als binnenkort in
+  22_rapportage); nieuwe keuzelijst "Wie" alleen op Alle taken
+  (gekozenWie: "", "niemand" of nummer; filterOpWie, maakWieFilter;
+  mensen met een taak op het scherm). Ook bedoeld voor punt 45. Geen
+  databasewijziging. HANDLEIDING.md (Kiezen wat je ziet; Overzicht).
+  Getest in de browser met nep-database (375 px: alle 12 getallen tonen
+  evenveel open taken als het getal, filterrij met Wie, persoon kiezen,
+  Mijn taken zonder Wie, vrijwilliger zonder Overzicht met Wie).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1485,6 +1502,15 @@ Alleen tekst, geen code. Geen ander pakket raakt dezelfde bestanden.
     projecten, Overzicht; beheerder: mensen toevoegen en laten stoppen,
     werkgroepen en plekken, externe partijen, back-up). Bijhouden zoals
     het deelbare document voor vrijwilligers (bij elke samenvoeging).
+    Uitbreiding (eigen wens, december 2026): een handleiding per rol van
+    wie inlogt: vrijwilliger, bestuur, coördinator onderhoud, beheerder
+    en extern. Hulp en "Hele handleiding" tonen dan alleen wat bij jouw
+    rol hoort (nu: alleen het deel "Voor het bestuur" wel of niet). Let
+    op: beheerder is een vinkje, geen rol (iemand kan bestuur én
+    beheerder zijn: dan beide delen); coördinator is in de app nu
+    dezelfde rol als bestuur (magAllesZien), dus eerst bepalen wat de
+    coördinator anders doet. Externen zien minder (alleen eigen
+    werkgroep, niet wie meldde): hun deel moet dat zeggen.
 
 #### Pakket J: meldingen en taken
 Suggesties van een bestuurslid (december 2026). Raakt het scherm
@@ -1510,8 +1536,6 @@ taken, de afdrukstijl (@media print in stijl.css) en rapportage.js.
     een keuzelijst "Wie" (toegewezen aan, of "Van niemand") naast
     Werkgroep, Project, Plek en Datum. Let op: een afdruk met namen is
     een persoonsgegeven op papier (AVG: niet laten slingeren).
-- **46.** Overzicht klikbaar: een tik op een getal (bijv. Klussen, 3 te
-    laat) opent Alle taken met die keuzes al ingevuld.
 - **47.** Sorteren (suggestie bestuurslid, uitgebreid door eigenaar,
     december 2026): de gebruiker kiest zelf de volgorde van een lijst, op
     nummer, naam (titel), datum, werkgroep, project of plek. Nu vast: taken
@@ -1569,6 +1593,8 @@ Details per punt in de Stand van zaken.
 - **43.** Van een melding naar de taak tikken en terug ("Bekijk taak",
     "Bekijk melding").
 - **44.** Projectnaam wijzigen (knop "Naam wijzigen" naast "Project afronden").
+- **46.** Overzicht klikbaar: tik op een getal opent Alle taken met die keuzes
+    (nieuw: Datum "Te laat" en "Komende 30 dagen (niet te laat)", keuzelijst Wie).
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.

@@ -169,10 +169,10 @@ function maakTakenDeel(cijfers) {
   uitlegNu.className = "details";
   uitlegNu.textContent = "Te laat: de datum is voorbij. Komende 30 dagen: de datum " +
     "valt vandaag of in de 30 dagen hierna. Van een terugkerende taak telt alleen " +
-    "de eerstvolgende keer.";
+    "de eerstvolgende keer. Tik op een getal om die taken te zien.";
   const tabelNu = maakOverzichtTabel(werkgroepen, totaal,
     ["Open", "Te laat", "Komende 30 dagen", "Van niemand"],
-    ["open", "te_laat", "binnenkort", "binnenkort_vrij"]);
+    ["open", "te_laat", "binnenkort", "binnenkort_vrij"], "Werkgroep", openTakenVanuitOverzicht);
 
   // Deel 2: wat er in de gekozen periode gebeurde
   const kopPeriode = maakOverzichtKop("Taken in de periode");
@@ -346,7 +346,10 @@ function maakOverzichtVakje(tekst, getal, waarschuwing, onder) {
 // "koppen" = de kopjes van de kolommen, "soorten" = welk cijfer erin staat.
 // "totaal" leeg (null) = geen regel Totaal. "eersteKop" = kopje van de
 // eerste kolom (standaard "Werkgroep").
-function maakOverzichtTabel(werkgroepen, totaal, koppen, soorten, eersteKop = "Werkgroep") {
+// "bijTik" (niet verplicht) = wat er gebeurt na een tik op een getal:
+// bijTik(werkgroep, soort). werkgroep = null bij de regel Totaal. Een getal
+// 0 en een werkgroep die uit staat worden geen knop.
+function maakOverzichtTabel(werkgroepen, totaal, koppen, soorten, eersteKop = "Werkgroep", bijTik = null) {
   const tabel = document.createElement("table");
   tabel.className = "overzicht-tabel";
 
@@ -364,9 +367,13 @@ function maakOverzichtTabel(werkgroepen, totaal, koppen, soorten, eersteKop = "W
   werkgroepen.forEach(w => {
     // Een werkgroep of plek die uit staat, maar nog wel iets telt: "(uit)" erachter
     const naam = w.naam + (w.actief === false ? " (uit)" : "");
-    lijf.append(maakTabelRegel(naam, w, soorten, false));
+    const tik = bijTik && w.actief !== false ? soort => bijTik(w.naam, soort) : null;
+    lijf.append(maakTabelRegel(naam, w, soorten, false, tik));
   });
-  if (totaal) lijf.append(maakTabelRegel("Totaal", totaal, soorten, true));
+  if (totaal) {
+    const tik = bijTik ? soort => bijTik(null, soort) : null;
+    lijf.append(maakTabelRegel("Totaal", totaal, soorten, true, tik));
+  }
 
   tabel.append(kop, lijf);
   const schuif = document.createElement("div");   // zie .overzicht-schuif in stijl.css
@@ -376,7 +383,8 @@ function maakOverzichtTabel(werkgroepen, totaal, koppen, soorten, eersteKop = "W
 }
 
 // Eén regel van een tabel. "vet" = de regel met het totaal.
-function maakTabelRegel(naam, cijfers, soorten, vet) {
+// "tik" (niet verplicht): elk getal groter dan 0 wordt een knop die tik(soort) doet.
+function maakTabelRegel(naam, cijfers, soorten, vet, tik = null) {
   const regel = document.createElement("tr");
   if (vet) regel.className = "overzicht-totaal";
   const naamCel = document.createElement("th");
@@ -386,15 +394,52 @@ function maakTabelRegel(naam, cijfers, soorten, vet) {
   soorten.forEach(soort => {
     const cel = document.createElement("td");
     const getal = cijfers[soort];
-    if (soort === "te_laat" && getal > 0) {
-      cel.className = "te-laat";
-      cel.textContent = "⚠ " + getal;
+    const tekst = (soort === "te_laat" && getal > 0) ? "⚠ " + getal : String(getal);
+    if (soort === "te_laat" && getal > 0) cel.className = "te-laat";
+    if (tik && getal > 0) {
+      const knop = document.createElement("button");
+      knop.type = "button";
+      knop.className = "overzicht-getal-knop";
+      knop.textContent = tekst;
+      // Voor schermlezers: wat er achter het getal zit
+      knop.setAttribute("aria-label", naam + ": " + getal + " " + OVERZICHT_SOORT_TEKST[soort] + ". Toon deze taken.");
+      knop.addEventListener("click", () => tik(soort));
+      cel.append(knop);
     } else {
-      cel.textContent = getal;
+      cel.textContent = tekst;
     }
     regel.append(cel);
   });
   return regel;
+}
+
+// Hoe een soort getal heet (voor schermlezers bij de knoppen hierboven)
+const OVERZICHT_SOORT_TEKST = {
+  open: "open", te_laat: "te laat", binnenkort: "in de komende 30 dagen",
+  binnenkort_vrij: "in de komende 30 dagen van niemand"
+};
+
+// Tik op een getal in "Taken nu en de komende 30 dagen" (later-lijst 46):
+// open Alle taken met de keuzes die bij dat getal horen. Het zoekvak, Project
+// en Plek gaan uit; Later klapt open, want het Overzicht telt die taken ook.
+//   open            -> alle open taken
+//   te_laat         -> Datum "Te laat"
+//   binnenkort      -> Datum "Komende 30 dagen (niet te laat)"
+//   binnenkort_vrij -> idem, en Wie "Van niemand"
+// werkgroep = null (regel Totaal) -> Alle werkgroepen.
+// De variabelen en toonWerkgroep staan in app.js.
+function openTakenVanuitOverzicht(werkgroep, soort) {
+  zoekTaken = "";
+  gekozenProjectId = null;
+  gekozenPlekTaken = "";
+  gekozenUiterlijk = soort === "te_laat" ? "te_laat"
+    : (soort === "binnenkort" || soort === "binnenkort_vrij") ? "dertig" : "";
+  gekozenWie = soort === "binnenkort_vrij" ? "niemand" : "";
+  gekozenWerkgroep = werkgroep && alleWerkgroepen.includes(werkgroep) ? werkgroep : "Alles";
+  laterOpen = true;
+  openKaarten.clear();
+  toonWerkgroep();
+  window.scrollTo(0, 0);
 }
 
 // De knop "Overzicht" bovenin. Of hij te zien is, regelt startApp (app.js).
