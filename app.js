@@ -7,7 +7,7 @@
 // meldt kan zeggen welke versie hij of zij heeft.
 // BIJ ELKE SAMENVOEGING NAAR MAIN: deze datum aanpassen, en in HANDLEIDING.md
 // onder "Wat is er nieuw" een kopje met dezelfde datum en wat er nieuw is.
-const APP_VERSIE = "19 december 2026";
+const APP_VERSIE = "21 december 2026";
 
 // ===== VOORBEELDGEGEVENS =====
 // Tijdelijk: later komen deze uit de database.
@@ -1220,12 +1220,13 @@ function toonMeldingen() {
     [{ waarde: "", tekst: "Alle meldingen" }, { waarde: "ja", tekst: "Alleen gevaarlijk" }],
     alleenGevaarlijk ? "ja" : "", waarde => { alleenGevaarlijk = waarde === "ja"; verversScherm(); });
   inhoud.append(maakFilterRij([plekKeuze, gevaarKeuze]));
+  inhoud.append(maakOverzichtBalk("meldingen"));   // filter uit het Overzicht (als dat aan staat)
   const lijstVak = document.createElement("div");
   inhoud.append(lijstVak);
   lijst.sort(sorteerMeldingen);
   tekenLijst = () => {
     lijstVak.replaceChildren();
-    const gefilterd = filterOpPlek(lijst, gekozenPlekMeldingen)
+    const gefilterd = filterOpOverzicht(filterOpPlek(lijst, gekozenPlekMeldingen), "meldingen")
       .filter(m => !alleenGevaarlijk || m.gevaarlijk);
     const gevonden = gefilterd.filter(meldingPastBijZoekwoord);
     // Bovenaan wat nog aandacht nodig heeft; Gereed en Geen actie nodig
@@ -2550,14 +2551,18 @@ function toonLijst(lijst, doel, elders = 0, maakKaart = maakTaakKaart) {
   const later = allesOpen.filter(taak => taak.later);
   const gereed = lijst.filter(taak => taak.status === "gereed" && !netGereed.has(taak.id));
 
-  if (open.length === 0) {
+  // Filter uit het Overzicht op gereed of vervallen: dan staan er geen open
+  // taken, en is een zin daarover alleen verwarrend.
+  const alleenKlaar = overzichtFilterVoor(huidigScherm) && gereed.length + elders > 0;
+  if (open.length === 0 && !alleenKlaar) {
     const leeg = document.createElement("p");
     leeg.className = "leeg";
     const anders = later.length + gereed.length;   // staat er onderaan nog iets?
     if (isAanHetZoeken(zoekTaken)) {
       leeg.textContent = anders + elders > 0 ? "Geen taken voor nu gevonden."
         : "Niets gevonden. Probeer een ander woord, of een nummer zoals T17.";
-    } else if (gekozenProjectId || gekozenPlekTaken || gekozenUiterlijk) {
+    } else if (gekozenProjectId || gekozenPlekTaken || gekozenUiterlijk ||
+               (huidigScherm === "werkgroep" && (gekozenWie || overzichtFilterVoor("werkgroep")))) {
       // Er staat een filter aan: zeg dat, anders lijkt het alsof er niets is
       leeg.textContent = anders > 0 ? "Geen taken voor nu met deze keuze."
         : "Geen taken met deze keuze. Kies hierboven iets anders.";
@@ -2826,16 +2831,22 @@ function maakPlekFilterTaken(takenOpScherm) {
 // Keuzelijst op Mijn taken en Alle taken (geldt voor allebei). Je ziet de taken
 // die uiterlijk op die dag klaar moeten zijn, dus ook taken die al te laat zijn.
 // Taken zonder datum vallen dan weg; met "Zonder datum" zie je juist alleen die.
+// Twee keuzes werken anders (later-lijst 46, zodat een tik in het Overzicht
+// precies dezelfde taken laat zien als het getal daar):
+//   "Te laat"                         = de datum is voorbij;
+//   "Komende 30 dagen (niet te laat)" = vandaag t/m 29 dagen verder.
 
 let gekozenUiterlijk = "";   // "" = alle datums
 
-// De keuzes, met de laatste dag die nog meetelt (null = geen grens)
+// De keuzes
 const UITERLIJK_KEUZES = [
   { waarde: "",            tekst: "Alle datums" },
+  { waarde: "te_laat",     tekst: "Te laat" },
   { waarde: "vandaag",     tekst: "Vandaag" },
   { waarde: "week",        tekst: "Deze week" },
   { waarde: "twee_weken",  tekst: "Komende 2 weken" },
   { waarde: "maand",       tekst: "Deze maand" },
+  { waarde: "dertig",      tekst: "Komende 30 dagen (niet te laat)" },
   { waarde: "zonder",      tekst: "Zonder datum" }
 ];
 
@@ -2864,6 +2875,16 @@ function laatsteDagVoor(keuze) {
 function filterOpUiterlijk(lijst) {
   if (!gekozenUiterlijk) return lijst;
   if (gekozenUiterlijk === "zonder") return lijst.filter(taak => !taak.deadline);
+  const vandaag = lokaleDatum(new Date());
+  if (gekozenUiterlijk === "te_laat") {
+    return lijst.filter(taak => taak.deadline && taak.deadline < vandaag);
+  }
+  if (gekozenUiterlijk === "dertig") {
+    const dag = new Date();
+    dag.setDate(dag.getDate() + 29);
+    const grens = lokaleDatum(dag);
+    return lijst.filter(taak => taak.deadline && taak.deadline >= vandaag && taak.deadline <= grens);
+  }
   const grens = laatsteDagVoor(gekozenUiterlijk);
   return lijst.filter(taak => taak.deadline && taak.deadline <= grens);
 }
@@ -2872,6 +2893,101 @@ function filterOpUiterlijk(lijst) {
 function maakUiterlijkFilter() {
   return maakFilterKeuzelijst("Datum", UITERLIJK_KEUZES, gekozenUiterlijk,
     waarde => { gekozenUiterlijk = waarde; verversScherm(); });
+}
+
+// ===== FILTER OP PERSOON (keuzelijst "Wie") =====
+// Alleen op Alle taken (op Mijn taken staan toch al alleen jouw taken).
+// Keuzes: "Iedereen", "Van niemand" (nog niet toegewezen) en de mensen die op
+// dit scherm een taak hebben, op alfabet. Bewaard wordt het nummer van de
+// persoon, niet de naam (twee mensen kunnen dezelfde naam hebben).
+// (later-lijst 46; ook bedoeld voor de afdruk van later-lijst 45)
+
+let gekozenWie = "";   // "" = iedereen, "niemand" = van niemand, anders het nummer
+
+// Alleen de taken van de gekozen persoon
+function filterOpWie(lijst) {
+  if (!gekozenWie) return lijst;
+  if (gekozenWie === "niemand") return lijst.filter(taak => !taak.toegewezenAanId);
+  return lijst.filter(taak => String(taak.toegewezenAanId) === gekozenWie);
+}
+
+// De keuzelijst. "takenOpScherm" = de taken van dit scherm, vóór het filter.
+function maakWieFilter(takenOpScherm) {
+  const mensen = new Map();   // nummer -> naam
+  takenOpScherm.forEach(taak => {
+    if (taak.toegewezenAanId) mensen.set(String(taak.toegewezenAanId), taak.toegewezenAan || "?");
+  });
+  // Iemand gekozen die hier geen taak meer heeft? Dan terug naar Iedereen.
+  if (gekozenWie && gekozenWie !== "niemand" && !mensen.has(gekozenWie)) gekozenWie = "";
+  const keuzes = [...mensen]
+    .sort((a, b) => a[1].localeCompare(b[1], "nl"))
+    .map(([id, naam]) => ({ waarde: id, tekst: naam }));
+  return maakFilterKeuzelijst("Wie",
+    [{ waarde: "", tekst: "Iedereen" }, { waarde: "niemand", tekst: "Van niemand" }, ...keuzes],
+    gekozenWie, waarde => { gekozenWie = waarde; verversScherm(); });
+}
+
+// ===== FILTER UIT HET OVERZICHT (balkje boven de lijst) =====
+// Tik je in het Overzicht (rapportage.js) op een getal dat over een periode
+// gaat, dan moet de lijst precies die taken of meldingen laten zien. Een
+// periode past niet in de keuzelijsten, dus staat er een geel balkje boven de
+// lijst, bijv. "Alleen gereed gemeld van 22 november 2026 t/m 21 december
+// 2026", met een knop "✕ Weghalen". Het balkje verdwijnt ook bij een tik op
+// een menuknop. (later-lijst 46)
+//   scherm: "werkgroep" (Alle taken) of "meldingen"
+//   soort:  "gereed", "vervallen" (taken), "gemeld" of "nieuw" (meldingen)
+//   van, tot: "2026-11-22" (niet bij "nieuw")
+let overzichtFilter = null;
+
+const OVERZICHT_FILTER_TEKST = {
+  gereed: "Alleen taken die gereed zijn gemeld",
+  vervallen: "Alleen taken die zijn vervallen",
+  gemeld: "Alleen meldingen gedaan",
+  nieuw: "Alleen meldingen met status Nieuw (er is nog niets mee gedaan)"
+};
+
+// Staat er een filter uit het Overzicht aan voor dit scherm?
+function overzichtFilterVoor(scherm) {
+  return overzichtFilter && overzichtFilter.scherm === scherm ? overzichtFilter : null;
+}
+
+// Valt dit tijdstip (bijv. "2026-12-15T10:32:00+00:00") in de periode van het filter?
+// We rekenen met de datum in Nederlandse tijd, net als de database.
+function valtInPeriode(tijdstip, filter) {
+  if (!tijdstip) return false;
+  const dag = lokaleDatum(new Date(tijdstip));
+  return dag >= filter.van && dag <= filter.tot;
+}
+
+// Alleen de taken (op Alle taken) of meldingen die bij het filter passen
+function filterOpOverzicht(lijst, scherm) {
+  const filter = overzichtFilterVoor(scherm);
+  if (!filter) return lijst;
+  if (filter.soort === "gereed") return lijst.filter(t => t.status === "gereed" && valtInPeriode(t.gereedOp, filter));
+  if (filter.soort === "vervallen") return lijst.filter(t => t.status === "vervallen" && valtInPeriode(t.vervallenOp, filter));
+  if (filter.soort === "gemeld") return lijst.filter(m => valtInPeriode(m.datum, filter));
+  if (filter.soort === "nieuw") return lijst.filter(m => meldingStatus(m) === "Nieuw");
+  return lijst;
+}
+
+// Het gele balkje (of niets als er geen filter aan staat)
+function maakOverzichtBalk(scherm) {
+  const filter = overzichtFilterVoor(scherm);
+  if (!filter) return document.createDocumentFragment();
+  const balk = document.createElement("div");
+  balk.className = "uitleg-bovenaan overzicht-balk";
+  balk.setAttribute("role", "status");
+  const tekst = document.createElement("p");
+  tekst.textContent = OVERZICHT_FILTER_TEKST[filter.soort] +
+    (filter.van ? " van " + langeDatum(filter.van) + " t/m " + langeDatum(filter.tot) : "") + ".";
+  const knop = document.createElement("button");
+  knop.type = "button";
+  knop.className = "overzicht-balk-knop";
+  knop.textContent = "✕ Weghalen";
+  knop.setAttribute("aria-label", "Dit filter weghalen");
+  knop.addEventListener("click", () => { overzichtFilter = null; verversScherm(); });
+  balk.append(tekst, knop);
+  return balk;
 }
 
 // Loopt dit project nog? (false = afgerond)
@@ -3005,16 +3121,20 @@ function toonWerkgroep() {
     : gekozenWerkgroep === "Mijn" ? taken.filter(taak => ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep))
     : taken.filter(taak => taak.werkgroep === gekozenWerkgroep);
 
-  // Zoekvak, filterrij (Werkgroep, Project, Plek, Datum), en daaronder het vak met
+  // Zoekvak, filterrij (Werkgroep, Project, Plek, Datum, Wie), en daaronder het vak met
   // de lijst. De filters en het zoekwoord gelden ook voor Vervallen onderaan.
   inhoud.append(maakZoekvak(zoekTaken, "Zoek, bijv. hek of T17", tekst => { zoekTaken = tekst; tekenLijst(); }));
-  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep), maakUiterlijkFilter()]));
+  inhoud.append(maakFilterRij([werkgroepKeuze, maakProjectFilter(vanWerkgroep), maakPlekFilterTaken(vanWerkgroep),
+    maakUiterlijkFilter(), maakWieFilter(vanWerkgroep)]));
   inhoud.append(maakProjectAfrondKnop());
+  inhoud.append(maakOverzichtBalk("werkgroep"));
   const lijstVak = document.createElement("div");
   inhoud.append(lijstVak);
   tekenLijst = () => {
     lijstVak.replaceChildren();
-    const lijst = filterOpUiterlijk(filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken)).filter(taakPastBijZoekwoord);
+    const lijst = filterOpOverzicht(
+      filterOpWie(filterOpUiterlijk(filterOpPlek(filterOpProject(vanWerkgroep), gekozenPlekTaken))), "werkgroep")
+      .filter(taakPastBijZoekwoord);
     const vervallen = lijst.filter(taak => taak.status === "vervallen");
     toonLijst(lijst.filter(taak => taak.status !== "vervallen"), lijstVak, vervallen.length, maakKaartVoorAlleTaken);
     lijstVak.append(maakVervallenDeel(vervallen, maakKaartVoorAlleTaken));
@@ -3033,6 +3153,7 @@ document.querySelectorAll("nav button").forEach(knop => {
     netGereed.clear();   // net gereed gemelde taken nu naar "Gereed (N)"
     openKaarten.clear(); // kaartjes op Alle taken weer klein
     projectNaamBezig = null;   // tekstvak "Nieuwe naam van het project" dicht
+    overzichtFilter = null;    // geel balkje uit het Overzicht weg
     // Zoekvak leeg: wie op een menuknop tikt, wil de hele lijst zien.
     // (De keuzelijsten Werkgroep en Project blijven staan.)
     zoekTaken = "";
@@ -3130,6 +3251,8 @@ function openTaakOpAlleTaken(taak) {
   gekozenProjectId = null;
   gekozenPlekTaken = "";
   gekozenUiterlijk = "";
+  gekozenWie = "";
+  overzichtFilter = null;
   const magWerkgroepKiezen = ingelogdeGebruiker.isExtern
     ? ingelogdeGebruiker.werkgroepen.includes(taak.werkgroep)
     : alleWerkgroepen.includes(taak.werkgroep);
@@ -3151,6 +3274,7 @@ function openMeldingOpScherm(melding) {
   zoekMeldingen = "";
   gekozenPlekMeldingen = "";
   alleenGevaarlijk = false;
+  overzichtFilter = null;
   if (isMeldingKlaar(melding)) afgehandeldOpen[meldingStatus(melding)] = true;
   toonMeldingen();
   return zetMeldingInBeeld(melding.id);

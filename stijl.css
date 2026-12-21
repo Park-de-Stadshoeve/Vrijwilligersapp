@@ -210,6 +210,18 @@ main {
    (app.js: maakTaakKaart). Het woord Gereed/Vervallen staat er ook in tekst. */
 .taak.taak-klaar { background: #ececea; border-color: #d6d6d2; }
 .taak h2 { margin: 0 0 4px; font-size: 19px; }
+/* Getal in het Overzicht dat je kunt aantikken (rapportage.js, later-lijst 46):
+   onderstreept, zelfde kleur als de tekst eromheen, groot genoeg voor een duim. */
+.overzicht-getal-knop { min-width: 44px; min-height: 44px; padding: 0 4px; margin: -10px 0;
+  background: none; border: none; font: inherit; color: inherit; text-align: right;
+  text-decoration: underline; cursor: pointer; }
+/* Geel balkje boven de lijst als je uit het Overzicht komt (app.js,
+   maakOverzichtBalk): tekst links, knop "✕ Weghalen" rechts. */
+.overzicht-balk { display: flex; align-items: center; gap: 8px; }
+.overzicht-balk p { margin: 0; flex: 1; }
+.overzicht-balk-knop { min-height: 44px; padding: 0 12px; background: #fff; color: var(--tekst);
+  border: 2px solid var(--tekst); border-radius: 8px; font: inherit; font-weight: bold;
+  white-space: nowrap; cursor: pointer; }
 /* "➜ Bekijk taak T17" en "➜ Bekijk melding M45" (app.js: maakLinkKnop).
    Ziet eruit als onderstreepte tekst, maar is 48 px hoog om te raken. */
 .link-knop { display: block; width: 100%; min-height: 48px; padding: 8px 0; margin: 0;
