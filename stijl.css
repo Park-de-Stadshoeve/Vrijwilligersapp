@@ -345,6 +345,9 @@ main {
 }
 .kaart-pijl { flex: 0 0 auto; font-size: 30px; line-height: 1; color: var(--grijs); }
 .taak-klein .te-laat { margin-top: 2px; }
+/* Klein meldingenkaartje: het begin van de toelichting op één regel, met …
+   als hij te lang is (app.js, maakKleinMeldingKaartje) */
+.kaart-kort { margin: 4px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .taak p { margin: 4px 0; }
 .details { color: var(--grijs); font-size: 16px; }.te-laat { color: var(--rood); font-weight: bold; }
 .status { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 4px; font-size: 16px; font-weight: bold; }

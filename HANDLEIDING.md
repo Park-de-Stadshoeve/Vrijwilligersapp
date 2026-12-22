@@ -127,7 +127,9 @@ gevaarlijk? Zet het af en stuur meteen een WhatsApp naar het bestuur.
 
 ### Wat gebeurt er met je melding?
 
-Onder **Meldingen** zie je hoe het ervoor staat:
+Onder **Meldingen** zie je kleine kaartjes met het nummer, de plek, de
+datum, wie het meldde en hoe het ervoor staat. Tik op een kaartje om de foto
+en alles te zien; tik op de titel om het weer klein te maken.
 
 | Status           | Betekenis                                                |
 | ---------------- | -------------------------------------------------------- |
@@ -238,7 +240,8 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
 
 ### Meldingen afhandelen
 
-Onder **Meldingen** zie je alle meldingen. Bij een nieuwe melding kies je:
+Onder **Meldingen** zie je alle meldingen als kleine kaartjes. Tik op een
+melding om hem te openen. Bij een nieuwe melding kies je:
 
 - **Maak taak.** De taak is alvast ingevuld met de foto, de plek, de werkgroep
   en een datum: morgen bij gevaar, anders over twee weken. Controleer alles en
@@ -322,6 +325,8 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 
 ### Versie 22 december 2026
 
+- Op **Meldingen** staan kleine kaartjes, net als op Alle taken. Tik op een
+  melding om de foto en alles te zien.
 - Onderaan een taak of melding staat **🖨 Afdrukken**. Je krijgt één A4 met
   alles van die taak of melding, ook de foto's, en ruimte voor aantekeningen
   van de uitvoerder (bestuur).
