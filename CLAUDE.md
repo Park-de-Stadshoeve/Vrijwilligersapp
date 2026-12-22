@@ -1208,7 +1208,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   drukTaakAf en drukMeldingAf bouwen section#afdruk (kopregel, titel,
   gegevens als dl, omschrijving/toelichting/opmerking, foto's naast
   elkaar met bijschrift, vak "Aantekeningen van de uitvoerder" met lijntjes
-  en "Gedaan op / Door", voetregel met printdatum en "Gooi dit papier weg");
+  en "Gedaan op / Door", voetregel met printdatum en "Lever dit formulier
+  in bij de coördinator onderhoud als de klus klaar is" (besluit eigenaar
+  22 december 2026; eerst "Gooi dit papier weg"));
   toonAfdruk zet body.afdruk-bezig, wacht hooguit 5 s op de foto's, dan
   window.print(); afterprint ruimt op. Foto's via geldigeFotoLink; zonder
   link "Foto niet beschikbaar (geen bereik)". stijl.css "AFDRUKKEN":

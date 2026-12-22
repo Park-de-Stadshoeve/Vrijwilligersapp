@@ -15,7 +15,8 @@
 //
 // Er wordt niets bewaard of verstuurd: alles gebeurt in de browser.
 // Privacy: op het papier staan voornamen en foto's. Onderaan staat daarom
-// "Gooi dit papier weg als de klus klaar is."
+// "Lever dit formulier in bij de coördinator onderhoud als de klus klaar is."
+// (besluit eigenaar 22 december 2026): dan slingert het niet rond.
 //
 // Let op: alle scripts delen één naamruimte. Functies hier beginnen daarom
 // met "afdruk" of "drukAf", zodat ze niet botsen met namen in app.js.
@@ -138,7 +139,7 @@ function maakAfdrukBlad(soort, titel, vulInhoud) {
   const voet = document.createElement("p");
   voet.className = "afdruk-voet";
   voet.textContent = "Afgedrukt op " + afdrukDatumTijd(new Date()) +
-                     " · Gooi dit papier weg als de klus klaar is (er staan namen op).";
+                     " · Lever dit formulier in bij de coördinator onderhoud als de klus klaar is.";
   blad.append(voet);
   return blad;
 }

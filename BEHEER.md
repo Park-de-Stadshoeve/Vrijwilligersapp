@@ -634,13 +634,15 @@ afdrukvenster van de browser opent; daar kies je een printer of **Opslaan als PD
   ruimte voor de kop- en voetteksten van de browser en voor Amerikaans papier.
 - Past het niet? Dan maakt de app het vóór het afdrukken zelf kleiner, in
   stappen: eerst minder lijntjes (minstens 3), dan lagere foto's, dan kleinere
-  letters, en als laatste geen lijntjes meer. De voetregel ("Gooi dit papier
-  weg") staat er altijd op.
+  letters, en als laatste geen lijntjes meer. De voetregel ("Lever dit
+  formulier in…") staat er altijd op.
 - De gele strook "TESTVERSIE" komt niet op papier.
 - Foto's komen via dezelfde tijdelijke links als in de app. Zonder bereik staat
   er "Foto niet beschikbaar".
 - Privacy: op het papier staan voornamen (en soms een foto). Onderaan staat
-  "Gooi dit papier weg als de klus klaar is".
+  "Lever dit formulier in bij de coördinator onderhoud als de klus klaar is".
+  De coördinator bewaart de ingeleverde formulieren niet langer dan nodig
+  en gooit ze daarna weg (versnipperen of papiercontainer met slot).
 - Een hele lijst afdrukken als tabel is stap 2 (later-lijst 45), nog niet gebouwd.
 
 ## Werken bij slecht bereik

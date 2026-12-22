@@ -266,7 +266,8 @@ computer.
   **Kop- en voetteksten** uit.
 - Staat er "Foto niet beschikbaar"? Dan had je geen bereik. Probeer het
   opnieuw als je bereik hebt.
-- Op het papier staan voornamen. Gooi het weg als de klus klaar is.
+- Op het papier staan voornamen. Onderaan staat daarom: lever dit formulier
+  in bij de coördinator onderhoud als de klus klaar is.
 
 ### Overzicht
 
