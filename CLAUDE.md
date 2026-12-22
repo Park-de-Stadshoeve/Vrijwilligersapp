@@ -1212,17 +1212,25 @@ Klaar (inloggen, taken en meldingen werken met de database):
   toonAfdruk zet body.afdruk-bezig, wacht hooguit 5 s op de foto's, dan
   window.print(); afterprint ruimt op. Foto's via geldigeFotoLink; zonder
   link "Foto niet beschikbaar (geen bereik)". stijl.css "AFDRUKKEN":
-  @page A4 met 12 mm rand, #afdruk 270 mm hoog (flex, overflow hidden),
-  foto's 85/70/55 mm hoog bij 1/2/3 foto's, aantekeningenvak vult de rest
-  (minstens 45 mm). Paginanummers: niet zelf (browser, Kop- en
-  voetteksten). hulp.js: kopje "Een taak of melding afdrukken" bij Mijn
-  taken, Alle taken en Meldingen (bestuur). HANDLEIDING.md (bestuursdeel)
-  en BEHEER.md. Geen databasewijziging. Getest met Edge headless naar PDF
-  (taak met 3 foto's, lange omschrijving en opmerking; taak zonder
-  gegevens; foto zonder link; gevaarlijke melding met taak): telkens één
-  A4, niets van de app op papier. Nog niet getest: de knop in de echte app
-  en afdrukken vanaf de telefoon (iPhone-app op het beginscherm kan
-  window.print beperken; vooral bedoeld voor de computer).
+  @page A4 met 12 mm rand, #afdruk 186 x 250 mm (flex, overflow hidden;
+  op het scherm onzichtbaar buiten beeld om te meten). Foto's 80/65/50 mm
+  hoog bij 1/2/3 foto's. Aantekeningen: kopje, 10 lijntjes van 8 mm
+  (div.afdruk-lijn; krimpt tot minstens 3) en "Gedaan op", samen één
+  omlijnd vak. Past het niet (scrollHeight > clientHeight), dan zet
+  toonAfdruk data-krap 1..5: foto's 45/35/25 mm, 10pt, als laatste geen
+  lijntjes. Paginanummers: niet zelf (browser, Kop- en voetteksten).
+  hulp.js: kopje "Een taak of melding afdrukken" bij Mijn taken, Alle
+  taken en Meldingen (bestuur). HANDLEIDING.md (bestuursdeel) en
+  BEHEER.md. Geen databasewijziging. Testversie (eerste ronde): afdruk
+  ging naar 2 pagina's (voetregel op pagina 2) door de gele strook
+  "TESTVERSIE" (body::before) plus kop- en voetteksten; zonder foto was het
+  vak voor aantekeningen te groot. Opgelost (strook niet op papier, 250 mm,
+  hooguit 10 regels, meten en verkleinen). Getest met Edge headless naar
+  PDF, met kop- en voetteksten en strook aan (taak met 3 foto's; lege taak;
+  foto zonder link; gevaarlijke melding; heel lange omschrijving met 2 en
+  met 3 foto's): telkens één A4 met voetregel. Nog niet getest: afdrukken
+  vanaf de telefoon (iPhone-app op het beginscherm kan window.print
+  beperken; vooral bedoeld voor de computer).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in

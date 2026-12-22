@@ -21,6 +21,8 @@
 // met "afdruk" of "drukAf", zodat ze niet botsen met namen in app.js.
 
 const AFDRUK_WACHT_OP_FOTOS = 5000;   // hooguit 5 seconden wachten op de foto's
+const AFDRUK_LIJNEN = 10;             // hooguit 10 regels voor aantekeningen
+const AFDRUK_KRAP_STAPPEN = 5;        // zoveel keer mag het A4'tje kleiner (stijl.css: data-krap)
 
 // De knop "🖨 Afdrukken" (ziet eruit als een onderstreepte tekst, zoals
 // "Bekijk taak": het is geen hoofdactie van het kaartje)
@@ -95,20 +97,26 @@ function afdrukFotos(blad, fotos) {
   blad.append(rij);
 }
 
-// Het lege vak onderaan, voor de uitvoerder: lijntjes om op te schrijven,
-// en "Gedaan op / Door". Het vak vult de rest van de pagina (stijl.css).
+// Het lege vak onderaan, voor de uitvoerder: hooguit 10 lijntjes om op te
+// schrijven, en "Gedaan op / Door". Het vak bestaat uit drie losse delen
+// (kopje, lijntjes, "Gedaan op") die samen één omlijnd vak vormen
+// (stijl.css). Zo kan alleen het deel met de lijntjes krimpen als er veel op
+// het A4'tje staat; het kopje en "Gedaan op" blijven altijd heel.
 function afdrukAantekeningen(blad) {
-  const vak = document.createElement("div");
-  vak.className = "afdruk-aantekeningen";
   const kop = document.createElement("h3");
+  kop.className = "afdruk-aantekeningen-kop";
   kop.textContent = "Aantekeningen van de uitvoerder";
   const lijnen = document.createElement("div");
-  lijnen.className = "afdruk-lijnen";   // de lijntjes tekent stijl.css
+  lijnen.className = "afdruk-lijnen";
+  for (let i = 0; i < AFDRUK_LIJNEN; i++) {
+    const lijn = document.createElement("div");
+    lijn.className = "afdruk-lijn";   // een lege regel met een streep eronder (stijl.css)
+    lijnen.append(lijn);
+  }
   const onder = document.createElement("p");
   onder.className = "afdruk-gedaan";
   onder.textContent = "Gedaan op: ____________________     Door: ____________________";
-  vak.append(kop, lijnen, onder);
-  blad.append(vak);
+  blad.append(kop, lijnen, onder);
 }
 
 // Bouwt het hele A4'tje: kopregel, titel, gegevens, en daarna wat "vulInhoud"
@@ -212,6 +220,15 @@ async function toonAfdruk(blad) {
   const geladen = Promise.all(fotos.map(img => img.complete ? null :
     new Promise(klaar => { img.onload = klaar; img.onerror = klaar; })));
   await Promise.race([geladen, new Promise(klaar => setTimeout(klaar, AFDRUK_WACHT_OP_FOTOS))]);
+
+  // Past alles op één A4? Het A4'tje staat onzichtbaar buiten beeld, even
+  // groot als op papier (in mm). Is de inhoud hoger dan het blad
+  // (scrollHeight > clientHeight), dan maken we het stap voor stap kleiner:
+  // eerst de foto's lager, dan kleinere letters, en als laatste zonder
+  // lijntjes voor aantekeningen (stijl.css: data-krap).
+  for (let stap = 1; stap <= AFDRUK_KRAP_STAPPEN && blad.scrollHeight > blad.clientHeight + 1; stap++) {
+    blad.dataset.krap = stap;
+  }
 
   window.addEventListener("afterprint", ruimAfdrukOp, { once: true });
   window.print();
