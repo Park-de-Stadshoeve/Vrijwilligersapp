@@ -96,7 +96,7 @@ last van hebben.
 | `beheer.js` | Het beheerscherm (knop "Beheer", alleen voor beheerders) | Zelden |
 | `rapportage.js` | Scherm "Overzicht" met cijfers (knop "Overzicht", alleen bestuur en coördinator) | Als er cijfers bij moeten |
 | `inloggen.js` | Inlogscherm met code uit de mail, uitloggen, "wie ben ik" | Zelden |
-| `afdrukken.js` | Knop "Afdrukken": één taak of melding op één A4 (alleen bestuur en coördinator) | Als er iets anders op het A4'tje moet |
+| `afdrukken.js` | Knoppen "Afdrukken" (één taak of melding op één A4) en "Lijst afdrukken" (lijst als tabel); alleen bestuur en coördinator | Als er iets anders op het papier moet |
 | `hulp.js` | Knop "Hulp": welk stuk uit `HANDLEIDING.md` bij welk scherm hoort | Als je een kopje in de handleiding hernoemt |
 | `HANDLEIDING.md` | Handleiding voor vrijwilligers; de app toont hem ook bij "Hulp" | Als er iets in de app verandert |
 | `CLAUDE.md` | Instructies voor Claude en de stand van zaken | Als er afspraken veranderen |
@@ -621,7 +621,7 @@ en opslaan). Bij **Weer openen** verdwijnt de opmerking, net als de foto;
 **Ongedaan maken** zet hem terug. Vraag vrijwilligers geen namen van bezoekers of
 andere persoonsgegevens in de opmerking te zetten.
 
-## Een taak of melding afdrukken
+## Afdrukken
 Bestuur en coördinator zien onderaan het grote kaartje van een taak of melding
 de knop **🖨 Afdrukken**. Die zet alles van die taak of melding op één A4:
 gegevens, omschrijving, opmerking, alle foto's, en onderaan een vak met hooguit
@@ -643,7 +643,25 @@ afdrukvenster van de browser opent; daar kies je een printer of **Opslaan als PD
   "Lever dit formulier in bij de coördinator onderhoud als de klus klaar is".
   De coördinator bewaart de ingeleverde formulieren niet langer dan nodig
   en gooit ze daarna weg (versnipperen of papiercontainer met slot).
-- Een hele lijst afdrukken als tabel is stap 2 (later-lijst 45), nog niet gebouwd.
+
+**Een lijst als tabel** (stap 2). Onderaan Alle taken en Meldingen staat voor
+bestuur en coördinator **🖨 Lijst afdrukken**. Die drukt precies de lijst af
+die op het scherm staat (met de gekozen keuzes en het zoekwoord), als tabel
+op A4 dwars, zonder foto's en knoppen.
+
+- Takenlijst: kopjes Nu en Later, en Gereed en Vervallen alleen als die op
+  het scherm open staan. Kolommen Nr, Taak, Plek, Werkgroep (niet als er één
+  werkgroep gekozen is), Wie, Uiterlijk klaar (met "⚠ te laat") en een lege
+  kolom "Klaar ✓ / opmerking" om op te schrijven.
+- Meldingenlijst: Open, en Gereed en Geen actie nodig alleen als die open
+  staan. Kolommen Nr, Gemeld op, Plek, Gevaarlijk, Toelichting, Gemeld door,
+  Status en Taak.
+- Bovenaan staan de printdatum en de gekozen keuzes; onderaan dezelfde zin
+  over inleveren als bij één taak. Een lange lijst loopt door op meer
+  bladzijden; de kopjes van de tabel komen dan op elke bladzijde terug.
+  Paginanummers zet de browser eronder (Kop- en voetteksten aan).
+- A4 dwars zet `afdrukken.js` alleen tijdens het afdrukken aan (een stukje
+  stijl met `@page`); één taak blijft staand.
 
 ## Werken bij slecht bereik
 De telefoon bewaart een kopie van de app. Is er bereik, dan haalt de app altijd eerst

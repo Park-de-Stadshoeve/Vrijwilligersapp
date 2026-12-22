@@ -253,10 +253,35 @@ main {
 }
 .afdruk-voet { flex: 0 0 auto; margin: 2mm 0 0; font-size: 9pt; color: #444444; }
 
+/* ===== AFDRUKKEN: EEN LIJST ALS TABEL (afdrukken.js, stap 2) =====
+   De knop "🖨 Lijst afdrukken" staat onderaan Alle taken en Meldingen.
+   De lijst zelf (#afdruk-lijst) is op het scherm niet te zien; op papier
+   ligt het blad dwars (afdrukken.js zet dat even aan). Een lange tabel loopt
+   door op de volgende bladzijde; de kopjes van de tabel komen dan opnieuw. */
+.lijst-afdrukken { margin-top: 24px; }
+#afdruk-lijst { display: none; background: #ffffff; color: #000000; font-size: 10pt; line-height: 1.3; }
+#afdruk-lijst h2 { margin: 1mm 0 1mm; font-size: 16pt; }
+#afdruk-lijst h3 { margin: 5mm 0 1.5mm; font-size: 12pt; break-after: avoid; }
+.afdruk-keuzes { margin: 0 0 2mm; }
+#afdruk-lijst table { width: 100%; border-collapse: collapse; }
+#afdruk-lijst thead { display: table-header-group; }   /* kopjes op elke bladzijde */
+#afdruk-lijst tr { break-inside: avoid; }              /* een regel niet doormidden */
+#afdruk-lijst th, #afdruk-lijst td {
+  border: 0.25mm solid #000000; padding: 1.5mm 2mm; text-align: left; vertical-align: top;
+}
+#afdruk-lijst th { background: #e6e6e6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+#afdruk-lijst .afdruk-smal { width: 14mm; white-space: nowrap; }
+#afdruk-lijst .afdruk-datum { width: 36mm; white-space: nowrap; }
+#afdruk-lijst .afdruk-kort { white-space: nowrap; }      /* "Nog niemand" op één regel */
+#afdruk-lijst .afdruk-invul { width: 60mm; }           /* lege kolom om op te schrijven */
+#afdruk-lijst .afdruk-breed { width: 35%; white-space: pre-wrap; }
+#afdruk-lijst .afdruk-voet { margin-top: 4mm; }
+
 @media print {
   @page { size: A4 portrait; margin: 12mm; }
   body.afdruk-bezig { background: #ffffff; margin: 0; padding: 0; }
-  body.afdruk-bezig > *:not(#afdruk) { display: none !important; }
+  body.afdruk-bezig > *:not(#afdruk):not(#afdruk-lijst) { display: none !important; }
+  body.afdruk-bezig #afdruk-lijst { display: block; }
   /* De gele strook "TESTVERSIE" (body::before) ook niet op papier: die
      maakte het A4'tje te lang, zodat de voetregel op pagina 2 kwam. */
   body.afdruk-bezig::before { display: none !important; }

@@ -235,9 +235,214 @@ async function toonAfdruk(blad) {
   window.print();
 }
 
-// Haalt het A4'tje weer weg (na het afdrukken of annuleren)
+// Haalt het A4'tje of de lijst weer weg (na het afdrukken of annuleren)
 function ruimAfdrukOp() {
-  const oud = document.getElementById("afdruk");
-  if (oud) oud.remove();
+  for (const id of ["afdruk", "afdruk-lijst", "afdruk-liggend"]) {
+    const oud = document.getElementById(id);
+    if (oud) oud.remove();
+  }
   document.body.classList.remove("afdruk-bezig");
+}
+
+// ===== AFDRUKKEN: EEN LIJST ALS TABEL (later-lijst 45, stap 2) =====
+// Onderaan Alle taken en Meldingen staat voor bestuur en coördinator de knop
+// "🖨 Lijst afdrukken". Die zet precies de lijst die je op het scherm ziet
+// (met de gekozen keuzes en het zoekwoord) in een tabel, zonder foto's en
+// zonder knoppen. Het papier ligt dwars (A4 liggend), zodat alle kolommen
+// passen. Een lange lijst loopt door over meer bladzijden; de kopjes van de
+// tabel komen dan op elke bladzijde terug. Paginanummers zet de browser
+// eronder (bij "Kop- en voetteksten" in het afdrukvenster).
+//
+// Welke taken? Eerst de taken op Nu, daaronder Later. Gereed en Vervallen
+// alleen als je die op het scherm hebt opengeklapt (of als je zoekt: dan
+// staan ze ook open). Bij de meldingen net zo: eerst wat nog open staat,
+// Gereed en Geen actie nodig alleen als die open staan.
+
+// De knop onderaan de lijst. "maakBlad" bouwt de afdruk pas bij de tik.
+function maakLijstAfdrukKnop(maakBlad) {
+  const vak = document.createElement("div");
+  vak.className = "lijst-afdrukken";
+  vak.append(maakTweedeKnop("🖨 Lijst afdrukken", () => toonLijstAfdruk(maakBlad())));
+  return vak;
+}
+
+// De gekozen keuzes in gewone taal, voor bovenaan het papier.
+// Geeft een lijst van zinnetjes, bijv. ["Werkgroep: Klussen", "Plek: Stal"].
+function afdrukKeuzesTaken() {
+  const keuzes = [];
+  if (gekozenWerkgroep && gekozenWerkgroep !== "Alles") {
+    keuzes.push("Werkgroep: " + (gekozenWerkgroep === "Mijn" ? "Mijn werkgroepen" : gekozenWerkgroep));
+  }
+  if (gekozenProjectId) keuzes.push("Project: " + projectNaam(gekozenProjectId));
+  if (gekozenPlekTaken) keuzes.push("Plek: " + gekozenPlekTaken);
+  if (gekozenUiterlijk) {
+    const keuze = UITERLIJK_KEUZES.find(k => k.waarde === gekozenUiterlijk);
+    keuzes.push("Datum: " + (keuze ? keuze.tekst : gekozenUiterlijk));
+  }
+  if (gekozenWie === "niemand") keuzes.push("Wie: Van niemand");
+  else if (gekozenWie) {
+    const taak = taken.find(t => String(t.toegewezenAanId) === gekozenWie);
+    keuzes.push("Wie: " + (taak ? taak.toegewezenAan : "?"));
+  }
+  if (isAanHetZoeken(zoekTaken)) keuzes.push("Zoekwoord: " + zoekTaken.trim());
+  afdrukKeuzeOverzicht(keuzes, "werkgroep");
+  return keuzes;
+}
+
+function afdrukKeuzesMeldingen() {
+  const keuzes = [];
+  if (gekozenPlekMeldingen) keuzes.push("Plek: " + gekozenPlekMeldingen);
+  if (alleenGevaarlijk) keuzes.push("Alleen gevaarlijk");
+  if (isAanHetZoeken(zoekMeldingen)) keuzes.push("Zoekwoord: " + zoekMeldingen.trim());
+  afdrukKeuzeOverzicht(keuzes, "meldingen");
+  return keuzes;
+}
+
+// Het gele balkje uit het Overzicht (een periode) hoort er ook bij
+function afdrukKeuzeOverzicht(keuzes, scherm) {
+  const filter = overzichtFilterVoor(scherm);
+  if (!filter) return;
+  keuzes.push(OVERZICHT_FILTER_TEKST[filter.soort] +
+    (filter.van ? " van " + afdrukDatum(filter.van) + " t/m " + afdrukDatum(filter.tot) : ""));
+}
+
+// Bovenkant en onderkant van de lijst. "vulInhoud" zet de tabellen erin.
+function maakLijstAfdrukBlad(soort, titel, keuzes, aantal, vulInhoud) {
+  const blad = document.createElement("section");
+  blad.id = "afdruk-lijst";
+
+  const kopregel = document.createElement("p");
+  kopregel.className = "afdruk-kopregel";
+  kopregel.textContent = "Park de Stadshoeve · " + soort + " · Afgedrukt op " + afdrukDatumTijd(new Date());
+  const h = document.createElement("h2");
+  h.textContent = titel + " (" + aantal + ")";
+  const keuzeRegel = document.createElement("p");
+  keuzeRegel.className = "afdruk-keuzes";
+  keuzeRegel.textContent = "Gekozen: " + (keuzes.length > 0 ? keuzes.join(" · ") : "alles (geen keuzes)");
+  blad.append(kopregel, h, keuzeRegel);
+
+  vulInhoud(blad);
+
+  const voet = document.createElement("p");
+  voet.className = "afdruk-voet";
+  voet.textContent = "Lever dit formulier in bij de coördinator onderhoud als de klus klaar is.";
+  blad.append(voet);
+  return blad;
+}
+
+// Een kopje (bijv. "Later (4)") met daaronder een tabel.
+//   kolommen = lijst van { kop, waarde: ding => tekst, klasse? }
+function afdrukTabel(blad, kop, dingen, kolommen) {
+  if (dingen.length === 0) return;
+  const h = document.createElement("h3");
+  h.textContent = kop + " (" + dingen.length + ")";
+  const tabel = document.createElement("table");
+  const thead = document.createElement("thead");
+  const kopRij = document.createElement("tr");
+  for (const kolom of kolommen) {
+    const th = document.createElement("th");
+    th.textContent = kolom.kop;
+    if (kolom.klasse) th.className = kolom.klasse;
+    kopRij.append(th);
+  }
+  thead.append(kopRij);
+  const tbody = document.createElement("tbody");
+  for (const ding of dingen) {
+    const rij = document.createElement("tr");
+    for (const kolom of kolommen) {
+      const td = document.createElement("td");
+      td.textContent = kolom.waarde(ding) || "";
+      if (kolom.klasse) td.className = kolom.klasse;
+      rij.append(td);
+    }
+    tbody.append(rij);
+  }
+  tabel.append(thead, tbody);
+  blad.append(h, tabel);
+}
+
+// Korte datum op de lijst: "14-10-2026" (past in een smalle kolom)
+function afdrukKorteDatum(datum) {
+  return new Date(datum).toLocaleDateString("nl-NL", { day: "numeric", month: "numeric", year: "numeric" });
+}
+
+// De takenlijst. "lijst" = de taken die nu op Alle taken staan (na alle
+// keuzes en het zoekwoord), ook de vervallen taken.
+function drukTakenLijstAf(lijst) {
+  const zoeken = isAanHetZoeken(zoekTaken);
+  const nu = lijst.filter(t => t.status === "open" && !t.later).sort(sorteerTaken);
+  const later = lijst.filter(t => t.status === "open" && t.later).sort(sorteerTaken);
+  // Gereed: alles als het deel openstaat; anders alleen wat je net gereed
+  // meldde (dat staat op het scherm nog tussen de open taken)
+  const gereed = lijst.filter(t => t.status === "gereed" && (gereedOpen || zoeken || netGereed.has(t.id)))
+    .sort((a, b) => (b.gereedOp || "").localeCompare(a.gereedOp || ""));
+  const vervallen = lijst.filter(t => t.status === "vervallen" && (vervallenOpen || zoeken))
+    .sort((a, b) => (b.vervallenOp || "").localeCompare(a.vervallenOp || ""));
+
+  const vandaag = lokaleDatum(new Date());
+  // Is er één werkgroep gekozen? Dan staat die bovenaan en is de kolom overbodig.
+  const eenWerkgroep = gekozenWerkgroep && gekozenWerkgroep !== "Alles" && gekozenWerkgroep !== "Mijn";
+  const kolommen = [
+    { kop: "Nr", waarde: taakNummer, klasse: "afdruk-smal" },
+    { kop: "Taak", waarde: t => t.titel },
+    { kop: "Plek", waarde: t => t.plek },
+    ...(eenWerkgroep ? [] : [{ kop: "Werkgroep", waarde: t => t.werkgroep }]),
+    { kop: "Wie", waarde: t => t.toegewezenAan || "Nog niemand", klasse: "afdruk-kort" },
+    { kop: "Uiterlijk klaar", klasse: "afdruk-datum", waarde: t => !t.deadline ? "" :
+        afdrukKorteDatum(t.deadline) + (t.status === "open" && t.deadline < vandaag ? " ⚠ te laat" : "") },
+    { kop: "Klaar ✓ / opmerking", waarde: () => "", klasse: "afdruk-invul" }
+  ];
+
+  const aantal = nu.length + later.length + gereed.length + vervallen.length;
+  const blad = maakLijstAfdrukBlad("Takenlijst", "Alle taken", afdrukKeuzesTaken(), aantal, blad => {
+    afdrukTabel(blad, "Nu", nu, kolommen);
+    afdrukTabel(blad, "Later", later, kolommen);
+    afdrukTabel(blad, "Gereed", gereed, kolommen);
+    afdrukTabel(blad, "Vervallen", vervallen, kolommen);
+  });
+  return blad;
+}
+
+// De meldingenlijst. "lijst" = de meldingen die nu op Meldingen staan.
+function drukMeldingenLijstAf(lijst) {
+  const zoeken = isAanHetZoeken(zoekMeldingen);
+  const nieuwsteEerst = (a, b) => b.datum.localeCompare(a.datum);
+  const open = lijst.filter(m => !isMeldingKlaar(m));   // al op volgorde (gevaarlijk eerst)
+  const gereed = lijst.filter(m => meldingStatus(m) === "Gereed" && (afgehandeldOpen["Gereed"] || zoeken))
+    .sort(nieuwsteEerst);
+  const geenActie = lijst.filter(m => meldingStatus(m) === "Geen actie nodig" &&
+    (afgehandeldOpen["Geen actie nodig"] || zoeken)).sort(nieuwsteEerst);
+
+  const kolommen = [
+    { kop: "Nr", waarde: meldingNummer, klasse: "afdruk-smal" },
+    { kop: "Gemeld op", waarde: m => m.datum ? afdrukKorteDatum(m.datum) : "", klasse: "afdruk-datum" },
+    { kop: "Plek", waarde: m => m.plek },
+    { kop: "Gevaarlijk", waarde: m => m.gevaarlijk ? "⚠ Ja" : "Nee" },
+    { kop: "Toelichting", waarde: m => m.tekst, klasse: "afdruk-breed" },
+    { kop: "Gemeld door", waarde: m => m.gemeldDoor },
+    { kop: "Status", waarde: meldingStatus },
+    { kop: "Taak", waarde: m => { const taak = vindTaak(m.taakId); return taak ? taakNummer(taak) : ""; } }
+  ];
+
+  const aantal = open.length + gereed.length + geenActie.length;
+  return maakLijstAfdrukBlad("Meldingenlijst", "Alle meldingen", afdrukKeuzesMeldingen(), aantal, blad => {
+    afdrukTabel(blad, "Open", open, kolommen);
+    afdrukTabel(blad, "Gereed", gereed, kolommen);
+    afdrukTabel(blad, "Geen actie nodig", geenActie, kolommen);
+  });
+}
+
+// Zet de lijst in de pagina, zet het papier dwars en opent het afdrukvenster.
+// "Dwars" kan alleen via een stukje stijl (@page) dat geldt voor de hele
+// afdruk; daarom zetten we dat er even bij en halen het daarna weer weg.
+function toonLijstAfdruk(blad) {
+  ruimAfdrukOp();
+  document.body.append(blad);
+  const liggend = document.createElement("style");
+  liggend.id = "afdruk-liggend";
+  liggend.textContent = "@media print { @page { size: A4 landscape; margin: 12mm; } }";
+  document.head.append(liggend);
+  document.body.classList.add("afdruk-bezig");
+  window.addEventListener("afterprint", ruimAfdrukOp, { once: true });
+  window.print();
 }

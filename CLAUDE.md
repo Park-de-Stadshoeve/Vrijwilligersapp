@@ -1234,8 +1234,29 @@ Klaar (inloggen, taken en meldingen werken met de database):
   vanaf de telefoon (iPhone-app op het beginscherm kan window.print
   beperken; vooral bedoeld voor de computer). Samengevoegd (22 december
   2026). Versie 22 december 2026. Deelbaar document: alleen de datum
-  (afdrukken is alleen voor het bestuur). Stap 1 klaar; stap 2 (lijst
-  als tabel) staat nog open.
+  (afdrukken is alleen voor het bestuur). Stap 1 klaar.
+  Stap 2 gebouwd (branch afdrukken-lijst; besluiten eigenaar 22 december
+  2026, alle drie volgens advies): knop "🖨 Lijst afdrukken" onderaan
+  Alle taken en Meldingen (maakLijstAfdrukKnop, alleen magAllesZien en
+  alleen als er iets in de lijst staat), niet op Mijn taken. Afdruk = de
+  lijst op het scherm na alle keuzes en het zoekwoord. Taken: kopjes Nu en
+  Later, Gereed en Vervallen alleen als open (of zoeken; net gereed
+  gemelde ook); kolommen Nr, Taak, Plek, Werkgroep (weg bij één gekozen
+  werkgroep), Wie, Uiterlijk klaar (met ⚠ te laat), lege kolom "Klaar ✓ /
+  opmerking". Geen kolom Nu/Later (eigen keuze, gemeld: de kopjes zeggen
+  dat al). Meldingen: Open, Gereed en Geen actie nodig alleen als open;
+  kolommen Nr, Gemeld op, Plek, Gevaarlijk, Toelichting, Gemeld door,
+  Status, Taak. Bovenaan printdatum en "Gekozen: …" (afdrukKeuzesTaken,
+  afdrukKeuzesMeldingen, ook het gele balkje uit het Overzicht), onderaan
+  de zin over inleveren. section#afdruk-lijst, op het scherm display none;
+  A4 dwars via een tijdelijk style-element met @page (toonLijstAfdruk;
+  ruimAfdrukOp haalt het weg), thead herhaalt op elke bladzijde, regels
+  niet doormidden. HANDLEIDING.md: kopje heet nu "Afdrukken" (hulp.js
+  aangepast), BEHEER.md idem. Geen databasewijziging. Getest met Edge
+  headless naar PDF (45 taken: 3 bladzijden dwars met kopjes;
+  met keuzes: 1 bladzijde zonder kolom Werkgroep; 20 meldingen met
+  Gereed open: 2 bladzijden); stap 1 nog staand op één A4. Nog niet
+  getest in de echte app (testversie).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
@@ -1425,8 +1446,8 @@ zin over (bijv. "Pakket D (huisstijl) is gebouwd").
 ### Nog open
 Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
 getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
-(Nu/Later en terugkerende taken), pakket C (menu) en pakket D
-(huisstijl) zijn gebouwd.
+(Nu/Later en terugkerende taken), pakket C (menu), pakket D
+(huisstijl) en pakket K (printen en overzichten) zijn gebouwd.
 
 #### Pakket E: berichten aan mensen (na de proef)
 Hoort bij elkaar: pushberichten of e-mail via Brevo. Eerst navragen of
@@ -1586,19 +1607,6 @@ punten 41-43 zijn gebouwd; alleen punt 40 is nog open.
     terugzetten. Tot die tijd: tweede taak met de hand maken met "zie M50"
     in de omschrijving.
 
-#### Pakket K: printen en overzichten
-Suggesties van een bestuurslid (december 2026). Raakt de lijsten op Alle
-taken, de afdrukstijl (@media print in stijl.css) en rapportage.js.
-- **45.** Afdrukken (feedback bestuurslid: "Meldingen, taken en lijsten
-    moeten kunnen worden geprint, fysiek of PDF"). Stap 1 (één taak of
-    melding op één A4, met foto's en vak voor aantekeningen) is gebouwd,
-    zie Stand van zaken. Nog open, stap 2: een takenlijst (en
-    meldingenlijst) als tabel in plaats van kaartjes met knoppen, zonder
-    foto's, met de gekozen filters en printdatum (paginanummers via de
-    browser); knop alleen voor bestuur. De keuzelijst "Wie" is al gebouwd
-    (punt 46). Let op: een afdruk met namen is een persoonsgegeven op
-    papier (AVG: niet laten slingeren).
-
 ### Gebouwd
 Details per punt in de Stand van zaken.
 - **1.** Terugkerende taken (wens van het bestuur).
@@ -1646,6 +1654,8 @@ Details per punt in de Stand van zaken.
 - **43.** Van een melding naar de taak tikken en terug ("Bekijk taak",
     "Bekijk melding").
 - **44.** Projectnaam wijzigen (knop "Naam wijzigen" naast "Project afronden").
+- **45.** Afdrukken: één taak of melding op één A4, en een lijst als tabel
+    ("Lijst afdrukken" op Alle taken en Meldingen).
 - **46.** Overzicht klikbaar: tik op een getal opent Alle taken of Meldingen met
     die keuzes (nieuw: Datum "Te laat" en "Komende 30 dagen (niet te laat)",
     keuzelijst Wie, geel balkje voor een periode); niet bij "Hoe snel?".

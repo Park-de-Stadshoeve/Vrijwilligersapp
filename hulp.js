@@ -27,10 +27,10 @@ const HULP_PER_SCHERM = {
 
 // Per scherm: kopjes die alleen bestuur en coördinator zien (komen bovenaan).
 const HULP_VOOR_BESTUUR = {
-  "mijn":           ["Taken maken en wijzigen", "Een taak of melding afdrukken"],
-  "werkgroep":      ["Taken maken en wijzigen", "Een taak of melding afdrukken"],
+  "mijn":           ["Taken maken en wijzigen", "Afdrukken"],
+  "werkgroep":      ["Taken maken en wijzigen", "Afdrukken"],
   "taak-formulier": ["Taken maken en wijzigen"],
-  "meldingen":      ["Meldingen afhandelen", "Een taak of melding afdrukken"],
+  "meldingen":      ["Meldingen afhandelen", "Afdrukken"],
   "overzicht":      ["Overzicht"]
 };
 
