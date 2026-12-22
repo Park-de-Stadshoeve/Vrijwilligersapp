@@ -409,14 +409,14 @@ function maakKaartVoorAlleTaken(taak) {
   return openKaarten.has(taak.id) ? maakTaakKaart(taak, true) : maakKleinKaartje(taak);
 }
 
-// De titel van een kaartje als knop (om open of dicht te klappen), met ▸ of ▾
-function maakKaartKop(taak, isOpen, bijTik) {
+// De titel van een kaartje als knop (om open of dicht te klappen), met ▸ of ▾.
+function maakKaartKop(titelTekst, isOpen, bijTik) {
   const kop = document.createElement("h2");
   const knop = document.createElement("button");
   knop.className = "kaart-kop";
   knop.setAttribute("aria-expanded", isOpen);
   const tekst = document.createElement("span");
-  tekst.textContent = taakNummer(taak) + ": " + taak.titel;
+  tekst.textContent = titelTekst;
   const pijl = document.createElement("span");
   pijl.className = "kaart-pijl";
   pijl.setAttribute("aria-hidden", "true");
@@ -438,7 +438,7 @@ function maakKleinKaartje(taak) {
     openKaarten.add(taak.id);
     kaart.replaceWith(maakTaakKaart(taak, true));   // alleen dit kaartje, de rest blijft staan
   };
-  kaart.append(maakKaartKop(taak, false, e => { e.stopPropagation(); openKlappen(); }));
+  kaart.append(maakKaartKop(taakNummer(taak) + ": " + taak.titel, false, e => { e.stopPropagation(); openKlappen(); }));
   kaart.addEventListener("click", openKlappen);
 
   const details = document.createElement("p");
@@ -472,7 +472,7 @@ function maakTaakKaart(taak, inklapbaar = false) {
 
   // De titel met het taaknummer ervoor, bijv. "T17: Hooi bestellen"
   if (inklapbaar) {
-    kaart.append(maakKaartKop(taak, true, () => {
+    kaart.append(maakKaartKop(taakNummer(taak) + ": " + taak.titel, true, () => {
       openKaarten.delete(taak.id);
       kaart.replaceWith(maakKleinKaartje(taak));
     }));
@@ -1121,6 +1121,7 @@ async function verstuurMelding() {
   // Terug naar de lijst, met de nieuwe melding in beeld (gevaarlijke
   // meldingen staan bovenaan, dus de nieuwe staat niet altijd helemaal boven)
   zoekMeldingen = "";   // zoekvak leeg, anders staat de nieuwe melding er misschien niet bij
+  openMeldingen.add(melding.id);   // de nieuwe melding groot (open)
   toonMeldingen();
   zetMeldingInBeeld(melding.id);
   // Bij gevaar: zeggen dat er een mail gaat, maar alleen als dat echt zo is
@@ -1249,7 +1250,7 @@ function toonMeldingen() {
       else leeg.textContent = "Geen meldingen met deze keuze. Kies hierboven iets anders.";
       lijstVak.append(leeg);
     }
-    open.forEach(m => lijstVak.append(maakMeldingKaart(m)));
+    open.forEach(m => lijstVak.append(maakKaartVoorMeldingen(m)));
     lijstVak.append(maakAfgehandeldDeel("Gereed", gereed));
     lijstVak.append(maakAfgehandeldDeel("Geen actie nodig", geenActie));
     // Bestuur en coördinator: deze lijst als tabel afdrukken (afdrukken.js, stap 2)
@@ -1291,7 +1292,7 @@ function maakAfgehandeldDeel(status, lijst) {
   if (isOpen) {
     // Nieuwste melding bovenaan
     [...lijst].sort((a, b) => b.datum.localeCompare(a.datum))
-      .forEach(m => deel.append(maakMeldingKaart(m)));
+      .forEach(m => deel.append(maakKaartVoorMeldingen(m)));
   }
   return deel;
 }
@@ -1309,11 +1310,75 @@ function sorteerMeldingen(a, b) {
 let meldingMetRedenOpen = null;
 let redenTekst = "";
 
-// Maakt het "kaartje" voor één melding
-function maakMeldingKaart(melding) {
+// ===== KLEINE MELDINGENKAARTJES (later-lijst 52) =====
+// Net als op Alle taken staan op Meldingen kleine kaartjes: titel ("M45: Stal"),
+// één regel met datum, melder en status, het begin van de toelichting, en
+// (als het zo is) "⚠ Gevaarlijk". Tik je erop, dan gaat het kaartje open met
+// de foto en de knoppen. Tik je op de titel van een open kaartje, dan gaat
+// het weer dicht. Geldt voor iedereen (besluit eigenaar 22 december 2026).
+// Groot open staat een melding na het versturen, via "Bekijk melding" en via
+// de link uit de gevaar-mail. Na een tik op een menuknop is alles weer klein.
+
+const openMeldingen = new Set();   // nummers van meldingen waarvan het kaartje open staat
+
+// Kiest het juiste kaartje: klein, of groot als hij open staat
+function maakKaartVoorMeldingen(melding) {
+  return openMeldingen.has(melding.id) ? maakMeldingKaart(melding, true) : maakKleinMeldingKaartje(melding);
+}
+
+// Het kleine kaartje. Het hele kaartje is aan te tikken (niet alleen de titel).
+function maakKleinMeldingKaartje(melding) {
+  const kaart = document.createElement("article");
+  kaart.className = "taak taak-klein";
+  kaart.dataset.melding = melding.id;
+
+  const openKlappen = () => {
+    openMeldingen.add(melding.id);
+    kaart.replaceWith(maakMeldingKaart(melding, true));   // alleen dit kaartje, de rest blijft staan
+  };
+  kaart.append(maakKaartKop(meldingNummer(melding) + ": " + melding.plek, false,
+    e => { e.stopPropagation(); openKlappen(); }));
+  kaart.addEventListener("click", openKlappen);
+
+  const details = document.createElement("p");
+  details.className = "details";
+  details.textContent = leesbareDatum(melding.datum) + " · " + melding.gemeldDoor + " · " +
+                        STATUS_TEKST[meldingStatus(melding)];
+  kaart.append(details);
+
+  // Het begin van de toelichting, op één regel (stijl.css: .kaart-kort, met … als hij te lang is)
+  if (melding.tekst) {
+    const kort = document.createElement("p");
+    kort.className = "kaart-kort";
+    kort.textContent = melding.tekst.replace(/\s+/g, " ");
+    kaart.append(kort);
+  }
+
+  // Waarschuwing in tekst én kleur (nooit alleen kleur)
+  if (melding.gevaarlijk) {
+    const gevaar = document.createElement("p");
+    gevaar.className = "te-laat";
+    gevaar.textContent = "⚠ Gevaarlijk";
+    kaart.append(gevaar);
+  }
+  return kaart;
+}
+
+// Het grote kaartje van een melding.
+// inklapbaar = true: op Meldingen; de titel is dan een knop die het kaartje
+// weer klein maakt.
+function maakMeldingKaart(melding, inklapbaar = false) {
   const kaart = document.createElement("article");
   kaart.className = "taak";
   kaart.dataset.melding = melding.id;   // om hem terug te vinden (link uit de gevaar-mail)
+
+  // De titel bovenaan, bijv. "M45: Stal ▾" (tik = weer klein)
+  if (inklapbaar) {
+    kaart.append(maakKaartKop(meldingNummer(melding) + ": " + melding.plek, true, () => {
+      openMeldingen.delete(melding.id);
+      kaart.replaceWith(maakKleinMeldingKaartje(melding));
+    }));
+  }
 
   // De foto, via een tijdelijke link. Geen link (meestal geen bereik)? Dan een zin.
   const link = geldigeFotoLink(melding.fotoPad);
@@ -1330,9 +1395,11 @@ function maakMeldingKaart(melding) {
     kaart.append(zonder);
   }
 
-  const titel = document.createElement("h2");
-  titel.textContent = meldingNummer(melding) + ": " + melding.plek;   // bijv. "M45: Stal"
-  kaart.append(titel);
+  if (!inklapbaar) {
+    const titel = document.createElement("h2");
+    titel.textContent = meldingNummer(melding) + ": " + melding.plek;   // bijv. "M45: Stal"
+    kaart.append(titel);
+  }
 
   if (melding.gevaarlijk) {
     const gevaar = document.createElement("p");
@@ -3167,6 +3234,7 @@ document.querySelectorAll("nav button").forEach(knop => {
     const scherm = knop.dataset.scherm;
     netGereed.clear();   // net gereed gemelde taken nu naar "Gereed (N)"
     openKaarten.clear(); // kaartjes op Alle taken weer klein
+    openMeldingen.clear(); // kaartjes op Meldingen weer klein
     projectNaamBezig = null;   // tekstvak "Nieuwe naam van het project" dicht
     overzichtFilter = null;    // geel balkje uit het Overzicht weg
     // Zoekvak leeg: wie op een menuknop tikt, wil de hele lijst zien.
@@ -3291,6 +3359,7 @@ function openMeldingOpScherm(melding) {
   alleenGevaarlijk = false;
   overzichtFilter = null;
   if (isMeldingKlaar(melding)) afgehandeldOpen[meldingStatus(melding)] = true;
+  openMeldingen.add(melding.id);   // groot (open), zodat je alles ziet
   toonMeldingen();
   return zetMeldingInBeeld(melding.id);
 }

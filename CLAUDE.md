@@ -1260,6 +1260,23 @@ Klaar (inloggen, taken en meldingen werken met de database):
   is er nieuw). Deelbaar document: niets nieuw voor vrijwilligers, datum
   stond al op 22 december. Later-lijst 45 klaar.
 
+- Kleine meldingenkaartjes (later-lijst 52, pakket J, eigen wens: "we
+  moeten veel scrollen", december 2026; branch meldingen-klein). Besluiten
+  eigenaar 22 december 2026 (alle drie volgens advies): zelfde opzet als
+  Alle taken; klein kaartje = titel "M45: Stal ▸" als knop, regel "datum ·
+  melder · status", begin van de toelichting op één regel (.kaart-kort,
+  met …), "⚠ Gevaarlijk"; voor iedereen; ook Nieuw-meldingen klein (Maak
+  taak = één tik extra). app.js "KLEINE MELDINGENKAARTJES": openMeldingen,
+  maakKaartVoorMeldingen, maakKleinMeldingKaartje; maakMeldingKaart(melding,
+  inklapbaar) met titel ▾ die weer klein maakt; maakKaartKop krijgt nu de
+  titeltekst (gedeeld met taken). Groot open na versturen, via Bekijk
+  melding en de link uit de gevaar-mail (openMeldingOpScherm); menutik =
+  alles weer klein. Geen databasewijziging. HANDLEIDING.md (Wat gebeurt er
+  met je melding?, Meldingen afhandelen). Getest in de browser met
+  nep-database (375 px: bestuur klein/open/dicht, Geen actie nodig in open
+  kaartje, menutik, Bekijk melding vanaf T5; vrijwilliger met Geen actie
+  nodig open). Nog niet getest via de testversie.
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1658,6 +1675,7 @@ Details per punt in de Stand van zaken.
 - **44.** Projectnaam wijzigen (knop "Naam wijzigen" naast "Project afronden").
 - **45.** Afdrukken: één taak of melding op één A4, en een lijst als tabel
     ("Lijst afdrukken" op Alle taken en Meldingen).
+- **52.** Kleine meldingenkaartjes op Meldingen (tik = open), net als Alle taken.
 - **46.** Overzicht klikbaar: tik op een getal opent Alle taken of Meldingen met
     die keuzes (nieuw: Datum "Te laat" en "Komende 30 dagen (niet te laat)",
     keuzelijst Wie, geel balkje voor een periode); niet bij "Hoe snel?".
