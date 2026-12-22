@@ -1675,10 +1675,10 @@ Details per punt in de Stand van zaken.
 - **44.** Projectnaam wijzigen (knop "Naam wijzigen" naast "Project afronden").
 - **45.** Afdrukken: één taak of melding op één A4, en een lijst als tabel
     ("Lijst afdrukken" op Alle taken en Meldingen).
-- **52.** Kleine meldingenkaartjes op Meldingen (tik = open), net als Alle taken.
 - **46.** Overzicht klikbaar: tik op een getal opent Alle taken of Meldingen met
     die keuzes (nieuw: Datum "Te laat" en "Komende 30 dagen (niet te laat)",
     keuzelijst Wie, geel balkje voor een periode); niet bij "Hoe snel?".
+- **52.** Kleine meldingenkaartjes op Meldingen (tik = open), net als Alle taken.
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
