@@ -1553,15 +1553,6 @@ taken, de afdrukstijl (@media print in stijl.css) en rapportage.js.
     een keuzelijst "Wie" (toegewezen aan, of "Van niemand") naast
     Werkgroep, Project, Plek en Datum. Let op: een afdruk met namen is
     een persoonsgegeven op papier (AVG: niet laten slingeren).
-- **47.** Sorteren (suggestie bestuurslid, uitgebreid door eigenaar,
-    december 2026): de gebruiker kiest zelf de volgorde van een lijst, op
-    nummer, naam (titel), datum, werkgroep, project of plek. Nu vast: taken
-    op datum (zonder datum onderaan), meldingen eerst open, dan gevaarlijk,
-    dan nieuwste. Werk: keuzelijst "Volgorde" (bijv. in de filterrij, of
-    als kolomkop in de tabel van punt 45), keuze onthouden zoals de
-    filters; geldt ook voor Gereed, Later en Vervallen. Let op: niet te
-    veel keuzelijsten bovenaan op de telefoon (ruimte); eventueel alleen
-    op de computer of in de afdruk.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
@@ -1620,3 +1611,5 @@ Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
    december 2026: niet doen; push staat als punt 8 in pakket E).
 - **3.** Geschiedenis per taak: wie wat wanneer deed (besluit eigenaar
    december 2026: niet doen).
+- **47.** Sorteren: zelf de volgorde van een lijst kiezen (besluit eigenaar
+   22 december 2026: niet doen; filteren is voldoende).
