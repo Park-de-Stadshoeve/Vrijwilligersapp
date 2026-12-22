@@ -253,6 +253,21 @@ Onder **Meldingen** zie je alle meldingen. Bij een nieuwe melding kies je:
 Krijg je een e-mail over een gevaarlijke melding? Tik in de mail op
 **Open de app**. De app opent dan meteen op die melding.
 
+### Een taak of melding afdrukken
+
+Onderaan een taak of melding staat **🖨 Afdrukken**. Je krijgt dan één A4
+met alles van die taak of melding, ook de foto's, en onderaan een vak waarin
+de uitvoerder zelf aantekeningen kan schrijven. Kies in het venster dat
+opent een printer, of **Opslaan als PDF**. Het werkt het fijnst op een
+computer.
+
+- Op Alle taken tik je eerst op de taak, zodat hij open gaat.
+- Paginanummer of adres onderaan het papier? Zet in het afdrukvenster
+  **Kop- en voetteksten** uit.
+- Staat er "Foto niet beschikbaar"? Dan had je geen bereik. Probeer het
+  opnieuw als je bereik hebt.
+- Op het papier staan voornamen. Gooi het weg als de klus klaar is.
+
 ### Overzicht
 
 Tik rechtsboven op **Overzicht** voor de cijfers, bijvoorbeeld voor de

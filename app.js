@@ -658,6 +658,11 @@ function maakTaakKaart(taak, inklapbaar = false) {
     }
   }
 
+  // Bestuur en coördinator: de taak op één A4 afdrukken (afdrukken.js)
+  if (ingelogdeGebruiker.magAllesZien) {
+    kaart.append(maakAfdrukKnop(() => drukTaakAf(taak)));
+  }
+
   return kaart;
 }
 
@@ -1398,6 +1403,8 @@ function maakMeldingKaart(melding) {
       kaart.append(maakTweedeKnop("↺ Weer openen", () => zetGeenActie(melding, false, "")));
     }
     // Is er een taak? Dan regel je de rest bij de taak zelf (onder "Alle taken").
+    // De melding op één A4 afdrukken (afdrukken.js)
+    kaart.append(maakAfdrukKnop(() => drukMeldingAf(melding)));
   }
   return kaart;
 }
@@ -3304,7 +3311,7 @@ if ("serviceWorker" in navigator) {
 
 const VERSIE_BESTANDEN = ["index.html", "stijl.css", "instellingen.js", "inloggen.js",
                           "beheer.js", "beheer-lijsten.js", "rapportage.js",
-                          "hulp.js", "HANDLEIDING.md",
+                          "hulp.js", "HANDLEIDING.md", "afdrukken.js",
                           "app.js", "service-worker.js"];
 const VERSIE_CONTROLE_ELKE = 60 * 1000;   // hooguit één keer per minuut kijken
 

@@ -1195,6 +1195,35 @@ Klaar (inloggen, taken en meldingen werken met de database):
   december 2026. Deelbaar document: Kiezen wat je ziet (Te laat, Wie) en
   Wat is er nieuw.
 
+- Afdrukken (later-lijst 45, pakket K, december 2026; branch afdrukken).
+  Feedback bestuurslid: "Meldingen, taken en lijsten moeten kunnen worden
+  geprint (fysiek of PDF)". Besluiten eigenaar 22 december 2026: twee
+  stappen, (1) één taak of melding op één A4, (2) een lijst als tabel
+  (zonder foto's); knop alleen voor bestuur en coördinator (magAllesZien);
+  op het A4'tje alles van de taak of melding, met foto's, plus ruimte voor
+  aantekeningen van de uitvoerder.
+  Stap 1 gebouwd: nieuw bestand afdrukken.js (in index.html,
+  APP_BESTANDEN en VERSIE_BESTANDEN): maakAfdrukKnop ("🖨 Afdrukken",
+  .link-knop, onderaan het grote taakkaartje en het meldingenkaartje),
+  drukTaakAf en drukMeldingAf bouwen section#afdruk (kopregel, titel,
+  gegevens als dl, omschrijving/toelichting/opmerking, foto's naast
+  elkaar met bijschrift, vak "Aantekeningen van de uitvoerder" met lijntjes
+  en "Gedaan op / Door", voetregel met printdatum en "Gooi dit papier weg");
+  toonAfdruk zet body.afdruk-bezig, wacht hooguit 5 s op de foto's, dan
+  window.print(); afterprint ruimt op. Foto's via geldigeFotoLink; zonder
+  link "Foto niet beschikbaar (geen bereik)". stijl.css "AFDRUKKEN":
+  @page A4 met 12 mm rand, #afdruk 270 mm hoog (flex, overflow hidden),
+  foto's 85/70/55 mm hoog bij 1/2/3 foto's, aantekeningenvak vult de rest
+  (minstens 45 mm). Paginanummers: niet zelf (browser, Kop- en
+  voetteksten). hulp.js: kopje "Een taak of melding afdrukken" bij Mijn
+  taken, Alle taken en Meldingen (bestuur). HANDLEIDING.md (bestuursdeel)
+  en BEHEER.md. Geen databasewijziging. Getest met Edge headless naar PDF
+  (taak met 3 foto's, lange omschrijving en opmerking; taak zonder
+  gegevens; foto zonder link; gevaarlijke melding met taak): telkens één
+  A4, niets van de app op papier. Nog niet getest: de knop in de echte app
+  en afdrukken vanaf de telefoon (iPhone-app op het beginscherm kan
+  window.print beperken; vooral bedoeld voor de computer).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1547,12 +1576,15 @@ punten 41-43 zijn gebouwd; alleen punt 40 is nog open.
 #### Pakket K: printen en overzichten
 Suggesties van een bestuurslid (december 2026). Raakt de lijsten op Alle
 taken, de afdrukstijl (@media print in stijl.css) en rapportage.js.
-- **45.** Nette afdruk van een takenlijst (en meldingenlijst): als tabel
-    in plaats van kaartjes met knoppen, met de gekozen filters, printdatum
-    en paginanummers; ook te bewaren als PDF via het afdrukvenster. Plus
-    een keuzelijst "Wie" (toegewezen aan, of "Van niemand") naast
-    Werkgroep, Project, Plek en Datum. Let op: een afdruk met namen is
-    een persoonsgegeven op papier (AVG: niet laten slingeren).
+- **45.** Afdrukken (feedback bestuurslid: "Meldingen, taken en lijsten
+    moeten kunnen worden geprint, fysiek of PDF"). Stap 1 (één taak of
+    melding op één A4, met foto's en vak voor aantekeningen) is gebouwd,
+    zie Stand van zaken. Nog open, stap 2: een takenlijst (en
+    meldingenlijst) als tabel in plaats van kaartjes met knoppen, zonder
+    foto's, met de gekozen filters en printdatum (paginanummers via de
+    browser); knop alleen voor bestuur. De keuzelijst "Wie" is al gebouwd
+    (punt 46). Let op: een afdruk met namen is een persoonsgegeven op
+    papier (AVG: niet laten slingeren).
 
 ### Gebouwd
 Details per punt in de Stand van zaken.

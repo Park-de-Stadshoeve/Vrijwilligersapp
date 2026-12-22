@@ -182,6 +182,59 @@ main {
   header { position: static; }
 }
 
+/* ===== AFDRUKKEN: ÉÉN TAAK OF MELDING OP ÉÉN A4 (afdrukken.js) =====
+   Het A4'tje (#afdruk) is op het scherm onzichtbaar. Bij het afdrukken, en
+   alleen als body het kenmerk "afdruk-bezig" heeft, verdwijnt de rest van de
+   app en staat alleen het A4'tje op papier. Maten in mm, zodat het precies
+   op A4 past (210 x 297 mm, min 12 mm rand rondom = 186 x 273 mm). */
+#afdruk { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body.afdruk-bezig { background: #ffffff; margin: 0; padding: 0; }
+  body.afdruk-bezig > *:not(#afdruk) { display: none !important; }
+  body.afdruk-bezig #afdruk {
+    display: flex; flex-direction: column;
+    height: 270mm;                     /* iets minder dan 273: dan nooit een tweede, lege bladzijde */
+    overflow: hidden;
+    color: #000000; font-size: 11pt; line-height: 1.35;
+  }
+  .afdruk-kopregel { margin: 0; font-size: 10pt; color: #444444; }
+  #afdruk h2 { margin: 1mm 0 3mm; font-size: 18pt; line-height: 1.2; }
+  #afdruk h3 { margin: 3mm 0 1mm; font-size: 11pt; }
+  /* Gegevens als twee kolommen: kopje links, waarde rechts */
+  .afdruk-gegevens {
+    display: grid; grid-template-columns: 34mm 1fr; gap: 1mm 4mm;
+    margin: 0; padding: 2mm 0; border-top: 0.4mm solid #000000; border-bottom: 0.4mm solid #000000;
+  }
+  .afdruk-gegevens dt { font-weight: bold; }
+  .afdruk-gegevens dd { margin: 0; }
+  .afdruk-tekst { margin: 0; white-space: pre-wrap; }   /* Enters in de omschrijving blijven staan */
+  /* Foto's naast elkaar; hoe meer foto's, hoe lager, zodat alles op één A4 past */
+  .afdruk-fotos { display: flex; gap: 4mm; margin-top: 3mm; }
+  .afdruk-fotos figure { flex: 1 1 0; min-width: 0; margin: 0; }
+  .afdruk-fotos img { display: block; max-width: 100%; object-fit: contain; }
+  .afdruk-fotos-1 img { max-height: 85mm; }
+  .afdruk-fotos-2 img { max-height: 70mm; }
+  .afdruk-fotos-3 img { max-height: 55mm; }
+  .afdruk-fotos figcaption { font-size: 9pt; color: #444444; margin-top: 1mm; }
+  .afdruk-geen-foto { margin: 0; padding: 4mm; border: 0.3mm dashed #000000; font-size: 9pt; }
+  /* Het vak voor aantekeningen vult de rest van de bladzijde (flex: 1),
+     maar is altijd minstens 45 mm hoog. De lijntjes zijn een herhalend
+     verloop: elke 9 mm een dunne grijze lijn. */
+  .afdruk-aantekeningen {
+    flex: 1 1 auto; min-height: 45mm; display: flex; flex-direction: column;
+    margin-top: 4mm; padding: 2mm 3mm 3mm; border: 0.4mm solid #000000;
+  }
+  .afdruk-aantekeningen h3 { margin-top: 0 !important; }
+  .afdruk-lijnen {
+    flex: 1 1 auto; min-height: 20mm;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 8.7mm, #999999 8.7mm, #999999 9mm);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;   /* lijntjes ook als "achtergrond" uit staat */
+  }
+  .afdruk-gedaan { margin: 3mm 0 0; }
+  .afdruk-voet { margin: 2mm 0 0; font-size: 9pt; color: #444444; }
+}
+
 /* Zoeken en filteren bovenaan Mijn taken, Alle taken en Meldingen (app.js,
    "ZOEKEN EN FILTEREN"): zoekvak, daaronder de keuzelijsten Werkgroep en
    Project naast elkaar (elk even breed), en voor het bestuur de knop
