@@ -1275,7 +1275,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   met je melding?, Meldingen afhandelen). Getest in de browser met
   nep-database (375 px: bestuur klein/open/dicht, Geen actie nodig in open
   kaartje, menutik, Bekijk melding vanaf T5; vrijwilliger met Geen actie
-  nodig open). Nog niet getest via de testversie.
+  nodig open). Samengevoegd (22 december 2026; versie blijft 22 december
+  2026, regel erbij in Wat is er nieuw). Deelbaar document: Wat gebeurt er
+  met je melding? en Wat is er nieuw (Versie 22 december 2026).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in

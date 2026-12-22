@@ -325,6 +325,8 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 
 ### Versie 22 december 2026
 
+- Op **Meldingen** staan kleine kaartjes, net als op Alle taken. Tik op een
+  melding om de foto en alles te zien.
 - Onderaan een taak of melding staat **🖨 Afdrukken**. Je krijgt één A4 met
   alles van die taak of melding, ook de foto's, en ruimte voor aantekeningen
   van de uitvoerder (bestuur).
