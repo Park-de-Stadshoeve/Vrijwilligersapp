@@ -312,6 +312,12 @@ bestuursvergadering. Het werkt het fijnst op een computer.
 
 Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 
+### Versie 22 december 2026
+
+- Onderaan een taak of melding staat **🖨 Afdrukken**. Je krijgt één A4 met
+  alles van die taak of melding, ook de foto's, en ruimte voor aantekeningen
+  van de uitvoerder (bestuur).
+
 ### Versie 21 december 2026
 
 - Bij **Datum** kun je nu ook kiezen voor **Te laat** en **Komende 30 dagen

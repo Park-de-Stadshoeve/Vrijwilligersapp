@@ -1232,7 +1232,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   foto zonder link; gevaarlijke melding; heel lange omschrijving met 2 en
   met 3 foto's): telkens één A4 met voetregel. Nog niet getest: afdrukken
   vanaf de telefoon (iPhone-app op het beginscherm kan window.print
-  beperken; vooral bedoeld voor de computer).
+  beperken; vooral bedoeld voor de computer). Samengevoegd (22 december
+  2026). Versie 22 december 2026. Deelbaar document: alleen de datum
+  (afdrukken is alleen voor het bestuur). Stap 1 klaar; stap 2 (lijst
+  als tabel) staat nog open.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
