@@ -182,6 +182,88 @@ main {
   header { position: static; }
 }
 
+/* ===== AFDRUKKEN: ÉÉN TAAK OF MELDING OP ÉÉN A4 (afdrukken.js) =====
+   Het A4'tje (#afdruk) bestaat alleen even, tijdens het afdrukken. Op het
+   scherm staat het onzichtbaar buiten beeld: daar meet afdrukken.js of alles
+   past. Bij het afdrukken (body heeft dan het kenmerk "afdruk-bezig")
+   verdwijnt de rest van de app en staat alleen het A4'tje op papier.
+   Maten in mm, zodat het op het scherm en op papier even groot is.
+   A4 = 210 x 297 mm; min 12 mm rand rondom = 186 x 273 mm. */
+#afdruk {
+  display: flex; flex-direction: column;
+  width: 186mm;
+  /* 250 mm: ruim minder dan de 273 mm die op A4 past. Zo blijft het één
+     bladzijde, ook als de browser kop- en voetteksten toevoegt of als de
+     printer op Amerikaans papier (Letter) staat. */
+  height: 250mm;
+  overflow: hidden;
+  background: #ffffff; color: #000000; font-size: 11pt; line-height: 1.35;
+  /* Op het scherm: onzichtbaar, buiten beeld (alleen om te meten) */
+  position: absolute; left: -10000px; top: 0; visibility: hidden;
+}
+/* Iets kleinere letters als het anders niet past (afdrukken.js, stap 4 en 5) */
+#afdruk[data-krap="4"], #afdruk[data-krap="5"] { font-size: 10pt; }
+/* Laatste stap (5, bij heel veel tekst): geen lijntjes meer, wel het kopje
+   en "Gedaan op", zodat de voetregel altijd op de bladzijde past */
+#afdruk[data-krap="5"] .afdruk-lijnen { display: none; }
+.afdruk-kopregel { flex: 0 0 auto; margin: 0; font-size: 10pt; color: #444444; }
+#afdruk h2 { flex: 0 0 auto; margin: 1mm 0 3mm; font-size: 18pt; line-height: 1.2; }
+#afdruk h3 { flex: 0 0 auto; margin: 3mm 0 1mm; font-size: 11pt; }
+/* Gegevens als twee kolommen: kopje links, waarde rechts */
+.afdruk-gegevens {
+  flex: 0 0 auto; display: grid; grid-template-columns: 34mm 1fr; gap: 1mm 4mm;
+  margin: 0; padding: 2mm 0; border-top: 0.4mm solid #000000; border-bottom: 0.4mm solid #000000;
+}
+.afdruk-gegevens dt { font-weight: bold; }
+.afdruk-gegevens dd { margin: 0; }
+.afdruk-tekst { flex: 0 0 auto; margin: 0; white-space: pre-wrap; }   /* Enters in de omschrijving blijven staan */
+/* Foto's naast elkaar; hoe meer foto's, hoe lager. Past het A4'tje niet,
+   dan zet afdrukken.js data-krap op 1, 2 of 3 en worden ze nog lager. */
+.afdruk-fotos { flex: 0 0 auto; display: flex; gap: 4mm; margin-top: 3mm; }
+.afdruk-fotos figure { flex: 1 1 0; min-width: 0; margin: 0; }
+.afdruk-fotos img { display: block; max-width: 100%; object-fit: contain; }
+.afdruk-fotos-1 img { max-height: 80mm; }
+.afdruk-fotos-2 img { max-height: 65mm; }
+.afdruk-fotos-3 img { max-height: 50mm; }
+#afdruk[data-krap="1"] .afdruk-fotos img { max-height: 45mm; }
+#afdruk[data-krap="2"] .afdruk-fotos img { max-height: 35mm; }
+#afdruk[data-krap="3"] .afdruk-fotos img,
+#afdruk[data-krap="4"] .afdruk-fotos img,
+#afdruk[data-krap="5"] .afdruk-fotos img { max-height: 25mm; }
+.afdruk-fotos figcaption { font-size: 9pt; color: #444444; margin-top: 1mm; }
+.afdruk-geen-foto { margin: 0; padding: 4mm; border: 0.3mm dashed #000000; font-size: 9pt; }
+/* Het vak voor aantekeningen: drie delen onder elkaar (kopje, lijntjes,
+   "Gedaan op") met samen één rand eromheen. Hooguit 10 lijntjes van 8 mm
+   (afdrukken.js maakt er 10). Staat er veel op het A4'tje, dan krimpt
+   alleen het deel met de lijntjes, tot minstens 3 lijntjes (24 mm); de
+   lijntjes die dan niet passen, vallen weg. */
+#afdruk .afdruk-aantekeningen-kop {
+  margin: 4mm 0 0; padding: 2mm 3mm 1mm;
+  border: 0.4mm solid #000000; border-bottom: none;
+}
+.afdruk-lijnen {
+  flex: 0 1 auto; min-height: 24mm; overflow: hidden;
+  padding: 0 3mm;
+  border-left: 0.4mm solid #000000; border-right: 0.4mm solid #000000;
+}
+.afdruk-lijn { height: 8mm; border-bottom: 0.25mm solid #888888; }
+.afdruk-gedaan {
+  flex: 0 0 auto; margin: 0; padding: 4mm 3mm 3mm;
+  border: 0.4mm solid #000000; border-top: none;
+}
+.afdruk-voet { flex: 0 0 auto; margin: 2mm 0 0; font-size: 9pt; color: #444444; }
+
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  body.afdruk-bezig { background: #ffffff; margin: 0; padding: 0; }
+  body.afdruk-bezig > *:not(#afdruk) { display: none !important; }
+  /* De gele strook "TESTVERSIE" (body::before) ook niet op papier: die
+     maakte het A4'tje te lang, zodat de voetregel op pagina 2 kwam. */
+  body.afdruk-bezig::before { display: none !important; }
+  /* Op papier: gewoon bovenaan, zichtbaar, de volle breedte */
+  body.afdruk-bezig #afdruk { position: static; visibility: visible; width: auto; }
+}
+
 /* Zoeken en filteren bovenaan Mijn taken, Alle taken en Meldingen (app.js,
    "ZOEKEN EN FILTEREN"): zoekvak, daaronder de keuzelijsten Werkgroep en
    Project naast elkaar (elk even breed), en voor het bestuur de knop

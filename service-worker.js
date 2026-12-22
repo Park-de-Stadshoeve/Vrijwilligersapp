@@ -36,6 +36,7 @@ const APP_BESTANDEN = [
   "rapportage.js",
   "hulp.js",
   "HANDLEIDING.md",
+  "afdrukken.js",
   "app.js",
   SUPABASE_HULPBESTAND,
   "manifest.json",

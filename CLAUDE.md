@@ -1195,6 +1195,48 @@ Klaar (inloggen, taken en meldingen werken met de database):
   december 2026. Deelbaar document: Kiezen wat je ziet (Te laat, Wie) en
   Wat is er nieuw.
 
+- Afdrukken (later-lijst 45, pakket K, december 2026; branch afdrukken).
+  Feedback bestuurslid: "Meldingen, taken en lijsten moeten kunnen worden
+  geprint (fysiek of PDF)". Besluiten eigenaar 22 december 2026: twee
+  stappen, (1) één taak of melding op één A4, (2) een lijst als tabel
+  (zonder foto's); knop alleen voor bestuur en coördinator (magAllesZien);
+  op het A4'tje alles van de taak of melding, met foto's, plus ruimte voor
+  aantekeningen van de uitvoerder.
+  Stap 1 gebouwd: nieuw bestand afdrukken.js (in index.html,
+  APP_BESTANDEN en VERSIE_BESTANDEN): maakAfdrukKnop ("🖨 Afdrukken",
+  .link-knop, onderaan het grote taakkaartje en het meldingenkaartje),
+  drukTaakAf en drukMeldingAf bouwen section#afdruk (kopregel, titel,
+  gegevens als dl, omschrijving/toelichting/opmerking, foto's naast
+  elkaar met bijschrift, vak "Aantekeningen van de uitvoerder" met lijntjes
+  en "Gedaan op / Door", voetregel met printdatum en "Lever dit formulier
+  in bij de coördinator onderhoud als de klus klaar is" (besluit eigenaar
+  22 december 2026; eerst "Gooi dit papier weg"));
+  toonAfdruk zet body.afdruk-bezig, wacht hooguit 5 s op de foto's, dan
+  window.print(); afterprint ruimt op. Foto's via geldigeFotoLink; zonder
+  link "Foto niet beschikbaar (geen bereik)". stijl.css "AFDRUKKEN":
+  @page A4 met 12 mm rand, #afdruk 186 x 250 mm (flex, overflow hidden;
+  op het scherm onzichtbaar buiten beeld om te meten). Foto's 80/65/50 mm
+  hoog bij 1/2/3 foto's. Aantekeningen: kopje, 10 lijntjes van 8 mm
+  (div.afdruk-lijn; krimpt tot minstens 3) en "Gedaan op", samen één
+  omlijnd vak. Past het niet (scrollHeight > clientHeight), dan zet
+  toonAfdruk data-krap 1..5: foto's 45/35/25 mm, 10pt, als laatste geen
+  lijntjes. Paginanummers: niet zelf (browser, Kop- en voetteksten).
+  hulp.js: kopje "Een taak of melding afdrukken" bij Mijn taken, Alle
+  taken en Meldingen (bestuur). HANDLEIDING.md (bestuursdeel) en
+  BEHEER.md. Geen databasewijziging. Testversie (eerste ronde): afdruk
+  ging naar 2 pagina's (voetregel op pagina 2) door de gele strook
+  "TESTVERSIE" (body::before) plus kop- en voetteksten; zonder foto was het
+  vak voor aantekeningen te groot. Opgelost (strook niet op papier, 250 mm,
+  hooguit 10 regels, meten en verkleinen). Getest met Edge headless naar
+  PDF, met kop- en voetteksten en strook aan (taak met 3 foto's; lege taak;
+  foto zonder link; gevaarlijke melding; heel lange omschrijving met 2 en
+  met 3 foto's): telkens één A4 met voetregel. Nog niet getest: afdrukken
+  vanaf de telefoon (iPhone-app op het beginscherm kan window.print
+  beperken; vooral bedoeld voor de computer). Samengevoegd (22 december
+  2026). Versie 22 december 2026. Deelbaar document: alleen de datum
+  (afdrukken is alleen voor het bestuur). Stap 1 klaar; stap 2 (lijst
+  als tabel) staat nog open.
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
   een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
@@ -1547,12 +1589,15 @@ punten 41-43 zijn gebouwd; alleen punt 40 is nog open.
 #### Pakket K: printen en overzichten
 Suggesties van een bestuurslid (december 2026). Raakt de lijsten op Alle
 taken, de afdrukstijl (@media print in stijl.css) en rapportage.js.
-- **45.** Nette afdruk van een takenlijst (en meldingenlijst): als tabel
-    in plaats van kaartjes met knoppen, met de gekozen filters, printdatum
-    en paginanummers; ook te bewaren als PDF via het afdrukvenster. Plus
-    een keuzelijst "Wie" (toegewezen aan, of "Van niemand") naast
-    Werkgroep, Project, Plek en Datum. Let op: een afdruk met namen is
-    een persoonsgegeven op papier (AVG: niet laten slingeren).
+- **45.** Afdrukken (feedback bestuurslid: "Meldingen, taken en lijsten
+    moeten kunnen worden geprint, fysiek of PDF"). Stap 1 (één taak of
+    melding op één A4, met foto's en vak voor aantekeningen) is gebouwd,
+    zie Stand van zaken. Nog open, stap 2: een takenlijst (en
+    meldingenlijst) als tabel in plaats van kaartjes met knoppen, zonder
+    foto's, met de gekozen filters en printdatum (paginanummers via de
+    browser); knop alleen voor bestuur. De keuzelijst "Wie" is al gebouwd
+    (punt 46). Let op: een afdruk met namen is een persoonsgegeven op
+    papier (AVG: niet laten slingeren).
 
 ### Gebouwd
 Details per punt in de Stand van zaken.

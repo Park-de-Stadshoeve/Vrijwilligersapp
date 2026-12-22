@@ -96,6 +96,7 @@ last van hebben.
 | `beheer.js` | Het beheerscherm (knop "Beheer", alleen voor beheerders) | Zelden |
 | `rapportage.js` | Scherm "Overzicht" met cijfers (knop "Overzicht", alleen bestuur en coördinator) | Als er cijfers bij moeten |
 | `inloggen.js` | Inlogscherm met code uit de mail, uitloggen, "wie ben ik" | Zelden |
+| `afdrukken.js` | Knop "Afdrukken": één taak of melding op één A4 (alleen bestuur en coördinator) | Als er iets anders op het A4'tje moet |
 | `hulp.js` | Knop "Hulp": welk stuk uit `HANDLEIDING.md` bij welk scherm hoort | Als je een kopje in de handleiding hernoemt |
 | `HANDLEIDING.md` | Handleiding voor vrijwilligers; de app toont hem ook bij "Hulp" | Als er iets in de app verandert |
 | `CLAUDE.md` | Instructies voor Claude en de stand van zaken | Als er afspraken veranderen |
@@ -619,6 +620,30 @@ hem schreef. Wijzigen of weghalen kan via **💬 Opmerking wijzigen** (vak leeg 
 en opslaan). Bij **Weer openen** verdwijnt de opmerking, net als de foto;
 **Ongedaan maken** zet hem terug. Vraag vrijwilligers geen namen van bezoekers of
 andere persoonsgegevens in de opmerking te zetten.
+
+## Een taak of melding afdrukken
+Bestuur en coördinator zien onderaan het grote kaartje van een taak of melding
+de knop **🖨 Afdrukken**. Die zet alles van die taak of melding op één A4:
+gegevens, omschrijving, opmerking, alle foto's, en onderaan een vak met hooguit
+10 lijntjes voor aantekeningen van de uitvoerder ("Gedaan op / Door"). Het
+afdrukvenster van de browser opent; daar kies je een printer of **Opslaan als PDF**.
+
+- De code staat in `afdrukken.js`; het uiterlijk van het A4'tje in `stijl.css`
+  (kopje "AFDRUKKEN"). Er wordt niets bewaard of verstuurd.
+- Het A4'tje is 250 mm hoog (A4 heeft 273 mm binnen de rand). De rest is
+  ruimte voor de kop- en voetteksten van de browser en voor Amerikaans papier.
+- Past het niet? Dan maakt de app het vóór het afdrukken zelf kleiner, in
+  stappen: eerst minder lijntjes (minstens 3), dan lagere foto's, dan kleinere
+  letters, en als laatste geen lijntjes meer. De voetregel ("Lever dit
+  formulier in…") staat er altijd op.
+- De gele strook "TESTVERSIE" komt niet op papier.
+- Foto's komen via dezelfde tijdelijke links als in de app. Zonder bereik staat
+  er "Foto niet beschikbaar".
+- Privacy: op het papier staan voornamen (en soms een foto). Onderaan staat
+  "Lever dit formulier in bij de coördinator onderhoud als de klus klaar is".
+  De coördinator bewaart de ingeleverde formulieren niet langer dan nodig
+  en gooit ze daarna weg (versnipperen of papiercontainer met slot).
+- Een hele lijst afdrukken als tabel is stap 2 (later-lijst 45), nog niet gebouwd.
 
 ## Werken bij slecht bereik
 De telefoon bewaart een kopie van de app. Is er bereik, dan haalt de app altijd eerst
