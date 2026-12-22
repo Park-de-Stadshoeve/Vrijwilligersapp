@@ -325,6 +325,8 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 - Onderaan een taak of melding staat **🖨 Afdrukken**. Je krijgt één A4 met
   alles van die taak of melding, ook de foto's, en ruimte voor aantekeningen
   van de uitvoerder (bestuur).
+- Onderaan **Alle taken** en **Meldingen** staat **🖨 Lijst afdrukken**: de
+  lijst die je ziet, als tabel op A4 dwars (bestuur).
 
 ### Versie 21 december 2026
 

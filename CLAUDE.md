@@ -1255,8 +1255,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
   aangepast), BEHEER.md idem. Geen databasewijziging. Getest met Edge
   headless naar PDF (45 taken: 3 bladzijden dwars met kopjes;
   met keuzes: 1 bladzijde zonder kolom Werkgroep; 20 meldingen met
-  Gereed open: 2 bladzijden); stap 1 nog staand op één A4. Nog niet
-  getest in de echte app (testversie).
+  Gereed open: 2 bladzijden); stap 1 nog staand op één A4. Samengevoegd
+  (22 december 2026; versie blijft 22 december 2026, regel erbij in Wat
+  is er nieuw). Deelbaar document: niets nieuw voor vrijwilligers, datum
+  stond al op 22 december. Later-lijst 45 klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
