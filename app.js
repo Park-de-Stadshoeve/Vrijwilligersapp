@@ -1252,6 +1252,10 @@ function toonMeldingen() {
     open.forEach(m => lijstVak.append(maakMeldingKaart(m)));
     lijstVak.append(maakAfgehandeldDeel("Gereed", gereed));
     lijstVak.append(maakAfgehandeldDeel("Geen actie nodig", geenActie));
+    // Bestuur en coördinator: deze lijst als tabel afdrukken (afdrukken.js, stap 2)
+    if (alles && gevonden.length > 0) {
+      lijstVak.append(maakLijstAfdrukKnop(() => drukMeldingenLijstAf(gevonden)));
+    }
   };
   tekenLijst();
   markeerMenu("meldingen");
@@ -3145,6 +3149,10 @@ function toonWerkgroep() {
     const vervallen = lijst.filter(taak => taak.status === "vervallen");
     toonLijst(lijst.filter(taak => taak.status !== "vervallen"), lijstVak, vervallen.length, maakKaartVoorAlleTaken);
     lijstVak.append(maakVervallenDeel(vervallen, maakKaartVoorAlleTaken));
+    // Bestuur en coördinator: deze lijst als tabel afdrukken (afdrukken.js, stap 2)
+    if (ingelogdeGebruiker.magAllesZien && lijst.length > 0) {
+      lijstVak.append(maakLijstAfdrukKnop(() => drukTakenLijstAf(lijst)));
+    }
   };
   tekenLijst();
   markeerMenu("werkgroep");

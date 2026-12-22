@@ -253,13 +253,21 @@ Onder **Meldingen** zie je alle meldingen. Bij een nieuwe melding kies je:
 Krijg je een e-mail over een gevaarlijke melding? Tik in de mail op
 **Open de app**. De app opent dan meteen op die melding.
 
-### Een taak of melding afdrukken
+### Afdrukken
 
 Onderaan een taak of melding staat **🖨 Afdrukken**. Je krijgt dan één A4
 met alles van die taak of melding, ook de foto's, en onderaan een vak waarin
 de uitvoerder zelf aantekeningen kan schrijven. Kies in het venster dat
 opent een printer, of **Opslaan als PDF**. Het werkt het fijnst op een
 computer.
+
+Onderaan **Alle taken** en **Meldingen** staat **🖨 Lijst afdrukken**. Je
+krijgt de lijst die je op het scherm ziet als tabel, op A4 dwars, zonder
+foto's. Kies eerst met de keuzelijsten of het zoekvak wat je wilt, bijv.
+Werkgroep Klussen en Datum Deze week. Bovenaan het papier staat wat je
+koos. Eerst de taken voor Nu, dan Later; Gereed en Vervallen alleen als je
+die op het scherm hebt opengeklapt. In de laatste kolom kan de uitvoerder
+aankruisen wat klaar is.
 
 - Op Alle taken tik je eerst op de taak, zodat hij open gaat.
 - Paginanummer of adres onderaan het papier? Zet in het afdrukvenster
@@ -317,6 +325,8 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 - Onderaan een taak of melding staat **🖨 Afdrukken**. Je krijgt één A4 met
   alles van die taak of melding, ook de foto's, en ruimte voor aantekeningen
   van de uitvoerder (bestuur).
+- Onderaan **Alle taken** en **Meldingen** staat **🖨 Lijst afdrukken**: de
+  lijst die je ziet, als tabel op A4 dwars (bestuur).
 
 ### Versie 21 december 2026
 
