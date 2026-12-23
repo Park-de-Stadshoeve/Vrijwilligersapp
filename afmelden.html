@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- ===== AFMELDEN VOOR DE WEEKMAIL =====
+     Deze pagina opent als je onderaan de weekmail op "Afmelden" tikt. Je hoeft
+     niet in te loggen: in de link staat een lange, persoonlijke code, achter
+     het hekje (afmelden.html#code). Wat achter een hekje staat, blijft in de
+     browser en gaat niet mee naar GitHub.
+
+     Waarom een knop, en niet meteen afmelden? Sommige mailprogramma's openen
+     links zelf al, om ze op virussen te controleren. Zonder knop zou je dan
+     afgemeld zijn zonder dat je iets deed.
+
+     De database doet het werk: weekmail_voorkeur in
+     database/32_weekmail_versturen.sql. Deze pagina staat los van app.js. -->
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Weekmail – Park de Stadshoeve</title>
+  <link rel="stylesheet" href="stijl.css">
+  <link rel="icon" href="iconen/icoon-192.png">
+</head>
+<body>
+  <header>
+    <div class="kop-titel">
+      <span class="kop-kip"><img src="iconen/icoon-192.png" alt=""></span>
+      <h1>Weekmail</h1>
+    </div>
+  </header>
+
+  <main>
+    <!-- role="status": een schermlezer leest de nieuwe tekst voor -->
+    <p id="tekst" role="status">Wil je de weekmail van Park de Stadshoeve niet meer krijgen?</p>
+    <button id="knop" class="knop-gereed">Afmelden</button>
+    <p id="fout" class="foto-tip fout" role="alert" hidden></p>
+    <p id="uitleg" class="leeg">Je kunt de app gewoon blijven gebruiken. Andere mails, zoals je
+      inlogcode, krijg je nog wel.</p>
+  </main>
+
+  <!-- Adres en publieke sleutel van de database (echte app of testversie) -->
+  <script src="instellingen.js"></script>
+  <script>
+    const code = location.hash.slice(1);   // alles achter het hekje
+    const tekst = document.getElementById("tekst");
+    const knop = document.getElementById("knop");
+    const fout = document.getElementById("fout");
+
+    let afgemeld = false;   // wat er het laatst is opgeslagen
+
+    // Vraagt de database om de weekmail aan of uit te zetten.
+    // Geeft true (gelukt) of false (de code bestaat niet meer).
+    async function bewaarKeuze(wilWeekmail) {
+      const antwoord = await fetch(SUPABASE_ADRES + "/rest/v1/rpc/weekmail_voorkeur", {
+        method: "POST",
+        headers: { "apikey": SUPABASE_SLEUTEL, "Content-Type": "application/json" },
+        body: JSON.stringify({ afmeldcode: code, wil_weekmail: wilWeekmail }),
+        signal: AbortSignal.timeout(15000)   // na 15 seconden opgeven
+      });
+      if (!antwoord.ok) throw new Error("Database: " + antwoord.status);
+      return await antwoord.json();
+    }
+
+    function toonLinkWerktNiet() {
+      tekst.textContent = "Deze link werkt niet (meer). Gebruik de link onderaan de nieuwste weekmail, " +
+        "of vraag de beheerder van de app om de weekmail uit te zetten.";
+      knop.hidden = true;
+      document.getElementById("uitleg").hidden = true;
+    }
+
+    // Eén knop met twee standen: "Afmelden" en daarna "Ongedaan maken"
+    knop.addEventListener("click", async () => {
+      const knopTekst = knop.textContent;
+      knop.disabled = true;
+      knop.textContent = "Even geduld…";
+      fout.hidden = true;
+      try {
+        if (!await bewaarKeuze(afgemeld)) return toonLinkWerktNiet();
+        afgemeld = !afgemeld;
+        tekst.textContent = afgemeld
+          ? "✓ Je bent afgemeld. Je krijgt de weekmail niet meer."
+          : "✓ Je krijgt de weekmail weer, elke donderdag.";
+        knop.textContent = afgemeld ? "Ongedaan maken" : "Afmelden";
+        knop.className = afgemeld ? "knop-tweede" : "knop-gereed";
+      } catch (probleem) {
+        console.error(probleem);
+        knop.textContent = knopTekst;
+        fout.textContent = "Het is niet gelukt. Er is niets veranderd. Kijk of je bereik hebt en probeer het opnieuw.";
+        fout.hidden = false;
+      } finally {
+        knop.disabled = false;
+      }
+    });
+
+    // Staat er geen goede code in de link (bijv. half gekopieerd)? Meteen zeggen.
+    if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(code)) toonLinkWerktNiet();
+  </script>
+</body>
+</html>

@@ -178,6 +178,10 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 - **Terugkerende taak (🔁).** Meld je zo'n taak gereed, dan staat de volgende
   keer meteen klaar, met een nieuwe datum. Die is nog van niemand: wie hem
   oppakt, doet hem.
+- **Weekmail.** Elke donderdagochtend krijg je een e-mail met jouw taken, taken
+  die nog niemand doet en wat er met je meldingen is gebeurd. Wil je die mail
+  niet? Tik onderaan de mail op **Afmelden**. Toch weer wel? Vraag het aan de
+  beheerder van de app.
 - **Werkt iets niet, of heb je een idee?** Mail naar
   **info@parkdestadshoeve.nl**. Schrijf erbij wat je deed en wat er gebeurde.
   Een schermafdruk of foto helpt ook.
@@ -367,6 +371,11 @@ werkt alleen als je bereik hebt.
 - **Iets veranderen?** Tik bij de persoon op **Wijzigen**, pas het aan en tik op
   **Opslaan**. Heb je de rol of een werkgroep veranderd? Vraag de persoon de app
   helemaal af te sluiten en opnieuw te openen.
+- **Weekmail.** Bij **Krijgt weekmail?** staat of iemand elke donderdag het
+  overzicht per e-mail krijgt. Iedereen begint op **Ja**. Meldt iemand zich af via
+  de mail, dan springt het vanzelf op **Nee**. Wil iemand hem weer? Zet het op
+  **Ja**. Onderaan **Gebruikers** kun je bij **Weekmail bekijken** een proefmail
+  naar jezelf sturen.
 - **Welkomstmail kwijt?** Tik op **Wijzigen** en dan op **✉ Welkomstmail sturen**.
 
 ### Iemand laten stoppen
@@ -451,6 +460,9 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 - **Hulp** laat alleen zien wat bij jou past. Externe partijen hebben een eigen
   stuk.
 - Uitleg over het beheerscherm staat nu ook onder **Hulp** (beheer).
+- Elke donderdagochtend krijg je een **weekmail** met jouw taken en taken die nog
+  niemand doet. Afmelden kan onderaan de mail.
+- Per persoon kun je de weekmail aan- of uitzetten (beheer).
 
 ### Versie 22 december 2026
 
@@ -515,8 +527,9 @@ De app is van Stichting de Stadshoeve. We bewaren zo weinig mogelijk over jou.
 **Wat bewaren we?**
 
 - Je **voornaam** en de eerste letter van je achternaam.
-- Je **e-mailadres**, alleen om in te loggen. Alleen de beheerders van de app
-  zien het.
+- Je **e-mailadres**, om in te loggen en voor e-mails over de app, zoals de
+  weekmail. Alleen de beheerders van de app zien het.
+- Of je de **weekmail** wilt krijgen. Afmelden kan altijd, onderaan de mail.
 - Je **rol** en je **werkgroepen**.
 - Wat je **doet in de app**: welke taken je oppakt en gereed meldt, je
   opmerkingen, je meldingen en je foto's.
@@ -529,6 +542,8 @@ De app is van Stichting de Stadshoeve. We bewaren zo weinig mogelijk over jou.
   taken van hun eigen werkgroep, en niet wie een melding deed.
 - Het bestuur en de coördinator zien alles.
 - Een foto zie je alleen als je de taak of melding mag zien waar hij bij hoort.
+- In de weekmail kan je voornaam staan bij een taak die je hebt gedaan of
+  overgenomen. Er staan geen foto's in.
 - Bij een gevaarlijke melding krijgt de coördinator een e-mail met de plek, de
   toelichting en je voornaam.
 
@@ -543,8 +558,8 @@ De app is van Stichting de Stadshoeve. We bewaren zo weinig mogelijk over jou.
 
 **Waar staan de gegevens?**
 
-Bij Supabase, in een datacentrum in Frankfurt (Duitsland). De inlogcode en de
-e-mail bij gevaar gaan via Brevo (Frankrijk). Met beide hebben we afspraken
+Bij Supabase, in een datacentrum in Frankfurt (Duitsland). De inlogcode, de
+weekmail en de e-mail bij gevaar gaan via Brevo (Frankrijk). Met beide hebben we afspraken
 over het beschermen van je gegevens. Zoals bij elke website ziet de dienst waar
 de app op staat je IP-adres.
 

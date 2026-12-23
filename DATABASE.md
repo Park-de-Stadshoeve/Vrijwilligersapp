@@ -85,6 +85,11 @@ Iedereen die inlogt. Zo min mogelijk gegevens (AVG).
 | is_beheerder | ja/nee: mag het beheerscherm gebruiken | ja (standaard nee) |
 | actief | ja/nee. Op "nee" = gestopt, kan niet meer inloggen | ja (standaard ja) |
 
+Voor de weekmail is er een apart tabelletje `weekmail_verzending`
+(`32_weekmail_versturen.sql`), met per persoon de code uit de afmeldlink en de week
+waarin de laatste mail wegging. De app kan er niet bij, en het gaat niet mee in de
+back-up.
+
 **Welke naam zie je in de app?** Normaal alleen de voornaam: "Piet". Zijn er twee
 actieve gebruikers met dezelfde voornaam, dan laat de app bij hen vanzelf de letter
 van de achternaam zien: "Piet P." en "Piet V.". De beheerder hoeft daar niets voor

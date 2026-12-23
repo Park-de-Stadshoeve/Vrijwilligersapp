@@ -107,6 +107,7 @@ last van hebben.
 | `iconen/` | Het app-icoon (de kip) in drie maten (180, 192 en 512 pixels), een ronde variant voor Android (`icoon-512-rond.png`) en het woordlogo voor het inlogscherm (`woordlogo.jpg`) | Nieuw logo |
 | `supabase/functions/gevaar-mail/` | Edge Function: e-mail bij een gevaarlijke melding (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
 | `supabase/functions/beheer/` | Edge Function: iemand toevoegen, e-mailadres wijzigen, welkomstmail, back-up (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
+| `afmelden.html` | Pagina die opent als je in de weekmail op Afmelden tikt (staat los van de app) | Tekst van de afmeldpagina |
 | `supabase/functions/weekmail/` | Edge Function: het weekoverzicht per e-mail (draait bij Supabase) | Tekst van de weekmail; daarna opnieuw plakken bij Supabase |
 | `.github/workflows/` | Automatische taak die beide databases wakker houdt | Zelden |
 
@@ -316,26 +317,63 @@ Eén keer per week een overzicht per e-mail voor iedereen met **Krijgt weekmail?
 er gereed is gemeld. Bestuur en coördinator zien ook hoeveel meldingen wachten en
 hoeveel taken te laat zijn. Er staan geen foto's in.
 
-**Nu nog in opbouw:** er gaat nog niets automatisch weg. Je kunt alleen een proefmail
-naar jezelf sturen.
+**Wanneer?** Elke donderdag om 8 uur 's ochtends. Lukt het bij iemand niet, dan
+probeert de app het om 9, 10 en 11 uur nog een keer. Niemand krijgt er twee in één
+week. Ook als er niets te melden is, gaat er een mail weg, met die zin erin.
 
+- **Afmelden:** onderaan elke mail staat **Afmelden**. Dat opent een pagina met één
+  knop; inloggen hoeft niet. Daarna staat **Krijgt weekmail?** van die persoon op
+  **Nee**. Weer aanmelden: **Ongedaan maken** op die pagina, of jij zet het op **Ja**.
+  In de link staat een persoonlijke code. Wie een weekmail doorstuurt, stuurt die
+  code mee: een ander kan dan de weekmail uitzetten, maar verder niets.
 - **Proefmail:** Beheer > **Gebruikers** > helemaal onderaan **Weekmail bekijken**.
   Kies van wie je het overzicht wilt zien en tik op **✉ Proefmail naar mezelf**. De
-  mail gaat altijd naar je eigen adres; de persoon zelf krijgt niets.
+  mail gaat altijd naar je eigen adres; de persoon zelf krijgt niets. De afmeldlink
+  in een proefmail is die van **jezelf**.
 - **Tekst aanpassen:** `supabase/functions/weekmail/index.ts`, tussen "BEGIN OPMAAK"
   en "EINDE OPMAAK". Daarna de functie opnieuw plakken.
 - **Welke taken erin komen:** `database/31_weekmail_inhoud.sql`.
 
-**Eén keer instellen:**
-1. Voer `database/31_weekmail_inhoud.sql` uit (na 30).
+**Eén keer instellen** (DEV en PROD; stap 5 alleen in PROD):
+1. Voer `database/31_weekmail_inhoud.sql` en daarna
+   `database/32_weekmail_versturen.sql` uit (na 30). Onderaan zie je een adres dat
+   eindigt op `/functions/v1/weekmail`. Is het vakje leeg? Dan is de e-mail bij gevaar
+   nog niet ingesteld: doe dat eerst en voer 32 nog een keer uit.
 2. Supabase > **Edge Functions** > **Deploy a new function** > **Via Editor**. Vul
    **eerst** de naam `weekmail` in, plak alles uit
    `supabase/functions/weekmail/index.ts` en klik op **Deploy**. Controleer bij
-   **Details**: de **Endpoint URL** eindigt op `/functions/v1/weekmail`.
+   **Details**: de **Endpoint URL** eindigt op `/functions/v1/weekmail`. Staat de
+   functie er al, plak dan de nieuwe code erin.
 3. Zet bij **Details** het vinkje **Verify JWT** **uit**. Dat is veilig: de functie
-   controleert zelf of je een ingelogde beheerder bent.
+   controleert zelf of je een ingelogde beheerder bent, of dat de database hem
+   aanroept (met een geheim woord dat alleen de database kent).
+4. Controleer dat de app met `afmelden.html` online staat. Anders werkt de afmeldlink
+   niet.
+5. **Aanzetten (alleen PROD, als laatste):** Supabase > **Database** > **Extensions** >
+   zoek `pg_cron` en zet hem aan. Voer daarna uit in de SQL Editor:
+   `select cron.schedule('weekmail', '0 6-10 * * 4', 'select public.start_weekmail()');`
+   Vanaf de eerstvolgende donderdag gaat de mail vanzelf weg.
 
 De Secrets zijn dezelfde als bij de e-mail bij gevaar; daar hoef je niets voor te doen.
+
+**In DEV** zet je hem niet aan, anders krijgen testpersonen elke week mail. Testen doe
+je met `select start_weekmail(true);`. Dan gaat de mail meteen naar **iedereen in DEV**
+met de weekmail op Ja. Nog een keer testen in dezelfde week? Voer eerst uit:
+`update weekmail_verzending set laatste_week = null where true;`
+
+**Uitzetten voor iedereen:** `select cron.unschedule('weekmail');`
+
+**Geen mail gekregen op donderdag?**
+1. `select jobname, schedule, active from cron.job;` geeft een regel `weekmail` met
+   `active` = true? Zo niet: stap 5 hierboven.
+2. Kijk bij **Edge Functions** > **weekmail** > **Logs**. Daar staat bijvoorbeeld
+   "Weekmail: 38 van 40 verstuurd".
+3. Kijk in Brevo bij **Transactional** > **Logs** of de mail is aangekomen. Gratis
+   Brevo verstuurt hooguit 300 mails per dag, samen met de inlogcodes.
+
+**Na het terugzetten van een back-up** krijgt iedereen een nieuwe afmeldcode. Alleen de
+afmeldlinks in oude mails werken dan niet meer. Is het een nieuw Supabase-project, doe
+dan ook alle stappen hierboven.
 
 ## Back-up (één keer per maand)
 De gratis versie van Supabase maakt zelf geen back-ups. Daarom maakt een beheerder

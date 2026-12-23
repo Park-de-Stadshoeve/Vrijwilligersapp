@@ -1337,6 +1337,33 @@ Klaar (inloggen, taken en meldingen werken met de database):
   december 2026) is niet terug te zetten (bevestigd in de test), want taken.later mag niet leeg
   zijn. Nieuwere back-ups hebben hier geen last van. Zelfde oplossing
   mogelijk als bij krijgt_weekmail (trigger bij insert).
+  Stap 2 goedgekeurd (proefmail in DEV, eigenaar 23 december 2026).
+  Stap 3 gebouwd: afmelden en automatisch versturen.
+  database/32_weekmail_versturen.sql: tabel weekmail_verzending (code,
+  laatste_week; geen toegang via de app, niet in de back-up);
+  weekmail_voorkeur(code, wil_weekmail) ook voor anon; weekmail_code,
+  weekmail_ronde(geheim), weekmail_begin (zet de week vast vóór het
+  versturen, dus nooit twee), weekmail_mislukt, alleen service_role;
+  start_weekmail(nu_meteen) controleert zelf donderdag 8-12 uur Nederlandse
+  tijd (pg_cron kent geen zomertijd). weekmail_adres (afgeleid van
+  gevaar_mail_adres) en weekmail_geheim in app_instellingen, door het bestand
+  zelf ingevuld. test_32 (12 tests). Edge Function weekmail: actie "ronde"
+  (EdgeRuntime.waitUntil, één voor één, fout bij één persoon houdt de rest
+  niet tegen); afmeldlink onderaan de mail, in een proefmail die van de
+  beheerder zelf. afmelden.html: los van app.js, code achter # (gaat niet mee
+  naar GitHub), knop Afmelden en daarna Ongedaan maken; niet in
+  APP_BESTANDEN (heeft toch bereik nodig). HANDLEIDING.md (Handig om te
+  weten, beheerder, privacy, Wat is er nieuw onder 23 december), BEHEER.md
+  (Weekmail), DATABASE.md, LEESMIJ.md. Getest in PGlite (32 twee keer,
+  test_31 en test_32) en de functie zelf met nagebootste Brevo (ronde, twee
+  keer, mislukt en opnieuw, verbinding weg, zonder geheim, proefmail);
+  afmeldpagina in de browser (375 px, geen bereik, foute code). Nog niet
+  getest: pg_net, pg_cron en de link vanuit een echte mail.
+  VOLGORDE: DEV: 32 + test_32, functie weekmail opnieuw plakken, testversie,
+  start_weekmail(true), afmelden vanuit de mail. PROD: 30, 31, 32, functies
+  beheer (opnieuw) en weekmail (nieuw, Verify JWT uit), samenvoegen (datum
+  APP_VERSIE en Wat is er nieuw nakijken), en pas daarna pg_cron aan en
+  cron.schedule.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
@@ -1425,7 +1452,7 @@ proef" of "in de proef navragen" staat, lees: na of tijdens het eerste gebruik.
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 29 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 32 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1537,7 +1564,7 @@ zijn gebouwd.
 
 #### Pakket E: berichten aan mensen
 Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
-stap 1 en 2 gebouwd). Eén e-mail per week vervangt losse berichten en dekt
+alle drie de stappen gebouwd, nog niet in PROD). Eén e-mail per week vervangt losse berichten en dekt
 punt 4, 12, 49, 50 en 51. Punt 8 (push bij gevaar) blijft een apart punt.
 Besluiten:
 - Elke donderdagochtend, aan iedereen die actief is en het vinkje "Krijgt

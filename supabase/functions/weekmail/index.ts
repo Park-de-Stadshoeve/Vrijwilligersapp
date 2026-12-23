@@ -7,16 +7,19 @@
 //   zoekt de database op (vaste actie weekmail_gegevens in
 //   database/31_weekmail_inhoud.sql). Dit programma maakt er nette tekst van.
 //
-// Wat kan het nu? (stap 2)
-//   Alleen "proef": een beheerder stuurt het overzicht van iemand naar
-//   ZICHZELF, om te kijken hoe het eruitziet. De proefmail gaat altijd naar
-//   het adres van de beheerder die op de knop tikt, nooit naar een ander.
-//   Automatisch versturen op donderdag en de afmeldlink komen in stap 3.
+// Er zijn twee acties:
+//   "ronde"  De echte weekmail, aan iedereen die hem wil en hem deze week
+//            nog niet heeft gehad. De database start dit elke donderdag
+//            (start_weekmail in database/32_weekmail_versturen.sql).
+//   "proef"  Een beheerder stuurt het overzicht van iemand naar ZICHZELF, om
+//            te kijken hoe het eruitziet. De proefmail gaat altijd naar het
+//            adres van de beheerder die op de knop tikt, nooit naar een ander.
 //
 // Wie mag het?
-//   Alleen een ingelogde, actieve beheerder. Dat controleert deze functie
-//   ZELF. Daarom mag "Verify JWT" bij Supabase uit staan (in stap 3 roept
-//   de database deze functie aan, zonder inlog).
+//   "ronde": alleen wie het geheime woord meestuurt dat in de database staat.
+//   "proef": alleen een ingelogde, actieve beheerder.
+//   Dat controleert deze functie ZELF. Daarom mag "Verify JWT" bij Supabase
+//   uit staan (de database heeft geen inlog).
 //
 // Wat staat er NIET in de mail? Foto's (die blijven anders voor altijd in
 // een mailbox staan), en wie een melding deed.
@@ -58,6 +61,28 @@ Deno.serve(async (verzoek) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
+    const vraag = await verzoek.json();
+    if (!BREVO_SLEUTEL || !AFZENDER) {
+      return antwoord({ fout: "De mail is nog niet ingesteld (BREVO_API_KEY of AFZENDER_EMAIL ontbreekt)." }, 500);
+    }
+
+    // ----- Actie "ronde": de database geeft het startsein -----
+    if (vraag.actie === "ronde") {
+      const { data: mensen, error } = await db.rpc("weekmail_ronde", { geheim: vraag.geheim || "" });
+      if (error) {
+        console.error("Ronde geweigerd:", error);
+        return antwoord({ fout: "Dit mag niet." }, 403);
+      }
+      // Meteen antwoord geven en op de achtergrond doorgaan met versturen:
+      // de database wacht maar een paar seconden op antwoord.
+      // deno-lint-ignore no-explicit-any
+      (globalThis as any).EdgeRuntime.waitUntil(verstuurRonde(db, mensen));
+      return antwoord({ gestart: mensen.length });
+    }
+
+    // ----- Actie "proef" -----
+    if (vraag.actie !== "proef") return antwoord({ fout: "Onbekende actie." }, 400);
+
     // 1. Wie vraagt dit, en is dat een actieve beheerder?
     const inlog = (verzoek.headers.get("Authorization") || "").replace("Bearer ", "");
     const { data: inlogGegevens } = await db.auth.getUser(inlog);
@@ -67,14 +92,7 @@ Deno.serve(async (verzoek) => {
       .from("gebruikers").select("is_beheerder, actief").eq("id", vrager.id).maybeSingle();
     if (!ik?.actief || !ik.is_beheerder) return antwoord({ fout: "Alleen beheerders mogen dit doen." }, 403);
 
-    // 2. Wat moet er gebeuren?
-    const vraag = await verzoek.json();
-    if (vraag.actie !== "proef") return antwoord({ fout: "Onbekende actie." }, 400);
-    if (!BREVO_SLEUTEL || !AFZENDER) {
-      return antwoord({ fout: "De mail is nog niet ingesteld (BREVO_API_KEY of AFZENDER_EMAIL ontbreekt)." }, 500);
-    }
-
-    // 3. Het overzicht ophalen, er een mail van maken en naar de vrager sturen
+    // 2. Het overzicht ophalen, er een mail van maken en naar de vrager sturen
     const { data: gegevens, error } = await db
       .rpc("weekmail_gegevens", { persoon: vraag.gebruikerId || vrager.id });
     if (error) {
@@ -83,7 +101,14 @@ Deno.serve(async (verzoek) => {
       const uitleg = error.code === "P0001" ? error.message : "Er ging iets mis bij de database. Probeer het later opnieuw.";
       return antwoord({ fout: uitleg }, 400);
     }
-    const mail = maakWeekmail(gegevens, APP_ADRES);
+    // De afmeldlink in een proefmail is die van de beheerder zelf. Zo kun je
+    // hem uitproberen zonder een ander per ongeluk af te melden.
+    const { data: code, error: codeFout } = await db.rpc("weekmail_code", { persoon: vrager.id });
+    if (codeFout) {
+      console.error(codeFout);
+      return antwoord({ fout: "Er ging iets mis bij de database. Probeer het later opnieuw." }, 400);
+    }
+    const mail = maakWeekmail(gegevens, APP_ADRES, maakAfmeldLink(code));
     const gelukt = await stuurViaBrevo(vrager.email, "PROEF (" + gegevens.voornaam + "): " + mail.onderwerp, mail);
     if (!gelukt) return antwoord({ fout: "De proefmail is niet verstuurd. Probeer het later opnieuw." }, 500);
     return antwoord({ gelukt: true });
@@ -92,6 +117,43 @@ Deno.serve(async (verzoek) => {
     return antwoord({ fout: "Er ging iets mis. Probeer het later opnieuw." }, 500);
   }
 });
+
+// Stuurt de weekmail één voor één aan alle mensen op de lijst. Gaat het bij
+// één persoon mis, dan gaat de rest gewoon door.
+// deno-lint-ignore no-explicit-any
+async function verstuurRonde(db: any, mensen: { persoon: string; email: string }[]) {
+  let verstuurd = 0;
+  for (const { persoon, email } of mensen) {
+    try {
+      // Eerst vastleggen dat deze persoon aan de beurt is; daarna pas versturen.
+      // Geen code terug = al gehad, of net afgemeld: overslaan.
+      const { data: code, error } = await db.rpc("weekmail_begin", { persoon });
+      if (error) throw error;
+      if (!code) continue;
+
+      const { data: gegevens, error: gegevensFout } = await db.rpc("weekmail_gegevens", { persoon });
+      if (gegevensFout) console.error("Overzicht maken mislukt:", gegevensFout);
+      const mail = gegevensFout ? null : maakWeekmail(gegevens, APP_ADRES, maakAfmeldLink(code));
+      if (mail && await stuurViaBrevo(email, mail.onderwerp, mail)) {
+        verstuurd++;
+      } else {
+        // Zeker niet verstuurd: over een uur opnieuw proberen
+        await db.rpc("weekmail_mislukt", { persoon });
+      }
+    } catch (fout) {
+      // Onduidelijk of de mail weg is (bijv. verbinding verbroken): niet
+      // opnieuw proberen, liever een keer geen mail dan twee.
+      console.error("Weekmail aan één persoon mislukt:", fout);
+    }
+  }
+  console.log("Weekmail: " + verstuurd + " van " + mensen.length + " verstuurd.");   // te zien bij Logs
+}
+
+// De link naar de afmeldpagina van de app, met de persoonlijke code achter
+// het hekje (zie afmelden.html)
+function maakAfmeldLink(code: string) {
+  return APP_ADRES.replace(/\/?$/, "/") + "afmelden.html#" + code;
+}
 
 
 // ===== BEGIN OPMAAK =====
@@ -239,13 +301,13 @@ function maakDelen(g: any): Deel[] {
 
 // Maakt van de gegevens uit de database de hele mail
 // deno-lint-ignore no-explicit-any
-function maakWeekmail(gegevens: any, appAdres: string) {
+function maakWeekmail(gegevens: any, appAdres: string, afmeldLink: string) {
   const delen = maakDelen(gegevens);
   const begroeting = "Hallo " + gegevens.voornaam + ",";
   const inleiding = delen.length > 0
     ? "Dit is je weekoverzicht van Park de Stadshoeve."
     : "Er is deze week niets te melden: je hebt geen open taken voor de komende 2 weken, en er zijn geen taken die nog iemand zoeken.";
-  const einde = "Je krijgt deze mail elke donderdag. Wil je hem niet meer? Laat het de beheerder van de app weten.";
+  const einde = "Je krijgt deze mail elke donderdag. Wil je hem niet meer?";
 
   // --- Gewone tekst ---
   const regels = [begroeting, "", inleiding];
@@ -261,7 +323,7 @@ function maakWeekmail(gegevens: any, appAdres: string) {
       }
     }
   }
-  regels.push("", "Open de app: " + appAdres, "", "Groet,", "Park de Stadshoeve", "", einde);
+  regels.push("", "Open de app: " + appAdres, "", "Groet,", "Park de Stadshoeve", "", einde, "Afmelden: " + afmeldLink);
 
   // --- Opgemaakt (HTML). veilig() maakt getypte tekst onschadelijk. ---
   const htmlDelen = delen.map((deel) => `
@@ -282,7 +344,7 @@ function maakWeekmail(gegevens: any, appAdres: string) {
     ${htmlDelen}
     <p style="margin:32px 0 16px"><a href="${veilig(appAdres)}" style="display:inline-block;padding:12px 20px;background:#2e5d34;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:bold">Open de app</a></p>
     <p>Groet,<br>Park de Stadshoeve</p>
-    <p style="font-size:14px;color:#555555;border-top:1px solid #cccccc;padding-top:12px">${veilig(einde)}</p>
+    <p style="font-size:14px;color:#555555;border-top:1px solid #cccccc;padding-top:12px">${veilig(einde)} <a href="${veilig(afmeldLink)}" style="color:#555555">Afmelden</a></p>
     </div>`;
 
   return { onderwerp: "Weekoverzicht Park de Stadshoeve", tekst: regels.join("\n"), html };
