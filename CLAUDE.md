@@ -1641,6 +1641,14 @@ Nog open in dit pakket:
    (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
    en minder betrouwbaar dan e-mail). Weer op de lijst gezet (december 2026),
    nadat het eerst vervallen was; WhatsApp en sms (punt 5) blijven vervallen.
+- **53.** Vanuit de weekmail direct naar een taak of melding (feedback
+    bestuurslid, december 2026). Elke taak en melding in de weekmail wordt een
+    link die de app op dat kaartje opent. Voor meldingen bestaat de link al
+    (?melding=123, punt 33); voor taken komt ?taak=17 erbij. Werk: Edge
+    Function weekmail en app.js; geen databasewijziging. Let op: op de iPhone
+    opent de link in Safari en niet in de app op het beginscherm, dus daar
+    moet je misschien eerst inloggen; na het inloggen moet de app dan alsnog
+    het kaartje openen.
 
 #### Pakket F: uitbreiden naar andere werkgroepen en externen (na de proef)
 Geen pakket om in één keer te bouwen: per punt een besluit van het
@@ -1696,6 +1704,15 @@ samen met of na punt 9: allebei foto's, back-up en bewaren).
     scan-app als één PDF naar SharePoint, en bij gereed melden een
     opmerking; of drie terugkerende taken (blad 1, 2 en 3). Vervalt
     grotendeels voor de speeltuin als punt 36 (checklist in de app) er komt.
+- **55.** Projecten beheren in het beheerscherm (feedback bestuurslid,
+    december 2026): knop "Projecten" naast Werkgroepen en Plekken, met
+    toevoegen, naam wijzigen, afronden en weer openen. Verwijderen alleen als
+    er geen taken bij het project horen. Besluit eigenaar (23 december 2026):
+    het beheerscherm komt erbij; de knoppen op Alle taken en "+ Nieuw project"
+    in het taakformulier blijven, want niet elk bestuurslid is beheerder.
+    Nakijken bij het bouwen: in 19_projecten.sql mag alleen is_bestuur
+    projecten maken en wijzigen, dus een beheerder zonder die rol heeft
+    misschien een extra regel nodig. Mag los van punt 9 en eerder.
 
 #### Pakket H: speeltuincontrole
 Nieuwe, zesde functie (valt buiten de vijf functies bovenaan dit bestand,
@@ -1734,6 +1751,27 @@ punten 41-43 zijn gebouwd; alleen punt 40 is nog open.
     zijn), taak_uit_melding, "Weer openen"/"Geen actie nodig", back-up en
     terugzetten. Tot die tijd: tweede taak met de hand maken met "zie M50"
     in de omschrijving.
+
+#### Pakket L: kleine verbeteringen na het eerste gebruik
+Feedback van een bestuurslid (december 2026). Alleen de app, geen
+databasewijziging; samen in één testronde, ook op een Android-telefoon.
+Advies: dit pakket eerst (punt 56 voorop: mensen raken ingevuld werk kwijt),
+daarna punt 53 en dan punt 55.
+- **56.** Ingevuld formulier verdwijnt op Android bij omlaag vegen (nieuwe
+    taak of melding; niet op pc of iPhone). Waarschijnlijke oorzaak, nog niet
+    bevestigd: bovenaan omlaag trekken ververst op Android de pagina, de app
+    start opnieuw en het formulier is leeg. Oplossing: dit gebaar uitzetten in
+    stijl.css (overscroll-behavior-y); verversen kan met een tik in het menu.
+    De eigenaar vraagt na of de melder bovenaan omlaag trok en een draaiend
+    rondje zag. Gebeurde het na het wisselen naar een andere app of de camera,
+    dan ook de ingevulde tekst tijdelijk op het toestel bewaren (wissen na
+    versturen, Annuleren en uitloggen).
+- **54.** Alle plekken in de keuzelijst Plek (Mijn taken, Alle taken en
+    Meldingen). Nu staan er bewust alleen plekken in waar een taak of melding
+    bij hoort; een net toegevoegde plek lijkt daardoor te ontbreken. Wordt:
+    alle actieve plekken, in parkvolgorde, plus uitgezette plekken die nog op
+    het scherm voorkomen. Zelfde bij Project: alle lopende projecten, plus
+    afgeronde die op het scherm voorkomen.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
