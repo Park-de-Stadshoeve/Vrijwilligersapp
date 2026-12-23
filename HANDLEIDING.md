@@ -463,6 +463,7 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 - Elke donderdagochtend krijg je een **weekmail** met jouw taken en taken die nog
   niemand doet. Afmelden kan onderaan de mail.
 - Per persoon kun je de weekmail aan- of uitzetten (beheer).
+- In de mail bij een gevaarlijke melding staat nu wie het gemeld heeft (bestuur).
 
 ### Versie 22 december 2026
 

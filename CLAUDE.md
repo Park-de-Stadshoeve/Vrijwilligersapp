@@ -1331,9 +1331,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   leeg, extern); knop met nep-database. Bij die ronde: test_03 geeft 4x
   FOUT omdat hij nog de oude regel verwacht (vrijwilligers zien sinds 29
   alle taken); niet aangepast. Versturen via Brevo nog niet getest.
-  Gevonden (nog niet opgelost): gevaar-mail zegt altijd "Gemeld door:
+  Gevonden (opgelost in 33, zie onder): gevaar-mail zegt altijd "Gemeld door:
   iemand", want gebruikers_weergave is leeg voor de Edge Function.
-  Gevonden (nog niet opgelost): een back-up van vóór 27_later.sql (13
+  Gevonden (opgelost in 33, zie onder): een back-up van vóór 27_later.sql (13
   december 2026) is niet terug te zetten (bevestigd in de test), want taken.later mag niet leeg
   zijn. Nieuwere back-ups hebben hier geen last van. Zelfde oplossing
   mogelijk als bij krijgt_weekmail (trigger bij insert).
@@ -1364,6 +1364,20 @@ Klaar (inloggen, taken en meldingen werken met de database):
   beheer (opnieuw) en weekmail (nieuw, Verify JWT uit), samenvoegen (datum
   APP_VERSIE en Wat is er nieuw nakijken), en pas daarna pg_cron aan en
   cron.schedule.
+  Stap 3 in DEV getest door de eigenaar: goed (23 december 2026). 32 staat
+  al in PROD (per ongeluk vóór 30 en 31; geeft geen problemen, want hij
+  gebruikt die pas bij het versturen).
+  Twee oudere fouten opgelost: database/33_oude_fouten.sql (trigger
+  later_standaard op taken: leeg -> Nu; weekmail_naam ook voor
+  service_role) en test_33 (4 tests); functie gevaar-mail zoekt de naam
+  met rpc weekmail_naam (lukt dat niet: mail toch weg, met "iemand").
+  BEHEER.md: stappenplan terugzetten zei nog 01 t/m 20, nu 33, en noemt de
+  functie weekmail. Getest in PGlite (herstel_backup met een oude back-up
+  van versie 1 en 3: vóór 33 mislukt, erna goed; test_21, 25, 27, 30
+  t/m 33) en de functie met nagebootste database en Brevo.
+  VOLGORDE: DEV: 33 + test_33, functie gevaar-mail plakken, gevaarlijke
+  melding doen. PROD: 30, 31, 33, functies beheer, gevaar-mail en weekmail,
+  samenvoegen, dan pg_cron.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
@@ -1452,7 +1466,7 @@ proef" of "in de proef navragen" staat, lees: na of tijdens het eerste gebruik.
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 32 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 33 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare

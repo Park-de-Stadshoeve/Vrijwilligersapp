@@ -84,13 +84,16 @@ Deno.serve(async (verzoek) => {
       onderdeelNaam = onderdeel?.naam || "";
     }
 
-    // Naam van de melder (zoals de app hem laat zien)
-    const { data: melder } = await db.from("gebruikers_weergave")
-      .select("naam").eq("id", melding.gemeld_door).maybeSingle();
+    // Naam van de melder (zoals de app hem laat zien). Niet via
+    // gebruikers_weergave: die lijst is leeg als er niemand is ingelogd, en
+    // hier is niemand ingelogd. Lukt het opzoeken niet, dan gaat de mail
+    // toch weg, met "iemand".
+    const { data: melderNaam, error: naamFout } = await db.rpc("weekmail_naam", { wie: melding.gemeld_door });
+    if (naamFout) console.error("Naam van de melder niet gevonden (is 33_oude_fouten.sql uitgevoerd?):", naamFout.message);
 
     // Met het meldingnummer zoals de app het toont, bijv. "M45"
     const onderwerp = "⚠️ Gevaarlijke melding M" + melding.id + ": " + (melding.plek?.naam || "onbekende plek");
-    const inhoud = maakMail(melding, onderdeelNaam, melder?.naam || "iemand");
+    const inhoud = maakMail(melding, onderdeelNaam, melderNaam || "iemand");
 
     let gelukt = 0;
     for (const ontvanger of ontvangers) {

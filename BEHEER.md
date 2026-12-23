@@ -272,6 +272,8 @@ WhatsApp naar het bestuur." De mail is dus niet voor acute nood.
 - **Geen mail gekregen?** Kijk in Supabase > **Edge Functions** > **gevaar-mail** >
   **Logs**. Daar staat per melding hoeveel mails er verstuurd zijn, of wat er mis
   ging. De melding zelf staat altijd in de app.
+- **Staat er "Gemeld door: iemand"?** Dan kon de functie de voornaam niet opzoeken.
+  Voer `database/33_oude_fouten.sql` (nog een keer) uit.
 - **Per melding gaat er hooguit één mail.** Wie binnen 6 seconden op Ongedaan maken
   tikt, veroorzaakt geen mail.
 
@@ -401,7 +403,9 @@ herinnering in je agenda.
 projecten, taken, meldingen), de inlogaccounts (e-mailadressen) en alle foto's (map
 `fotos`). Het bestand bevat dus persoonsgegevens: zet het nooit op GitHub, in een
 mail of op een gedeelde plek. Sinds de projecten (november 2026) is het een back-up
-van versie 3; oudere back-ups (versie 1 en 2) kun je nog steeds terugzetten.
+van versie 3; oudere back-ups (versie 1 en 2) kun je nog steeds terugzetten. Bij een
+back-up van vóór 13 december 2026 komen alle taken op **Nu** te staan
+(`33_oude_fouten.sql` regelt dat).
 
 **Melding "… foto('s) ontbreken"?** Dan lukte het ophalen van een paar foto's niet,
 meestal door slecht internet. In `LEESMIJ.txt` in het zip-bestand staat welke.
@@ -421,12 +425,13 @@ geen taken en meldingen zijn, en jij de enige gebruiker bent.
 
 **Stappenplan (op een computer):**
 1. Maak bij Supabase een nieuw project (regio Frankfurt, Free).
-2. Voer in de SQL Editor de bestanden `01` tot en met `20` uit de map `database` uit,
+2. Voer in de SQL Editor de bestanden `01` tot en met `33` uit de map `database` uit,
    in volgorde (zie `database/LEESMIJ.md`). Niet de test- en voorbeeldbestanden.
    Zet vóór `14` eerst `pg_net` aan (zie "E-mail bij een gevaarlijke melding").
    Vergeet `18` niet: zonder dat bestand kan na het inloggen niemand bij de
    tabellen ("De app kan niet bij de database"). Onderaan moet 37 en 84 staan.
-3. Zet de Edge Functions **beheer** en **gevaar-mail** neer, met het adres in
+3. Zet de Edge Functions **beheer**, **gevaar-mail** en **weekmail** neer (zie ook
+   "Weekmail"), met het adres in
    `app_instellingen` en de Secrets (zie "Edge Function beheer" en "E-mail bij een
    gevaarlijke melding"). Die staan niet in de back-up.
 4. Stel inloggen in zoals bij "Instellingen in Supabase voor inloggen".
