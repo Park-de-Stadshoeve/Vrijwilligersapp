@@ -7,7 +7,7 @@
 // meldt kan zeggen welke versie hij of zij heeft.
 // BIJ ELKE SAMENVOEGING NAAR MAIN: deze datum aanpassen, en in HANDLEIDING.md
 // onder "Wat is er nieuw" een kopje met dezelfde datum en wat er nieuw is.
-const APP_VERSIE = "22 december 2026";
+const APP_VERSIE = "23 december 2026";
 
 // ===== VOORBEELDGEGEVENS =====
 // Tijdelijk: later komen deze uit de database.

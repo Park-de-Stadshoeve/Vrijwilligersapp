@@ -110,15 +110,12 @@ Ik bouw deze app zelf om te leren hoe je een app maakt. Claude schrijft code, ma
   een niet-technische beheerder te doen zijn.
 - Lever bij elke opgeleverde stap een korte beheerhandleiding in gewone taal, en houd
   BEHEER.md in de repository bij.
-- Bij elke samenvoeging naar main (PROD) werkt Claude ook het deelbare Claude-document
-  "Handleiding vrijwilligersapp – proef Klussen" bij, zodat het gelijk loopt met
-  HANDLEIDING.md (besluit eigenaar december 2026). Het deel "Voor het bestuur"
-  staat daar niet in; alleen wat vrijwilligers zien. Datum bovenaan bijwerken.
+- De handleiding staat alleen in HANDLEIDING.md (in de app via Hulp). Het deelbare
+  Claude-document wordt niet meer bijgewerkt (besluit eigenaar 23 december 2026).
 - Bij elke samenvoeging naar main zet Claude ook APP_VERSIE (bovenaan app.js)
   op de datum van die dag en schrijft een kopje "### Versie <datum>" onder
   "Wat is er nieuw" in HANDLEIDING.md (nieuwste bovenaan; bestuur/beheer met
-  "(bestuur)"/"(beheer)"); in het deelbare document alleen de regels voor
-  vrijwilligers (besluit eigenaar 19 december 2026; uitleg in BEHEER.md).
+  "(bestuur)"/"(beheer)") (besluit eigenaar 19 december 2026; uitleg in BEHEER.md).
 
 ## UI- en designregels
 - Mobile-first: ontwerp voor één hand en duimbereik. Belangrijke knoppen staan onderaan.
@@ -1279,10 +1276,28 @@ Klaar (inloggen, taken en meldingen werken met de database):
   2026, regel erbij in Wat is er nieuw). Deelbaar document: Wat gebeurt er
   met je melding? en Wat is er nieuw (Versie 22 december 2026).
 
+- Handleiding per rol (later-lijst 39, pakket I, december 2026; branch
+  handleiding-per-rol). Besluiten eigenaar 23 december 2026: bestuur en
+  coördinator één deel; alles alleen in de app via Hulp; het deelbare
+  Claude-document wordt niet meer bijgehouden. HANDLEIDING.md: nieuw "Voor
+  de beheerder" (mensen, laten stoppen, mail aan iedereen, werkgroepen en
+  plekken, externe partij, back-up; geen techniek, dat blijft in
+  BEHEER.md) en "Voor externe partijen"; "Wie ziet wat?" is een eigen
+  kopje (niet voor externen). hulp.js: HULP_DELEN (kopje + wie het ziet,
+  ook bij Hele handleiding), HULP_VOOR_BEHEERDER per knop in het
+  beheerscherm (beheerTab), HULP_ALTIJD is nu een lijst; plakVetAanElkaar:
+  vette tekst over twee regels werd fout getoond (bestond al). Bestuur én
+  beheerder = beide delen. "Wat is er nieuw" wordt niet per rol gefilterd
+  (er staat (bestuur) of (beheer) achter). Geen databasewijziging. Getest in
+  de browser met nep-database (375 px: vrijwilliger, extern, bestuur,
+  vrijwilliger+beheerder, bestuur+beheerder; per scherm en Hele
+  handleiding). APP_VERSIE staat al op 23 december 2026: bij later
+  samenvoegen de datum aanpassen. Nog niet samengevoegd.
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
-  inloggen met code, taken, melden, handig om te weten). Zelfde tekst staat in
-  een deelbaar Claude-document (om te mailen of te printen); bij wijzigen allebei
-  bijwerken. Gaat uit van het adres app.parkdestadshoeve.nl en de code uit de
+  inloggen met code, taken, melden, handig om te weten). Het deelbare
+  Claude-document met dezelfde tekst wordt sinds 23 december 2026 niet meer
+  bijgewerkt. Gaat uit van het adres app.parkdestadshoeve.nl en de code uit de
   mail (Brevo) en zegt dat de coördinator een e-mail krijgt bij gevaar: dat
   klopt nu allemaal (november 2026).
 - Laptopscherm (feedback bestuur, november 2026): foto's hooguit 60% van de
@@ -1468,7 +1483,8 @@ zin over (bijv. "Pakket D (huisstijl) is gebouwd").
 Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
 getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
 (Nu/Later en terugkerende taken), pakket C (menu), pakket D
-(huisstijl) en pakket K (printen en overzichten) zijn gebouwd.
+(huisstijl), pakket I (handleidingen) en pakket K (printen en overzichten)
+zijn gebouwd.
 
 #### Pakket E: berichten aan mensen (na de proef)
 Hoort bij elkaar: pushberichten of e-mail via Brevo. Eerst navragen of
@@ -1590,29 +1606,6 @@ en punt 1 (terugkerende taken).
     Mogelijke kleine eerste stap: een terugkerende taak "Speeltuincontrole"
     (elke maand) met de papieren lijst als foto bij gereed melden.
 
-#### Pakket I: handleidingen
-Alleen tekst, geen code. Geen ander pakket raakt dezelfde bestanden.
-- **39.** Handleidingen voor bestuur en beheerder (eigen wens, december
-    2026). Nu: HANDLEIDING.md heeft een deel "Voor het bestuur" (alleen
-    in de app via Hulp, niet in het deelbare document); BEHEER.md is vooral
-    technisch (Supabase, GitHub, SQL) en lang. Nog bepalen: voor wie
-    precies (bestuur/coördinator, beheerder in de app, technisch beheerder
-    of opvolger), in welke vorm (deelbaar Claude-document zoals de
-    handleiding voor vrijwilligers, en/of in de app via Hulp), en wat erin
-    moet (bijv. bestuur: taken maken, toewijzen, meldingen afhandelen,
-    projecten, Overzicht; beheerder: mensen toevoegen en laten stoppen,
-    werkgroepen en plekken, externe partijen, back-up). Bijhouden zoals
-    het deelbare document voor vrijwilligers (bij elke samenvoeging).
-    Uitbreiding (eigen wens, december 2026): een handleiding per rol van
-    wie inlogt: vrijwilliger, bestuur, coördinator onderhoud, beheerder
-    en extern. Hulp en "Hele handleiding" tonen dan alleen wat bij jouw
-    rol hoort (nu: alleen het deel "Voor het bestuur" wel of niet). Let
-    op: beheerder is een vinkje, geen rol (iemand kan bestuur én
-    beheerder zijn: dan beide delen); coördinator is in de app nu
-    dezelfde rol als bestuur (magAllesZien), dus eerst bepalen wat de
-    coördinator anders doet. Externen zien minder (alleen eigen
-    werkgroep, niet wie meldde): hun deel moet dat zeggen.
-
 #### Pakket J: meldingen en taken
 Suggesties van een bestuurslid (december 2026). Raakt het scherm
 Meldingen, het taakformulier en de koppeling melding-taak (tabellen
@@ -1681,6 +1674,8 @@ Details per punt in de Stand van zaken.
     die keuzes (nieuw: Datum "Te laat" en "Komende 30 dagen (niet te laat)",
     keuzelijst Wie, geel balkje voor een periode); niet bij "Hoe snel?".
 - **52.** Kleine meldingenkaartjes op Meldingen (tik = open), net als Alle taken.
+- **39.** Handleiding per rol in de app (Hulp): vrijwilliger, bestuur en
+    coördinator, beheerder, extern.
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.

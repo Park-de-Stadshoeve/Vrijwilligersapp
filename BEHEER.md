@@ -98,7 +98,7 @@ last van hebben.
 | `inloggen.js` | Inlogscherm met code uit de mail, uitloggen, "wie ben ik" | Zelden |
 | `afdrukken.js` | Knoppen "Afdrukken" (één taak of melding op één A4) en "Lijst afdrukken" (lijst als tabel); alleen bestuur en coördinator | Als er iets anders op het papier moet |
 | `hulp.js` | Knop "Hulp": welk stuk uit `HANDLEIDING.md` bij welk scherm hoort | Als je een kopje in de handleiding hernoemt |
-| `HANDLEIDING.md` | Handleiding voor vrijwilligers; de app toont hem ook bij "Hulp" | Als er iets in de app verandert |
+| `HANDLEIDING.md` | Handleiding voor iedereen, met delen per rol; de app toont hem bij "Hulp" | Als er iets in de app verandert |
 | `CLAUDE.md` | Instructies voor Claude en de stand van zaken | Als er afspraken veranderen |
 | `DATABASE.md` | Ontwerp van de database: welke gegevens, wie mag wat | Als de opbouw of de rechten veranderen |
 | `database/` | De SQL-bestanden die de database opbouwen (uitleg in `database/LEESMIJ.md`) | Alleen bij het opzetten van een nieuwe database |
@@ -742,9 +742,9 @@ gebrek melden), met twee verschillen:
 - Hij of zij ziet alleen de namen van collega's uit de eigen werkgroep, van het
   bestuur, en van wie er bij een eigen taak staat. Niet wie een melding deed.
 
-**Partij toevoegen:** Beheer > **Werkgroepen** > **+ Toevoegen**, bijv. "Frion".
+**Partij toevoegen:** Beheer > **Werkgroepen** > **+ Werkgroep toevoegen**, bijv. "Frion".
 
-**Iemand van een partij toevoegen:** Beheer > Gebruikers > **+ Persoon toevoegen**,
+**Iemand van een partij toevoegen:** Beheer > Gebruikers > **+ Iemand toevoegen**,
 rol **Extern**, en zet bij Werkgroepen een vinkje bij de werkgroep van de partij.
 Zet een externe **niet** in een gewone werkgroep (zoals Klussen): dan ziet hij of
 zij ook die taken. Een externe kan geen beheerder zijn en krijgt geen mail bij gevaar.
@@ -768,18 +768,24 @@ Onderaan staan **Hele handleiding** en **Sluiten**. Een half ingevuld formulier
 blijft gewoon staan.
 
 - **Tekst aanpassen:** verander `HANDLEIDING.md` (op github.com: potlood-icoon).
-  De app laat de nieuwe tekst vanzelf zien. Pas ook het deelbare document aan
-  (behalve het deel "Voor het bestuur", dat is alleen voor de app).
+  De app laat de nieuwe tekst vanzelf zien. Er is geen apart
+  document meer om te mailen of te printen (sinds december 2026).
 - **Kopjes niet zomaar veranderen.** De app zoekt per scherm een kopje op
   (regels die beginnen met `##` of `###`). Hernoem je een kopje, verander het
-  dan ook in `HULP_PER_SCHERM` of `HULP_VOOR_BESTUUR` bovenaan `hulp.js`.
+  dan ook bovenaan `hulp.js` (zoek op de oude tekst van het kopje).
   Vergeet je dat, dan ontbreekt dat stuk in de hulp (de rest werkt wel).
-- **Wie ziet wat?** Het deel **Voor het bestuur** zien alleen bestuur en
-  coördinator, ook niet bij "Hele handleiding" voor vrijwilligers.
+- **Wie ziet wat?** Iedereen ziet alleen wat bij hem of haar past, ook bij "Hele
+  handleiding": **Voor het bestuur** (bestuur en coördinator), **Voor de
+  beheerder** (wie beheerder is), **Voor externe partijen** (rol Extern) en
+  **Wie ziet wat?** (iedereen behalve externen). Dit staat in `HULP_DELEN`
+  bovenaan `hulp.js`. Het is niet geheim: het bestand is openbaar op GitHub.
 - **Opmaak:** de app kent alleen kopjes (`##`, `###`), **vet** (`**tekst**`),
   lijstjes (`1.` of `-`), tabellen (`| a | b |`) en lege regels tussen
   alinea's. Links en plaatjes werken niet.
-- **Beheerscherm:** daar zegt de hulp alleen dat de uitleg in BEHEER.md staat.
+- **Beheerscherm:** daar toont de hulp het stuk uit **Voor de beheerder** dat bij
+  de gekozen knop hoort (Gebruikers, Werkgroepen, Plekken, Back-up). De techniek
+  (Supabase, GitHub, terugzetten) staat alleen hier in BEHEER.md. Verandert er
+  iets in het beheerscherm, pas dan beide aan.
 
 ## Versienummer en "Wat is er nieuw"
 Onderaan het venster van **Hulp** staat het versienummer, bijvoorbeeld
@@ -793,8 +799,6 @@ Bij **elke** samenvoeging naar main:
 2. In `HANDLEIDING.md` onder **Wat is er nieuw** bovenaan een kopje
    `### Versie <datum>` met in gewone taal wat er nieuw is. Wat alleen voor
    het bestuur of de beheerder is: "(bestuur)" of "(beheer)" erachter.
-3. In het deelbare document hetzelfde kopje, zonder de regels voor bestuur en
-   beheer.
 
 Er zijn twee versies op één dag? Dan blijft de datum gelijk en komen de
 nieuwe regels onder hetzelfde kopje.
