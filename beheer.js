@@ -418,7 +418,7 @@ function toonGebruikerFormulier() {
 
   // Alleen bij toevoegen: meteen een welkomstmail met uitleg over inloggen?
   if (isNieuw) {
-    inhoud.append(maakKeuzeVeld("Welkomstmail sturen? (uitleg over installeren en inloggen)", ["Ja", "Nee"],
+    inhoud.append(maakKeuzeVeld("Welkomstmail sturen? (uitleg over installeren en inloggen)", ["Nee", "Ja"],
       formulier.welkomstmail ? "Ja" : "Nee",
       keuze => { formulier.welkomstmail = keuze === "Ja"; toonGebruikerFormulier(); }));
   }

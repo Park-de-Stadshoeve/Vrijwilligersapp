@@ -1309,7 +1309,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   LEESMIJ.md. Getest in de browser met nep-database (375 px: uitzetten,
   Ongedaan maken, extern, toevoegen met Nee). Volgorde in het formulier
   (wens eigenaar): rol, beheerder, werkgroepen, weekmail, mail bij gevaar
-  (Nee staat vooraan; alleen Welkomstmail heeft Ja eerst). Er gaat nog geen mail weg.
+  (bij alle vragen staat Nee vooraan, ook Welkomstmail). Er gaat nog geen mail weg.
   VOLGORDE: 30 + test_30 in DEV, functie beheer in DEV plakken,
   testversie; PROD pas na stap 3 (30, functie beheer, dan samenvoegen).
   Gevonden (nog niet opgelost): een back-up van vóór 27_later.sql (13
