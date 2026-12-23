@@ -1311,9 +1311,30 @@ Klaar (inloggen, taken en meldingen werken met de database):
   (wens eigenaar): rol, beheerder, werkgroepen, weekmail, mail bij gevaar
   (bij alle vragen staat Nee vooraan, ook Welkomstmail). Er gaat nog geen mail weg.
   VOLGORDE: 30 + test_30 in DEV, functie beheer in DEV plakken,
-  testversie; PROD pas na stap 3 (30, functie beheer, dan samenvoegen).
+  testversie; PROD pas na stap 3 (30, 31, functies beheer en weekmail, dan samenvoegen).
+  Stap 1 goedgekeurd op de testversie (eigenaar). Stap 2 gebouwd: de mail
+  zelf, alleen als proefmail. database/31_weekmail_inhoud.sql: kolommen
+  taken.overgedragen_van/_op (mogen leeg, dus oude back-ups goed) met
+  trigger taak_overdracht (alleen als iemand anders de taak weghaalt;
+  Ongedaan maken binnen een minuut wist het; alleen de laatste keer);
+  weekmail_naam (gebruikers_weergave is leeg zonder ingelogde persoon),
+  weekmail_taak en weekmail_gegevens(persoon, dagen default 7), alleen
+  service_role. test_31 (14 tests). Edge Function weekmail (nieuw, Verify
+  JWT uit, controleert zelf is_beheerder): actie proef, mail altijd naar
+  het adres van de vrager; maakDelen -> tekst en HTML uit één lijst.
+  beheer.js: "Weekmail bekijken" onderaan Gebruikers (Weekmail van …,
+  Proefmail naar mezelf); roepBeheerFunctieAan kreeg parameter functie.
+  Eigen keuzes: eigen meldingen met een taak staan alleen bij "Jouw
+  meldingen"; omschrijving hooguit 200 tekens. Getest: SQL 01 t/m 31 en de
+  tests in een echte Postgres in de browser (PGlite, met nagebootste
+  auth/storage): 30 en 31 goed; de mail gemaakt met die gegevens (vol,
+  leeg, extern); knop met nep-database. Bij die ronde: test_03 geeft 4x
+  FOUT omdat hij nog de oude regel verwacht (vrijwilligers zien sinds 29
+  alle taken); niet aangepast. Versturen via Brevo nog niet getest.
+  Gevonden (nog niet opgelost): gevaar-mail zegt altijd "Gemeld door:
+  iemand", want gebruikers_weergave is leeg voor de Edge Function.
   Gevonden (nog niet opgelost): een back-up van vóór 27_later.sql (13
-  december 2026) is niet terug te zetten, want taken.later mag niet leeg
+  december 2026) is niet terug te zetten (bevestigd in de test), want taken.later mag niet leeg
   zijn. Nieuwere back-ups hebben hier geen last van. Zelfde oplossing
   mogelijk als bij krijgt_weekmail (trigger bij insert).
 
@@ -1516,7 +1537,7 @@ zijn gebouwd.
 
 #### Pakket E: berichten aan mensen
 Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
-stap 1 gebouwd). Eén e-mail per week vervangt losse berichten en dekt
+stap 1 en 2 gebouwd). Eén e-mail per week vervangt losse berichten en dekt
 punt 4, 12, 49, 50 en 51. Punt 8 (push bij gevaar) blijft een apart punt.
 Besluiten:
 - Elke donderdagochtend, aan iedereen die actief is en het vinkje "Krijgt

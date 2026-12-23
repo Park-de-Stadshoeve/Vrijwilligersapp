@@ -107,6 +107,7 @@ last van hebben.
 | `iconen/` | Het app-icoon (de kip) in drie maten (180, 192 en 512 pixels), een ronde variant voor Android (`icoon-512-rond.png`) en het woordlogo voor het inlogscherm (`woordlogo.jpg`) | Nieuw logo |
 | `supabase/functions/gevaar-mail/` | Edge Function: e-mail bij een gevaarlijke melding (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
 | `supabase/functions/beheer/` | Edge Function: iemand toevoegen, e-mailadres wijzigen, welkomstmail, back-up (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
+| `supabase/functions/weekmail/` | Edge Function: het weekoverzicht per e-mail (draait bij Supabase) | Tekst van de weekmail; daarna opnieuw plakken bij Supabase |
 | `.github/workflows/` | Automatische taak die beide databases wakker houdt | Zelden |
 
 ## De app op het beginscherm zetten
@@ -218,8 +219,7 @@ is, staat onderaan.
   standaard op **Ja** (ook voor externen). Wil iemand de weekmail niet, kies dan
   **Nee**. De e-mail bij gevaar staat hier los van. Stopt iemand en doet hij of zij
   later weer mee, dan geldt de oude keuze nog. (Het vinkje staat in
-  `database/30_weekmail.sql`. De weekmail zelf wordt nog gebouwd: er gaat nu nog
-  niets weg.)
+  `database/30_weekmail.sql`. Zie "Weekmail" hieronder.)
 - **Ander e-mailadres:** de persoon blijft ingelogd. Bij de volgende keer inloggen
   gebruikt hij of zij het nieuwe adres.
 - **Na een wijziging van rol of werkgroep:** vraag de persoon de app helemaal af te
@@ -309,6 +309,33 @@ WhatsApp naar het bestuur." De mail is dus niet voor acute nood.
    database roept deze functie aan zonder inlog. Dat is veilig: de functie leest
    alles zelf uit de database en mailt alleen over echte, nieuwe gevaarlijke
    meldingen, hooguit één keer.
+
+## Weekmail
+Eén keer per week een overzicht per e-mail voor iedereen met **Krijgt weekmail?** op
+**Ja**: eigen taken, taken van niemand, wat er met de eigen meldingen gebeurde en wat
+er gereed is gemeld. Bestuur en coördinator zien ook hoeveel meldingen wachten en
+hoeveel taken te laat zijn. Er staan geen foto's in.
+
+**Nu nog in opbouw:** er gaat nog niets automatisch weg. Je kunt alleen een proefmail
+naar jezelf sturen.
+
+- **Proefmail:** Beheer > **Gebruikers** > helemaal onderaan **Weekmail bekijken**.
+  Kies van wie je het overzicht wilt zien en tik op **✉ Proefmail naar mezelf**. De
+  mail gaat altijd naar je eigen adres; de persoon zelf krijgt niets.
+- **Tekst aanpassen:** `supabase/functions/weekmail/index.ts`, tussen "BEGIN OPMAAK"
+  en "EINDE OPMAAK". Daarna de functie opnieuw plakken.
+- **Welke taken erin komen:** `database/31_weekmail_inhoud.sql`.
+
+**Eén keer instellen:**
+1. Voer `database/31_weekmail_inhoud.sql` uit (na 30).
+2. Supabase > **Edge Functions** > **Deploy a new function** > **Via Editor**. Vul
+   **eerst** de naam `weekmail` in, plak alles uit
+   `supabase/functions/weekmail/index.ts` en klik op **Deploy**. Controleer bij
+   **Details**: de **Endpoint URL** eindigt op `/functions/v1/weekmail`.
+3. Zet bij **Details** het vinkje **Verify JWT** **uit**. Dat is veilig: de functie
+   controleert zelf of je een ingelogde beheerder bent.
+
+De Secrets zijn dezelfde als bij de e-mail bij gevaar; daar hoef je niets voor te doen.
 
 ## Back-up (één keer per maand)
 De gratis versie van Supabase maakt zelf geen back-ups. Daarom maakt een beheerder
