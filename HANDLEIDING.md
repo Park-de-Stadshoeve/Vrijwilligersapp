@@ -174,6 +174,7 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
   **Datum** zie je wat bijvoorbeeld deze week af moet (ook wat al te laat is),
   alleen wat **te laat** is, of juist de taken **zonder datum**. Bij meldingen:
   **Plek** en **Gevaarlijk**.
+  Staat er niets? Dan is er bij die keuze nog geen taak of melding.
   Kies **Alle …** (of **Iedereen**) om weer alles te zien.
 - **Terugkerende taak (🔁).** Meld je zo'n taak gereed, dan staat de volgende
   keer meteen klaar, met een nieuwe datum. Die is nog van niemand: wie hem
@@ -468,6 +469,10 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
   gewone taal, en wat je kunt doen.
 - Onder **Privacy** staat nu de juiste plaats waar je gegevens staan: Londen.
   Er stond per ongeluk Frankfurt. Er is niets verhuisd.
+- Omlaag trekken bovenaan het scherm laadt de app niet meer opnieuw (Android). Een
+  half ingevulde taak of melding raak je daardoor niet meer kwijt.
+- Bij **Plek** en **Project** kun je nu alle plekken en alle lopende projecten
+  kiezen, ook als er nog geen taak of melding bij hoort.
 
 ### Versie 22 december 2026
 

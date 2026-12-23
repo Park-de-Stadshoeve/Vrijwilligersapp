@@ -30,6 +30,10 @@
   --app-breedte: 720px;
 }
 * { box-sizing: border-box; }
+/* Trek je op Android bovenaan het scherm omlaag, dan laadt de telefoon de hele
+   pagina opnieuw. Een half ingevulde taak of melding was je dan kwijt. Dat gebaar
+   staat hier uit (later-lijst 56). Verversen kan met een tik in het menu. */
+html, body { overscroll-behavior-y: contain; }
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
