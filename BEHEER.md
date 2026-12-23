@@ -158,7 +158,12 @@ Eenmalig, bij een nieuw project:
      `Park de Stadshoeve - vrijwilligers app`, Host = `smtp-relay.brevo.com`,
      Port = `587`, Username = de
      Login uit stap 2, Password = de sleutel. **Save**.
-  4. Melding "Error sending magic link email"? Kijk in Supabase > **Logs** > **Auth**.
+  4. Melding "De mail met de code kon niet worden verstuurd" (bij Supabase heet dit
+     "Error sending magic link email")? Kijk in Supabase > **Logs** > **Auth** en zoek
+     in de foutregel het stukje achter `"error"`.
+     `no such host` = Supabase kon Brevo even niet vinden: een tijdelijke storing.
+     Wacht een kwartier en vraag een code aan voor jezelf. Blijft het zo, herstart
+     dan het project (**Project Settings** > **General** > **Restart project**).
      `535 Authentication failed` = Username of sleutel klopt niet: maak een nieuwe
      sleutel, plak opnieuw zonder spaties, en verwijder de oude in Brevo.
 - **Mail met code:** Supabase > **Authentication** > **Emails** > **Templates** >

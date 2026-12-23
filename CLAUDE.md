@@ -586,6 +586,17 @@ Klaar (inloggen, taken en meldingen werken met de database):
   noodstap in de functie zelf is niet te testen zonder een echte fout. Functie
   beheer in DEV geplakt, getest via de testversie: goed. Samengevoegd. Functie
   beheer ook in PROD geplakt (28 november 2026). Klaar.
+- Foutmelding bij een inlogmail die niet verstuurd kan worden (23 december 2026;
+  branch inlogmail-fout). Aanleiding: een gebruiker kreeg "Error sending magic
+  link email". Oorzaak volgens de Auth-log van PROD: "lookup smtp-relay.brevo.com
+  ... no such host", een tijdelijke storing; ongeveer een uur later werkte het
+  weer zonder wijziging. vertaalFout in inloggen.js geeft nu een gewone zin ("Dat
+  ligt niet aan jou. Probeer het over een kwartier opnieuw ..."). BEHEER.md:
+  uitleg bij "no such host". Geen databasewijziging. Getest in de
+  browser met een nagebootste fout (375 px); andere foutzinnen ongewijzigd.
+  Uit dezelfde logregel, nog te controleren door de eigenaar: PROD lijkt in
+  Londen te staan (eu-west-2) in plaats van Frankfurt (dan klopt de privacytekst
+  in HANDLEIDING.md niet), en de Site URL in PROD lijkt nog localhost:3000.
 - Welkomstmail (later-lijst 13): Edge Function beheer
   actie welkomstmail ({ gebruikerId }; zoekt zelf voornaam, actief en
   e-mailadres op; maakWelkomstmail tekst + HTML met veilig(); stuurViaBrevo

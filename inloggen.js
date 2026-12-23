@@ -345,6 +345,12 @@ function vertaalFout(error) {
   if (isTeVeelCodes(error)) {
     return "Er zijn te veel codes aangevraagd. Wacht een paar minuten en probeer het opnieuw.";
   }
+  // Supabase kan de mail niet versturen (bijv. een storing tussen Supabase en
+  // Brevo). De precieze reden staat in Supabase > Logs > Auth, zie BEHEER.md.
+  if (bericht.includes("error sending")) {
+    return "De mail met de code kon niet worden verstuurd. Dat ligt niet aan jou. " +
+           "Probeer het over een kwartier opnieuw. Lukt het dan nog niet, neem contact op met de beheerder.";
+  }
   if (bericht.includes("fetch") || bericht.includes("network")) {
     return "Geen verbinding met internet. Probeer het opnieuw als je bereik hebt.";
   }
