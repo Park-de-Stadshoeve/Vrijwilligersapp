@@ -1291,8 +1291,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   (er staat (bestuur) of (beheer) achter). Geen databasewijziging. Getest in
   de browser met nep-database (375 px: vrijwilliger, extern, bestuur,
   vrijwilliger+beheerder, bestuur+beheerder; per scherm en Hele
-  handleiding). APP_VERSIE staat al op 23 december 2026: bij later
-  samenvoegen de datum aanpassen. Nog niet samengevoegd.
+  handleiding). Samengevoegd zonder testversie (besluit eigenaar,
+  23 december 2026). Versie 23 december 2026. Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
