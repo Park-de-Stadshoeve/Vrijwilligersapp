@@ -1312,6 +1312,98 @@ Klaar (inloggen, taken en meldingen werken met de database):
   handleiding). Samengevoegd zonder testversie (besluit eigenaar,
   23 december 2026). Versie 23 december 2026. Klaar.
 
+- Weekmail (pakket E, ontwerp in de later-lijst; december 2026; branch
+  weekmail). Stap 1 gebouwd: vinkje "Krijgt weekmail".
+  database/30_weekmail.sql: kolom gebruikers.krijgt_weekmail (not null,
+  default true); trigger weekmail_standaard (before insert, leeg -> ja,
+  zodat een back-up van vóór dit bestand teruggezet kan worden);
+  gebruiker_wijzigen opnieuw met achtste parameter krijgt_wekelijkse_mail
+  (default null = laten zoals het was, dus een oudere app blijft werken;
+  de versie met 7 parameters is weg). Stoppen verandert het vinkje niet.
+  test_30 (8 tests, niet lokaal gedraaid: geen Postgres). Edge Function
+  beheer: toevoegen neemt krijgtWeekmail mee. beheer.js: keuze "Krijgt
+  weekmail?" (standaard Ja, ook bij Extern), kaartje toont alleen "✉
+  Krijgt geen weekmail" als het uit staat. BEHEER.md, DATABASE.md,
+  LEESMIJ.md. Getest in de browser met nep-database (375 px: uitzetten,
+  Ongedaan maken, extern, toevoegen met Nee). Volgorde in het formulier
+  (wens eigenaar): rol, beheerder, werkgroepen, weekmail, mail bij gevaar
+  (bij alle vragen staat Nee vooraan, ook Welkomstmail). Er gaat nog geen mail weg.
+  VOLGORDE: 30 + test_30 in DEV, functie beheer in DEV plakken,
+  testversie; PROD pas na stap 3 (30, 31, functies beheer en weekmail, dan samenvoegen).
+  Stap 1 goedgekeurd op de testversie (eigenaar). Stap 2 gebouwd: de mail
+  zelf, alleen als proefmail. database/31_weekmail_inhoud.sql: kolommen
+  taken.overgedragen_van/_op (mogen leeg, dus oude back-ups goed) met
+  trigger taak_overdracht (alleen als iemand anders de taak weghaalt;
+  Ongedaan maken binnen een minuut wist het; alleen de laatste keer);
+  weekmail_naam (gebruikers_weergave is leeg zonder ingelogde persoon),
+  weekmail_taak en weekmail_gegevens(persoon, dagen default 7), alleen
+  service_role. test_31 (14 tests). Edge Function weekmail (nieuw, Verify
+  JWT uit, controleert zelf is_beheerder): actie proef, mail altijd naar
+  het adres van de vrager; maakDelen -> tekst en HTML uit één lijst.
+  beheer.js: "Weekmail bekijken" onderaan Gebruikers (Weekmail van …,
+  Proefmail naar mezelf); roepBeheerFunctieAan kreeg parameter functie.
+  Eigen keuzes: eigen meldingen met een taak staan alleen bij "Jouw
+  meldingen"; omschrijving hooguit 200 tekens. Getest: SQL 01 t/m 31 en de
+  tests in een echte Postgres in de browser (PGlite, met nagebootste
+  auth/storage): 30 en 31 goed; de mail gemaakt met die gegevens (vol,
+  leeg, extern); knop met nep-database. Bij die ronde: test_03 geeft 4x
+  FOUT omdat hij nog de oude regel verwacht (vrijwilligers zien sinds 29
+  alle taken); niet aangepast. Versturen via Brevo nog niet getest.
+  Gevonden (opgelost in 33, zie onder): gevaar-mail zegt altijd "Gemeld door:
+  iemand", want gebruikers_weergave is leeg voor de Edge Function.
+  Gevonden (opgelost in 33, zie onder): een back-up van vóór 27_later.sql (13
+  december 2026) is niet terug te zetten (bevestigd in de test), want taken.later mag niet leeg
+  zijn. Nieuwere back-ups hebben hier geen last van. Zelfde oplossing
+  mogelijk als bij krijgt_weekmail (trigger bij insert).
+  Stap 2 goedgekeurd (proefmail in DEV, eigenaar 23 december 2026).
+  Stap 3 gebouwd: afmelden en automatisch versturen.
+  database/32_weekmail_versturen.sql: tabel weekmail_verzending (code,
+  laatste_week; geen toegang via de app, niet in de back-up);
+  weekmail_voorkeur(code, wil_weekmail) ook voor anon; weekmail_code,
+  weekmail_ronde(geheim), weekmail_begin (zet de week vast vóór het
+  versturen, dus nooit twee), weekmail_mislukt, alleen service_role;
+  start_weekmail(nu_meteen) controleert zelf donderdag 8-12 uur Nederlandse
+  tijd (pg_cron kent geen zomertijd). weekmail_adres (afgeleid van
+  gevaar_mail_adres) en weekmail_geheim in app_instellingen, door het bestand
+  zelf ingevuld. test_32 (12 tests). Edge Function weekmail: actie "ronde"
+  (EdgeRuntime.waitUntil, één voor één, fout bij één persoon houdt de rest
+  niet tegen); afmeldlink onderaan de mail, in een proefmail die van de
+  beheerder zelf. afmelden.html: los van app.js, code achter # (gaat niet mee
+  naar GitHub), knop Afmelden en daarna Ongedaan maken; niet in
+  APP_BESTANDEN (heeft toch bereik nodig). HANDLEIDING.md (Handig om te
+  weten, beheerder, privacy, Wat is er nieuw onder 23 december), BEHEER.md
+  (Weekmail), DATABASE.md, LEESMIJ.md. Getest in PGlite (32 twee keer,
+  test_31 en test_32) en de functie zelf met nagebootste Brevo (ronde, twee
+  keer, mislukt en opnieuw, verbinding weg, zonder geheim, proefmail);
+  afmeldpagina in de browser (375 px, geen bereik, foute code). Nog niet
+  getest: pg_net, pg_cron en de link vanuit een echte mail.
+  VOLGORDE: DEV: 32 + test_32, functie weekmail opnieuw plakken, testversie,
+  start_weekmail(true), afmelden vanuit de mail. PROD: 30, 31, 32, functies
+  beheer (opnieuw) en weekmail (nieuw, Verify JWT uit), samenvoegen (datum
+  APP_VERSIE en Wat is er nieuw nakijken), en pas daarna pg_cron aan en
+  cron.schedule.
+  Stap 3 in DEV getest door de eigenaar: goed (23 december 2026). 32 staat
+  al in PROD (per ongeluk vóór 30 en 31; geeft geen problemen, want hij
+  gebruikt die pas bij het versturen).
+  Twee oudere fouten opgelost: database/33_oude_fouten.sql (trigger
+  later_standaard op taken: leeg -> Nu; weekmail_naam ook voor
+  service_role) en test_33 (4 tests); functie gevaar-mail zoekt de naam
+  met rpc weekmail_naam (lukt dat niet: mail toch weg, met "iemand").
+  BEHEER.md: stappenplan terugzetten zei nog 01 t/m 20, nu 33, en noemt de
+  functie weekmail. Getest in PGlite (herstel_backup met een oude back-up
+  van versie 1 en 3: vóór 33 mislukt, erna goed; test_21, 25, 27, 30
+  t/m 33) en de functie met nagebootste database en Brevo.
+  VOLGORDE: DEV: 33 + test_33, functie gevaar-mail plakken, gevaarlijke
+  melding doen. PROD: 30, 31, 33, functies beheer, gevaar-mail en weekmail,
+  samenvoegen, dan pg_cron.
+  Alles in DEV goed. In PROD uitgevoerd en geplakt (eigenaar, 23 december
+  2026): SQL 30 t/m 33, functies beheer, gevaar-mail en weekmail.
+  Samengevoegd met main (23 december 2026). Supabase heeft bij een functie
+  geen tabblad Details meer, maar Overview, Logs, Code en Settings;
+  BEHEER.md aangepast. NOG TE DOEN door de eigenaar: proefmail in PROD met
+  de afmeldlink, en daarna pg_cron aan en cron.schedule (advies: na
+  donderdag 24 december 12 uur, dan gaat de eerste mail op 31 december).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
   Claude-document met dezelfde tekst wordt sinds 23 december 2026 niet meer
@@ -1399,7 +1491,7 @@ proef" of "in de proef navragen" staat, lees: na of tijdens het eerste gebruik.
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 29 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 33 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1509,43 +1601,42 @@ getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
 (huisstijl), pakket I (handleidingen) en pakket K (printen en overzichten)
 zijn gebouwd.
 
-#### Pakket E: berichten aan mensen (na de proef)
-Hoort bij elkaar: pushberichten of e-mail via Brevo. Eerst navragen of
-iemand dit mist.
-- **4.** Bericht aan de werkgroep als een taak is teruggegeven.
-- **12.** Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
-    aan iemand anders geeft. Hangt samen met punt 4.
-- **49.** Bericht aan de melder als de status van zijn melding verandert
-    (vraag eigenaar, december 2026): bij Taak gemaakt, Gereed en Geen actie
-    nodig (met de reden). Toegewezen bewust niet (te veel berichten; zegt
-    de melder weinig). Nu ziet de melder het alleen als hij zelf onder
-    Meldingen kijkt. Via mail (Brevo, zoals de gevaar-mail) of push.
-    Let op: Ongedaan maken (6 s) moet het bericht tegenhouden, zoals bij
-    de welkomstmail. Eerst in de proef navragen of melders dit missen.
-- **50.** Bericht aan de werkgroep als er een nieuwe taak voor die
-    werkgroep is aangemaakt (eigen wens, december 2026). Let op: bij veel
-    taken tegelijk (Excel-sjabloon, punt 19) niet tientallen berichten;
-    liever bundelen, of alleen bij taken op Nu en op niemands naam.
-    Iedereen moet het kunnen uitzetten (anders gaat men berichten negeren).
-- **51.** Vast bericht aan de werkgroep (bijv. elke week) met de taken
-    die in de komende 2 weken af moeten en nog van niemand zijn (eigen
-    wens, december 2026). Zelfde selectie als "Van niemand" in het
-    Overzicht, maar 14 dagen. Niet sturen als er niets in staat. Werk: een
-    vaste taak die op tijd draait (pg_cron in Supabase of een GitHub
-    Action, gratis) en mail via Brevo. Kan punt 4 grotendeels vervangen
-    (een teruggegeven taak staat er dan vanzelf in).
-- **38.** Getal op het app-icoon op het beginscherm als er nieuwe taken
-    voor je zijn (eigen wens, december 2026). Kan technisch (Badging API),
-    maar: (1) Android toont geen getal vanuit een web-app, hooguit een
-    stipje bij een pushbericht; iPhone wel (iOS 16.4+, app op het
-    beginscherm, toestemming voor meldingen). (2) Zonder pushberichten
-    verandert het getal alleen als je de app opent, en dan zie je de taken
-    al; nuttig wordt het pas met push (dezelfde techniek als punt 4 en 12;
-    en punt 8). Nog bepalen: wat telt als
-    "nieuw" (aan jou toegewezen, of ook nieuw in je werkgroep) en wanneer
-    het getal weer weggaat. Kleine tussenstap zonder push: bij het sluiten
-    het aantal open taken onder Mijn taken op het icoon zetten (alleen
-    iPhone, loopt achter).
+#### Pakket E: berichten aan mensen
+Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
+gebouwd en samengevoegd 23 december 2026, zie Stand van zaken). Eén e-mail per week vervangt losse berichten en dekt
+punt 4, 12, 49, 50 en 51. Punt 8 (push bij gevaar) blijft een apart punt.
+Besluiten:
+- Elke donderdagochtend, aan iedereen die actief is en het vinkje "Krijgt
+  weekmail" heeft (standaard aan, ook voor externen). Ook als er niets te
+  melden is: dan met die opmerking erin.
+- Inhoud, op volgorde: (1) Jouw taken: te laat en komende 2 weken; zonder
+  datum kort; plus een regel als jouw taak aan iemand anders is gegeven
+  (punt 12). (2) Wie pakt dit op? Alle open taken van niemand, van te laat
+  t/m 2 weken vooruit: eigen werkgroepen uitgebreid, andere werkgroepen
+  één korte regel per taak; taken zonder datum ook, altijd kort. (3) Jouw
+  meldingen: Taak gemaakt, Gereed, Geen actie nodig (met reden) in de
+  afgelopen week. (4) Door jou aangemaakt en nu gereed (wie, opmerking).
+  (5) Overige gereed gemelde taken van je werkgroepen. (6) Alleen bestuur
+  en coördinator: aantal nieuwe meldingen (en de oudste) en aantal taken te
+  laat.
+- Geen dubbele regels: een gereed gemelde taak staat één keer in de mail
+  (eerst 3, dan 4, dan 5); wat je zelf gereed meldde niet. Deel 4 en 5
+  hooguit 15 regels, dan "en nog N andere".
+- Externen zien niets van andere werkgroepen en niet wie een melding deed
+  (zelfde regels als 29_externen.sql). Geen foto's in de mail.
+- Afmelden: link onderaan elke mail, zonder inloggen, met een knop om te
+  bevestigen (mailprogramma's openen links soms zelf). De beheerder kan
+  het vinkje aan- en uitzetten in het beheerscherm. De gevaar-mail staat
+  hier los van.
+Techniek: Edge Function "weekmail" via Brevo, gestart door pg_cron in
+Supabase (niet via GitHub: die zet vaste taken na 60 dagen zonder wijziging
+uit). Per persoon per week hooguit één mail. De afmeldpagina is een los
+bestand in de app: Supabase toont geen webpagina's vanuit een Edge Function.
+Gratis Brevo: 300 mails per dag, samen met de inlogcodes.
+Stappen (branch weekmail): (1) vinkje "Krijgt weekmail" in database en
+beheerscherm, (2) de mail zelf, met een proefmail aan jezelf in DEV, (3)
+afmelden, automatisch versturen op donderdag, handleidingen en PROD.
+Nog open in dit pakket:
 - **8.** Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
    (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
    en minder betrouwbaar dan e-mail). Weer op de lijst gezet (december 2026),
@@ -1699,6 +1790,9 @@ Details per punt in de Stand van zaken.
 - **52.** Kleine meldingenkaartjes op Meldingen (tik = open), net als Alle taken.
 - **39.** Handleiding per rol in de app (Hulp): vrijwilliger, bestuur en
     coördinator, beheerder, extern.
+- **4, 12, 49, 50, 51.** Losse berichten over taken en meldingen: gebouwd als één
+    weekmail op donderdagochtend. In het gebruik navragen of iemand toch een
+    los bericht mist.
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
@@ -1708,3 +1802,5 @@ Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
    december 2026: niet doen).
 - **47.** Sorteren: zelf de volgorde van een lijst kiezen (besluit eigenaar
    22 december 2026: niet doen; filteren is voldoende).
+- **38.** Getal op het app-icoon bij nieuwe taken (besluit eigenaar
+   23 december 2026: niet doen).

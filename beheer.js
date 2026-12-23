@@ -64,7 +64,7 @@ async function toonBeheer() {
 
 // Vraagt alle gebruikers en hun werkgroepen op bij de database.
 // Geeft een lijst: { id, voornaam, letter, naam, rol, werkgroepen: ["Klussen"],
-// werkgroepIds: [4], isBeheerder, krijgtGevaarMail, actief }, gesorteerd op voornaam.
+// werkgroepIds: [4], isBeheerder, krijgtGevaarMail, krijgtWeekmail, actief }, gesorteerd op voornaam.
 async function haalGebruikersOp() {
   // Stopt het wachten na WACHTTIJD_DATABASE (staat in app.js)
   const stopper = new AbortController();
@@ -73,7 +73,7 @@ async function haalGebruikersOp() {
     // 1. Alle gebruikers. Een beheerder mag ze allemaal zien (03_rechten.sql).
     const gebruikersVraag = database
       .from("gebruikers")
-      .select("id, voornaam, achternaam_letter, rol, is_beheerder, krijgt_gevaar_mail, actief")
+      .select("id, voornaam, achternaam_letter, rol, is_beheerder, krijgt_gevaar_mail, krijgt_weekmail, actief")
       .order("voornaam")
       .abortSignal(stopper.signal);
 
@@ -104,6 +104,7 @@ async function haalGebruikersOp() {
         werkgroepIds: leden.map(lid => lid.werkgroep),
         isBeheerder: rij.is_beheerder,
         krijgtGevaarMail: rij.krijgt_gevaar_mail,
+        krijgtWeekmail: rij.krijgt_weekmail,
         actief: rij.actief
       };
     });
@@ -137,8 +138,52 @@ function toonGebruikersLijst(gebruikers) {
     gestopt.forEach(gebruiker => inhoud.append(maakGebruikerKaart(gebruiker)));
   }
 
+  // Kijken hoe de weekmail eruitziet
+  inhoud.append(maakWeekmailDeel(actief));
+
   // Onderaan: alle e-mailadressen kopiëren (voor een mail vanuit app@)
   inhoud.append(maakEmailLijstDeel());
+}
+
+// ===== PROEFMAIL VAN DE WEEKMAIL =====
+// De beheerder kiest een persoon en krijgt diens weekoverzicht in de EIGEN
+// mailbox, om te kijken hoe het eruitziet. De persoon zelf krijgt niets.
+// De mail wordt gemaakt door de Edge Function "weekmail"
+// (supabase/functions/weekmail/index.ts).
+
+let weekmailKeuze = "";   // nummer van de gekozen persoon ("" = jezelf)
+
+function maakWeekmailDeel(gebruikers) {
+  const deel = document.createElement("section");
+  deel.className = "email-lijst";   // zelfde ruimte eromheen als "Mail aan iedereen"
+
+  const kop = document.createElement("h2");
+  kop.className = "beheer-kop";
+  kop.textContent = "Weekmail bekijken";
+  deel.append(kop);
+
+  const uitleg = document.createElement("p");
+  uitleg.textContent = "Stuur een proefmail naar jezelf. Je ziet dan wat er in de weekmail van deze persoon staat. De persoon zelf krijgt niets.";
+  deel.append(uitleg);
+
+  // Keuzelijst: jezelf bovenaan, dan iedereen die meedoet
+  const keuzes = [{ waarde: "", tekst: "Mijzelf" }].concat(
+    gebruikers.filter(g => g.id !== ingelogdeGebruiker.id).map(g => ({ waarde: g.id, tekst: g.naam }))
+  );
+  if (!keuzes.some(k => k.waarde === weekmailKeuze)) weekmailKeuze = "";
+  deel.append(maakFilterKeuzelijst("Weekmail van", keuzes, weekmailKeuze, waarde => {
+    weekmailKeuze = waarde;
+  }));
+
+  const knop = maakTweedeKnop("✉ Proefmail naar mezelf", async () => {
+    knop.disabled = true;   // een tweede tik stuurt geen tweede mail
+    const antwoord = await roepBeheerFunctieAan(
+      { actie: "proef", gebruikerId: weekmailKeuze || ingelogdeGebruiker.id }, WACHTTIJD_BEHEER_FUNCTIE, "weekmail");
+    knop.disabled = false;
+    if (antwoord.gelukt) toonMelding("Proefmail gestuurd naar je eigen e-mailadres.");
+  });
+  deel.append(knop);
+  return deel;
 }
 
 // ===== E-MAILADRESSEN KOPIËREN =====
@@ -241,6 +286,8 @@ function maakGebruikerKaart(gebruiker) {
   // De vinkjes, alleen als ze aan staan. Met een icoon én tekst (niet alleen kleur).
   if (gebruiker.isBeheerder) kaart.append(maakLabel("🔑 Beheerder"));
   if (gebruiker.krijgtGevaarMail) kaart.append(maakLabel("⚠️ Krijgt mail bij gevaar"));
+  // De weekmail krijgt bijna iedereen; daarom juist tonen wie hem NIET krijgt.
+  if (gebruiker.actief && !gebruiker.krijgtWeekmail) kaart.append(maakLabel("✉ Krijgt geen weekmail"));
   if (!gebruiker.actief) kaart.append(maakLabel("Gestopt"));
 
   // Wie meedoet, kun je wijzigen. Wie gestopt is, kan weer meedoen.
@@ -288,6 +335,7 @@ function openNieuweGebruiker() {
     werkgroepIds: [],
     isBeheerder: false,
     krijgtGevaarMail: false,
+    krijgtWeekmail: true,   // standaard aan (database/30_weekmail.sql)
     welkomstmail: true   // slimme standaard: nieuwe mensen krijgen uitleg over inloggen
   };
   toonGebruikerFormulier();
@@ -307,6 +355,7 @@ function openGebruikerFormulier(gebruiker) {
     werkgroepIds: [...gebruiker.werkgroepIds],   // een kopie, zodat het origineel blijft
     isBeheerder: gebruiker.isBeheerder,
     krijgtGevaarMail: gebruiker.krijgtGevaarMail,
+    krijgtWeekmail: gebruiker.krijgtWeekmail,
     origineel: gebruiker                          // voor "Ongedaan maken"
   };
   gebruikerFormulier = formulier;
@@ -388,15 +437,24 @@ function toonGebruikerFormulier() {
     inhoud.append(uitleg);
   }
 
-  inhoud.append(maakWerkgroepenVeld(formulier));
-
+  // Volgorde (wens eigenaar): rol, beheerder, werkgroepen, weekmail, mail bij gevaar.
   // Een externe is nooit beheerder en krijgt geen mail bij gevaar (de
-  // database bewaakt dat ook); dan deze twee vragen niet tonen.
+  // database bewaakt dat ook); dan die twee vragen niet tonen.
   if (formulier.rol !== "extern") {
     inhoud.append(maakKeuzeVeld("Beheerder? (mag dit beheerscherm gebruiken)", ["Nee", "Ja"],
       formulier.isBeheerder ? "Ja" : "Nee",
       keuze => { formulier.isBeheerder = keuze === "Ja"; toonGebruikerFormulier(); }));
+  }
 
+  inhoud.append(maakWerkgroepenVeld(formulier));
+
+  // De weekmail: voor iedereen, ook voor externen. Wil iemand hem niet
+  // (meer), dan zet de beheerder hem hier uit.
+  inhoud.append(maakKeuzeVeld("Krijgt weekmail? (elke donderdag een overzicht per e-mail)", ["Nee", "Ja"],
+    formulier.krijgtWeekmail ? "Ja" : "Nee",
+    keuze => { formulier.krijgtWeekmail = keuze === "Ja"; toonGebruikerFormulier(); }));
+
+  if (formulier.rol !== "extern") {
     inhoud.append(maakKeuzeVeld("Krijgt een e-mail bij een gevaarlijke melding?", ["Nee", "Ja"],
       formulier.krijgtGevaarMail ? "Ja" : "Nee",
       keuze => { formulier.krijgtGevaarMail = keuze === "Ja"; toonGebruikerFormulier(); }));
@@ -404,7 +462,7 @@ function toonGebruikerFormulier() {
 
   // Alleen bij toevoegen: meteen een welkomstmail met uitleg over inloggen?
   if (isNieuw) {
-    inhoud.append(maakKeuzeVeld("Welkomstmail sturen? (uitleg over installeren en inloggen)", ["Ja", "Nee"],
+    inhoud.append(maakKeuzeVeld("Welkomstmail sturen? (uitleg over installeren en inloggen)", ["Nee", "Ja"],
       formulier.welkomstmail ? "Ja" : "Nee",
       keuze => { formulier.welkomstmail = keuze === "Ja"; toonGebruikerFormulier(); }));
   }
@@ -533,6 +591,7 @@ async function voegGebruikerToe() {
     rol: formulier.rol,
     isBeheerder: formulier.isBeheerder,
     krijgtGevaarMail: formulier.krijgtGevaarMail,
+    krijgtWeekmail: formulier.krijgtWeekmail,
     werkgroepen: formulier.werkgroepIds
   });
   if (!antwoord.gelukt) {   // formulier blijft staan; de melding zegt wat er mis is
@@ -771,7 +830,8 @@ async function bewaarGebruiker(g) {
     nieuwe_rol: g.rol,
     wordt_beheerder: g.isBeheerder,
     krijgt_mail_bij_gevaar: g.krijgtGevaarMail,
-    nieuwe_werkgroepen: g.werkgroepIds
+    nieuwe_werkgroepen: g.werkgroepIds,
+    krijgt_wekelijkse_mail: g.krijgtWeekmail
   });
 }
 
@@ -782,14 +842,15 @@ const WACHTTIJD_BEHEER_FUNCTIE = 20000;
 // Roept de Edge Function "beheer" aan en laat onderaan zien hoe het ging.
 // Geeft { gelukt: true/false, data: het antwoord van de functie }.
 // "wachttijd" (niet verplicht): langer wachten, bijv. bij terugzetten.
-async function roepBeheerFunctieAan(gegevens, wachttijd = WACHTTIJD_BEHEER_FUNCTIE) {
+// "functie" (niet verplicht): een andere Edge Function, bijv. "weekmail".
+async function roepBeheerFunctieAan(gegevens, wachttijd = WACHTTIJD_BEHEER_FUNCTIE, functie = "beheer") {
   toonMelding("Even geduld…");
   let wekker;
   const teLang = new Promise(klaar => {
     wekker = setTimeout(() => klaar({ teLang: true }), wachttijd);
   });
   try {
-    const antwoord = await Promise.race([database.functions.invoke("beheer", { body: gegevens }), teLang]);
+    const antwoord = await Promise.race([database.functions.invoke(functie, { body: gegevens }), teLang]);
     if (antwoord.teLang) {
       toonMelding("Het duurde te lang. Ververs de lijst en kijk of het gelukt is.");
       return { gelukt: false, data: null };
@@ -798,7 +859,7 @@ async function roepBeheerFunctieAan(gegevens, wachttijd = WACHTTIJD_BEHEER_FUNCT
 
     // De functie legt zelf uit wat er mis is (bijv. "Dit e-mailadres is al in gebruik")
     const fout = antwoord.error;
-    console.warn("Edge Function beheer:", fout);
+    console.warn("Edge Function " + functie + ":", fout);
     let uitleg = "";
     if (fout.context && typeof fout.context.json === "function") {
       try { uitleg = (await fout.context.json()).fout || ""; } catch (e) { /* geen uitleg */ }
@@ -811,7 +872,7 @@ async function roepBeheerFunctieAan(gegevens, wachttijd = WACHTTIJD_BEHEER_FUNCT
     }
     return { gelukt: false, data: null };
   } catch (fout) {
-    console.warn("Edge Function beheer:", fout);
+    console.warn("Edge Function " + functie + ":", fout);
     toonMelding("Geen verbinding. Er is niets veranderd. Probeer het opnieuw als je bereik hebt.");
     return { gelukt: false, data: null };
   } finally {
