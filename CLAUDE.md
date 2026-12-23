@@ -191,7 +191,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
 - SQL in de map database/: 01_tabellen.sql (tabellen, regels, rijbeveiliging aan,
   views meldingen_met_status en gebruikers_weergave) en 02_startgegevens.sql
   (werkgroepen en plekken). Beide uitgevoerd in het Supabase-testproject
-  "vrijwilligersapp-test" (organisatie Park de Stadshoeve, Frankfurt, Free, zonder
+  "vrijwilligersapp-test" (organisatie Park de Stadshoeve, Stockholm, Free, zonder
   GitHub-koppeling; alleen verzonnen gegevens). test_01_regels.sql: alles goed.
 - 03_rechten.sql geschreven (regels per tabel, vaste acties taak_oppakken,
   taak_teruggeven, taak_gereed_melden, taak_heropenen, taak_foto_zetten,
@@ -586,6 +586,24 @@ Klaar (inloggen, taken en meldingen werken met de database):
   noodstap in de functie zelf is niet te testen zonder een echte fout. Functie
   beheer in DEV geplakt, getest via de testversie: goed. Samengevoegd. Functie
   beheer ook in PROD geplakt (28 november 2026). Klaar.
+- Foutmelding bij een inlogmail die niet verstuurd kan worden (23 december 2026;
+  branch inlogmail-fout). Aanleiding: een gebruiker kreeg "Error sending magic
+  link email". Oorzaak volgens de Auth-log van PROD: "lookup smtp-relay.brevo.com
+  ... no such host", een tijdelijke storing; ongeveer een uur later werkte het
+  weer zonder wijziging. vertaalFout in inloggen.js geeft nu een gewone zin ("Dat
+  ligt niet aan jou. Probeer het over een kwartier opnieuw ..."). BEHEER.md:
+  uitleg bij "no such host". Geen databasewijziging. Getest in de
+  browser met een nagebootste fout (375 px); andere foutzinnen ongewijzigd.
+  Uit dezelfde logregel, nog te controleren door de eigenaar: de Site URL in
+  PROD lijkt nog localhost:3000.
+- Regio van de database (23 december 2026; branch privacy-londen): PROD staat in
+  Londen (eu-west-2), niet in Frankfurt (bevestigd door eigenaar in Supabase);
+  DEV staat volgens het internetadres in Stockholm (eu-north-1). Londen ligt
+  buiten de EU, dus wijkt af van het uitgangspunt "dataopslag in de EU"; het mag
+  wel (adequaatheidsbesluit van de Europese Commissie, geldig tot 27 december
+  2031). Privacytekst in HANDLEIDING.md aangepast. Een regio is niet te
+  wijzigen. NOG OPEN: besluit van eigenaar en bestuur: in Londen blijven of
+  verhuizen naar een nieuw project in Frankfurt (via back-up en terugzetten).
 - Welkomstmail (later-lijst 13): Edge Function beheer
   actie welkomstmail ({ gebruikerId }; zoekt zelf voornaam, actief en
   e-mailadres op; maakWelkomstmail tekst + HTML met veilig(); stuurViaBrevo
@@ -1378,6 +1396,13 @@ Klaar (inloggen, taken en meldingen werken met de database):
   VOLGORDE: DEV: 33 + test_33, functie gevaar-mail plakken, gevaarlijke
   melding doen. PROD: 30, 31, 33, functies beheer, gevaar-mail en weekmail,
   samenvoegen, dan pg_cron.
+  Alles in DEV goed. In PROD uitgevoerd en geplakt (eigenaar, 23 december
+  2026): SQL 30 t/m 33, functies beheer, gevaar-mail en weekmail.
+  Samengevoegd met main (23 december 2026). Supabase heeft bij een functie
+  geen tabblad Details meer, maar Overview, Logs, Code en Settings;
+  BEHEER.md aangepast. NOG TE DOEN door de eigenaar: proefmail in PROD met
+  de afmeldlink, en daarna pg_cron aan en cron.schedule (advies: na
+  donderdag 24 december 12 uur, dan gaat de eerste mail op 31 december).
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
@@ -1480,7 +1505,7 @@ testversie -> main.
 
 Volgende stappen (vóór 12 december):
 1. PROD-project "vrijwilligersapp" (november 2026, organisatie Park de
-   Stadshoeve, Frankfurt, Free): KLAAR. pg_net, SQL 01 t/m 17 en gevaar_mail_adres
+   Stadshoeve, Londen, Free): KLAAR. pg_net, SQL 01 t/m 17 en gevaar_mail_adres
    gedaan, controle gelijk aan testproject; Edge Functions beheer en
    gevaar-mail met Secrets (eigen Brevo-sleutels voor PROD), inloginstellingen,
    Brevo SMTP en mailtekst gedaan; eigenaar als beheerder (bestuur, Klussen en
@@ -1578,7 +1603,7 @@ zijn gebouwd.
 
 #### Pakket E: berichten aan mensen
 Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
-alle drie de stappen gebouwd, nog niet in PROD). Eén e-mail per week vervangt losse berichten en dekt
+gebouwd en samengevoegd 23 december 2026, zie Stand van zaken). Eén e-mail per week vervangt losse berichten en dekt
 punt 4, 12, 49, 50 en 51. Punt 8 (push bij gevaar) blijft een apart punt.
 Besluiten:
 - Elke donderdagochtend, aan iedereen die actief is en het vinkje "Krijgt
@@ -1611,28 +1636,7 @@ Gratis Brevo: 300 mails per dag, samen met de inlogcodes.
 Stappen (branch weekmail): (1) vinkje "Krijgt weekmail" in database en
 beheerscherm, (2) de mail zelf, met een proefmail aan jezelf in DEV, (3)
 afmelden, automatisch versturen op donderdag, handleidingen en PROD.
-- **4.** Bericht aan de werkgroep als een taak is teruggegeven.
-- **12.** Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
-    aan iemand anders geeft. Hangt samen met punt 4.
-- **49.** Bericht aan de melder als de status van zijn melding verandert
-    (vraag eigenaar, december 2026): bij Taak gemaakt, Gereed en Geen actie
-    nodig (met de reden). Toegewezen bewust niet (te veel berichten; zegt
-    de melder weinig). Nu ziet de melder het alleen als hij zelf onder
-    Meldingen kijkt. Via mail (Brevo, zoals de gevaar-mail) of push.
-    Let op: Ongedaan maken (6 s) moet het bericht tegenhouden, zoals bij
-    de welkomstmail. Eerst in de proef navragen of melders dit missen.
-- **50.** Bericht aan de werkgroep als er een nieuwe taak voor die
-    werkgroep is aangemaakt (eigen wens, december 2026). Let op: bij veel
-    taken tegelijk (Excel-sjabloon, punt 19) niet tientallen berichten;
-    liever bundelen, of alleen bij taken op Nu en op niemands naam.
-    Iedereen moet het kunnen uitzetten (anders gaat men berichten negeren).
-- **51.** Vast bericht aan de werkgroep (bijv. elke week) met de taken
-    die in de komende 2 weken af moeten en nog van niemand zijn (eigen
-    wens, december 2026). Zelfde selectie als "Van niemand" in het
-    Overzicht, maar 14 dagen. Niet sturen als er niets in staat. Werk: een
-    vaste taak die op tijd draait (pg_cron in Supabase of een GitHub
-    Action, gratis) en mail via Brevo. Kan punt 4 grotendeels vervangen
-    (een teruggegeven taak staat er dan vanzelf in).
+Nog open in dit pakket:
 - **8.** Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
    (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
    en minder betrouwbaar dan e-mail). Weer op de lijst gezet (december 2026),
@@ -1786,6 +1790,9 @@ Details per punt in de Stand van zaken.
 - **52.** Kleine meldingenkaartjes op Meldingen (tik = open), net als Alle taken.
 - **39.** Handleiding per rol in de app (Hulp): vrijwilliger, bestuur en
     coördinator, beheerder, extern.
+- **4, 12, 49, 50, 51.** Losse berichten over taken en meldingen: gebouwd als één
+    weekmail op donderdagochtend. In het gebruik navragen of iemand toch een
+    los bericht mist.
 
 ### Vervallen
 Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.

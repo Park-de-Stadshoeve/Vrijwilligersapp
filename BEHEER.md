@@ -160,7 +160,12 @@ Eenmalig, bij een nieuw project:
      `Park de Stadshoeve - vrijwilligers app`, Host = `smtp-relay.brevo.com`,
      Port = `587`, Username = de
      Login uit stap 2, Password = de sleutel. **Save**.
-  4. Melding "Error sending magic link email"? Kijk in Supabase > **Logs** > **Auth**.
+  4. Melding "De mail met de code kon niet worden verstuurd" (bij Supabase heet dit
+     "Error sending magic link email")? Kijk in Supabase > **Logs** > **Auth** en zoek
+     in de foutregel het stukje achter `"error"`.
+     `no such host` = Supabase kon Brevo even niet vinden: een tijdelijke storing.
+     Wacht een kwartier en vraag een code aan voor jezelf. Blijft het zo, herstart
+     dan het project (**Project Settings** > **General** > **Restart project**).
      `535 Authentication failed` = Username of sleutel klopt niet: maak een nieuwe
      sleutel, plak opnieuw zonder spaties, en verwijder de oude in Brevo.
 - **Mail met code:** Supabase > **Authentication** > **Emails** > **Templates** >
@@ -305,10 +310,10 @@ WhatsApp naar het bestuur." De mail is dus niet voor acute nood.
    en de code uit `supabase/functions/gevaar-mail/index.ts`. Vul de naam in **vóór**
    je op **Deploy** tikt: Supabase verzint anders zelf een adres (bijv.
    `smooth-endpoint`) en dat verandert niet meer als je de naam later aanpast.
-   Controleer bij **Details**: de **Endpoint URL** eindigt op
+   Controleer bij **Overview** of **Settings**: de **Endpoint URL** eindigt op
    `/functions/v1/gevaar-mail`. Klopt dat niet, zet de functie dan opnieuw neer en
    verwijder de verkeerde.
-8. Zet bij **gevaar-mail** > **Details** het vinkje **Verify JWT** **uit**. De
+8. Zet bij **gevaar-mail** > **Settings** het vinkje **Verify JWT** **uit**. De
    database roept deze functie aan zonder inlog. Dat is veilig: de functie leest
    alles zelf uit de database en mailt alleen over echte, nieuwe gevaarlijke
    meldingen, hooguit één keer.
@@ -344,9 +349,9 @@ week. Ook als er niets te melden is, gaat er een mail weg, met die zin erin.
 2. Supabase > **Edge Functions** > **Deploy a new function** > **Via Editor**. Vul
    **eerst** de naam `weekmail` in, plak alles uit
    `supabase/functions/weekmail/index.ts` en klik op **Deploy**. Controleer bij
-   **Details**: de **Endpoint URL** eindigt op `/functions/v1/weekmail`. Staat de
+   **Overview** of **Settings**: de **Endpoint URL** eindigt op `/functions/v1/weekmail`. Staat de
    functie er al, plak dan de nieuwe code erin.
-3. Zet bij **Details** het vinkje **Verify JWT** **uit**. Dat is veilig: de functie
+3. Zet bij **Settings** het vinkje **Verify JWT** **uit**. Dat is veilig: de functie
    controleert zelf of je een ingelogde beheerder bent, of dat de database hem
    aanroept (met een geheim woord dat alleen de database kent).
 4. Controleer dat de app met `afmelden.html` online staat. Anders werkt de afmeldlink
@@ -424,7 +429,9 @@ Terugzetten kan niet ongedaan gemaakt worden. Daarom werkt het alleen als er nog
 geen taken en meldingen zijn, en jij de enige gebruiker bent.
 
 **Stappenplan (op een computer):**
-1. Maak bij Supabase een nieuw project (regio Frankfurt, Free).
+1. Maak bij Supabase een nieuw project (regio Frankfurt, Free). Let op: kies de
+   regio zelf en controleer hem meteen bij **Project Settings**. Je kunt hem later
+   niet meer wijzigen. (Het huidige echte project staat in Londen.)
 2. Voer in de SQL Editor de bestanden `01` tot en met `33` uit de map `database` uit,
    in volgorde (zie `database/LEESMIJ.md`). Niet de test- en voorbeeldbestanden.
    Zet vóór `14` eerst `pg_net` aan (zie "E-mail bij een gevaarlijke melding").
@@ -494,7 +501,7 @@ niets extra in te stellen).
 5. Klik op **Deploy function**. Na een halve minuut staat hij klaar.
 
 Laat "Verify JWT" (controle van de inlog) aan staan. Krijg je bij toevoegen toch de
-melding "Invalid JWT" of "Unauthorized"? Zet het dan bij **beheer** > **Details** uit.
+melding "Invalid JWT" of "Unauthorized"? Zet het dan bij **beheer** > **Settings** uit.
 Dat is veilig, want de functie controleert zelf of je ingelogd en beheerder bent.
 
 **Werkt het niet?** Supabase > **Edge Functions** > **beheer** > **Logs** laat
