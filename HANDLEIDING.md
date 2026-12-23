@@ -1,16 +1,20 @@
 # Handleiding vrijwilligersapp – proef Klussen
 
-Voor de vrijwilligers van werkgroep Klussen. Laatst bijgewerkt: december 2026.
+Voor iedereen die meedoet aan de proef. Laatst bijgewerkt: december 2026.
 
-<!-- Uitleg voor de beheerder: deze tekst staat ook in een deelbaar document
-     (om te mailen of te printen). Verander je hier iets, verander het daar ook.
+<!-- Uitleg voor de beheerder: de app laat deze tekst zien bij de knop Hulp (zie
+     hulp.js). Er is geen apart document meer om te mailen of te printen.
      Zet hier nooit echte namen of e-mailadressen in: de repository is openbaar.
 
-     De app laat deze tekst ook zien bij de knop Hulp (zie hulp.js). Per scherm
-     zoekt de app een kopje op (## of ###). Verander je de tekst van een kopje,
-     verander het dan ook in HULP_PER_SCHERM in hulp.js. De rest van de tekst
-     mag je vrij aanpassen. Het deel "Voor het bestuur" ziet alleen het bestuur
-     en de coördinator; dat hoeft niet in het deelbare document. -->
+     Per scherm zoekt de app een kopje op (## of ###). Verander je de tekst van
+     een kopje, verander het dan ook bovenaan hulp.js. De rest van de tekst mag
+     je vrij aanpassen.
+
+     Sommige delen ziet niet iedereen (zie HULP_DELEN in hulp.js):
+     - "Wie ziet wat?": iedereen, behalve externe partijen
+     - "Voor externe partijen": alleen de rol Extern
+     - "Voor het bestuur": alleen bestuur en coördinator
+     - "Voor de beheerder": alleen wie beheerder is -->
 
 ## Wat is de app?
 
@@ -24,7 +28,7 @@ Onderaan het scherm staan drie knoppen:
 | Knop       | Wat zie je                                            |
 | ---------- | ----------------------------------------------------- |
 | Mijn taken | De klussen die jij doet. Dit is het startscherm.      |
-| Alle taken | Alle klussen van Klussen, ook die nog niemand doet.   |
+| Alle taken | Alle klussen, ook die nog niemand doet.               |
 | Meldingen  | Een gebrek melden, en zien wat ermee gebeurt.         |
 
 ## De app op je telefoon zetten
@@ -158,10 +162,6 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 - **Taaknummer.** Elke taak heeft een eigen nummer, bijvoorbeeld **T123**. Het
   staat voor de titel. Handig als je iemand over een taak vertelt: "T123 is
   klaar". Een melding heeft ook een nummer, bijvoorbeeld **M45**.
-- **Wie ziet wat?** Onder **Alle taken** zie je de taken van alle werkgroepen.
-  Je begint bij **Mijn werkgroepen**; kies bij Werkgroep een andere als je wilt
-  kijken. Oppakken kan alleen bij je eigen werkgroep. Bij Meldingen zie je je
-  eigen meldingen. Het bestuur ziet alles.
 - **Lijst bijwerken.** Tik op **Mijn taken** of **Alle taken** om de nieuwste
   lijst te zien. Taken die niet meer nodig zijn, staan onderaan **Alle taken**
   onder **Vervallen**.
@@ -184,6 +184,29 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
   Een schermafdruk of foto helpt ook.
 - **Uitloggen** hoeft niet. Doe het alleen als je je telefoon aan een ander
   geeft.
+
+## Wie ziet wat?
+
+Onder **Alle taken** zie je de taken van alle werkgroepen. Je begint bij
+**Mijn werkgroepen**; kies bij Werkgroep een andere als je wilt kijken. Oppakken
+kan alleen bij je eigen werkgroep. Bij Meldingen zie je je eigen meldingen. Het
+bestuur en de coördinator zien alles.
+
+## Voor externe partijen
+
+Dit deel zie je alleen als je voor een externe partij werkt, zoals Frion of een
+klusbedrijf.
+
+- **Taken.** Onder **Alle taken** zie je de taken van je eigen werkgroep, en
+  taken die op jouw naam staan. Taken van andere werkgroepen zie je niet.
+- **Wat mag je?** Taken oppakken, teruggeven en gereed melden. Je kunt ook zelf
+  een taak maken voor je eigen werkgroep, en een gebrek melden.
+- **Meldingen.** Je ziet alleen je eigen meldingen. Hoort een taak bij een
+  melding van iemand anders, dan zie je niet wie dat was.
+- **Namen.** Je ziet de namen van je collega's, van het bestuur en van wie er bij
+  jouw taken staat.
+- **Cliënten.** Zet geen namen van cliënten in de app en geen cliënten op foto's.
+- **Vragen over een taak?** Vraag het aan het bestuur of de coördinator onderhoud.
 
 ## Voor het bestuur
 
@@ -314,14 +337,121 @@ bestuursvergadering. Het werkt het fijnst op een computer.
 - Er staan geen namen in het overzicht, alleen aantallen.
 - Afdrukken kan met de printknop van de browser (op een computer: Ctrl+P).
 
+## Voor de beheerder
+
+Dit deel zie je alleen als je beheerder bent. Tik rechtsboven op **Beheer**.
+Bovenaan staan vier knoppen: **Gebruikers**, **Werkgroepen**, **Plekken** en
+**Back-up**. Terug naar de app? Tik op een knop in het menu onderaan. Beheer
+werkt alleen als je bereik hebt.
+
+### Iemand toevoegen of wijzigen
+
+1. Tik bij **Gebruikers** op **+ Iemand toevoegen**.
+2. Vul het e-mailadres en de voornaam in, en de eerste letter(s) van de
+   achternaam (niet de hele achternaam). Die letters zie je alleen als twee
+   mensen dezelfde voornaam hebben.
+3. Kies de rol en de werkgroepen.
+4. Laat **Welkomstmail sturen?** op **Ja** staan. De persoon krijgt dan een mail
+   met uitleg over installeren en inloggen.
+5. Tik op **Toevoegen**.
+
+| Rol          | Wat mag iemand?                                              |
+| ------------ | ------------------------------------------------------------ |
+| Vrijwilliger | Alle taken zien, taken oppakken bij de eigen werkgroepen.    |
+| Bestuur      | Alles zien, taken maken en toewijzen, meldingen afhandelen.  |
+| Coördinator onderhoud | Hetzelfde als het bestuur.                                   |
+| Extern       | Alleen de taken van de eigen werkgroep zien en doen.         |
+
+- **Beheerder** en **e-mail bij een gevaarlijke melding** zijn geen rol. Je zet
+  ze per persoon op Ja of Nee. Zorg dat er twee beheerders zijn en dat minstens
+  één persoon de e-mail bij gevaar krijgt.
+- **Iets veranderen?** Tik bij de persoon op **Wijzigen**, pas het aan en tik op
+  **Opslaan**. Heb je de rol of een werkgroep veranderd? Vraag de persoon de app
+  helemaal af te sluiten en opnieuw te openen.
+- **Welkomstmail kwijt?** Tik op **Wijzigen** en dan op **✉ Welkomstmail sturen**.
+
+### Iemand laten stoppen
+
+Tik bij de persoon op **Wijzigen** en helemaal onderaan op **Laten stoppen**.
+
+- De open taken van die persoon zijn weer vrij voor een ander.
+- De inlog en het e-mailadres worden verwijderd. Inloggen kan niet meer.
+- De voornaam blijft staan bij oude taken en meldingen.
+
+Komt iemand terug? Onderaan de lijst staat wie gestopt is. Tik op **Weer laten
+meedoen** en vul het e-mailadres in. Kijk daarna of de rol en de werkgroepen nog
+kloppen.
+
+Jezelf laten stoppen kan niet. Vraag dat aan de andere beheerder.
+
+### Iedereen een mail sturen
+
+1. Ga bij **Gebruikers** helemaal naar beneden, naar **Mail aan iedereen**.
+2. Kies **Iedereen** of één werkgroep.
+3. Tik op **📋 E-mailadressen kopiëren**.
+4. Maak een nieuwe mail en plak de adressen in **BCC**, niet in **Aan**. Zo ziet
+   niemand de adressen van de anderen.
+
+### Werkgroepen en plekken
+
+- **Toevoegen.** Tik op **+ Werkgroep toevoegen** of **+ Plek toevoegen**. Bij
+  een plek kies je ook de standaard werkgroep. Die vult de app alvast in als je
+  van een melding een taak maakt.
+- **Volgorde.** Tik op **▲** of **▼**. Zo staan de keuzes ook in de app.
+- **Naam wijzigen.** Tik op **Wijzigen**. De nieuwe naam staat ook bij oude taken
+  en meldingen.
+- **Niet meer nodig?** Tik op **Wijzigen** en onderaan op **Uitzetten**.
+  Verwijderen kan niet, want oude taken horen er nog bij. Staan er nog open taken
+  of mensen in een werkgroep? Dan zegt de app dat. Zet die daarna zelf over naar
+  een andere werkgroep.
+- **Toch weer nodig?** Tik op **Wijzigen** en op **Weer aanzetten**.
+
+### Een externe partij toevoegen
+
+Een externe partij, zoals Frion of een klusbedrijf, is in de app een eigen
+werkgroep.
+
+1. Maak bij **Werkgroepen** een werkgroep met de naam van de partij.
+2. Voeg bij **Gebruikers** elke medewerker toe, met een eigen e-mailadres en de
+   rol **Extern**.
+3. Kies alleen de werkgroep van die partij. Kies je ook een andere, zoals
+   Klussen, dan ziet diegene ook die taken.
+
+Spreek met de partij af: geen namen van cliënten in de app en geen cliënten op
+foto's.
+
+### Back-up maken
+
+Doe dit één keer per maand, op een **computer**. Is de laatste back-up te oud,
+dan staat er een waarschuwing bovenaan **Beheer**.
+
+1. Klik op **Beheer** en dan op **Back-up**.
+2. Klik op **💾 Back-up downloaden**. Laat het scherm open tot er **Back-up
+   gedownload** staat.
+3. Zet het bestand in de afgeschermde map op SharePoint.
+4. Verwijder daar de oudste, zodat er 3 overblijven.
+5. Verwijder het bestand uit je map Downloads en uit de prullenbak.
+
+In het bestand staan persoonsgegevens en foto's. Mail het dus nooit door.
+
+**Back-up terugzetten** is alleen voor een ramp: als alle gegevens weg zijn.
+Doe dat nooit bij een kleine vergissing. De stappen staan in BEHEER.md, het
+technische document van de app op GitHub.
+
 ## Wat is er nieuw
 
 <!-- Uitleg voor de beheerder: bij elke nieuwe versie bovenaan een kopje met de
      datum (dezelfde als APP_VERSIE in app.js) en in gewone taal wat er nieuw
-     is. Nieuwste bovenaan. Wat alleen voor het bestuur is: "(bestuur)" erachter.
-     In het deelbare document alleen wat vrijwilligers zien. -->
+     is. Nieuwste bovenaan. Wat alleen voor het bestuur is: "(bestuur)" erachter,
+     voor de beheerder "(beheer)". -->
 
 Welke versie je hebt, zie je onderaan het venster van **Hulp**.
+
+### Versie 23 december 2026
+
+- **Hulp** laat alleen zien wat bij jou past. Externe partijen hebben een eigen
+  stuk.
+- Uitleg over het beheerscherm staat nu ook onder **Hulp** (beheer).
 
 ### Versie 22 december 2026
 

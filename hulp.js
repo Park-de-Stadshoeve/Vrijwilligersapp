@@ -34,13 +34,33 @@ const HULP_VOOR_BESTUUR = {
   "overzicht":      ["Overzicht"]
 };
 
-// Dit kopje komt onder elke hulp (behalve bij het inloggen)
-const HULP_ALTIJD = "Handig om te weten";
+// Delen van de handleiding die niet iedereen ziet. Per deel: het kopje (##) en
+// wie het mag zien. Wat hier niet in staat, ziet iedereen. Dit geldt voor de
+// hulp bij een scherm én voor "Hele handleiding".
+// Bestuur én beheerder tegelijk? Dan zie je beide delen (beheerder is een
+// vinkje, geen rol). De coördinator ziet hetzelfde als het bestuur.
+// Let op: dit is om het overzichtelijk te houden, niet om iets geheim te houden.
+// HANDLEIDING.md zelf is openbaar.
+const HULP_DELEN = [
+  { kopje: "Wie ziet wat?",         voor: () => !ingelogdeGebruiker.isExtern },
+  { kopje: "Voor externe partijen", voor: () => isIngelogd() && ingelogdeGebruiker.isExtern },
+  { kopje: "Voor het bestuur",      voor: () => isBestuur() },
+  { kopje: "Voor de beheerder",     voor: () => isIngelogd() && ingelogdeGebruiker.isBeheerder }
+];
 
-// Dit deel van de handleiding zien vrijwilligers nooit, ook niet bij "Hele handleiding"
-const HULP_ALLEEN_BESTUUR = "Voor het bestuur";
+// Deze kopjes komen onder elke hulp (behalve bij het inloggen en in het
+// beheerscherm). Van de laatste twee zie je er altijd maar één (zie HULP_DELEN).
+const HULP_ALTIJD = ["Handig om te weten", "Wie ziet wat?", "Voor externe partijen"];
 
-// Schermen van het beheerscherm: daar is een aparte uitleg voor beheerders
+// Het beheerscherm (alleen beheerders): per knop bovenaan (beheerTab, zie
+// beheer-lijsten.js) de kopjes die erbij horen.
+const HULP_VOOR_BEHEERDER = {
+  "gebruikers":  ["Iemand toevoegen of wijzigen", "Iemand laten stoppen",
+                  "Iedereen een mail sturen", "Een externe partij toevoegen"],
+  "werkgroepen": ["Werkgroepen en plekken", "Een externe partij toevoegen"],
+  "plekken":     ["Werkgroepen en plekken"],
+  "backup":      ["Back-up maken"]
+};
 const BEHEER_SCHERMEN = ["beheer", "gebruiker-formulier", "herstel", "lijst-formulier"];
 
 let handleidingRegels = null;   // de handleiding, regel voor regel (na de eerste keer laden)
@@ -72,7 +92,8 @@ async function openHulp(heleHandleiding) {
       if (!antwoord.ok) throw new Error("status " + antwoord.status);
       const tekst = await antwoord.text();
       // Uitleg voor de beheerder (tussen <!-- en -->) hoort niet in de app
-      handleidingRegels = tekst.replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/);
+      handleidingRegels = plakVetAanElkaar(
+        tekst.replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/));
     } catch (fout) {
       zetHulpBericht("De hulp kon niet worden geladen. Controleer of je internet hebt en probeer het opnieuw.");
       return;
@@ -80,11 +101,6 @@ async function openHulp(heleHandleiding) {
   }
 
   hulpTekst.replaceChildren(maakHulpTekst(kiesHulpRegels(heleHandleiding)));
-  if (BEHEER_SCHERMEN.includes(huidigScherm) && isIngelogd() && !heleHandleiding) {
-    const p = document.createElement("p");
-    p.textContent = "Uitleg over het beheerscherm staat in BEHEER.md, de handleiding voor beheerders.";
-    hulpTekst.prepend(p);
-  }
   hulpTekst.scrollTop = 0;   // altijd bovenaan beginnen
 }
 
@@ -108,23 +124,45 @@ function isBestuur() {
 
 // Geeft de regels uit de handleiding die bij dit scherm horen
 function kiesHulpRegels(heleHandleiding) {
-  // Alles, behalve (voor vrijwilligers) het deel voor het bestuur
+  // Alles, behalve de delen die niet voor jou zijn: die knippen we eruit
   if (heleHandleiding) {
-    const bestuursDeel = zoekBereik(HULP_ALLEEN_BESTUUR);
-    if (isBestuur() || !bestuursDeel) return handleidingRegels;
-    // Knip het deel voor het bestuur eruit: alles ervoor plus alles erna
-    return handleidingRegels.slice(0, bestuursDeel.begin)
-      .concat(handleidingRegels.slice(bestuursDeel.eind));
+    const wegTeLaten = HULP_DELEN.filter(deel => !deel.voor())
+      .map(deel => zoekBereik(deel.kopje))
+      .filter(bereik => bereik !== null);
+    return handleidingRegels.filter((regel, nummer) =>
+      !wegTeLaten.some(bereik => nummer >= bereik.begin && nummer < bereik.eind));
   }
 
   // Nog niet ingelogd? Dan alleen de uitleg over inloggen.
   if (!isIngelogd()) return zoekStukken(HULP_PER_SCHERM["inloggen"]);
 
+  // In het beheerscherm: alleen de uitleg over beheren
+  if (BEHEER_SCHERMEN.includes(huidigScherm)) return zoekStukken(HULP_VOOR_BEHEERDER[beheerTab]);
+
   const kopjes = [];
   if (isBestuur()) kopjes.push(...(HULP_VOOR_BESTUUR[huidigScherm] || []));
   kopjes.push(...(HULP_PER_SCHERM[huidigScherm] || []));
-  kopjes.push(HULP_ALTIJD);
+  kopjes.push(...HULP_ALTIJD.filter(magKopjeZien));
   return zoekStukken(kopjes);
+}
+
+// Mag deze gebruiker dit kopje zien? Staat het niet in HULP_DELEN, dan wel.
+function magKopjeZien(kopje) {
+  const deel = HULP_DELEN.find(d => d.kopje === kopje);
+  return !deel || deel.voor();
+}
+
+// Een vet stuk kan over twee regels lopen ("**Project" en "afronden**"). De app
+// zet de tekst regel voor regel om, dus plakken we zulke regels eerst aan elkaar.
+function plakVetAanElkaar(regels) {
+  const uit = [];
+  regels.forEach(regel => {
+    const vorige = uit.length > 0 ? uit[uit.length - 1] : "";
+    const vetNogOpen = vorige.split("**").length % 2 === 0;   // oneven aantal keer **
+    if (vetNogOpen && regel.trim() !== "") uit[uit.length - 1] = vorige + " " + regel.trim();
+    else uit.push(regel);
+  });
+  return uit;
 }
 
 // Zoekt meerdere kopjes op en zet ze achter elkaar
