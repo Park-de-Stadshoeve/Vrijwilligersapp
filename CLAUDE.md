@@ -1710,9 +1710,12 @@ samen met of na punt 9: allebei foto's, back-up en bewaren).
     er geen taken bij het project horen. Besluit eigenaar (23 december 2026):
     het beheerscherm komt erbij; de knoppen op Alle taken en "+ Nieuw project"
     in het taakformulier blijven, want niet elk bestuurslid is beheerder.
-    Nakijken bij het bouwen: in 19_projecten.sql mag alleen is_bestuur
-    projecten maken en wijzigen, dus een beheerder zonder die rol heeft
-    misschien een extra regel nodig. Mag los van punt 9 en eerder.
+    Besluit eigenaar (23 december 2026): elke beheerder mag projecten maken en
+    wijzigen, ook zonder de rol bestuur of coördinator. Nu mag dat in de
+    database alleen met is_bestuur (19_projecten.sql), dus er is een nieuw
+    SQL-bestand nodig: is_bestuur of is_beheerder bij aanmaken, wijzigen en
+    verwijderen, met een test. Eerst DEV, dan PROD, dan pas samenvoegen. Mag
+    los van punt 9 en eerder.
 
 #### Pakket H: speeltuincontrole
 Nieuwe, zesde functie (valt buiten de vijf functies bovenaan dit bestand,
@@ -1760,8 +1763,10 @@ daarna punt 53 en dan punt 55.
 - **56.** Ingevuld formulier verdwijnt op Android bij omlaag vegen (nieuwe
     taak of melding; niet op pc of iPhone). Waarschijnlijke oorzaak, nog niet
     bevestigd: bovenaan omlaag trekken ververst op Android de pagina, de app
-    start opnieuw en het formulier is leeg. Oplossing: dit gebaar uitzetten in
-    stijl.css (overscroll-behavior-y); verversen kan met een tik in het menu.
+    start opnieuw en het formulier is leeg. Besluit eigenaar (23 december
+    2026): dit gebaar uitzetten, in stijl.css (overscroll-behavior-y);
+    verversen kan met een tik in het menu. Niet wachten op het antwoord
+    hieronder.
     De eigenaar vraagt na of de melder bovenaan omlaag trok en een draaiend
     rondje zag. Gebeurde het na het wisselen naar een andere app of de camera,
     dan ook de ingevulde tekst tijdelijk op het toestel bewaren (wissen na
