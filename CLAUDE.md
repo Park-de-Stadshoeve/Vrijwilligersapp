@@ -1491,9 +1491,41 @@ getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
 (huisstijl), pakket I (handleidingen) en pakket K (printen en overzichten)
 zijn gebouwd.
 
-#### Pakket E: berichten aan mensen (na de proef)
-Hoort bij elkaar: pushberichten of e-mail via Brevo. Eerst navragen of
-iemand dit mist.
+#### Pakket E: berichten aan mensen
+Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
+nog niet gebouwd). Eén e-mail per week vervangt losse berichten en dekt
+punt 4, 12, 49, 50 en 51. Punt 8 (push bij gevaar) blijft een apart punt.
+Besluiten:
+- Elke donderdagochtend, aan iedereen die actief is en het vinkje "Krijgt
+  weekmail" heeft (standaard aan, ook voor externen). Ook als er niets te
+  melden is: dan met die opmerking erin.
+- Inhoud, op volgorde: (1) Jouw taken: te laat en komende 2 weken; zonder
+  datum kort; plus een regel als jouw taak aan iemand anders is gegeven
+  (punt 12). (2) Wie pakt dit op? Alle open taken van niemand, van te laat
+  t/m 2 weken vooruit: eigen werkgroepen uitgebreid, andere werkgroepen
+  één korte regel per taak; taken zonder datum ook, altijd kort. (3) Jouw
+  meldingen: Taak gemaakt, Gereed, Geen actie nodig (met reden) in de
+  afgelopen week. (4) Door jou aangemaakt en nu gereed (wie, opmerking).
+  (5) Overige gereed gemelde taken van je werkgroepen. (6) Alleen bestuur
+  en coördinator: aantal nieuwe meldingen (en de oudste) en aantal taken te
+  laat.
+- Geen dubbele regels: een gereed gemelde taak staat één keer in de mail
+  (eerst 3, dan 4, dan 5); wat je zelf gereed meldde niet. Deel 4 en 5
+  hooguit 15 regels, dan "en nog N andere".
+- Externen zien niets van andere werkgroepen en niet wie een melding deed
+  (zelfde regels als 29_externen.sql). Geen foto's in de mail.
+- Afmelden: link onderaan elke mail, zonder inloggen, met een knop om te
+  bevestigen (mailprogramma's openen links soms zelf). De beheerder kan
+  het vinkje aan- en uitzetten in het beheerscherm. De gevaar-mail staat
+  hier los van.
+Techniek: Edge Function "weekmail" via Brevo, gestart door pg_cron in
+Supabase (niet via GitHub: die zet vaste taken na 60 dagen zonder wijziging
+uit). Per persoon per week hooguit één mail. De afmeldpagina is een los
+bestand in de app: Supabase toont geen webpagina's vanuit een Edge Function.
+Gratis Brevo: 300 mails per dag, samen met de inlogcodes.
+Stappen (branch weekmail): (1) vinkje "Krijgt weekmail" in database en
+beheerscherm, (2) de mail zelf, met een proefmail aan jezelf in DEV, (3)
+afmelden, automatisch versturen op donderdag, handleidingen en PROD.
 - **4.** Bericht aan de werkgroep als een taak is teruggegeven.
 - **12.** Bericht aan een vrijwilliger als bestuur een taak die hij of zij had opgepakt
     aan iemand anders geeft. Hangt samen met punt 4.
@@ -1516,18 +1548,6 @@ iemand dit mist.
     vaste taak die op tijd draait (pg_cron in Supabase of een GitHub
     Action, gratis) en mail via Brevo. Kan punt 4 grotendeels vervangen
     (een teruggegeven taak staat er dan vanzelf in).
-- **38.** Getal op het app-icoon op het beginscherm als er nieuwe taken
-    voor je zijn (eigen wens, december 2026). Kan technisch (Badging API),
-    maar: (1) Android toont geen getal vanuit een web-app, hooguit een
-    stipje bij een pushbericht; iPhone wel (iOS 16.4+, app op het
-    beginscherm, toestemming voor meldingen). (2) Zonder pushberichten
-    verandert het getal alleen als je de app opent, en dan zie je de taken
-    al; nuttig wordt het pas met push (dezelfde techniek als punt 4 en 12;
-    en punt 8). Nog bepalen: wat telt als
-    "nieuw" (aan jou toegewezen, of ook nieuw in je werkgroep) en wanneer
-    het getal weer weggaat. Kleine tussenstap zonder push: bij het sluiten
-    het aantal open taken onder Mijn taken op het icoon zetten (alleen
-    iPhone, loopt achter).
 - **8.** Pushbericht op de telefoon bij een gevaarlijke melding, als extra naast de e-mail
    (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
    en minder betrouwbaar dan e-mail). Weer op de lijst gezet (december 2026),
@@ -1690,3 +1710,5 @@ Besloten om niet te bouwen. De nummers worden niet opnieuw gebruikt.
    december 2026: niet doen).
 - **47.** Sorteren: zelf de volgorde van een lijst kiezen (besluit eigenaar
    22 december 2026: niet doen; filteren is voldoende).
+- **38.** Getal op het app-icoon bij nieuwe taken (besluit eigenaar
+   23 december 2026: niet doen).
