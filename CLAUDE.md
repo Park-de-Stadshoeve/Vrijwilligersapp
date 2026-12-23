@@ -1307,7 +1307,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   weekmail?" (standaard Ja, ook bij Extern), kaartje toont alleen "✉
   Krijgt geen weekmail" als het uit staat. BEHEER.md, DATABASE.md,
   LEESMIJ.md. Getest in de browser met nep-database (375 px: uitzetten,
-  Ongedaan maken, extern, toevoegen met Nee). Er gaat nog geen mail weg.
+  Ongedaan maken, extern, toevoegen met Nee). Volgorde in het formulier
+  (wens eigenaar): rol, beheerder, werkgroepen, weekmail, mail bij gevaar
+  (Nee staat vooraan; alleen Welkomstmail heeft Ja eerst). Er gaat nog geen mail weg.
   VOLGORDE: 30 + test_30 in DEV, functie beheer in DEV plakken,
   testversie; PROD pas na stap 3 (30, functie beheer, dan samenvoegen).
   Gevonden (nog niet opgelost): een back-up van vóór 27_later.sql (13

@@ -393,25 +393,28 @@ function toonGebruikerFormulier() {
     inhoud.append(uitleg);
   }
 
-  inhoud.append(maakWerkgroepenVeld(formulier));
-
+  // Volgorde (wens eigenaar): rol, beheerder, werkgroepen, weekmail, mail bij gevaar.
   // Een externe is nooit beheerder en krijgt geen mail bij gevaar (de
-  // database bewaakt dat ook); dan deze twee vragen niet tonen.
+  // database bewaakt dat ook); dan die twee vragen niet tonen.
   if (formulier.rol !== "extern") {
     inhoud.append(maakKeuzeVeld("Beheerder? (mag dit beheerscherm gebruiken)", ["Nee", "Ja"],
       formulier.isBeheerder ? "Ja" : "Nee",
       keuze => { formulier.isBeheerder = keuze === "Ja"; toonGebruikerFormulier(); }));
+  }
 
+  inhoud.append(maakWerkgroepenVeld(formulier));
+
+  // De weekmail: voor iedereen, ook voor externen. Wil iemand hem niet
+  // (meer), dan zet de beheerder hem hier uit.
+  inhoud.append(maakKeuzeVeld("Krijgt weekmail? (elke donderdag een overzicht per e-mail)", ["Nee", "Ja"],
+    formulier.krijgtWeekmail ? "Ja" : "Nee",
+    keuze => { formulier.krijgtWeekmail = keuze === "Ja"; toonGebruikerFormulier(); }));
+
+  if (formulier.rol !== "extern") {
     inhoud.append(maakKeuzeVeld("Krijgt een e-mail bij een gevaarlijke melding?", ["Nee", "Ja"],
       formulier.krijgtGevaarMail ? "Ja" : "Nee",
       keuze => { formulier.krijgtGevaarMail = keuze === "Ja"; toonGebruikerFormulier(); }));
   }
-
-  // De weekmail: voor iedereen, ook voor externen. Wil iemand hem niet
-  // (meer), dan zet de beheerder hem hier uit.
-  inhoud.append(maakKeuzeVeld("Krijgt weekmail? (elke donderdag een overzicht per e-mail)", ["Ja", "Nee"],
-    formulier.krijgtWeekmail ? "Ja" : "Nee",
-    keuze => { formulier.krijgtWeekmail = keuze === "Ja"; toonGebruikerFormulier(); }));
 
   // Alleen bij toevoegen: meteen een welkomstmail met uitleg over inloggen?
   if (isNieuw) {
