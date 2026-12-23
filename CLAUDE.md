@@ -1417,9 +1417,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   de naam wijzigen. HANDLEIDING.md (Kiezen wat je ziet, Wat is er nieuw).
   Getest in de browser met nep-database (375 px: Mijn taken, Alle taken en
   Meldingen, nieuwe plek, uitgezette plek met en zonder taken, leeg project,
-  extern). Het gebaar zelf is op een computer niet te testen. NOG TE DOEN:
-  testversie op een Android-telefoon (bovenaan omlaag trekken met een half
-  ingevuld formulier). De eigenaar vraagt na of de melder een draaiend rondje
+  extern). Het gebaar zelf is op een computer niet te testen. Testversie door
+  eigenaar goedgekeurd; samengevoegd (23 december 2026). Nog navragen bij de
+  melder of het op de Android-telefoon nu goed gaat. De eigenaar vraagt na of de melder een draaiend rondje
   zag; gebeurde het na het wisselen naar een andere app of de camera, dan ook
   de ingevulde tekst tijdelijk op het toestel bewaren (wissen na versturen,
   Annuleren en uitloggen).
