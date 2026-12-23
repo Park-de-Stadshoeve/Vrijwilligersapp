@@ -453,6 +453,8 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 - Uitleg over het beheerscherm staat nu ook onder **Hulp** (beheer).
 - Kan de mail met de inlogcode niet worden verstuurd? Dan zegt de app dat nu in
   gewone taal, en wat je kunt doen.
+- Onder **Privacy** staat nu de juiste plaats waar je gegevens staan: Londen.
+  Er stond per ongeluk Frankfurt. Er is niets verhuisd.
 
 ### Versie 22 december 2026
 
@@ -545,8 +547,10 @@ De app is van Stichting de Stadshoeve. We bewaren zo weinig mogelijk over jou.
 
 **Waar staan de gegevens?**
 
-Bij Supabase, in een datacentrum in Frankfurt (Duitsland). De inlogcode en de
-e-mail bij gevaar gaan via Brevo (Frankrijk). Met beide hebben we afspraken
+Bij Supabase, in een datacentrum in Londen (Verenigd Koninkrijk). Dat ligt
+buiten de Europese Unie (EU), maar volgens de EU worden je gegevens daar goed
+genoeg beschermd. De inlogcode en de e-mail bij gevaar gaan via Brevo
+(Frankrijk). Met Supabase en Brevo hebben we afspraken
 over het beschermen van je gegevens. Zoals bij elke website ziet de dienst waar
 de app op staat je IP-adres.
 
