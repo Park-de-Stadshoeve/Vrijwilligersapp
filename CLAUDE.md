@@ -191,7 +191,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
 - SQL in de map database/: 01_tabellen.sql (tabellen, regels, rijbeveiliging aan,
   views meldingen_met_status en gebruikers_weergave) en 02_startgegevens.sql
   (werkgroepen en plekken). Beide uitgevoerd in het Supabase-testproject
-  "vrijwilligersapp-test" (organisatie Park de Stadshoeve, Frankfurt, Free, zonder
+  "vrijwilligersapp-test" (organisatie Park de Stadshoeve, Stockholm, Free, zonder
   GitHub-koppeling; alleen verzonnen gegevens). test_01_regels.sql: alles goed.
 - 03_rechten.sql geschreven (regels per tabel, vaste acties taak_oppakken,
   taak_teruggeven, taak_gereed_melden, taak_heropenen, taak_foto_zetten,
@@ -594,9 +594,16 @@ Klaar (inloggen, taken en meldingen werken met de database):
   ligt niet aan jou. Probeer het over een kwartier opnieuw ..."). BEHEER.md:
   uitleg bij "no such host". Geen databasewijziging. Getest in de
   browser met een nagebootste fout (375 px); andere foutzinnen ongewijzigd.
-  Uit dezelfde logregel, nog te controleren door de eigenaar: PROD lijkt in
-  Londen te staan (eu-west-2) in plaats van Frankfurt (dan klopt de privacytekst
-  in HANDLEIDING.md niet), en de Site URL in PROD lijkt nog localhost:3000.
+  Uit dezelfde logregel, nog te controleren door de eigenaar: de Site URL in
+  PROD lijkt nog localhost:3000.
+- Regio van de database (23 december 2026; branch privacy-londen): PROD staat in
+  Londen (eu-west-2), niet in Frankfurt (bevestigd door eigenaar in Supabase);
+  DEV staat volgens het internetadres in Stockholm (eu-north-1). Londen ligt
+  buiten de EU, dus wijkt af van het uitgangspunt "dataopslag in de EU"; het mag
+  wel (adequaatheidsbesluit van de Europese Commissie, geldig tot 27 december
+  2031). Privacytekst in HANDLEIDING.md aangepast. Een regio is niet te
+  wijzigen. NOG OPEN: besluit van eigenaar en bestuur: in Londen blijven of
+  verhuizen naar een nieuw project in Frankfurt (via back-up en terugzetten).
 - Welkomstmail (later-lijst 13): Edge Function beheer
   actie welkomstmail ({ gebruikerId }; zoekt zelf voornaam, actief en
   e-mailadres op; maakWelkomstmail tekst + HTML met veilig(); stuurViaBrevo
@@ -1406,7 +1413,7 @@ testversie -> main.
 
 Volgende stappen (vóór 12 december):
 1. PROD-project "vrijwilligersapp" (november 2026, organisatie Park de
-   Stadshoeve, Frankfurt, Free): KLAAR. pg_net, SQL 01 t/m 17 en gevaar_mail_adres
+   Stadshoeve, Londen, Free): KLAAR. pg_net, SQL 01 t/m 17 en gevaar_mail_adres
    gedaan, controle gelijk aan testproject; Edge Functions beheer en
    gevaar-mail met Secrets (eigen Brevo-sleutels voor PROD), inloginstellingen,
    Brevo SMTP en mailtekst gedaan; eigenaar als beheerder (bestuur, Klussen en
