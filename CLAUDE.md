@@ -1404,6 +1404,26 @@ Klaar (inloggen, taken en meldingen werken met de database):
   de afmeldlink, en daarna pg_cron aan en cron.schedule (advies: na
   donderdag 24 december 12 uur, dan gaat de eerste mail op 31 december).
 
+- Pakket L, kleine verbeteringen (later-lijst 54 en 56, feedback bestuurslid,
+  23 december 2026; branch pakket-l). Geen databasewijziging.
+  56: stijl.css: html, body { overscroll-behavior-y: contain; }, zodat omlaag
+  trekken bovenaan op Android de pagina niet meer ververst (de app startte dan
+  opnieuw en het formulier was leeg). Verversen kan met een tik in het menu.
+  54: maakPlekFilter begint met plekNamen (alle actieve plekken), plus
+  uitgezette plekken die op het scherm voorkomen; maakProjectFilter begint met
+  alle lopende projecten, plus afgeronde die op het scherm voorkomen. Een
+  externe ziet alleen projecten van de eigen taken (eigen keuze, gemeld).
+  Gevolg: het bestuur kan ook een project zonder taken kiezen en afronden of
+  de naam wijzigen. HANDLEIDING.md (Kiezen wat je ziet, Wat is er nieuw).
+  Getest in de browser met nep-database (375 px: Mijn taken, Alle taken en
+  Meldingen, nieuwe plek, uitgezette plek met en zonder taken, leeg project,
+  extern). Het gebaar zelf is op een computer niet te testen. Testversie door
+  eigenaar goedgekeurd; samengevoegd (23 december 2026). Nog navragen bij de
+  melder of het op de Android-telefoon nu goed gaat. De eigenaar vraagt na of de melder een draaiend rondje
+  zag; gebeurde het na het wisselen naar een andere app of de camera, dan ook
+  de ingevulde tekst tijdelijk op het toestel bewaren (wissen na versturen,
+  Annuleren en uitloggen).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
   Claude-document met dezelfde tekst wordt sinds 23 december 2026 niet meer
@@ -1598,8 +1618,9 @@ zin over (bijv. "Pakket D (huisstijl) is gebouwd").
 Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
 getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
 (Nu/Later en terugkerende taken), pakket C (menu), pakket D
-(huisstijl), pakket I (handleidingen) en pakket K (printen en overzichten)
-zijn gebouwd.
+(huisstijl), pakket I (handleidingen), pakket K (printen en overzichten)
+en pakket L (kleine verbeteringen: punt 54 en 56) zijn gebouwd.
+Advies volgorde: eerst punt 53, dan punt 55.
 
 #### Pakket E: berichten aan mensen
 Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
@@ -1755,29 +1776,6 @@ punten 41-43 zijn gebouwd; alleen punt 40 is nog open.
     terugzetten. Tot die tijd: tweede taak met de hand maken met "zie M50"
     in de omschrijving.
 
-#### Pakket L: kleine verbeteringen na het eerste gebruik
-Feedback van een bestuurslid (december 2026). Alleen de app, geen
-databasewijziging; samen in één testronde, ook op een Android-telefoon.
-Advies: dit pakket eerst (punt 56 voorop: mensen raken ingevuld werk kwijt),
-daarna punt 53 en dan punt 55.
-- **56.** Ingevuld formulier verdwijnt op Android bij omlaag vegen (nieuwe
-    taak of melding; niet op pc of iPhone). Waarschijnlijke oorzaak, nog niet
-    bevestigd: bovenaan omlaag trekken ververst op Android de pagina, de app
-    start opnieuw en het formulier is leeg. Besluit eigenaar (23 december
-    2026): dit gebaar uitzetten, in stijl.css (overscroll-behavior-y);
-    verversen kan met een tik in het menu. Niet wachten op het antwoord
-    hieronder.
-    De eigenaar vraagt na of de melder bovenaan omlaag trok en een draaiend
-    rondje zag. Gebeurde het na het wisselen naar een andere app of de camera,
-    dan ook de ingevulde tekst tijdelijk op het toestel bewaren (wissen na
-    versturen, Annuleren en uitloggen).
-- **54.** Alle plekken in de keuzelijst Plek (Mijn taken, Alle taken en
-    Meldingen). Nu staan er bewust alleen plekken in waar een taak of melding
-    bij hoort; een net toegevoegde plek lijkt daardoor te ontbreken. Wordt:
-    alle actieve plekken, in parkvolgorde, plus uitgezette plekken die nog op
-    het scherm voorkomen. Zelfde bij Project: alle lopende projecten, plus
-    afgeronde die op het scherm voorkomen.
-
 ### Gebouwd
 Details per punt in de Stand van zaken.
 - **1.** Terugkerende taken (wens van het bestuur).
@@ -1833,6 +1831,10 @@ Details per punt in de Stand van zaken.
 - **52.** Kleine meldingenkaartjes op Meldingen (tik = open), net als Alle taken.
 - **39.** Handleiding per rol in de app (Hulp): vrijwilliger, bestuur en
     coördinator, beheerder, extern.
+- **54.** Alle actieve plekken en lopende projecten in de keuzelijsten Plek en
+    Project, ook zonder taken of meldingen.
+- **56.** Omlaag trekken ververst de app niet meer op Android (ingevuld
+    formulier raakte kwijt).
 - **4, 12, 49, 50, 51.** Losse berichten over taken en meldingen: gebouwd als één
     weekmail op donderdagochtend. In het gebruik navragen of iemand toch een
     los bericht mist.

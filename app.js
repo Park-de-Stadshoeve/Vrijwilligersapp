@@ -2777,11 +2777,14 @@ function filterOpProject(lijst) {
 
 // De keuzelijst (staat in de filterrij, naast Werkgroep).
 // "takenOpScherm" = de taken van dit scherm, vóór het filter.
-// Staat er altijd, ook als geen enkele taak een project heeft (dan alleen
-// "Alle projecten").
+// Je ziet alle lopende projecten, ook als er nog geen taak bij hoort
+// (later-lijst 54), en afgeronde projecten alleen als er op dit scherm een taak
+// van is. Een externe ziet alleen projecten van de eigen taken.
 function maakProjectFilter(takenOpScherm) {
-  // De projecten die op dit scherm voorkomen (elk één keer)
-  const ids = [...new Set(takenOpScherm.map(taak => taak.projectId).filter(Boolean))];
+  const lopend = ingelogdeGebruiker.isExtern ? []
+    : (lijsten.projecten || []).filter(p => p.actief).map(p => p.id);
+  // Set = elk project maar één keer
+  const ids = [...new Set([...lopend, ...takenOpScherm.map(taak => taak.projectId).filter(Boolean)])];
   if (gekozenProjectId && !ids.includes(gekozenProjectId)) ids.push(gekozenProjectId);
   const keuzes = ids
     .map(id => ({ id, naam: projectNaam(id), actief: projectLoopt(id) }))
@@ -2880,12 +2883,14 @@ async function wijzigProjectNaam(id, naam) {
 let gekozenPlekTaken = "";      // "" = alle plekken
 let gekozenPlekMeldingen = "";  // "" = alle plekken
 
-// De keuzelijst Plek. "dingen" = de taken of meldingen op het scherm; alleen
-// plekken die daarin voorkomen worden een keuze, in de volgorde van het park
-// (zoals in het beheerscherm). "bijKiezen" krijgt de gekozen plek ("" = alle).
+// De keuzelijst Plek: alle plekken die meedoen, ook als er nog niets bij hoort
+// (later-lijst 54), in de volgorde van het park (zoals in het beheerscherm).
+// "dingen" = de taken of meldingen op het scherm: een uitgezette plek staat er
+// alleen bij als die daarin nog voorkomt. "bijKiezen" krijgt de gekozen plek
+// ("" = alle).
 function maakPlekFilter(dingen, gekozen, bijKiezen) {
   const volgorde = (lijsten.plekken || []).map(p => p.naam);
-  const namen = [...new Set(dingen.map(ding => ding.plek).filter(Boolean))];
+  const namen = [...new Set([...plekNamen, ...dingen.map(ding => ding.plek).filter(Boolean)])];
   if (gekozen && !namen.includes(gekozen)) namen.push(gekozen);
   const plaats = naam => volgorde.includes(naam) ? volgorde.indexOf(naam) : volgorde.length;
   namen.sort((a, b) => plaats(a) - plaats(b) || a.localeCompare(b, "nl"));
