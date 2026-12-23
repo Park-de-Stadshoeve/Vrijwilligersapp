@@ -451,6 +451,8 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 - **Hulp** laat alleen zien wat bij jou past. Externe partijen hebben een eigen
   stuk.
 - Uitleg over het beheerscherm staat nu ook onder **Hulp** (beheer).
+- Kan de mail met de inlogcode niet worden verstuurd? Dan zegt de app dat nu in
+  gewone taal, en wat je kunt doen.
 
 ### Versie 22 december 2026
 
