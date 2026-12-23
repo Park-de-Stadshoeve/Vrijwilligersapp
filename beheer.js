@@ -64,7 +64,7 @@ async function toonBeheer() {
 
 // Vraagt alle gebruikers en hun werkgroepen op bij de database.
 // Geeft een lijst: { id, voornaam, letter, naam, rol, werkgroepen: ["Klussen"],
-// werkgroepIds: [4], isBeheerder, krijgtGevaarMail, actief }, gesorteerd op voornaam.
+// werkgroepIds: [4], isBeheerder, krijgtGevaarMail, krijgtWeekmail, actief }, gesorteerd op voornaam.
 async function haalGebruikersOp() {
   // Stopt het wachten na WACHTTIJD_DATABASE (staat in app.js)
   const stopper = new AbortController();
@@ -73,7 +73,7 @@ async function haalGebruikersOp() {
     // 1. Alle gebruikers. Een beheerder mag ze allemaal zien (03_rechten.sql).
     const gebruikersVraag = database
       .from("gebruikers")
-      .select("id, voornaam, achternaam_letter, rol, is_beheerder, krijgt_gevaar_mail, actief")
+      .select("id, voornaam, achternaam_letter, rol, is_beheerder, krijgt_gevaar_mail, krijgt_weekmail, actief")
       .order("voornaam")
       .abortSignal(stopper.signal);
 
@@ -104,6 +104,7 @@ async function haalGebruikersOp() {
         werkgroepIds: leden.map(lid => lid.werkgroep),
         isBeheerder: rij.is_beheerder,
         krijgtGevaarMail: rij.krijgt_gevaar_mail,
+        krijgtWeekmail: rij.krijgt_weekmail,
         actief: rij.actief
       };
     });
@@ -241,6 +242,8 @@ function maakGebruikerKaart(gebruiker) {
   // De vinkjes, alleen als ze aan staan. Met een icoon én tekst (niet alleen kleur).
   if (gebruiker.isBeheerder) kaart.append(maakLabel("🔑 Beheerder"));
   if (gebruiker.krijgtGevaarMail) kaart.append(maakLabel("⚠️ Krijgt mail bij gevaar"));
+  // De weekmail krijgt bijna iedereen; daarom juist tonen wie hem NIET krijgt.
+  if (gebruiker.actief && !gebruiker.krijgtWeekmail) kaart.append(maakLabel("✉ Krijgt geen weekmail"));
   if (!gebruiker.actief) kaart.append(maakLabel("Gestopt"));
 
   // Wie meedoet, kun je wijzigen. Wie gestopt is, kan weer meedoen.
@@ -288,6 +291,7 @@ function openNieuweGebruiker() {
     werkgroepIds: [],
     isBeheerder: false,
     krijgtGevaarMail: false,
+    krijgtWeekmail: true,   // standaard aan (database/30_weekmail.sql)
     welkomstmail: true   // slimme standaard: nieuwe mensen krijgen uitleg over inloggen
   };
   toonGebruikerFormulier();
@@ -307,6 +311,7 @@ function openGebruikerFormulier(gebruiker) {
     werkgroepIds: [...gebruiker.werkgroepIds],   // een kopie, zodat het origineel blijft
     isBeheerder: gebruiker.isBeheerder,
     krijgtGevaarMail: gebruiker.krijgtGevaarMail,
+    krijgtWeekmail: gebruiker.krijgtWeekmail,
     origineel: gebruiker                          // voor "Ongedaan maken"
   };
   gebruikerFormulier = formulier;
@@ -401,6 +406,12 @@ function toonGebruikerFormulier() {
       formulier.krijgtGevaarMail ? "Ja" : "Nee",
       keuze => { formulier.krijgtGevaarMail = keuze === "Ja"; toonGebruikerFormulier(); }));
   }
+
+  // De weekmail: voor iedereen, ook voor externen. Wil iemand hem niet
+  // (meer), dan zet de beheerder hem hier uit.
+  inhoud.append(maakKeuzeVeld("Krijgt weekmail? (elke donderdag een overzicht per e-mail)", ["Ja", "Nee"],
+    formulier.krijgtWeekmail ? "Ja" : "Nee",
+    keuze => { formulier.krijgtWeekmail = keuze === "Ja"; toonGebruikerFormulier(); }));
 
   // Alleen bij toevoegen: meteen een welkomstmail met uitleg over inloggen?
   if (isNieuw) {
@@ -533,6 +544,7 @@ async function voegGebruikerToe() {
     rol: formulier.rol,
     isBeheerder: formulier.isBeheerder,
     krijgtGevaarMail: formulier.krijgtGevaarMail,
+    krijgtWeekmail: formulier.krijgtWeekmail,
     werkgroepen: formulier.werkgroepIds
   });
   if (!antwoord.gelukt) {   // formulier blijft staan; de melding zegt wat er mis is
@@ -771,7 +783,8 @@ async function bewaarGebruiker(g) {
     nieuwe_rol: g.rol,
     wordt_beheerder: g.isBeheerder,
     krijgt_mail_bij_gevaar: g.krijgtGevaarMail,
-    nieuwe_werkgroepen: g.werkgroepIds
+    nieuwe_werkgroepen: g.werkgroepIds,
+    krijgt_wekelijkse_mail: g.krijgtWeekmail
   });
 }
 

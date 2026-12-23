@@ -182,7 +182,8 @@ de knop **Beheer**. Bovenaan staan vier keuzeknoppen: **Gebruikers**, **Werkgroe
 **Plekken** en **Back-up**. Die blijven staan als je naar beneden scrollt, zodat je
 altijd ziet waar je bent en meteen kunt wisselen. Onder **Gebruikers** staan alle
 gebruikers: naam, rol, werkgroepen en de vinkjes "Beheerder" en "Krijgt mail bij
-gevaar". Wie gestopt is, staat onderaan.
+gevaar". Bij wie de weekmail uit staat, zie je "Krijgt geen weekmail". Wie gestopt
+is, staat onderaan.
 
 - Terug naar de app: tik op een knop in het menu onderaan.
 - Het beheerscherm werkt alleen met bereik. De lijst wordt (expres) niet op de
@@ -211,8 +212,14 @@ gevaar". Wie gestopt is, staat onderaan.
   - Komt de mail niet aan? Laat de persoon in de map ongewenste mail kijken.
     Kijk anders bij Brevo > **Transactional** > **Logs**.
 - **Iemand wijzigen:** tik op **Wijzigen** bij de persoon. Je kunt het e-mailadres,
-  de voornaam, de letter van de achternaam, de rol, de werkgroepen en de twee
+  de voornaam, de letter van de achternaam, de rol, de werkgroepen en de
   vinkjes aanpassen. Tik op **Opslaan**. Vergist? Tik meteen op **Ongedaan maken**.
+- **Weekmail aan of uit:** bij toevoegen en wijzigen staat **Krijgt weekmail?**,
+  standaard op **Ja** (ook voor externen). Wil iemand de weekmail niet, kies dan
+  **Nee**. De e-mail bij gevaar staat hier los van. Stopt iemand en doet hij of zij
+  later weer mee, dan geldt de oude keuze nog. (Het vinkje staat in
+  `database/30_weekmail.sql`. De weekmail zelf wordt nog gebouwd: er gaat nu nog
+  niets weg.)
 - **Ander e-mailadres:** de persoon blijft ingelogd. Bij de volgende keer inloggen
   gebruikt hij of zij het nieuwe adres.
 - **Na een wijziging van rol of werkgroep:** vraag de persoon de app helemaal af te

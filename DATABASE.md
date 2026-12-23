@@ -81,6 +81,7 @@ Iedereen die inlogt. Zo min mogelijk gegevens (AVG).
 | achternaam_letter | eerste letter van de achternaam, bijv. "P" (1 tot 3 letters) | ja |
 | rol | `vrijwilliger`, `bestuur` of `coordinator` | ja (standaard vrijwilliger) |
 | krijgt_gevaar_mail | ja/nee: krijgt een e-mail bij een gevaarlijke melding | ja (standaard nee) |
+| krijgt_weekmail | ja/nee: krijgt elke week het overzicht per e-mail (`30_weekmail.sql`) | ja (standaard ja) |
 | is_beheerder | ja/nee: mag het beheerscherm gebruiken | ja (standaard nee) |
 | actief | ja/nee. Op "nee" = gestopt, kan niet meer inloggen | ja (standaard ja) |
 

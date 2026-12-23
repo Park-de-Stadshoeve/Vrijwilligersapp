@@ -1294,6 +1294,27 @@ Klaar (inloggen, taken en meldingen werken met de database):
   handleiding). Samengevoegd zonder testversie (besluit eigenaar,
   23 december 2026). Versie 23 december 2026. Klaar.
 
+- Weekmail (pakket E, ontwerp in de later-lijst; december 2026; branch
+  weekmail). Stap 1 gebouwd: vinkje "Krijgt weekmail".
+  database/30_weekmail.sql: kolom gebruikers.krijgt_weekmail (not null,
+  default true); trigger weekmail_standaard (before insert, leeg -> ja,
+  zodat een back-up van vóór dit bestand teruggezet kan worden);
+  gebruiker_wijzigen opnieuw met achtste parameter krijgt_wekelijkse_mail
+  (default null = laten zoals het was, dus een oudere app blijft werken;
+  de versie met 7 parameters is weg). Stoppen verandert het vinkje niet.
+  test_30 (8 tests, niet lokaal gedraaid: geen Postgres). Edge Function
+  beheer: toevoegen neemt krijgtWeekmail mee. beheer.js: keuze "Krijgt
+  weekmail?" (standaard Ja, ook bij Extern), kaartje toont alleen "✉
+  Krijgt geen weekmail" als het uit staat. BEHEER.md, DATABASE.md,
+  LEESMIJ.md. Getest in de browser met nep-database (375 px: uitzetten,
+  Ongedaan maken, extern, toevoegen met Nee). Er gaat nog geen mail weg.
+  VOLGORDE: 30 + test_30 in DEV, functie beheer in DEV plakken,
+  testversie; PROD pas na stap 3 (30, functie beheer, dan samenvoegen).
+  Gevonden (nog niet opgelost): een back-up van vóór 27_later.sql (13
+  december 2026) is niet terug te zetten, want taken.later mag niet leeg
+  zijn. Nieuwere back-ups hebben hier geen last van. Zelfde oplossing
+  mogelijk als bij krijgt_weekmail (trigger bij insert).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
   Claude-document met dezelfde tekst wordt sinds 23 december 2026 niet meer
@@ -1493,7 +1514,7 @@ zijn gebouwd.
 
 #### Pakket E: berichten aan mensen
 Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
-nog niet gebouwd). Eén e-mail per week vervangt losse berichten en dekt
+stap 1 gebouwd). Eén e-mail per week vervangt losse berichten en dekt
 punt 4, 12, 49, 50 en 51. Punt 8 (push bij gevaar) blijft een apart punt.
 Besluiten:
 - Elke donderdagochtend, aan iedereen die actief is en het vinkje "Krijgt

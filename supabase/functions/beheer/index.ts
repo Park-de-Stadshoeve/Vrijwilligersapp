@@ -132,7 +132,7 @@ Deno.serve(async (verzoek) => {
 
 
 // ----- TOEVOEGEN -----
-// vraag: { email, voornaam, letter, rol, isBeheerder, krijgtGevaarMail, werkgroepen: [nummers] }
+// vraag: { email, voornaam, letter, rol, isBeheerder, krijgtGevaarMail, krijgtWeekmail, werkgroepen: [nummers] }
 // deno-lint-ignore no-explicit-any
 async function voegToe(beheer: any, vraag: any) {
   const email = controleerEmail(vraag.email);
@@ -164,6 +164,8 @@ async function voegToe(beheer: any, vraag: any) {
     // een externe is nooit beheerder en krijgt geen mail bij gevaar
     is_beheerder: !isExtern && vraag.isBeheerder === true,
     krijgt_gevaar_mail: !isExtern && vraag.krijgtGevaarMail === true,
+    // de weekmail staat aan, tenzij de beheerder "Nee" koos (database/30_weekmail.sql)
+    krijgt_weekmail: vraag.krijgtWeekmail !== false,
   });
   let ledenFout = null;
   if (!gebruikerFout && werkgroepen.length > 0) {
