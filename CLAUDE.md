@@ -1373,6 +1373,11 @@ weken met werkgroep Klussen en het bestuur (samen ongeveer 8 mensen). Start op
 zaterdag 12 december 2026, de eerstvolgende klusochtend. De verwerkersovereenkomsten
 (Supabase, Brevo) regelt de eigenaar van dit project zelf.
 
+Besluit eigenaar (23 december 2026): de app wordt in gebruik genomen; het is geen
+proef meer. In HANDLEIDING.md (en dus in Hulp) staat het woord "proef" niet meer;
+de rest van de app en de mails noemden het al niet. Waar in dit bestand nog "na de
+proef" of "in de proef navragen" staat, lees: na of tijdens het eerste gebruik.
+
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.

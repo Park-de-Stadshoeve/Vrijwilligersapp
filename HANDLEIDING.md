@@ -1,6 +1,6 @@
-# Handleiding vrijwilligersapp – proef Klussen
+# Handleiding vrijwilligersapp
 
-Voor iedereen die meedoet aan de proef. Laatst bijgewerkt: december 2026.
+Voor iedereen die de app gebruikt. Laatst bijgewerkt: december 2026.
 
 <!-- Uitleg voor de beheerder: de app laat deze tekst zien bij de knop Hulp (zie
      hulp.js). Er is geen apart document meer om te mailen of te printen.
@@ -20,8 +20,7 @@ Voor iedereen die meedoet aan de proef. Laatst bijgewerkt: december 2026.
 
 Met de app zie je welke klussen er op het park liggen, pak je een klus op en meld
 je hem gereed. Een klus voor je eigen werkgroep kun je ook zelf toevoegen. Zie je
-iets kapot? Dan meld je dat met een foto. De proef met
-werkgroep Klussen duurt 8 weken. Wat je vindt van de app, horen we graag.
+iets kapot? Dan meld je dat met een foto. Wat je vindt van de app, horen we graag.
 
 Onderaan het scherm staan drie knoppen:
 
@@ -502,7 +501,7 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
   onder **Later**.
 - E-mailadressen kopiëren om iedereen of één werkgroep te mailen (beheer).
 
-### Versie 12 december 2026 (start van de proef)
+### Versie 12 december 2026 (eerste versie)
 
 - Nieuwe kleuren uit het logo, met een eigen kleur per scherm.
 - Elke taak heeft een nummer, zoals **T17**.
