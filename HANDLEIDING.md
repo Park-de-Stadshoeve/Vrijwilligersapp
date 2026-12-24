@@ -485,7 +485,8 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 - Onder **Privacy** staat nu dat Brevo, de dienst die onze mails verstuurt, telt
   of mails worden geopend. Daar staat geen naam bij.
 - Knop **Projecten** in het beheerscherm: projecten toevoegen, de naam wijzigen,
-  afronden, weer openen en verwijderen (beheer).
+  afronden, weer openen en verwijderen, en de taken van een project bekijken
+  (beheer).
 - Een project afronden kan pas als alle taken gereed of vervallen zijn (bestuur).
 
 ### Versie 23 december 2026

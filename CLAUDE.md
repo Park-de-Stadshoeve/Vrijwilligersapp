@@ -1479,8 +1479,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   PGlite (34 twee keer; test_19, 20, 24, 25 en 34 goed; vóór 34 geweigerd) en in de
   browser met nep-database (375 en 700 px: toevoegen, dubbele naam, wijzigen,
   afronden, weer openen, verwijderen, telkens Ongedaan maken; werkgroepen en
-  plekken werken nog). VOLGORDE: 34 + test_34 in DEV, testversie, 34 in PROD, dan
-  samenvoegen (datum APP_VERSIE en Wat is er nieuw nakijken).
+  plekken werken nog). Testversie door
+  eigenaar goedgekeurd; 34 in PROD uitgevoerd (controle klopt). Samengevoegd (24
+  december 2026; versie blijft 24 december 2026). Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
