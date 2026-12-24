@@ -1400,9 +1400,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   2026): SQL 30 t/m 33, functies beheer, gevaar-mail en weekmail.
   Samengevoegd met main (23 december 2026). Supabase heeft bij een functie
   geen tabblad Details meer, maar Overview, Logs, Code en Settings;
-  BEHEER.md aangepast. NOG TE DOEN door de eigenaar: proefmail in PROD met
-  de afmeldlink, en daarna pg_cron aan en cron.schedule (advies: na
-  donderdag 24 december 12 uur, dan gaat de eerste mail op 31 december).
+  BEHEER.md aangepast. Automatisch versturen
+  staat AAN in PROD (eigenaar, 24 december 2026 's avonds: pg_cron en
+  cron.schedule; cron.job toont weekmail, active = true). Eerste weekmail:
+  donderdag 31 december 2026 rond 8 uur. Dan nakijken: Edge Functions >
+  weekmail > Logs ("N van N verstuurd").
 
 - Pakket L, kleine verbeteringen (later-lijst 54 en 56, feedback bestuurslid,
   23 december 2026; branch pakket-l). Geen databasewijziging.
