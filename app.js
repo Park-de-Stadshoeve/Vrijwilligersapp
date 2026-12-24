@@ -7,7 +7,7 @@
 // meldt kan zeggen welke versie hij of zij heeft.
 // BIJ ELKE SAMENVOEGING NAAR MAIN: deze datum aanpassen, en in HANDLEIDING.md
 // onder "Wat is er nieuw" een kopje met dezelfde datum en wat er nieuw is.
-const APP_VERSIE = "23 december 2026";
+const APP_VERSIE = "24 december 2026";
 
 // ===== VOORBEELDGEGEVENS =====
 // Tijdelijk: later komen deze uit de database.
@@ -3274,19 +3274,37 @@ async function startApp(profiel) {
   laden.textContent = "Taken laden…";
   document.getElementById("inhoud").replaceChildren(laden);
   await haalTakenOp();
+  // Adresbalk schoonmaken: opnieuw laden begint daarna gewoon op Mijn taken
+  if (meldingUitLink || taakUitLink) history.replaceState(null, "", location.pathname);
   if (meldingUitLink) toonMeldingUitLink();
+  else if (taakUitLink) toonTaakUitLink();
   else toonMijnTaken();
 }
 
-// ===== OPENEN OP EEN MELDING (link uit de gevaar-mail) =====
+// ===== OPENEN OP EEN MELDING OF TAAK (link uit een mail) =====
 // De knop "Open de app" in de mail bij een gevaarlijke melding heeft het
 // meldingnummer achter het adres, bijv. app.parkdestadshoeve.nl/?melding=123.
 // Dan opent de app (na het inloggen, als dat nog moet) meteen op Meldingen,
-// met die melding in beeld. Het nummer halen we direct uit de adresbalk, zodat
-// opnieuw laden of "Opnieuw proberen" gewoon op Mijn taken begint.
+// met die melding in beeld. De links in de weekmail werken net zo: ?melding=123
+// voor een melding en ?taak=17 voor een taak (die opent op Alle taken).
+//
+// Het nummer blijft in de adresbalk staan tot je bent ingelogd (startApp haalt
+// het weg). Want: moet je eerst in je mail een code opzoeken, dan laadt de
+// telefoon deze pagina soms opnieuw. Zo weet de app daarna nog wat je wilde zien.
 let meldingUitLink = Number(new URLSearchParams(location.search).get("melding")) || null;
-if (new URLSearchParams(location.search).has("melding")) {
-  history.replaceState(null, "", location.pathname);
+let taakUitLink = Number(new URLSearchParams(location.search).get("taak")) || null;
+
+function toonTaakUitLink() {
+  const nummer = taakUitLink;
+  taakUitLink = null;               // maar één keer
+  const taak = taken.find(t => t.id === nummer);
+  if (taak) {
+    openTaakOpAlleTaken(taak);
+    return;
+  }
+  // Niet in de lijst: geen bereik (oude lijst), taak is weg, of je mag hem niet zien
+  toonWerkgroep();
+  toonMelding("Die taak staat niet in je lijst. Heb je geen bereik? Tik dan straks op Alle taken.");
 }
 
 function toonMeldingUitLink() {
@@ -3301,7 +3319,7 @@ function toonMeldingUitLink() {
 }
 
 // Brengt het kaartje van een melding in beeld en laat het even oplichten
-// (stijl.css: .oplichten). Gebruikt bij de link uit de gevaar-mail en na
+// (stijl.css: .oplichten). Gebruikt bij de link uit een mail en na
 // het versturen van een nieuwe melding. Geeft false als het kaartje er niet is.
 function zetMeldingInBeeld(nummer) {
   return zetKaartInBeeld('[data-melding="' + nummer + '"]');

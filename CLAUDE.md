@@ -1424,6 +1424,26 @@ Klaar (inloggen, taken en meldingen werken met de database):
   de ingevulde tekst tijdelijk op het toestel bewaren (wissen na versturen,
   Annuleren en uitloggen).
 
+- Vanuit de weekmail naar een taak of melding (later-lijst 53, pakket E, 24
+  december 2026; branch weekmail-links). Besluit eigenaar: met een zin over de
+  iPhone onderaan de mail (een link kan daar geen app op het beginscherm openen;
+  dat bepaalt Apple. Eén forumbericht zegt dat het sinds iOS 26 wel kan: nog
+  testen; klopt dat, dan kan de zin weg). Edge Function weekmail: de titel van
+  elke taak en melding is een link (maakAppLink: APP_ADRES + ?taak=17 of
+  ?melding=45; ongeldig adres = mail zonder links), ook in de tekstversie; de
+  regels voor het bestuur niet (aantallen). app.js: taakUitLink en
+  toonTaakUitLink (Alle taken, kaartje open via openTaakOpAlleTaken). Het nummer
+  blijft in de adresbalk tot je bent ingelogd (startApp haalt het weg): laadt de
+  telefoon de pagina opnieuw terwijl je de code zoekt, dan weet de app het nog.
+  Geldt ook voor de link uit de gevaar-mail. HANDLEIDING.md, BEHEER.md. Geen
+  databasewijziging. Getest in de browser met nep-database (375 px: Nu, Later,
+  gereed, vervallen, extern, onbekend nummer, meldingen; nummer blijft op het
+  inlogscherm) en de mailopmaak met verzonnen gegevens. Testversie en
+  proefmail door eigenaar goedgekeurd; samengevoegd (24 december 2026). Versie 24
+  december 2026. NOG TE DOEN door de eigenaar: functie weekmail in PROD plakken,
+  vóór de eerste weekmail (donderdag 31 december). Niet apart teruggemeld: of
+  Brevo de links vervangt door eigen volglinks, en de test op een iPhone.
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
   Claude-document met dezelfde tekst wordt sinds 23 december 2026 niet meer
@@ -1620,7 +1640,7 @@ getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
 (Nu/Later en terugkerende taken), pakket C (menu), pakket D
 (huisstijl), pakket I (handleidingen), pakket K (printen en overzichten)
 en pakket L (kleine verbeteringen: punt 54 en 56) zijn gebouwd.
-Advies volgorde: eerst punt 53, dan punt 55.
+Advies volgorde: eerst punt 55.
 
 #### Pakket E: berichten aan mensen
 Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
@@ -1662,14 +1682,6 @@ Nog open in dit pakket:
    (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
    en minder betrouwbaar dan e-mail). Weer op de lijst gezet (december 2026),
    nadat het eerst vervallen was; WhatsApp en sms (punt 5) blijven vervallen.
-- **53.** Vanuit de weekmail direct naar een taak of melding (feedback
-    bestuurslid, december 2026). Elke taak en melding in de weekmail wordt een
-    link die de app op dat kaartje opent. Voor meldingen bestaat de link al
-    (?melding=123, punt 33); voor taken komt ?taak=17 erbij. Werk: Edge
-    Function weekmail en app.js; geen databasewijziging. Let op: op de iPhone
-    opent de link in Safari en niet in de app op het beginscherm, dus daar
-    moet je misschien eerst inloggen; na het inloggen moet de app dan alsnog
-    het kaartje openen.
 
 #### Pakket F: uitbreiden naar andere werkgroepen en externen (na de proef)
 Geen pakket om in één keer te bouwen: per punt een besluit van het
@@ -1835,6 +1847,8 @@ Details per punt in de Stand van zaken.
     Project, ook zonder taken of meldingen.
 - **56.** Omlaag trekken ververst de app niet meer op Android (ingevuld
     formulier raakte kwijt).
+- **53.** Vanuit de weekmail direct naar een taak of melding (?taak=17,
+    ?melding=45).
 - **4, 12, 49, 50, 51.** Losse berichten over taken en meldingen: gebouwd als één
     weekmail op donderdagochtend. In het gebruik navragen of iemand toch een
     los bericht mist.
