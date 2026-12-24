@@ -180,7 +180,10 @@ Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
   keer meteen klaar, met een nieuwe datum. Die is nog van niemand: wie hem
   oppakt, doet hem.
 - **Weekmail.** Elke donderdagochtend krijg je een e-mail met jouw taken, taken
-  die nog niemand doet en wat er met je meldingen is gebeurd. Wil je die mail
+  die nog niemand doet en wat er met je meldingen is gebeurd. Tik in de mail
+  op een taak of melding om hem in de app te openen. Moet je eerst inloggen?
+  Daarna zie je alsnog de goede taak. Heb je een iPhone? Dan opent de link in
+  Safari. Je kunt ook de app openen en zoeken op het nummer. Wil je die mail
   niet? Tik onderaan de mail op **Afmelden**. Toch weer wel? Vraag het aan de
   beheerder van de app.
 - **Werkt iets niet, of heb je een idee?** Mail naar
@@ -455,6 +458,11 @@ technische document van de app op GitHub.
      voor de beheerder "(beheer)". -->
 
 Welke versie je hebt, zie je onderaan het venster van **Hulp**.
+
+### Versie 24 december 2026
+
+- Tik in de **weekmail** op een taak of melding: de app opent dan meteen die taak
+  of melding.
 
 ### Versie 23 december 2026
 

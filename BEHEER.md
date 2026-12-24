@@ -333,6 +333,11 @@ week. Ook als er niets te melden is, gaat er een mail weg, met die zin erin.
   **Nee**. Weer aanmelden: **Ongedaan maken** op die pagina, of jij zet het op **Ja**.
   In de link staat een persoonlijke code. Wie een weekmail doorstuurt, stuurt die
   code mee: een ander kan dan de weekmail uitzetten, maar verder niets.
+- **Tikken op een taak of melding** in de mail opent de app op dat kaartje. In de
+  link staat alleen het nummer, bijv. `?taak=17` of `?melding=45`. Je ziet het
+  kaartje pas na het inloggen, en alleen als je het mag zien. Op de iPhone opent
+  de link in Safari en niet in de app op het beginscherm; dat bepaalt Apple. Daarom
+  staat onderaan de mail dat je ook kunt zoeken op het nummer.
 - **Proefmail:** Beheer > **Gebruikers** > helemaal onderaan **Weekmail bekijken**.
   Kies van wie je het overzicht wilt zien en tik op **✉ Proefmail naar mezelf**. De
   mail gaat altijd naar je eigen adres; de persoon zelf krijgt niets. De afmeldlink

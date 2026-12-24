@@ -1424,6 +1424,27 @@ Klaar (inloggen, taken en meldingen werken met de database):
   de ingevulde tekst tijdelijk op het toestel bewaren (wissen na versturen,
   Annuleren en uitloggen).
 
+- Vanuit de weekmail naar een taak of melding (later-lijst 53, pakket E, 24
+  december 2026; branch weekmail-links). Besluit eigenaar: met een zin over de
+  iPhone onderaan de mail (een link kan daar geen app op het beginscherm openen;
+  dat bepaalt Apple. Eén forumbericht zegt dat het sinds iOS 26 wel kan: nog
+  testen; klopt dat, dan kan de zin weg). Edge Function weekmail: de titel van
+  elke taak en melding is een link (maakAppLink: APP_ADRES + ?taak=17 of
+  ?melding=45; ongeldig adres = mail zonder links), ook in de tekstversie; de
+  regels voor het bestuur niet (aantallen). app.js: taakUitLink en
+  toonTaakUitLink (Alle taken, kaartje open via openTaakOpAlleTaken). Het nummer
+  blijft in de adresbalk tot je bent ingelogd (startApp haalt het weg): laadt de
+  telefoon de pagina opnieuw terwijl je de code zoekt, dan weet de app het nog.
+  Geldt ook voor de link uit de gevaar-mail. HANDLEIDING.md, BEHEER.md. Geen
+  databasewijziging. Getest in de browser met nep-database (375 px: Nu, Later,
+  gereed, vervallen, extern, onbekend nummer, meldingen; nummer blijft op het
+  inlogscherm) en de mailopmaak met verzonnen gegevens. Nog niet getest: een
+  echte mail en de telefoon.
+  VOLGORDE: functie weekmail in DEV plakken, testversie, proefmail; nakijken of
+  Brevo de links vervangt door eigen volglinks (dan ziet Brevo wie wat opent:
+  uitzetten als dat kan). Daarna samenvoegen (datum APP_VERSIE nakijken) en de
+  functie in PROD plakken, vóór de eerste weekmail (donderdag 31 december).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
   Claude-document met dezelfde tekst wordt sinds 23 december 2026 niet meer

@@ -21,6 +21,10 @@
 //   Dat controleert deze functie ZELF. Daarom mag "Verify JWT" bij Supabase
 //   uit staan (de database heeft geen inlog).
 //
+// De titel van een taak of melding is een link die de app op dat kaartje opent
+// (bijv. ...nl/?taak=17). In de link staat alleen het nummer. De app laat het
+// kaartje pas zien na het inloggen, en alleen aan wie het mag zien.
+//
 // Wat staat er NIET in de mail? Foto's (die blijven anders voor altijd in
 // een mailbox staan), en wie een melding deed.
 //
@@ -165,7 +169,8 @@ const HOOGUIT_GEREED = 15;         // meer gereed gemelde taken: "en nog 12 ande
 const HOOGUIT_OMSCHRIJVING = 200;  // langere omschrijving: afkappen met …
 
 // Eén regel in de mail: titel, met daaronder (niet verplicht) details en toelichting.
-type Regel = { titel: string; details?: string; toelichting?: string };
+// Met een link wordt de titel aantikbaar.
+type Regel = { titel: string; link?: string; details?: string; toelichting?: string };
 type Groep = { kop: string; regels: Regel[] };
 type Deel = { kop: string; uitleg: string; groepen: Groep[] };
 
@@ -177,35 +182,52 @@ function korteDatum(datum: string) {
   });
 }
 
+// Link die de app op één kaartje opent, bijv. ...nl/?taak=17 of ...nl/?melding=45.
+// Is APP_ADRES geen geldig adres, dan geen link: de mail gaat gewoon door.
+function maakAppLink(appAdres: string, soort: "taak" | "melding", nummer: number) {
+  try {
+    const link = new URL(appAdres);
+    link.searchParams.set(soort, String(nummer));
+    return link.toString();
+  } catch {
+    return undefined;
+  }
+}
+
 function kortAf(tekst: string | null) {
   const net = (tekst || "").trim();
   return net.length > HOOGUIT_OMSCHRIJVING ? net.slice(0, HOOGUIT_OMSCHRIJVING).trim() + "…" : net;
 }
 
 // deno-lint-ignore no-explicit-any
-function maakDelen(g: any): Deel[] {
+function maakDelen(g: any, appAdres: string): Deel[] {
   // deno-lint-ignore no-explicit-any
   const titel = (t: any) => "T" + t.nr + ": " + t.titel;
   // deno-lint-ignore no-explicit-any
   const wanneer = (t: any) => (t.te_laat ? "⚠ te laat, uiterlijk " : "uiterlijk ") + korteDatum(t.deadline);
+  // deno-lint-ignore no-explicit-any
+  const taakLink = (t: any) => maakAppLink(appAdres, "taak", t.nr);
   // Uitgebreid: met plek, werkgroep, datum en omschrijving
   // deno-lint-ignore no-explicit-any
   const uitgebreid = (t: any): Regel => ({
     titel: titel(t),
+    link: taakLink(t),
     details: [t.plek, t.werkgroep, wanneer(t)].join(" · "),
     toelichting: kortAf(t.omschrijving),
   });
   // Kort: alles op één regel
   // deno-lint-ignore no-explicit-any
-  const kort = (t: any): Regel => ({ titel: titel(t) });
+  const kort = (t: any): Regel => ({ titel: titel(t), link: taakLink(t) });
   // deno-lint-ignore no-explicit-any
   const kortMetWerkgroep = (t: any): Regel => ({
     titel: titel(t) + " (" + t.werkgroep +
       (t.deadline ? ", " + (t.te_laat ? "⚠ te laat: " : "") + korteDatum(t.deadline) : "") + ")",
+    link: taakLink(t),
   });
   // deno-lint-ignore no-explicit-any
   const gereed = (t: any): Regel => ({
     titel: titel(t),
+    link: taakLink(t),
     details: "Gedaan door " + (t.gereed_door || "iemand"),
     toelichting: t.opmerking ? "💬 " + kortAf(t.opmerking) : "",
   });
@@ -235,6 +257,7 @@ function maakDelen(g: any): Deel[] {
           // deno-lint-ignore no-explicit-any
           regels: g.overgedragen.map((t: any) => ({
             titel: titel(t),
+            link: taakLink(t),
             details: t.naar ? "Deze taak is overgedragen aan " + t.naar + "." : "Deze taak is nu van niemand.",
           })),
         },
@@ -260,6 +283,7 @@ function maakDelen(g: any): Deel[] {
             "Gereed": "✓ gereed",
             "Geen actie nodig": "geen actie nodig",
           } as Record<string, string>)[m.status],
+          link: maakAppLink(appAdres, "melding", m.nr),
           details: kortAf(m.toelichting),
           toelichting: m.reden ? "Reden: " + kortAf(m.reden) : m.opmerking ? "💬 " + kortAf(m.opmerking) : "",
         })),
@@ -302,11 +326,18 @@ function maakDelen(g: any): Deel[] {
 // Maakt van de gegevens uit de database de hele mail
 // deno-lint-ignore no-explicit-any
 function maakWeekmail(gegevens: any, appAdres: string, afmeldLink: string) {
-  const delen = maakDelen(gegevens);
+  const delen = maakDelen(gegevens, appAdres);
   const begroeting = "Hallo " + gegevens.voornaam + ",";
   const inleiding = delen.length > 0
-    ? "Dit is je weekoverzicht van Park de Stadshoeve."
+    ? "Dit is je weekoverzicht van Park de Stadshoeve. Tik op een taak of melding om hem in de app te openen."
     : "Er is deze week niets te melden: je hebt geen open taken voor de komende 2 weken, en er zijn geen taken die nog iemand zoeken.";
+  // Op de iPhone kan een link geen app op het beginscherm openen. We weten niet
+  // wie een iPhone heeft, dus iedereen krijgt deze zin (alleen als er links zijn).
+  const metLink = delen.flatMap((deel) => deel.groepen).flatMap((groep) => groep.regels).find((regel) => regel.link);
+  const iPhoneTip = metLink
+    ? "Heb je een iPhone? Dan opent een link in Safari en moet je misschien opnieuw inloggen. " +
+      "Je kunt ook de app openen en zoeken op het nummer, bijvoorbeeld " + metLink.titel.split(":")[0] + "."
+    : "";
   const einde = "Je krijgt deze mail elke donderdag. Wil je hem niet meer?";
 
   // --- Gewone tekst ---
@@ -320,12 +351,19 @@ function maakWeekmail(gegevens: any, appAdres: string, afmeldLink: string) {
         regels.push("- " + regel.titel);
         if (regel.details) regels.push("  " + regel.details);
         if (regel.toelichting) regels.push("  " + regel.toelichting);
+        if (regel.link) regels.push("  " + regel.link);
       }
     }
   }
-  regels.push("", "Open de app: " + appAdres, "", "Groet,", "Park de Stadshoeve", "", einde, "Afmelden: " + afmeldLink);
+  regels.push("", "Open de app: " + appAdres);
+  if (iPhoneTip) regels.push("", iPhoneTip);
+  regels.push("", "Groet,", "Park de Stadshoeve", "", einde, "Afmelden: " + afmeldLink);
 
   // --- Opgemaakt (HTML). veilig() maakt getypte tekst onschadelijk. ---
+  // De titel, met een link eromheen als die er is
+  const htmlTitel = (regel: Regel) => regel.link
+    ? `<a href="${veilig(regel.link)}" style="color:#0b6aa3">${veilig(regel.titel)}</a>`
+    : veilig(regel.titel);
   const htmlDelen = delen.map((deel) => `
     <h2 style="font-size:20px;color:#1f3d0c;border-bottom:4px solid #98c058;padding-bottom:4px;margin:32px 0 8px">${veilig(deel.kop)}</h2>
     ${deel.uitleg ? `<p style="margin:0 0 8px">${veilig(deel.uitleg)}</p>` : ""}
@@ -333,7 +371,7 @@ function maakWeekmail(gegevens: any, appAdres: string, afmeldLink: string) {
       ${groep.kop ? `<h3 style="font-size:16px;margin:16px 0 4px">${veilig(groep.kop)}</h3>` : ""}
       <ul style="margin:0;padding-left:20px">
         ${groep.regels.map((regel) => `<li style="margin:0 0 8px">` +
-          (regel.details ? `<strong>${veilig(regel.titel)}</strong><br>${veilig(regel.details)}` : veilig(regel.titel)) +
+          (regel.details ? `<strong>${htmlTitel(regel)}</strong><br>${veilig(regel.details)}` : htmlTitel(regel)) +
           (regel.toelichting ? `<br><span style="color:#555555">${veilig(regel.toelichting)}</span>` : "") +
           `</li>`).join("")}
       </ul>`).join("")}`).join("");
@@ -343,6 +381,7 @@ function maakWeekmail(gegevens: any, appAdres: string, afmeldLink: string) {
     <p>${veilig(inleiding)}</p>
     ${htmlDelen}
     <p style="margin:32px 0 16px"><a href="${veilig(appAdres)}" style="display:inline-block;padding:12px 20px;background:#2e5d34;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:bold">Open de app</a></p>
+    ${iPhoneTip ? `<p>${veilig(iPhoneTip)}</p>` : ""}
     <p>Groet,<br>Park de Stadshoeve</p>
     <p style="font-size:14px;color:#555555;border-top:1px solid #cccccc;padding-top:12px">${veilig(einde)} <a href="${veilig(afmeldLink)}" style="color:#555555">Afmelden</a></p>
     </div>`;
