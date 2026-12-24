@@ -344,7 +344,8 @@ week. Ook als er niets te melden is, gaat er een mail weg, met die zin erin.
   kan niet met een gratis account. Wel staat **Anonymous email tracking** aan
   (sinds 24 december 2026): Brevo > je naam rechtsboven > **Settings** >
   **Automations** > **Transactional emails** > **Tracking**. Laat dat aan staan,
-  want in de privacytekst staat dat er geen naam bij de tellingen staat. Maak je
+  want in de privacytekst staat dat er geen naam bij de tellingen staat. DEV en
+  PROD gebruiken hetzelfde Brevo-account, dus het geldt voor allebei. Maak je
   ooit een nieuw Brevo-account, zet het daar dan ook aan.
 - **Proefmail:** Beheer > **Gebruikers** > helemaal onderaan **Weekmail bekijken**.
   Kies van wie je het overzicht wilt zien en tik op **✉ Proefmail naar mezelf**. De

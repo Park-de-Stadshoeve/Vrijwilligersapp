@@ -1442,10 +1442,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   vóór de eerste weekmail (donderdag 31 december). Nog niet
   teruggemeld: de test op een iPhone, en of de link op Android in de app opent
   (door de omweg via Brevo misschien in de browser; dan geldt de iPhone-zin voor
-  alle telefoons).
+  alle telefoons). De eigenaar laat Android door een vrijwilliger testen.
   Volglinks: Brevo vervangt alle links door sendibt3.com (gezien in PROD, 24
   december 2026). Uitzetten kan alleen bij Enterprise; de eigenaar heeft
-  Anonymous email tracking aangezet (24 december 2026). Zin in de privacytekst
+  Anonymous email tracking aangezet (24 december 2026; DEV en PROD hebben
+  samen één Brevo-account). Zin in de privacytekst
   (HANDLEIDING.md) en uitleg in BEHEER.md (Weekmail). Advies: niet overstappen
   naar een andere maildienst (bijv. Mailjet), tenzij mensen de links niet
   vertrouwen of mails in de spam komen. LET OP: plak geen links uit een echte
