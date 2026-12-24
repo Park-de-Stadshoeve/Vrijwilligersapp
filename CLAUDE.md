@@ -1440,8 +1440,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   gereed, vervallen, extern, onbekend nummer, meldingen; nummer blijft op het
   inlogscherm) en de mailopmaak met verzonnen gegevens. Testversie en
   proefmail door eigenaar goedgekeurd; samengevoegd (24 december 2026). Versie 24
-  december 2026. NOG TE DOEN door de eigenaar: functie weekmail in PROD plakken,
-  vóór de eerste weekmail (donderdag 31 december). Nog niet
+  december 2026. Functie weekmail in PROD geplakt; links in de proefmail werken
+  (eigenaar, 24 december 2026). Nog niet
   teruggemeld: de test op een iPhone, en of de link op Android in de app opent
   (door de omweg via Brevo misschien in de browser; dan geldt de iPhone-zin voor
   alle telefoons). De eigenaar laat Android door een vrijwilliger testen.
