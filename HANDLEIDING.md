@@ -246,7 +246,8 @@ Dit deel zie je alleen als je in het bestuur zit of coördinator bent.
   **Project toevoegen**. Een project mag taken van meer werkgroepen hebben.
   Zet geen namen van mensen in de naam van een project.
 - **Project klaar?** Kies het bovenaan bij **Project** en tik op **Project
-  afronden**. Het staat dan niet meer bij de keuzes; de taken houden hun project.
+  afronden**. Dat kan pas als alle taken gereed of vervallen zijn. Het project
+  staat dan niet meer bij de keuzes; de taken houden hun project.
   Per ongeluk? Tik op **Project weer openen**.
 - **Tikfout in de naam?** Kies het project bovenaan bij **Project** en tik op
   **Naam wijzigen**. Typ de nieuwe naam en tik op **Opslaan**. Een naam die al
@@ -425,8 +426,9 @@ Een project is een groep taken die bij elkaar horen, zoals een klusochtend.
 - **Toevoegen.** Tik op **+ Project toevoegen** en typ de naam. Zet geen namen
   van mensen in de naam van een project: iedereen kan die lezen.
 - **Naam wijzigen.** Tik op **Wijzigen**. De nieuwe naam staat ook bij de taken.
-- **Project klaar?** Tik op **Wijzigen** en op **Project afronden**. Het staat dan
-  niet meer bij de keuzes; de taken houden hun project.
+- **Project klaar?** Tik op **Wijzigen** en op **Project afronden**. Dat kan pas
+  als alle taken gereed of vervallen zijn. Het project staat dan niet meer bij de
+  keuzes; de taken houden hun project.
 - **Toch nog niet klaar?** Onder **Afgerond**: tik op **Wijzigen** en op
   **Project weer openen**.
 - **Verwijderen** kan alleen als er geen taken bij het project horen. Tik op
@@ -481,6 +483,7 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
   of mails worden geopend. Daar staat geen naam bij.
 - Knop **Projecten** in het beheerscherm: projecten toevoegen, de naam wijzigen,
   afronden, weer openen en verwijderen (beheer).
+- Een project afronden kan pas als alle taken gereed of vervallen zijn (bestuur).
 
 ### Versie 23 december 2026
 

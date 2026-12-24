@@ -834,6 +834,9 @@ vervallen).
 
 - **Toevoegen:** **+ Project toevoegen**. Twee projecten met dezelfde naam kan niet.
 - **Naam wijzigen, afronden of weer openen:** tik op **Wijzigen**.
+- **Afronden** kan pas als alle taken van het project gereed of vervallen zijn.
+  De database bewaakt dit, ook voor het bestuur. Wordt daarna een taak weer
+  geopend, dan blijft het project afgerond; open het zo nodig zelf weer.
 - **Verwijderen:** **Wijzigen** > **Verwijderen**. Dat kan alleen als er geen enkele
   taak bij het project hoort, ook geen gereed gemelde of vervallen taak. Anders:
   afronden. De database bewaakt dit ook.

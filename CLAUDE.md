@@ -1457,7 +1457,10 @@ Klaar (inloggen, taken en meldingen werken met de database):
 - Projecten in het beheerscherm (later-lijst 55, pakket G, 24 december 2026;
   branch projecten-beheer). database/34_projecten_beheer.sql: regels op
   projecten voor aanmaken, wijzigen en verwijderen nu is_bestuur of
-  is_beheerder; test_34 (8 tests). beheer-lijsten.js: vijfde knop Projecten
+  is_beheerder; trigger project_afronden: afronden kan pas als alle taken
+  gereed of vervallen zijn (besluit eigenaar 24 december 2026; geldt ook voor de
+  knop op Mijn taken en Alle taken, tekst afrondenKanNiet in app.js; een taak
+  daarna weer openen laat het project afgerond); test_34 (10 tests). beheer-lijsten.js: vijfde knop Projecten
   (toonProjectenLijst; lopend en afgerond, op alfabet, met aantal taken via
   taken(status)), zelfde formulier als werkgroepen en plekken (LIJST_SOORTEN),
   maakProjectKnoppen (afronden, weer openen, verwijderen; met taken staat er

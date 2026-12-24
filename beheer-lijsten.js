@@ -330,13 +330,22 @@ function telTaken(aantal) {
   return aantal + (aantal === 1 ? " taak" : " taken");
 }
 
-// Onderaan het formulier van een bestaand project: afronden of weer openen, en
-// verwijderen. Verwijderen kan alleen zonder taken; anders staat er waarom niet.
+// Onderaan het formulier van een bestaand project: afronden (als er geen open
+// taken meer zijn) of weer openen, en verwijderen. Verwijderen kan alleen zonder taken; anders staat er waarom niet.
 function maakProjectKnoppen(project) {
   const deel = document.createElement("div");
-  deel.append(project.actief
-    ? maakTweedeKnop("Project afronden", () => zetLijstItemAan("project", project, false))
-    : maakTweedeKnop("Project weer openen", () => zetLijstItemAan("project", project, true)));
+  if (!project.actief) {
+    deel.append(maakTweedeKnop("Project weer openen", () => zetLijstItemAan("project", project, true)));
+  } else if (project.openTaken > 0) {
+    // Afronden kan pas als alle taken gereed of vervallen zijn (de database
+    // bewaakt dat ook, 34_projecten_beheer.sql). Zeg waarom de knop er niet is.
+    const uitleg = document.createElement("p");
+    uitleg.className = "details";
+    uitleg.textContent = afrondenKanNiet(project.openTaken);
+    deel.append(uitleg);
+  } else {
+    deel.append(maakTweedeKnop("Project afronden", () => zetLijstItemAan("project", project, false)));
+  }
   if (project.aantalTaken === 0) {
     const weg = maakTweedeKnop("Verwijderen", () => verwijderProjectBeheer(project));
     weg.classList.add("knop-stoppen");
@@ -536,10 +545,6 @@ async function zetLijstItemAan(soort, item, aan) {
     if (delen.length > 0) waarschuwing = " Let op: nog " + delen.join(", ") + ".";
   }
 
-  // Project afronden terwijl er nog open taken zijn? Zeg dat erbij.
-  if (soort === "project" && !aan && item.openTaken > 0) {
-    waarschuwing = " Let op: nog " + item.openTaken + (item.openTaken === 1 ? " open taak." : " open taken.");
-  }
   const gedaan = soort === "project"
     ? (aan ? "Loopt weer: " : "Afgerond: ")
     : (aan ? "Weer aangezet: " : "Uitgezet: ");

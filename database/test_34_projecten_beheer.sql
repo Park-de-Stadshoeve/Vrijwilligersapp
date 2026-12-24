@@ -13,7 +13,7 @@
 --     Rita    beheerder (er moet er altijd één overblijven als Bram stopt)
 --
 -- Hoe lees je de uitkomst?
---   In de kolom "goed" moet overal "goed" staan (8 tests).
+--   In de kolom "goed" moet overal "goed" staan (10 tests).
 --
 -- Uitvoeren na 34_projecten_beheer.sql (alleen in het testproject; er moet
 -- minstens één werkgroep en één plek zijn).
@@ -131,6 +131,38 @@ begin
       execute 'reset role';
       uitslag := uitslag || '8|Gestopte beheerder maakt project|geweigerd|geweigerd|goed'::text;
     end;
+
+    -- Test 9: Jan rondt een project af met een open, een gereed en een vervallen taak
+    update projecten set actief = true where id = p3;
+    insert into taken (titel, plek, werkgroep, aangemaakt_door, project)
+      values ('TestOpen', (select min(id) from plekken), (select min(id) from werkgroepen), jan, p3);
+    insert into taken (titel, plek, werkgroep, aangemaakt_door, project, status, toegewezen_aan, gereed_gemeld_door, gereed_gemeld_op)
+      values ('TestGereed', (select min(id) from plekken), (select min(id) from werkgroepen), jan, p3, 'gereed', jan, jan, now());
+    insert into taken (titel, plek, werkgroep, aangemaakt_door, project, status, vervallen_door, vervallen_op)
+      values ('TestVervallen', (select min(id) from plekken), (select min(id) from werkgroepen), jan, p3, 'vervallen', jan, now());
+    perform set_config('request.jwt.claims', json_build_object('sub', jan)::text, true);
+    begin
+      execute 'set local role authenticated';
+      update projecten set actief = false where id = p3;
+      execute 'reset role';
+      uitslag := uitslag || '9|Afronden met een open taak|geweigerd|toegestaan|FOUT'::text;
+    exception when raise_exception then
+      execute 'reset role';
+      uitslag := uitslag || ('9|Afronden met een open taak|geweigerd|geweigerd: ' || sqlerrm || '|goed');
+    end;
+
+    -- Test 10: de naam wijzigen mag wel; en na het vervallen van de open taak ook afronden
+    execute 'set local role authenticated';
+    update projecten set naam = 'TestProject andere naam' where id = p3;
+    execute 'reset role';
+    update taken set status = 'vervallen', vervallen_door = jan, vervallen_op = now()
+      where project = p3 and status = 'open';
+    execute 'set local role authenticated';
+    update projecten set actief = false where id = p3;
+    execute 'reset role';
+    select count(*) into aantal from projecten where id = p3 and naam = 'TestProject andere naam' and not actief;
+    uitslag := uitslag || ('10|Alles gereed of vervallen: afronden|1|' || aantal || '|' ||
+      case when aantal = 1 then 'goed' else 'FOUT' end);
 
     raise exception 'TERUGDRAAIEN';   -- alles hierboven weer weg
   exception when others then
