@@ -1468,7 +1468,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   aan gekoppeld; Ongedaan maken maakt het project opnieuw aan, met een nieuw
   nummer). stijl.css: .beheer-tabs drie per rij op de telefoon, vijf vanaf
   640 px. hulp.js en HANDLEIDING.md (Projecten beheren), BEHEER.md, DATABASE.md,
-  LEESMIJ.md. De knoppen op Alle taken en in het taakformulier blijven. Getest in
+  LEESMIJ.md. De knoppen op Alle taken en in het taakformulier blijven.
+  Gevonden op de testversie: een nieuw project stond niet in het taakformulier
+  zolang haalTakenOp nog bezig was (of als het op een ander toestel was gemaakt).
+  Opgelost: neemLijstenOver (beheer-lijsten.js, ook voor plekken en werkgroepen)
+  en verversProjecten (app.js) bij het openen van het taakformulier. Getest in
   PGlite (34 twee keer; test_19, 20, 24, 25 en 34 goed; vóór 34 geweigerd) en in de
   browser met nep-database (375 en 700 px: toevoegen, dubbele naam, wijzigen,
   afronden, weer openen, verwijderen, telkens Ongedaan maken; werkgroepen en

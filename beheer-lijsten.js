@@ -577,5 +577,18 @@ async function wijzigLijstItem(tabel, id, wijziging) {
 async function naLijstWijziging() {
   huidigScherm = "beheer";
   await toonBeheer();
+  neemLijstenOver();
   haalTakenOp();   // op de achtergrond; hoeft niet af te wachten
+}
+
+// Zet de lijsten van het beheerscherm meteen in de lijsten van de app. Anders
+// mist een nieuw project, een nieuwe plek of een nieuwe werkgroep in de keuzes
+// totdat haalTakenOp klaar is (bij slecht bereik duurt dat een paar seconden).
+function neemLijstenOver() {
+  lijsten.projecten = beheerLijsten.projecten.map(p => ({ id: p.id, naam: p.naam, actief: p.actief }));
+  lijsten.werkgroepen = beheerLijsten.werkgroepen.filter(w => w.actief).map(w => ({ id: w.id, naam: w.naam }));
+  lijsten.plekken = beheerLijsten.plekken.map(p => ({
+    id: p.id, naam: p.naam, actief: p.actief, werkgroep: werkgroepNaam(p.standaard_werkgroep)
+  }));
+  zetLijsten(lijsten);   // staat in app.js
 }

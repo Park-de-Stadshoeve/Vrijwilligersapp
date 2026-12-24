@@ -1631,6 +1631,7 @@ function openNieuweTaak(terugScherm) {
     ...geenTaakFoto()
   };
   toonTaakFormulier();
+  verversProjecten(taakFormulier);
 }
 
 // Nieuwe taak vanuit een melding (knop "Maak taak"): alvast ingevuld
@@ -1653,6 +1654,7 @@ function openTaakUitMelding(melding) {
     ...geenTaakFoto()   // de foto van de melding staat er al bij
   };
   toonTaakFormulier();
+  verversProjecten(taakFormulier);
 }
 
 // Bestaande taak wijzigen (knop "Wijzigen"): ingevuld met wat er nu staat
@@ -1678,6 +1680,7 @@ function openTaakWijzigen(taak) {
     vervalReden: ""
   };
   toonTaakFormulier();
+  verversProjecten(taakFormulier);
 }
 
 // Het scherm met het taakformulier
@@ -1816,6 +1819,8 @@ function maakProjectVeld(formulier) {
   }
   const gekozen = keuzes.find(p => p.id === formulier.projectId);
 
+  // Een project kiezen. Het veld heeft een eigen naam (id), zodat
+  // verversProjecten het kan vervangen.
   const veld = maakKeuzeVeld("Bij welk project? (niet verplicht)",
     ["Geen", ...keuzes.map(p => p.naam)],
     gekozen ? gekozen.naam : "Geen",
@@ -1825,6 +1830,8 @@ function maakProjectVeld(formulier) {
       formulier.nieuwProjectOpen = false;
       verversScherm();
     });
+
+  veld.id = "veld-project";
 
   // Knop "+ Nieuw project" achter de andere keuzes
   const nieuw = document.createElement("button");
@@ -1843,6 +1850,34 @@ function maakProjectVeld(formulier) {
     veld.append(maakTweedeKnop("Project toevoegen", () => voegProjectToe(formulier)));
   }
   return veld;
+}
+
+// Haalt bij het openen van het taakformulier de projecten opnieuw op, op de
+// achtergrond. Zo staat een project dat net is gemaakt (in het beheerscherm of
+// op een ander toestel) er altijd bij. Alleen het veld met de projecten wordt
+// vervangen; de rest van het formulier blijft staan, ook als je al typt.
+// Lukt het niet (geen bereik), dan blijven de keuzes zoals ze waren.
+async function verversProjecten(formulier) {
+  if (!ingelogdeGebruiker.magAllesZien) return;   // een vrijwilliger kiest geen project
+  const stopper = new AbortController();
+  const wekker = setTimeout(() => stopper.abort(), WACHTTIJD_DATABASE);
+  try {
+    const antwoord = await database.from("projecten").select("id, naam, actief")
+      .order("naam").abortSignal(stopper.signal);
+    if (antwoord.error) throw antwoord.error;
+    lijsten.projecten = antwoord.data.map(p => ({ id: p.id, naam: p.naam, actief: p.actief }));
+    bewaarTakenOpToestel();
+  } catch (fout) {
+    console.warn("Projecten verversen mislukt:", fout);
+    return;
+  } finally {
+    clearTimeout(wekker);
+  }
+  // Nog steeds hetzelfde formulier, en ben je geen nieuwe projectnaam aan het typen?
+  const oudVeld = document.getElementById("veld-project");
+  if (taakFormulier === formulier && oudVeld && !formulier.nieuwProjectOpen) {
+    oudVeld.replaceWith(maakProjectVeld(formulier));
+  }
 }
 
 // ➕ Nieuw project in de database, en meteen kiezen voor deze taak.
