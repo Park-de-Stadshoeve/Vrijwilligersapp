@@ -425,6 +425,9 @@ Een project is een groep taken die bij elkaar horen, zoals een klusochtend.
 
 - **Toevoegen.** Tik op **+ Project toevoegen** en typ de naam. Zet geen namen
   van mensen in de naam van een project: iedereen kan die lezen.
+- **Taken bekijken.** Tik op **Bekijk de taken**. De app opent **Alle taken** met
+  alleen de taken van dat project. Alles weer zien? Kies bij **Project** voor
+  **Alle projecten**.
 - **Naam wijzigen.** Tik op **Wijzigen**. De nieuwe naam staat ook bij de taken.
 - **Project klaar?** Tik op **Wijzigen** en op **Project afronden**. Dat kan pas
   als alle taken gereed of vervallen zijn. Het project staat dan niet meer bij de

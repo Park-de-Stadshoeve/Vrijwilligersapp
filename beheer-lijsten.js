@@ -321,8 +321,26 @@ function maakProjectKaart(project) {
     : telTaken(project.aantalTaken) + ", waarvan " + project.openTaken + " open";
   kaart.append(naam, details);
   if (!project.actief) kaart.append(maakLabel("Afgerond"));
+  // Direct naar de taken van dit project (maakLinkKnop staat in app.js)
+  if (project.aantalTaken > 0) {
+    kaart.append(maakLinkKnop(project.aantalTaken === 1 ? "Bekijk de taak" : "Bekijk de taken",
+      () => bekijkProjectTaken(project)));
+  }
   kaart.append(maakTweedeKnop("Wijzigen", () => openLijstFormulier("project", project)));
   return kaart;
+}
+
+// Opent Alle taken met dit project gekozen, voor alle werkgroepen. Andere keuzes
+// en het zoekvak gaan uit; dat doet openTakenVanuitOverzicht (rapportage.js),
+// dezelfde actie als een tik op een project in het Overzicht. Zijn er geen open
+// taken, dan klappen Gereed en Vervallen open, anders lijkt de lijst leeg.
+function bekijkProjectTaken(project) {
+  if (project.openTaken === 0) {
+    gereedOpen = true;
+    vervallenOpen = true;
+  }
+  openTakenVanuitOverzicht(null, "open", { projectId: project.id });
+  ververs("werkgroep");   // op de achtergrond de nieuwste taken ophalen
 }
 
 // "1 taak" of "8 taken"

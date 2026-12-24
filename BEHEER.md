@@ -833,6 +833,7 @@ daaronder de afgeronde projecten, op alfabet, met het aantal taken (ook gereed e
 vervallen).
 
 - **Toevoegen:** **+ Project toevoegen**. Twee projecten met dezelfde naam kan niet.
+- **Taken bekijken:** **➜ Bekijk de taken** opent Alle taken met dat project gekozen.
 - **Naam wijzigen, afronden of weer openen:** tik op **Wijzigen**.
 - **Afronden** kan pas als alle taken van het project gereed of vervallen zijn.
   De database bewaakt dit, ook voor het bestuur. Wordt daarna een taak weer

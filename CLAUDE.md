@@ -1469,6 +1469,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   nummer). stijl.css: .beheer-tabs drie per rij op de telefoon, vijf vanaf
   640 px. hulp.js en HANDLEIDING.md (Projecten beheren), BEHEER.md, DATABASE.md,
   LEESMIJ.md. De knoppen op Alle taken en in het taakformulier blijven.
+  Op het kaartje "➜ Bekijk de taken" (bekijkProjectTaken, eigen wens): Alle
+  taken met dat project en alle werkgroepen; zonder open taken staan Gereed en
+  Vervallen open.
   Gevonden op de testversie: een nieuw project stond niet in het taakformulier
   zolang haalTakenOp nog bezig was (of als het op een ander toestel was gemaakt).
   Opgelost: neemLijstenOver (beheer-lijsten.js, ook voor plekken en werkgroepen)
