@@ -1439,8 +1439,17 @@ Klaar (inloggen, taken en meldingen werken met de database):
   inlogscherm) en de mailopmaak met verzonnen gegevens. Testversie en
   proefmail door eigenaar goedgekeurd; samengevoegd (24 december 2026). Versie 24
   december 2026. NOG TE DOEN door de eigenaar: functie weekmail in PROD plakken,
-  vóór de eerste weekmail (donderdag 31 december). Niet apart teruggemeld: of
-  Brevo de links vervangt door eigen volglinks, en de test op een iPhone.
+  vóór de eerste weekmail (donderdag 31 december). Nog niet
+  teruggemeld: de test op een iPhone, en of de link op Android in de app opent
+  (door de omweg via Brevo misschien in de browser; dan geldt de iPhone-zin voor
+  alle telefoons).
+  Volglinks: Brevo vervangt alle links door sendibt3.com (gezien in PROD, 24
+  december 2026). Uitzetten kan alleen bij Enterprise; de eigenaar heeft
+  Anonymous email tracking aangezet (24 december 2026). Zin in de privacytekst
+  (HANDLEIDING.md) en uitleg in BEHEER.md (Weekmail). Advies: niet overstappen
+  naar een andere maildienst (bijv. Mailjet), tenzij mensen de links niet
+  vertrouwen of mails in de spam komen. LET OP: plak geen links uit een echte
+  mail in een chat; de afmeldlink heeft een persoonlijke code.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare

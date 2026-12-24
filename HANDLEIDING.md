@@ -463,6 +463,8 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
 
 - Tik in de **weekmail** op een taak of melding: de app opent dan meteen die taak
   of melding.
+- Onder **Privacy** staat nu dat Brevo, de dienst die onze mails verstuurt, telt
+  of mails worden geopend. Daar staat geen naam bij.
 
 ### Versie 23 december 2026
 
@@ -579,7 +581,8 @@ De app is van Stichting de Stadshoeve. We bewaren zo weinig mogelijk over jou.
 Bij Supabase, in een datacentrum in Londen (Verenigd Koninkrijk). Dat ligt
 buiten de Europese Unie (EU), maar volgens de EU worden je gegevens daar goed
 genoeg beschermd. De inlogcode, de weekmail en de e-mail bij gevaar gaan
-via Brevo (Frankrijk). Met Supabase en Brevo hebben we afspraken
+via Brevo (Frankrijk). Brevo telt of mails worden geopend en of er op een link
+wordt getikt. Wij hebben ingesteld dat daar geen naam bij staat. Met Supabase en Brevo hebben we afspraken
 over het beschermen van je gegevens. Zoals bij elke website ziet de dienst waar
 de app op staat je IP-adres.
 
