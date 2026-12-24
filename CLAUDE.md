@@ -1427,8 +1427,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
 - Vanuit de weekmail naar een taak of melding (later-lijst 53, pakket E, 24
   december 2026; branch weekmail-links). Besluit eigenaar: met een zin over de
   iPhone onderaan de mail (een link kan daar geen app op het beginscherm openen;
-  dat bepaalt Apple. Eén forumbericht zegt dat het sinds iOS 26 wel kan: nog
-  testen; klopt dat, dan kan de zin weg). Edge Function weekmail: de titel van
+  dat bepaalt Apple. Getest door de eigenaar, 24 december 2026: de link opent
+  in Safari, dus de zin blijft). Edge Function weekmail: de titel van
   elke taak en melding is een link (maakAppLink: APP_ADRES + ?taak=17 of
   ?melding=45; ongeldig adres = mail zonder links), ook in de tekstversie; de
   regels voor het bestuur niet (aantallen). app.js: taakUitLink en
@@ -1442,7 +1442,7 @@ Klaar (inloggen, taken en meldingen werken met de database):
   proefmail door eigenaar goedgekeurd; samengevoegd (24 december 2026). Versie 24
   december 2026. Functie weekmail in PROD geplakt; links in de proefmail werken
   (eigenaar, 24 december 2026). Nog niet
-  teruggemeld: de test op een iPhone, en of de link op Android in de app opent
+  teruggemeld: of de link op Android in de app opent
   (door de omweg via Brevo misschien in de browser; dan geldt de iPhone-zin voor
   alle telefoons). De eigenaar laat Android door een vrijwilliger testen.
   Volglinks: Brevo vervangt alle links door sendibt3.com (gezien in PROD, 24
