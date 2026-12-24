@@ -209,7 +209,8 @@ function maakPijlen(eerste, laatste, bijTik) {
   return [omhoog, omlaag];
 }
 
-// Eén regel met knoppen: de brede knop links, de pijlen er rechts naast
+// Eén regel met knoppen: de brede knop links, de pijlen (of bij een project de
+// knop Taken bekijken) er rechts naast
 function maakKnoppenRij(knop, pijlen) {
   const rij = document.createElement("div");
   rij.className = "knoppen-rij";
@@ -321,12 +322,12 @@ function maakProjectKaart(project) {
     : telTaken(project.aantalTaken) + ", waarvan " + project.openTaken + " open";
   kaart.append(naam, details);
   if (!project.actief) kaart.append(maakLabel("Afgerond"));
-  // Direct naar de taken van dit project (maakLinkKnop staat in app.js)
-  if (project.aantalTaken > 0) {
-    kaart.append(maakLinkKnop(project.aantalTaken === 1 ? "Bekijk de taak" : "Bekijk de taken",
-      () => bekijkProjectTaken(project)));
-  }
-  kaart.append(maakTweedeKnop("Wijzigen", () => openLijstFormulier("project", project)));
+  // Onderaan één regel: Wijzigen, en (alleen als er taken zijn) Taken bekijken
+  const wijzigen = maakTweedeKnop("Wijzigen", () => openLijstFormulier("project", project));
+  const bekijken = project.aantalTaken > 0
+    ? [maakTweedeKnop("Taken bekijken", () => bekijkProjectTaken(project))]
+    : [];
+  kaart.append(maakKnoppenRij(wijzigen, bekijken));
   return kaart;
 }
 
