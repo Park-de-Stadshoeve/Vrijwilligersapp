@@ -92,7 +92,7 @@ last van hebben.
 | `app.js` | De logica, taken ophalen uit de database, de voorbeeldmeldingen | Plekken, werkgroepen, termijnen |
 | `instellingen.js` | Adres en publieke sleutel van beide databases (PROD en DEV) | Bij een ander Supabase-project |
 | `testversie/` | Kopie van de automatische taak voor de repository `Vrijwilligersapp-test` | Zelden; daarna ook daar aanpassen |
-| `beheer-lijsten.js` | Het beheerscherm, deel werkgroepen en plekken | Zelden |
+| `beheer-lijsten.js` | Het beheerscherm, deel werkgroepen, plekken en projecten | Zelden |
 | `beheer.js` | Het beheerscherm (knop "Beheer", alleen voor beheerders) | Zelden |
 | `rapportage.js` | Scherm "Overzicht" met cijfers (knop "Overzicht", alleen bestuur en coördinator) | Als er cijfers bij moeten |
 | `inloggen.js` | Inlogscherm met code uit de mail, uitloggen, "wie ben ik" | Zelden |
@@ -185,8 +185,8 @@ Eenmalig, bij een nieuw project:
 
 ## Het beheerscherm
 Wie het vinkje beheerder heeft (`is_beheerder` in de tabel gebruikers), ziet rechtsboven
-de knop **Beheer**. Bovenaan staan vier keuzeknoppen: **Gebruikers**, **Werkgroepen**,
-**Plekken** en **Back-up**. Die blijven staan als je naar beneden scrollt, zodat je
+de knop **Beheer**. Bovenaan staan vijf keuzeknoppen: **Gebruikers**, **Werkgroepen**,
+**Plekken**, **Projecten** en **Back-up**. Die blijven staan als je naar beneden scrollt, zodat je
 altijd ziet waar je bent en meteen kunt wisselen. Onder **Gebruikers** staan alle
 gebruikers: naam, rol, werkgroepen en de vinkjes "Beheerder" en "Krijgt mail bij
 gevaar". Bij wie de weekmail uit staat, zie je "Krijgt geen weekmail". Wie gestopt
@@ -446,7 +446,7 @@ geen taken en meldingen zijn, en jij de enige gebruiker bent.
 1. Maak bij Supabase een nieuw project (regio Frankfurt, Free). Let op: kies de
    regio zelf en controleer hem meteen bij **Project Settings**. Je kunt hem later
    niet meer wijzigen. (Het huidige echte project staat in Londen.)
-2. Voer in de SQL Editor de bestanden `01` tot en met `33` uit de map `database` uit,
+2. Voer in de SQL Editor de bestanden `01` tot en met `34` uit de map `database` uit,
    in volgorde (zie `database/LEESMIJ.md`). Niet de test- en voorbeeldbestanden.
    Zet vóór `14` eerst `pg_net` aan (zie "E-mail bij een gevaarlijke melding").
    Vergeet `18` niet: zonder dat bestand kan na het inloggen niemand bij de
@@ -826,6 +826,24 @@ Tik op **Beheer** en kies bovenaan **Werkgroepen** of **Plekken**.
 - Vrijwilligers zien een nieuwe plek of werkgroep de volgende keer dat hun lijst
   wordt ververst (bij een tik op Mijn taken of Alle taken).
 - **Onderdelen** (bijv. Hummelhoeve > Nestschommel) zitten nog niet in de app.
+
+## Projecten (in het beheerscherm)
+Tik op **Beheer** en kies bovenaan **Projecten**. Je ziet eerst de lopende en
+daaronder de afgeronde projecten, op alfabet, met het aantal taken (ook gereed en
+vervallen).
+
+- **Toevoegen:** **+ Project toevoegen**. Twee projecten met dezelfde naam kan niet.
+- **Naam wijzigen, afronden of weer openen:** tik op **Wijzigen**.
+- **Verwijderen:** **Wijzigen** > **Verwijderen**. Dat kan alleen als er geen enkele
+  taak bij het project hoort, ook geen gereed gemelde of vervallen taak. Anders:
+  afronden. De database bewaakt dit ook.
+- Vergist? Tik meteen op **Ongedaan maken**.
+- **Wie mag dit?** Elke beheerder, en bestuur en coördinator
+  (`database/34_projecten_beheer.sql`). Bestuur en coördinator kunnen het ook
+  zonder beheerscherm: **+ Nieuw project** in het taakformulier, en **Naam
+  wijzigen** en **Project afronden** op Mijn taken en Alle taken.
+- Krijgt een beheerder "Dit mag je niet doen"? Dan is `34_projecten_beheer.sql`
+  nog niet uitgevoerd.
 
 ## Externe partijen (bijv. Frion, een klusbedrijf)
 Een externe partij is een organisatie van buiten die taken doet op het park. In de

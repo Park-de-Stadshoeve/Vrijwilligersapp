@@ -347,9 +347,9 @@ bestuursvergadering. Het werkt het fijnst op een computer.
 ## Voor de beheerder
 
 Dit deel zie je alleen als je beheerder bent. Tik rechtsboven op **Beheer**.
-Bovenaan staan vier knoppen: **Gebruikers**, **Werkgroepen**, **Plekken** en
-**Back-up**. Terug naar de app? Tik op een knop in het menu onderaan. Beheer
-werkt alleen als je bereik hebt.
+Bovenaan staan vijf knoppen: **Gebruikers**, **Werkgroepen**, **Plekken**,
+**Projecten** en **Back-up**. Terug naar de app? Tik op een knop in het menu
+onderaan. Beheer werkt alleen als je bereik hebt.
 
 ### Iemand toevoegen of wijzigen
 
@@ -418,6 +418,20 @@ Jezelf laten stoppen kan niet. Vraag dat aan de andere beheerder.
   een andere werkgroep.
 - **Toch weer nodig?** Tik op **Wijzigen** en op **Weer aanzetten**.
 
+### Projecten beheren
+
+Een project is een groep taken die bij elkaar horen, zoals een klusochtend.
+
+- **Toevoegen.** Tik op **+ Project toevoegen** en typ de naam. Zet geen namen
+  van mensen in de naam van een project: iedereen kan die lezen.
+- **Naam wijzigen.** Tik op **Wijzigen**. De nieuwe naam staat ook bij de taken.
+- **Project klaar?** Tik op **Wijzigen** en op **Project afronden**. Het staat dan
+  niet meer bij de keuzes; de taken houden hun project.
+- **Toch nog niet klaar?** Onder **Afgerond**: tik op **Wijzigen** en op
+  **Project weer openen**.
+- **Verwijderen** kan alleen als er geen taken bij het project horen. Tik op
+  **Wijzigen** en onderaan op **Verwijderen**.
+
 ### Een externe partij toevoegen
 
 Een externe partij, zoals Frion of een klusbedrijf, is in de app een eigen
@@ -465,6 +479,8 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
   of melding.
 - Onder **Privacy** staat nu dat Brevo, de dienst die onze mails verstuurt, telt
   of mails worden geopend. Daar staat geen naam bij.
+- Knop **Projecten** in het beheerscherm: projecten toevoegen, de naam wijzigen,
+  afronden, weer openen en verwijderen (beheer).
 
 ### Versie 23 december 2026
 

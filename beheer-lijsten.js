@@ -1,37 +1,50 @@
-// Beheerscherm, deel 2: werkgroepen en plekken (alleen voor beheerders).
+// Beheerscherm, deel 2: werkgroepen, plekken en projecten (alleen voor beheerders).
 // Dit bestand wordt geladen door index.html, na beheer.js en vóór app.js.
 //
-// Bovenaan het beheerscherm staan vier keuzeknoppen: Gebruikers |
-// Werkgroepen | Plekken | Back-up. Ze blijven staan als je naar beneden
+// Bovenaan het beheerscherm staan vijf keuzeknoppen: Gebruikers |
+// Werkgroepen | Plekken | Projecten | Back-up. Ze blijven staan als je naar beneden
 // scrollt (stijl.css, .beheer-tabs). Gebruikers en Back-up staan in beheer.js,
-// Werkgroepen en Plekken hier.
+// Werkgroepen, Plekken en Projecten hier.
 //
 // Wat kan er?
 //   - Werkgroepen: toevoegen, naam wijzigen, volgorde (knoppen ▲ en ▼),
 //     uitzetten en weer aanzetten.
 //   - Plekken: toevoegen, naam en standaardwerkgroep wijzigen, volgorde van
 //     de knoppen (▲ en ▼), uitzetten en weer aanzetten.
-//   Verwijderen kan niet: er hangen taken, meldingen en mensen aan. Een
+//   - Projecten: toevoegen, naam wijzigen, afronden en weer openen. Verwijderen
+//     kan alleen als er geen taken bij het project horen. Bestuur en
+//     coördinator kunnen dit (behalve verwijderen) ook op Alle taken (app.js).
+//   Een werkgroep of plek verwijderen kan niet: er hangen taken, meldingen en mensen aan. Een
 //   uitgezette werkgroep of plek verdwijnt uit de keuzes; oude taken en
 //   meldingen houden de naam.
 //
 // Veilig? De database bepaalt wie dit mag (alleen beheerders, regels in
-// database/03_rechten.sql, 16_lijsten_beheer.sql en 17_werkgroep_volgorde.sql).
+// database/03_rechten.sql, 16_lijsten_beheer.sql en 17_werkgroep_volgorde.sql;
+// projecten ook bestuur en coördinator, 34_projecten_beheer.sql).
 
 // Welk deel van het beheerscherm open staat
 let beheerTab = "gebruikers";
 const BEHEER_TABS = {
-  gebruikers: "Gebruikers", werkgroepen: "Werkgroepen", plekken: "Plekken", backup: "Back-up"
+  gebruikers: "Gebruikers", werkgroepen: "Werkgroepen", plekken: "Plekken",
+  projecten: "Projecten", backup: "Back-up"
 };
 
-// De werkgroepen en plekken zoals laatst opgehaald (ook de uitgezette)
-let beheerLijsten = { werkgroepen: [], plekken: [] };
+// Per soort: het woord op het scherm, "Nieuwe" of "Nieuw", en de tabel in de
+// database (zo heet de lijst ook in beheerLijsten).
+const LIJST_SOORTEN = {
+  werkgroep: { woord: "werkgroep", nieuw: "Nieuwe", tabel: "werkgroepen" },
+  plek:      { woord: "plek",      nieuw: "Nieuwe", tabel: "plekken" },
+  project:   { woord: "project",   nieuw: "Nieuw",  tabel: "projecten" }
+};
+
+// De lijsten zoals laatst opgehaald (ook wat uitgezet of afgerond is)
+let beheerLijsten = { werkgroepen: [], plekken: [], projecten: [] };
 
 // Wanneer de laatste back-up is gemaakt (null = nooit, of niet op te halen).
 // Wordt bij elk beheerscherm opnieuw opgehaald, voor de waarschuwing bovenaan.
 let laatsteBackupDatum = null;
 
-// De vier keuzeknoppen bovenaan het beheerscherm
+// De vijf keuzeknoppen bovenaan het beheerscherm
 function maakBeheerTabs() {
   const kiezer = document.createElement("div");
   kiezer.className = "kiezer beheer-tabs";
@@ -59,7 +72,7 @@ function maakBeheerBovenkant() {
   return delen;
 }
 
-// Opent het tabblad Werkgroepen of Plekken (toonBeheer in beheer.js roept dit aan)
+// Opent het tabblad Werkgroepen, Plekken of Projecten (toonBeheer in beheer.js roept dit aan)
 async function toonLijstenBeheer() {
   const inhoud = document.getElementById("inhoud");
   const laden = document.createElement("p");
@@ -71,7 +84,7 @@ async function toonLijstenBeheer() {
     // Tegelijk: de lijsten en de datum van de laatste back-up (voor de waarschuwing)
     [beheerLijsten, laatsteBackupDatum] = await Promise.all([haalBeheerLijstenOp(), haalLaatsteBackupOp()]);
   } catch (fout) {
-    console.warn("Werkgroepen en plekken ophalen mislukt:", fout);
+    console.warn("Lijsten voor het beheerscherm ophalen mislukt:", fout);
     if (huidigScherm !== "beheer") return;
     const melding = document.createElement("p");
     melding.className = "uitleg-bovenaan";
@@ -84,23 +97,36 @@ async function toonLijstenBeheer() {
   }
   if (huidigScherm !== "beheer") return;   // intussen een ander scherm gekozen
   if (beheerTab === "werkgroepen") toonWerkgroepenLijst();
+  else if (beheerTab === "projecten") toonProjectenLijst();
   else toonPlekkenLijst();
 }
 
-// Alle werkgroepen en plekken, ook de uitgezette
+// Alle werkgroepen, plekken en projecten, ook wat uitgezet of afgerond is.
+// Bij elk project komt de status van de taken mee (taken(status)), om ze te tellen.
 async function haalBeheerLijstenOp() {
   const stopper = new AbortController();
   const wekker = setTimeout(() => stopper.abort(), WACHTTIJD_DATABASE);
   try {
-    const [werkgroepen, plekken] = await Promise.all([
+    const [werkgroepen, plekken, projecten] = await Promise.all([
       database.from("werkgroepen").select("id, naam, actief, volgorde")
         .order("volgorde", { nullsFirst: false }).order("id").abortSignal(stopper.signal),
       database.from("plekken").select("id, naam, standaard_werkgroep, volgorde, actief")
-        .order("volgorde").order("id").abortSignal(stopper.signal)
+        .order("volgorde").order("id").abortSignal(stopper.signal),
+      database.from("projecten").select("id, naam, actief, taken(status)")
+        .order("naam").abortSignal(stopper.signal)
     ]);
     if (werkgroepen.error) throw werkgroepen.error;
     if (plekken.error) throw plekken.error;
-    return { werkgroepen: werkgroepen.data, plekken: plekken.data };
+    if (projecten.error) throw projecten.error;
+    return {
+      werkgroepen: werkgroepen.data,
+      plekken: plekken.data,
+      projecten: projecten.data.map(p => ({
+        id: p.id, naam: p.naam, actief: p.actief,
+        aantalTaken: p.taken.length,
+        openTaken: p.taken.filter(taak => taak.status === "open").length
+      }))
+    };
   } finally {
     clearTimeout(wekker);
   }
@@ -266,8 +292,101 @@ async function verplaatsPlek(plek, omhoog) {
 }
 
 
+// ===== PROJECTEN (later-lijst 55) =====
+
+function toonProjectenLijst() {
+  const inhoud = document.getElementById("inhoud");
+  inhoud.replaceChildren(...maakBeheerBovenkant());
+  inhoud.append(maakHoofdKnop("+ Project toevoegen", () => openLijstFormulier("project", null)));
+
+  const lopend = beheerLijsten.projecten.filter(p => p.actief);
+  const afgerond = beheerLijsten.projecten.filter(p => !p.actief);
+  inhoud.append(maakBeheerKop("Lopende projecten (" + lopend.length + ")"));
+  lopend.forEach(p => inhoud.append(maakProjectKaart(p)));
+  if (afgerond.length > 0) {
+    inhoud.append(maakBeheerKop("Afgerond (" + afgerond.length + ")"));
+    afgerond.forEach(p => inhoud.append(maakProjectKaart(p)));
+  }
+}
+
+function maakProjectKaart(project) {
+  const kaart = document.createElement("article");
+  kaart.className = "taak";
+  const naam = document.createElement("h2");
+  naam.textContent = project.naam;
+  const details = document.createElement("p");
+  details.className = "details";
+  details.textContent = project.aantalTaken === 0
+    ? "Geen taken"
+    : telTaken(project.aantalTaken) + ", waarvan " + project.openTaken + " open";
+  kaart.append(naam, details);
+  if (!project.actief) kaart.append(maakLabel("Afgerond"));
+  kaart.append(maakTweedeKnop("Wijzigen", () => openLijstFormulier("project", project)));
+  return kaart;
+}
+
+// "1 taak" of "8 taken"
+function telTaken(aantal) {
+  return aantal + (aantal === 1 ? " taak" : " taken");
+}
+
+// Onderaan het formulier van een bestaand project: afronden of weer openen, en
+// verwijderen. Verwijderen kan alleen zonder taken; anders staat er waarom niet.
+function maakProjectKnoppen(project) {
+  const deel = document.createElement("div");
+  deel.append(project.actief
+    ? maakTweedeKnop("Project afronden", () => zetLijstItemAan("project", project, false))
+    : maakTweedeKnop("Project weer openen", () => zetLijstItemAan("project", project, true)));
+  if (project.aantalTaken === 0) {
+    const weg = maakTweedeKnop("Verwijderen", () => verwijderProjectBeheer(project));
+    weg.classList.add("knop-stoppen");
+    deel.append(weg);
+  } else {
+    const uitleg = document.createElement("p");
+    uitleg.className = "details";
+    uitleg.textContent = "Verwijderen kan niet, want er " +
+      (project.aantalTaken === 1 ? "hoort " : "horen ") + telTaken(project.aantalTaken) + " bij dit project.";
+    deel.append(uitleg);
+  }
+  return deel;
+}
+
+// Verwijdert een project zonder taken. "Ongedaan maken" maakt het opnieuw aan.
+// Heeft iemand er intussen een taak aan gekoppeld, dan weigert de database.
+async function verwijderProjectBeheer(project) {
+  let nietLeeg = false;
+  const antwoord = await stuurNaarDatabase(async signaal => {
+    const uitkomst = await database.from("projecten").delete().eq("id", project.id).select("id").abortSignal(signaal);
+    // 23503 = er verwijst nog een taak naar dit project
+    nietLeeg = Boolean(uitkomst.error) && uitkomst.error.code === "23503";
+    return uitkomst;
+  });
+  if (nietLeeg) {
+    lijstFormulier = null;
+    await naLijstWijziging();
+    toonMelding("Er hoort nu een taak bij " + project.naam + ". Het project blijft staan.");
+    return;
+  }
+  if (!antwoord.gelukt) return;
+  if (antwoord.data.length === 0) {
+    toonMelding("Dit project kon niet worden verwijderd. Ververs het scherm.");
+    return;
+  }
+  // Stond dit project gekozen op Mijn taken of Alle taken? Dan weer alle projecten.
+  if (gekozenProjectId === project.id) gekozenProjectId = null;
+  lijstFormulier = null;
+  await naLijstWijziging();
+  toonMelding("Verwijderd: " + project.naam, async () => {
+    const terug = await stuurNaarDatabase(signaal =>
+      database.from("projecten").insert({ naam: project.naam, actief: project.actief })
+        .select("id").single().abortSignal(signaal));
+    if (terug.gelukt) { await naLijstWijziging(); toonMelding("Teruggezet: " + project.naam); }
+  });
+}
+
+
 // ===== FORMULIER (toevoegen en wijzigen) =====
-// Eén formulier voor werkgroepen en plekken. soort = "werkgroep" of "plek".
+// Eén formulier voor alle drie. soort = "werkgroep", "plek" of "project".
 
 let lijstFormulier = null;   // null = er staat geen formulier open
 
@@ -286,14 +405,17 @@ function toonLijstFormulier() {
   huidigScherm = "lijst-formulier";
   const formulier = lijstFormulier;
   const isPlek = formulier.soort === "plek";
-  const woord = isPlek ? "plek" : "werkgroep";
+  const isProject = formulier.soort === "project";
+  const { woord, nieuw } = LIJST_SOORTEN[formulier.soort];
   document.getElementById("titel").textContent =
-    (formulier.item ? "Wijzigen: " : "Nieuwe ") + woord;
+    (formulier.item ? "Wijzigen: " : nieuw + " ") + woord;
   const inhoud = document.getElementById("inhoud");
   inhoud.replaceChildren();
 
-  inhoud.append(maakInvoerVeld("Naam van de " + woord, "tekst", formulier.naam,
-    waarde => { formulier.naam = waarde; }));
+  const naamVeld = maakInvoerVeld("Naam van " + (isProject ? "het " : "de ") + woord, "tekst", formulier.naam,
+    waarde => { formulier.naam = waarde; });
+  if (isProject) naamVeld.querySelector("input").maxLength = PROJECT_NAAM_MAX;   // staat in app.js
+  inhoud.append(naamVeld);
 
   // Plek: welke werkgroep hoort er meestal bij? (wordt alvast ingevuld bij "Maak taak")
   if (isPlek) {
@@ -320,7 +442,9 @@ function toonLijstFormulier() {
   inhoud.append(maakTweedeKnop("Annuleren", () => { lijstFormulier = null; toonBeheer(); }));
 
   // Uitzetten of weer aanzetten: apart, helemaal onderaan
-  if (formulier.item) {
+  if (formulier.item && isProject) {
+    inhoud.append(maakProjectKnoppen(formulier.item));
+  } else if (formulier.item) {
     if (formulier.item.actief) {
       const uit = maakTweedeKnop("Uitzetten", () => zetLijstItemAan(formulier.soort, formulier.item, false));
       uit.classList.add("knop-stoppen");
@@ -336,18 +460,21 @@ function toonLijstFormulier() {
 async function slaLijstItemOp() {
   const formulier = lijstFormulier;
   const isPlek = formulier.soort === "plek";
-  const tabel = isPlek ? "plekken" : "werkgroepen";
-  const lijst = isPlek ? beheerLijsten.plekken : beheerLijsten.werkgroepen;
+  const isProject = formulier.soort === "project";
+  const { woord, tabel } = LIJST_SOORTEN[formulier.soort];
+  const lijst = beheerLijsten[tabel];
   const fout = document.getElementById("lijst-fout");
   const naam = formulier.naam.trim();
 
   if (!naam) { fout.textContent = "Vul een naam in."; return; }
   // Twee keer dezelfde naam mag niet (ook niet met andere hoofdletters)
-  const dubbel = lijst.find(x => x.naam.toLowerCase() === naam.toLowerCase()
+  const dubbel = lijst.find(x => x.naam.trim().toLowerCase() === naam.toLowerCase()
                               && (!formulier.item || x.id !== formulier.item.id));
   if (dubbel) {
-    fout.textContent = "Er is al een " + (isPlek ? "plek" : "werkgroep") + " met deze naam" +
-                       (dubbel.actief ? "." : " (uitgezet). Zet die weer aan in plaats van een nieuwe te maken.");
+    fout.textContent = "Er is al een " + woord + " met deze naam" +
+      (dubbel.actief ? "."
+        : isProject ? " (afgerond). Open dat project weer, of kies een andere naam."
+        : " (uitgezet). Zet die weer aan in plaats van een nieuwe te maken.");
     return;
   }
 
@@ -359,7 +486,8 @@ async function slaLijstItemOp() {
 
   if (!formulier.item) {
     // Nieuw. Een nieuwe plek of werkgroep komt onderaan de volgorde.
-    rij.volgorde = Math.max(0, ...lijst.map(x => x.volgorde || 0)) + 10;
+    // (Projecten staan op alfabet en hebben geen volgorde.)
+    if (!isProject) rij.volgorde = Math.max(0, ...lijst.map(x => x.volgorde || 0)) + 10;
     const antwoord = await stuurNaarDatabase(signaal =>
       database.from(tabel).insert(rij).select("id").single().abortSignal(signaal));
     if (!antwoord.gelukt) { if (knop) knop.disabled = false; return; }
@@ -391,7 +519,7 @@ async function slaLijstItemOp() {
 
 // Uitzetten (aan = false) of weer aanzetten (aan = true), met Ongedaan maken
 async function zetLijstItemAan(soort, item, aan) {
-  const tabel = soort === "plek" ? "plekken" : "werkgroepen";
+  const { tabel } = LIJST_SOORTEN[soort];
 
   // Bij een werkgroep uitzetten: eerst tellen wat eraan hangt, voor de waarschuwing
   let waarschuwing = "";
@@ -408,10 +536,18 @@ async function zetLijstItemAan(soort, item, aan) {
     if (delen.length > 0) waarschuwing = " Let op: nog " + delen.join(", ") + ".";
   }
 
+  // Project afronden terwijl er nog open taken zijn? Zeg dat erbij.
+  if (soort === "project" && !aan && item.openTaken > 0) {
+    waarschuwing = " Let op: nog " + item.openTaken + (item.openTaken === 1 ? " open taak." : " open taken.");
+  }
+  const gedaan = soort === "project"
+    ? (aan ? "Loopt weer: " : "Afgerond: ")
+    : (aan ? "Weer aangezet: " : "Uitgezet: ");
+
   if (!await wijzigLijstItem(tabel, item.id, { actief: aan })) return;
   lijstFormulier = null;
   await naLijstWijziging();
-  toonMelding((aan ? "Weer aangezet: " : "Uitgezet: ") + item.naam + "." + waarschuwing, async () => {
+  toonMelding(gedaan + item.naam + "." + waarschuwing, async () => {
     if (await wijzigLijstItem(tabel, item.id, { actief: !aan })) {
       await naLijstWijziging();
       toonMelding("Teruggezet: " + item.naam);
@@ -419,7 +555,7 @@ async function zetLijstItemAan(soort, item, aan) {
   });
 }
 
-// Wijzigt één werkgroep of plek. Geeft true als het gelukt is.
+// Wijzigt één werkgroep, plek of project. Geeft true als het gelukt is.
 async function wijzigLijstItem(tabel, id, wijziging) {
   const antwoord = await stuurNaarDatabase(signaal =>
     database.from(tabel).update(wijziging).eq("id", id).select("id").abortSignal(signaal));

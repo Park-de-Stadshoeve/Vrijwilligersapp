@@ -59,6 +59,7 @@ const HULP_VOOR_BEHEERDER = {
                   "Iedereen een mail sturen", "Een externe partij toevoegen"],
   "werkgroepen": ["Werkgroepen en plekken", "Een externe partij toevoegen"],
   "plekken":     ["Werkgroepen en plekken"],
+  "projecten":   ["Projecten beheren"],
   "backup":      ["Back-up maken"]
 };
 const BEHEER_SCHERMEN = ["beheer", "gebruiker-formulier", "herstel", "lijst-formulier"];

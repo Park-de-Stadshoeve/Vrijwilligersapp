@@ -270,13 +270,13 @@ de app omzeilt, krijgt niets te zien wat niet mag.
 | Wat | Vrijwilliger | Bestuur en coördinator |
 |---|---|---|
 | Werkgroepen, plekken en onderdelen zien | ja | ja |
-| Beheerscherm (gebruikers, werkgroepen, plekken, onderdelen) | alleen met vinkje is_beheerder | alleen met vinkje is_beheerder |
+| Beheerscherm (gebruikers, werkgroepen, plekken, projecten, onderdelen) | alleen met vinkje is_beheerder | alleen met vinkje is_beheerder |
 | Taken zien | alle (sinds 29_externen.sql, besluit december 2026) | alle |
 | Taak aanmaken | alleen open, voor een eigen werkgroep die meedoet, op eigen naam of op niemands naam, zonder project of herhaling (25_vrijwilliger_taak.sql); een foto bij de taak mag, alleen een eigen foto (26_foto_bij_taak.sql) | ja |
 | Eigen nieuwe taak weghalen (Ongedaan maken) | alleen binnen 10 minuten na aanmaken, zolang open | ja, zolang open |
 | Taak wijzigen | nee | ja |
 | Namen van projecten zien | ja, alle | ja |
-| Project aanmaken, wijzigen of afronden | nee | ja |
+| Project aanmaken, wijzigen, afronden of verwijderen (verwijderen alleen zonder taken) | alleen met vinkje is_beheerder (34_projecten_beheer.sql) | ja |
 | Taak oppakken ("Ik doe dit") of teruggeven | alleen voor zichzelf, eigen werkgroepen | ja, aan iedereen |
 | Gereed melden, heropenen, foto aanpassen | taken van eigen werkgroepen en taken op eigen naam (mag_taak_bewerken) | ja |
 | Melding doen | ja | ja |

@@ -32,7 +32,7 @@ async function toonBeheer() {
   document.getElementById("titel").textContent = "Beheer";
   markeerMenu("beheer");   // geen knop in het menu onderaan is dan gekleurd
 
-  // Back-up staat verderop in dit bestand, Werkgroepen en Plekken in beheer-lijsten.js
+  // Back-up staat verderop in dit bestand, de andere lijsten in beheer-lijsten.js
   if (beheerTab === "backup") { await toonBackupScherm(); return; }
   if (beheerTab !== "gebruikers") { await toonLijstenBeheer(); return; }
 
