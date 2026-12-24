@@ -338,6 +338,15 @@ week. Ook als er niets te melden is, gaat er een mail weg, met die zin erin.
   kaartje pas na het inloggen, en alleen als je het mag zien. Op de iPhone opent
   de link in Safari en niet in de app op het beginscherm; dat bepaalt Apple. Daarom
   staat onderaan de mail dat je ook kunt zoeken op het nummer.
+- **Vreemde links in de mails** (met `sendibt3.com` erin): dat is normaal. Brevo
+  vervangt elke link door een eigen link, telt de tik en stuurt je door naar de
+  app. Dat geldt voor alle mails die de app via Brevo stuurt. Helemaal uitzetten
+  kan niet met een gratis account. Wel staat **Anonymous email tracking** aan
+  (sinds 24 december 2026): Brevo > je naam rechtsboven > **Settings** >
+  **Automations** > **Transactional emails** > **Tracking**. Laat dat aan staan,
+  want in de privacytekst staat dat er geen naam bij de tellingen staat. DEV en
+  PROD gebruiken hetzelfde Brevo-account, dus het geldt voor allebei. Maak je
+  ooit een nieuw Brevo-account, zet het daar dan ook aan.
 - **Proefmail:** Beheer > **Gebruikers** > helemaal onderaan **Weekmail bekijken**.
   Kies van wie je het overzicht wilt zien en tik op **✉ Proefmail naar mezelf**. De
   mail gaat altijd naar je eigen adres; de persoon zelf krijgt niets. De afmeldlink

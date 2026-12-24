@@ -1418,11 +1418,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Getest in de browser met nep-database (375 px: Mijn taken, Alle taken en
   Meldingen, nieuwe plek, uitgezette plek met en zonder taken, leeg project,
   extern). Het gebaar zelf is op een computer niet te testen. Testversie door
-  eigenaar goedgekeurd; samengevoegd (23 december 2026). Nog navragen bij de
-  melder of het op de Android-telefoon nu goed gaat. De eigenaar vraagt na of de melder een draaiend rondje
-  zag; gebeurde het na het wisselen naar een andere app of de camera, dan ook
-  de ingevulde tekst tijdelijk op het toestel bewaren (wissen na versturen,
-  Annuleren en uitloggen).
+  eigenaar goedgekeurd; samengevoegd (23 december 2026). Punt 56
+  bevestigd (24 december 2026): het formulier werkt nu goed. De ingevulde tekst
+  tijdelijk op het toestel bewaren is dus niet nodig. Pakket L is klaar.
 
 - Vanuit de weekmail naar een taak of melding (later-lijst 53, pakket E, 24
   december 2026; branch weekmail-links). Besluit eigenaar: met een zin over de
@@ -1441,8 +1439,18 @@ Klaar (inloggen, taken en meldingen werken met de database):
   inlogscherm) en de mailopmaak met verzonnen gegevens. Testversie en
   proefmail door eigenaar goedgekeurd; samengevoegd (24 december 2026). Versie 24
   december 2026. NOG TE DOEN door de eigenaar: functie weekmail in PROD plakken,
-  vóór de eerste weekmail (donderdag 31 december). Niet apart teruggemeld: of
-  Brevo de links vervangt door eigen volglinks, en de test op een iPhone.
+  vóór de eerste weekmail (donderdag 31 december). Nog niet
+  teruggemeld: de test op een iPhone, en of de link op Android in de app opent
+  (door de omweg via Brevo misschien in de browser; dan geldt de iPhone-zin voor
+  alle telefoons). De eigenaar laat Android door een vrijwilliger testen.
+  Volglinks: Brevo vervangt alle links door sendibt3.com (gezien in PROD, 24
+  december 2026). Uitzetten kan alleen bij Enterprise; de eigenaar heeft
+  Anonymous email tracking aangezet (24 december 2026; DEV en PROD hebben
+  samen één Brevo-account). Zin in de privacytekst
+  (HANDLEIDING.md) en uitleg in BEHEER.md (Weekmail). Advies: niet overstappen
+  naar een andere maildienst (bijv. Mailjet), tenzij mensen de links niet
+  vertrouwen of mails in de spam komen. LET OP: plak geen links uit een echte
+  mail in een chat; de afmeldlink heeft een persoonlijke code.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
