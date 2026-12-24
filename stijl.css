@@ -127,19 +127,20 @@ main {
 .kiezer button[aria-pressed="true"] { background: var(--knop); color: var(--knop-tekst); border-color: var(--knop-tekst); font-weight: bold; }
 
 /* Keuzeknoppen bovenaan het beheerscherm (Gebruikers, Werkgroepen, Plekken,
-   Back-up). Ze blijven staan als je naar beneden scrollt ("sticky"), net onder
+   Projecten, Back-up). Ze blijven staan als je naar beneden scrollt ("sticky"), net onder
    de kopbalk; --kopbalk-hoogte meet app.js. Op een telefoon
-   twee rijen van twee, op een breder scherm vier naast elkaar. De achtergrond
+   twee rijen (drie en twee), op een breder scherm vijf naast elkaar. De achtergrond
    is dicht, zodat de kaartjes er onderdoor schuiven. */
 .beheer-tabs {
   position: sticky; top: var(--kopbalk-hoogte, 76px); z-index: 1;
-  display: grid; grid-template-columns: 1fr 1fr;
+  display: grid; grid-template-columns: repeat(3, 1fr);
   background: var(--achtergrond);
   margin: -16px 0 16px; padding: 12px 0;   /* -16px: sluit aan op de kopbalk */
   border-bottom: 1px solid var(--rand);
 }
-@media (min-width: 560px) {
-  .beheer-tabs { grid-template-columns: repeat(4, 1fr); }
+.beheer-tabs button { padding: 0 4px; }   /* smaller, zodat er drie op een rij passen */
+@media (min-width: 640px) {
+  .beheer-tabs { grid-template-columns: repeat(5, 1fr); }
 }
 
 /* Knop "+ Nieuwe taak" (Mijn taken en Werkgroep, alleen bestuur en

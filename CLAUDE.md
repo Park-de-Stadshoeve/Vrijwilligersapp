@@ -1400,9 +1400,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   2026): SQL 30 t/m 33, functies beheer, gevaar-mail en weekmail.
   Samengevoegd met main (23 december 2026). Supabase heeft bij een functie
   geen tabblad Details meer, maar Overview, Logs, Code en Settings;
-  BEHEER.md aangepast. NOG TE DOEN door de eigenaar: proefmail in PROD met
-  de afmeldlink, en daarna pg_cron aan en cron.schedule (advies: na
-  donderdag 24 december 12 uur, dan gaat de eerste mail op 31 december).
+  BEHEER.md aangepast. Automatisch versturen
+  staat AAN in PROD (eigenaar, 24 december 2026 's avonds: pg_cron en
+  cron.schedule; cron.job toont weekmail, active = true). Eerste weekmail:
+  donderdag 31 december 2026 rond 8 uur. Dan nakijken: Edge Functions >
+  weekmail > Logs ("N van N verstuurd").
 
 - Pakket L, kleine verbeteringen (later-lijst 54 en 56, feedback bestuurslid,
   23 december 2026; branch pakket-l). Geen databasewijziging.
@@ -1425,8 +1427,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
 - Vanuit de weekmail naar een taak of melding (later-lijst 53, pakket E, 24
   december 2026; branch weekmail-links). Besluit eigenaar: met een zin over de
   iPhone onderaan de mail (een link kan daar geen app op het beginscherm openen;
-  dat bepaalt Apple. Eén forumbericht zegt dat het sinds iOS 26 wel kan: nog
-  testen; klopt dat, dan kan de zin weg). Edge Function weekmail: de titel van
+  dat bepaalt Apple. Getest door de eigenaar, 24 december 2026: de link opent
+  in Safari, dus de zin blijft). Edge Function weekmail: de titel van
   elke taak en melding is een link (maakAppLink: APP_ADRES + ?taak=17 of
   ?melding=45; ongeldig adres = mail zonder links), ook in de tekstversie; de
   regels voor het bestuur niet (aantallen). app.js: taakUitLink en
@@ -1438,9 +1440,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   gereed, vervallen, extern, onbekend nummer, meldingen; nummer blijft op het
   inlogscherm) en de mailopmaak met verzonnen gegevens. Testversie en
   proefmail door eigenaar goedgekeurd; samengevoegd (24 december 2026). Versie 24
-  december 2026. NOG TE DOEN door de eigenaar: functie weekmail in PROD plakken,
-  vóór de eerste weekmail (donderdag 31 december). Nog niet
-  teruggemeld: de test op een iPhone, en of de link op Android in de app opent
+  december 2026. Functie weekmail in PROD geplakt; links in de proefmail werken
+  (eigenaar, 24 december 2026). Nog niet
+  teruggemeld: of de link op Android in de app opent
   (door de omweg via Brevo misschien in de browser; dan geldt de iPhone-zin voor
   alle telefoons). De eigenaar laat Android door een vrijwilliger testen.
   Volglinks: Brevo vervangt alle links door sendibt3.com (gezien in PROD, 24
@@ -1451,6 +1453,35 @@ Klaar (inloggen, taken en meldingen werken met de database):
   naar een andere maildienst (bijv. Mailjet), tenzij mensen de links niet
   vertrouwen of mails in de spam komen. LET OP: plak geen links uit een echte
   mail in een chat; de afmeldlink heeft een persoonlijke code.
+
+- Projecten in het beheerscherm (later-lijst 55, pakket G, 24 december 2026;
+  branch projecten-beheer). database/34_projecten_beheer.sql: regels op
+  projecten voor aanmaken, wijzigen en verwijderen nu is_bestuur of
+  is_beheerder; trigger project_afronden: afronden kan pas als alle taken
+  gereed of vervallen zijn (besluit eigenaar 24 december 2026; geldt ook voor de
+  knop op Mijn taken en Alle taken, tekst afrondenKanNiet in app.js; een taak
+  daarna weer openen laat het project afgerond); test_34 (10 tests). beheer-lijsten.js: vijfde knop Projecten
+  (toonProjectenLijst; lopend en afgerond, op alfabet, met aantal taken via
+  taken(status)), zelfde formulier als werkgroepen en plekken (LIJST_SOORTEN),
+  maakProjectKnoppen (afronden, weer openen, verwijderen; met taken staat er
+  waarom het niet kan), verwijderProjectBeheer (23503 = er is intussen een taak
+  aan gekoppeld; Ongedaan maken maakt het project opnieuw aan, met een nieuw
+  nummer). stijl.css: .beheer-tabs drie per rij op de telefoon, vijf vanaf
+  640 px. hulp.js en HANDLEIDING.md (Projecten beheren), BEHEER.md, DATABASE.md,
+  LEESMIJ.md. De knoppen op Alle taken en in het taakformulier blijven.
+  Op het kaartje naast Wijzigen "Taken bekijken" (bekijkProjectTaken, eigen wens): Alle
+  taken met dat project en alle werkgroepen; zonder open taken staan Gereed en
+  Vervallen open.
+  Gevonden op de testversie: een nieuw project stond niet in het taakformulier
+  zolang haalTakenOp nog bezig was (of als het op een ander toestel was gemaakt).
+  Opgelost: neemLijstenOver (beheer-lijsten.js, ook voor plekken en werkgroepen)
+  en verversProjecten (app.js) bij het openen van het taakformulier. Getest in
+  PGlite (34 twee keer; test_19, 20, 24, 25 en 34 goed; vóór 34 geweigerd) en in de
+  browser met nep-database (375 en 700 px: toevoegen, dubbele naam, wijzigen,
+  afronden, weer openen, verwijderen, telkens Ongedaan maken; werkgroepen en
+  plekken werken nog). Testversie door
+  eigenaar goedgekeurd; 34 in PROD uitgevoerd (controle klopt). Samengevoegd (24
+  december 2026; versie blijft 24 december 2026). Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
@@ -1539,7 +1570,7 @@ proef" of "in de proef navragen" staat, lees: na of tijdens het eerste gebruik.
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 33 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 34 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1648,7 +1679,6 @@ getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
 (Nu/Later en terugkerende taken), pakket C (menu), pakket D
 (huisstijl), pakket I (handleidingen), pakket K (printen en overzichten)
 en pakket L (kleine verbeteringen: punt 54 en 56) zijn gebouwd.
-Advies volgorde: eerst punt 55.
 
 #### Pakket E: berichten aan mensen
 Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
@@ -1745,18 +1775,6 @@ samen met of na punt 9: allebei foto's, back-up en bewaren).
     scan-app als één PDF naar SharePoint, en bij gereed melden een
     opmerking; of drie terugkerende taken (blad 1, 2 en 3). Vervalt
     grotendeels voor de speeltuin als punt 36 (checklist in de app) er komt.
-- **55.** Projecten beheren in het beheerscherm (feedback bestuurslid,
-    december 2026): knop "Projecten" naast Werkgroepen en Plekken, met
-    toevoegen, naam wijzigen, afronden en weer openen. Verwijderen alleen als
-    er geen taken bij het project horen. Besluit eigenaar (23 december 2026):
-    het beheerscherm komt erbij; de knoppen op Alle taken en "+ Nieuw project"
-    in het taakformulier blijven, want niet elk bestuurslid is beheerder.
-    Besluit eigenaar (23 december 2026): elke beheerder mag projecten maken en
-    wijzigen, ook zonder de rol bestuur of coördinator. Nu mag dat in de
-    database alleen met is_bestuur (19_projecten.sql), dus er is een nieuw
-    SQL-bestand nodig: is_bestuur of is_beheerder bij aanmaken, wijzigen en
-    verwijderen, met een test. Eerst DEV, dan PROD, dan pas samenvoegen. Mag
-    los van punt 9 en eerder.
 
 #### Pakket H: speeltuincontrole
 Nieuwe, zesde functie (valt buiten de vijf functies bovenaan dit bestand,
@@ -1857,6 +1875,8 @@ Details per punt in de Stand van zaken.
     formulier raakte kwijt).
 - **53.** Vanuit de weekmail direct naar een taak of melding (?taak=17,
     ?melding=45).
+- **55.** Projecten beheren in het beheerscherm (knop "Projecten"), ook door een
+    beheerder zonder bestuursrol.
 - **4, 12, 49, 50, 51.** Losse berichten over taken en meldingen: gebouwd als één
     weekmail op donderdagochtend. In het gebruik navragen of iemand toch een
     los bericht mist.
