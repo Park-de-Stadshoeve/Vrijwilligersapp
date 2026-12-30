@@ -1504,15 +1504,13 @@ Klaar (inloggen, taken en meldingen werken met de database):
   taken_met_melding in plaats van de embed. afdrukken.js: één regel per taak.
   Getest: PGlite (35 twee keer; test_35 goed; oudere tests vóór en na 35 gelijk;
   back-up terugzetten nieuw en oud) en in de browser met nep-database (375 px).
-  Nog niet getest in een echte Supabase.
   Daarna (eigen wens, 30 december 2026): op Meldingen vier groepen: "Nieuw (N)"
   altijd open bovenaan, daaronder dichtgeklapt "Taak loopt (N)" (Taak gemaakt en
   Toegewezen, gevaarlijk eerst), Gereed en Geen actie nodig (meldingGroep,
   maakMeldingGroep, meldingGroepOpen). Na Maak taak klapt Taak loopt open.
   Lijst afdrukken volgt dezelfde groepen.
-  VOLGORDE: 35 + test_35 in DEV, testversie, 35 in PROD, dan pas samenvoegen (de
-  app vraagt taken_met_melding op); APP_VERSIE en Wat is er nieuw staan op 30
-  december 2026, bij samenvoegen op een andere dag aanpassen.
+  DEV: alles goed volgens de eigenaar. 35 in PROD uitgevoerd. Samengevoegd (30
+  december 2026). Versie 30 december 2026.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
@@ -1833,18 +1831,14 @@ en punt 1 (terugkerende taken).
 #### Pakket J: meldingen en taken
 Suggesties van een bestuurslid (december 2026). Raakt het scherm
 Meldingen, het taakformulier en de koppeling melding-taak (tabellen
-meldingen en taken, taak_uit_melding, meldingen_met_status). De kleine
-punten 41-43 zijn gebouwd; punt 40 is gebouwd op branch meer-taken en moet nog
-getest en samengevoegd worden (zie Stand van zaken).
-- **40.** Meer taken uit één melding (max 3). Voorbeeld: defecte
-    cameramast, taak 1 noodreparatie door Klussen, taak 2 bedieningsluik
-    bestellen door het bestuur. Nu zit een melding aan één taak vast
-    (kolom meldingen.taak) en de status van de melding volgt die taak.
-    Werk: koppeling omdraaien of een koppeltabel, status van de melding
-    bepalen uit meerdere taken (bijv. Gereed pas als alle taken gereed
-    zijn), taak_uit_melding, "Weer openen"/"Geen actie nodig", back-up en
-    terugzetten. Tot die tijd: tweede taak met de hand maken met "zie M50"
-    in de omschrijving.
+meldingen en taken, taak_uit_melding, meldingen_met_status). De
+punten 40-43 zijn gebouwd; alleen punt 57 is nog open.
+- **57.** Vervallen taak weer openen: ook de melding weer koppelen (gevonden
+    bij punt 40, 30 december 2026). Nu koppelt alleen Ongedaan maken direct
+    na het vervallen de melding weer; "Weer openen" onder Vervallen doet dat
+    niet. De melding kan dan Gereed zijn terwijl die taak open staat. Werk:
+    bij het vervallen onthouden uit welke melding de taak kwam. Wacht op een
+    besluit van de eigenaar.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.
@@ -1909,6 +1903,8 @@ Details per punt in de Stand van zaken.
     ?melding=45).
 - **55.** Projecten beheren in het beheerscherm (knop "Projecten"), ook door een
     beheerder zonder bestuursrol.
+- **40.** Meer taken uit één melding (hooguit 3; pas Gereed als alle taken gereed
+    zijn), en op Meldingen de groepen Nieuw en Taak loopt.
 - **4, 12, 49, 50, 51.** Losse berichten over taken en meldingen: gebouwd als één
     weekmail op donderdagochtend. In het gebruik navragen of iemand toch een
     los bericht mist.
