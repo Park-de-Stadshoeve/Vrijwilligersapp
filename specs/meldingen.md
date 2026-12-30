@@ -128,7 +128,7 @@ bestand (`database/test_…`).
 ## Bekende gaten
 - **MEL-11 heeft geen test.** De regel staat wel in de database (03, "afhandelen:
   bestuur").
-- **test_03 en test_04 zijn deels verouderd:** ze verwachten nog dat een vrijwilliger
+- **test_03 (1, 2, 4 en 6) en test_04 (1 en 3) zijn verouderd:** ze verwachten nog dat een vrijwilliger
   alleen taken, meldingen en foto's van de eigen werkgroep ziet. Sinds SQL 29 is dat
   bewust ruimer.
 - Na slecht bereik kan het een minuut of twee duren voordat versturen weer lukt. De

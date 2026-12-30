@@ -143,6 +143,15 @@ en punt 1 (terugkerende taken).
     Mogelijke kleine eerste stap: een terugkerende taak "Speeltuincontrole"
     (elke maand) met de papieren lijst als foto bij gereed melden.
 
+#### Pakket M: tegelijk werken aan taken
+Raakt het taakformulier, Oppakken en de rechten van taken (`specs/taken.md`).
+- **58.** Wijzigen kan iemands taak wegnemen (gevonden bij het schrijven van de spec,
+    30 december 2026). Heeft het bestuur Wijzigen open en pakt een vrijwilliger de taak
+    intussen op, dan zet Opslaan de oude naam of niemand terug, zonder waarschuwing.
+    Idee: weigeren als de taak intussen veranderd is, met een duidelijke zin en de
+    ingevulde tekst behouden. Meteen meenemen: twee mensen die precies tegelijk op Ik
+    doe dit tikken (taak_oppakken zonder "for update").
+
 ### Gebouwd
 Details per punt in GESCHIEDENIS.md.
 - **1.** Terugkerende taken (wens van het bestuur).
