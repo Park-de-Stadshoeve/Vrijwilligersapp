@@ -159,6 +159,13 @@ Raakt `rapportage.js` (`specs/overzicht.md`). Geen databasewijziging nodig.
     niet meer zien. Meteen meenemen: na een tik op een getal de lijst verversen, en de
     uitleg bij Komende 30 dagen (vandaag en de 29 dagen erna).
 
+#### Pakket O: afdrukken voor een externe partij
+Raakt alleen `afdrukken.js` (`specs/afdrukken.md`). Geen databasewijziging nodig.
+- **60.** De naam van de melder niet op het A4'tje van een taak (gevonden bij het schrijven
+    van de spec, 30 december 2026). Een externe ziet die naam in de app bewust niet, maar op
+    het papier staat "Uit melding M45 van …". Idee: de naam altijd weglaten bij een taak; het
+    nummer van de melding is genoeg om hem terug te vinden.
+
 ### Gebouwd
 Details per punt in GESCHIEDENIS.md.
 - **1.** Terugkerende taken (wens van het bestuur).

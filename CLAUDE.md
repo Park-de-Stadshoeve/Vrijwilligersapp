@@ -222,8 +222,8 @@ Nieuwe werkwijze (besluit eigenaar 30 december 2026: lichte versie van het AI-na
 SDLC-playbook van Anthropic, één stap tegelijk):
 1. CLAUDE.md inkorten: klaar.
 2. Sjablonen in intents/ en een spec per onderdeel in specs/ (Engelse termen, tekst in het
-   Nederlands). Meldingen, taken, projecten en overzicht: klaar (akkoord
-   30 december 2026). Daarna één voor één: afdrukken, weekmail, gebruikers en rechten,
+   Nederlands). Meldingen, taken, projecten, overzicht en afdrukken: klaar
+   (akkoord 30 december 2026). Daarna één voor één: weekmail, gebruikers en rechten,
    externe partijen, inloggen, back-up, uiterlijk en hulp.
 3. SQL-tests automatisch bij elke push (GitHub Actions); eerst test_03, test_04
    en test_26 bijwerken, en tests voor MEL-11, TAK-3 en TAK-4 (zie specs/).
