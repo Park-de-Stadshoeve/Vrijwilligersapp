@@ -159,6 +159,7 @@ beheerder ziet de tabel zelf nooit. Dezelfde combinatie kan maar één keer voor
 | foto_na_afloop | waar de foto bij het gereed melden staat | nee |
 | foto_vooraf | waar de foto bij de taak staat (bij aanmaken, bijv. hoe het er nu uitziet of waar het materiaal ligt; 26_foto_bij_taak.sql) | nee |
 | extra_melding | tweede of derde taak uit een melding: het nummer van die melding (de eerste taak staat bij de melding zelf, kolom taak; 35_meer_taken.sql) | nee |
+| vervallen_melding | alleen bij een vervallen taak: de melding waar hij bij hoorde, voor Weer openen (36_weer_koppelen.sql) | nee |
 | later | ja = Later (als er tijd is), nee = Nu aan de beurt (27_later.sql) | ja (standaard nee) |
 | overgedragen_van, overgedragen_op | van wie de taak was toen iemand anders hem weghaalde, en wanneer (voor de weekmail, `31_weekmail_inhoud.sql`) | nee |
 | gereed_gemeld_door | nummer uit gebruikers | alleen als status gereed is |

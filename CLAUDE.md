@@ -1512,6 +1512,16 @@ Klaar (inloggen, taken en meldingen werken met de database):
   DEV: alles goed volgens de eigenaar. 35 in PROD uitgevoerd. Samengevoegd (30
   december 2026). Versie 30 december 2026.
 
+- Vervallen taak weer openen koppelt de melding weer (later-lijst 57, 30 december
+  2026; branch weer-koppelen). database/36_weer_koppelen.sql: kolom
+  taken.vervallen_melding (zonder references, zie 35), taak_laten_vervallen
+  onthoudt de melding, taak_vervallen_terug koppelt hem weer, ook voor de
+  werkgroep; melding_id van de app telt alleen bij het bestuur. Blijft los bij
+  Geen actie nodig, bij al 3 taken, en bij taken die vóór 36 vervielen. Geen
+  wijziging in app.js. test_36 (7 tests). Getest in PGlite (36 twee keer; test_36,
+  test_35 en de oudere tests). VOLGORDE: 36 + test_36 in DEV, dan 36 in PROD, dan
+  samenvoegen (alleen tekst in de handleidingen).
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
   Claude-document met dezelfde tekst wordt sinds 23 december 2026 niet meer
@@ -1599,7 +1609,7 @@ proef" of "in de proef navragen" staat, lees: na of tijdens het eerste gebruik.
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 35 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 36 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1832,13 +1842,9 @@ en punt 1 (terugkerende taken).
 Suggesties van een bestuurslid (december 2026). Raakt het scherm
 Meldingen, het taakformulier en de koppeling melding-taak (tabellen
 meldingen en taken, taak_uit_melding, meldingen_met_status). De
-punten 40-43 zijn gebouwd; alleen punt 57 is nog open.
-- **57.** Vervallen taak weer openen: ook de melding weer koppelen (gevonden
-    bij punt 40, 30 december 2026). Nu koppelt alleen Ongedaan maken direct
-    na het vervallen de melding weer; "Weer openen" onder Vervallen doet dat
-    niet. De melding kan dan Gereed zijn terwijl die taak open staat. Werk:
-    bij het vervallen onthouden uit welke melding de taak kwam. Wacht op een
-    besluit van de eigenaar.
+punten 40-43 zijn gebouwd; punt 57 is gebouwd op branch weer-koppelen, nog uit te voeren in DEV en
+PROD (zie Stand van zaken).
+- **57.** Vervallen taak weer openen: ook de melding weer koppelen.
 
 ### Gebouwd
 Details per punt in de Stand van zaken.

@@ -452,7 +452,7 @@ geen taken en meldingen zijn, en jij de enige gebruiker bent.
 1. Maak bij Supabase een nieuw project (regio Frankfurt, Free). Let op: kies de
    regio zelf en controleer hem meteen bij **Project Settings**. Je kunt hem later
    niet meer wijzigen. (Het huidige echte project staat in Londen.)
-2. Voer in de SQL Editor de bestanden `01` tot en met `35` uit de map `database` uit,
+2. Voer in de SQL Editor de bestanden `01` tot en met `36` uit de map `database` uit,
    in volgorde (zie `database/LEESMIJ.md`). Niet de test- en voorbeeldbestanden.
    Zet vóór `14` eerst `pg_net` aan (zie "E-mail bij een gevaarlijke melding").
    Vergeet `18` niet: zonder dat bestand kan na het inloggen niemand bij de
@@ -563,7 +563,11 @@ niet doorging (ook later in het archief).
   **Laten vervallen**. Vergist? Tik meteen op **Ongedaan maken**.
 - **Komt de taak uit een melding?** Dan staat de melding daarna weer op "Nieuw". Je
   kunt er opnieuw een taak van maken of hem op "Geen actie nodig" zetten. Heeft de
-  melding nog andere taken, dan volgt de status alleen nog die taken.
+  melding nog andere taken, dan volgt de status alleen nog die taken. Open je de
+  taak later weer, dan hoort hij ook weer bij de melding
+  (`database/36_weer_koppelen.sql`). Dat gebeurt niet als de melding op "Geen actie
+  nodig" staat of al 3 taken heeft, en niet bij taken die al vervallen waren voordat
+  bestand 36 was uitgevoerd.
 - **Waar staan vervallen taken?** Onderaan **Alle taken**, onder het kopje
   "Vervallen". Tik erop om ze te zien. Iedereen uit de werkgroep ziet ze, en kan een
   vervallen taak met **↺ Weer openen** terughalen. Stond de taak op naam van iemand
