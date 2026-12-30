@@ -48,7 +48,8 @@ krijgt een kort verslag en beslist daarna zelf of het naar main mag.
       meer aangepast.
 - [ ] **De test probeert ook wat niet mag**, per rol, ook voor extern en voor wie gestopt is.
 - [ ] **Rechten staan in de database**, niet alleen in de app. Nieuwe tabel: rijbeveiliging en
-      GRANT. Nieuwe functie: `revoke` van public en anon.
+      GRANT. Functie met een nieuwe naam: `revoke` van
+      public en anon.
 - [ ] **De valkuilen uit CLAUDE.md** zijn nagelopen, vooral: where bij delete en update, en de
       back-up bij een nieuwe tabel of verplichte kolom.
 - [ ] **Uitgevoerd in DEV**, met de test erbij, en daar goed.
@@ -56,7 +57,8 @@ krijgt een kort verslag en beslist daarna zelf of het naar main mag.
       niet zien. Zonder deze stap laadt de echte app misschien niet meer.
 
 ## D. Als een Edge Function verandert (supabase/functions/)
-- [ ] **De functie controleert zelf wie hem aanroept.**
+- [ ] **De functie controleert zelf wie hem aanroept**, of kan geen kwaad als iedereen dat doet.
+      Zo werkt gevaar-mail: die leest alles zelf na en mailt hooguit één keer per melding.
 - [ ] **Geheime sleutels** komen uit Secrets en staan niet in de code of in een foutmelding.
 - [ ] **Opnieuw geplakt** in DEV en geprobeerd, en daarna in PROD, vóór het samenvoegen. Vraag
       dit aan de eigenaar.
@@ -74,7 +76,7 @@ Het vindt geen namen: die moet Claude zelf zien.
 ```bash
 git log -p origin/main..HEAD | grep -E '^\+' \
   | grep -nE 'sb_secret_[A-Za-z0-9]|xkeysib-[A-Za-z0-9]|eyJ[A-Za-z0-9_-]{20}|BEGIN [A-Z ]*PRIVATE KEY|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}' \
-  | grep -vE 'info@parkdestadshoeve\.nl|noreply@anthropic\.com|@voorbeeld\.invalid'
+  | grep -vE '(info|app)@parkdestadshoeve\.nl|noreply@anthropic\.com|@voorbeeld\.(nl|invalid)'
 ```
 
 Staat er toch een echte sleutel in, ook in een oude commit? Dan is weghalen niet genoeg: de
