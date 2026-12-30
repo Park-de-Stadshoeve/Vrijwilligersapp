@@ -708,13 +708,14 @@ bereik werkt het scherm niet.
 - Meldingen: hoeveel er nu nog Nieuw zijn, hoeveel er in de periode gemeld
   zijn, hoe snel er gereageerd is (taak gemaakt of Geen actie nodig) en hoe
   snel ze opgelost zijn (taak gereed), apart voor gevaarlijke meldingen, en per
-  plek. De cijfers komen uit `database/23_rapportage_meldingen.sql` (functie
-  `rapportage_meldingen`, ook met een controlevraag onderaan).
+  plek. De cijfers komen uit `database/35_meer_taken.sql` (functie
+  `rapportage_meldingen`; die verving de eerste versie uit bestand 23).
 - Hoe snel staat in groepen: minder dan 1 dag, 1–3 dagen, 4–7 dagen, 8–14
   dagen, 15–30 dagen, meer dan 30 dagen en nog niet (een dag = 24 uur na
   melden). Bij "opgelost" tellen meldingen met Geen actie nodig niet mee.
-  Andere groepen? Pas ze aan in `23_rapportage_meldingen.sql` (functie
-  `snelheid_groep` én de lijst `groepen`), en voer het bestand opnieuw uit.
+  Andere groepen? Laat daar een nieuw SQL-bestand voor maken. Voer `23` **niet**
+  opnieuw uit: dat zet een oude telling terug, die bij een melding met meer taken
+  alleen de eerste taak ziet. Toch gebeurd? Voer daarna `35` en dan `36` opnieuw uit.
 - Wanneer "Geen actie nodig" is gekozen, schrijft de database zelf op (kolom
   geen_actie_op, sinds bestand 23). Meldingen die al eerder zo waren
   afgehandeld, staan bij de reactie onder "Nog niet".
