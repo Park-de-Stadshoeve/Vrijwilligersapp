@@ -31,6 +31,9 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
   terugkijken naar een vorig jaar kan niet, en een getal aantikken ververst de lijst niet
   (later-lijst 59). BEHEER.md raadde aan om bestand 23 opnieuw uit te voeren, terwijl dat
   sinds 35 een oude telling terugzet (verbeterd, ook in database/LEESMIJ.md).
+- specs/afdrukken.md geschreven (branch spec-afdrukken), op dezelfde manier; niet opnieuw
+  afgedrukt. Gevonden: op het A4'tje van een taak staat wie het gebrek meldde, terwijl een
+  externe dat in de app niet ziet (later-lijst 60).
 
 ## Tot en met 30 december 2026
 
