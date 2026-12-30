@@ -14,6 +14,12 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
 - CLAUDE.md ingekort (stap 1 van de nieuwe werkwijze, branch claude-md-kort): de
   Stand van zaken staat nu hier en de later-lijst in LATER.md, allebei letterlijk
   overgenomen. Geen wijziging in de app of de database.
+- Sjablonen voor intent, spec en plan in intents/, en de eerste spec: specs/meldingen.md
+  (stap 2, branch specs). Geschreven vanuit de code en de SQL; de testnummers zijn
+  nagekeken, de tests zelf niet opnieuw gedraaid. Gevonden: geen test dat een vrijwilliger
+  geen "Geen actie nodig" kan kiezen (MEL-11), en test_04 is net als test_03 deels
+  verouderd sinds SQL 29. Besluit eigenaar (30 december 2026): een spec per onderdeel, geen
+  intents en plannen achteraf.
 
 ## Tot en met 30 december 2026
 
