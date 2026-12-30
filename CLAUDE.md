@@ -223,10 +223,11 @@ SDLC-playbook van Anthropic, één stap tegelijk):
 1. CLAUDE.md inkorten: klaar.
 2. Sjablonen in intents/ en een spec per onderdeel in specs/ (Engelse termen, tekst in het
    Nederlands). Meldingen, taken, projecten, overzicht, afdrukken, weekmail en
-   gebruikers en rechten: klaar (akkoord 30 december 2026). Daarna één voor één:
-   externe partijen, inloggen, back-up, uiterlijk en hulp.
+   gebruikers en rechten: klaar (akkoord 30 december 2026). Externe partijen,
+   inloggen, back-up, en uiterlijk en hulp: wachten op akkoord. Daarna is stap 2 klaar.
 3. SQL-tests automatisch bij elke push (GitHub Actions); eerst test_03, test_04
-   en test_26 bijwerken, en tests voor MEL-11, TAK-3, TAK-4, GEB-2 en GEB-12 (zie specs/).
+   en test_26 bijwerken, en tests voor MEL-11, TAK-3, TAK-4, GEB-2 en GEB-12 (zie specs/). Ook
+   controleren: UIT-9 en UIT-11 (kopjes van de hulp, en de lijsten met bestanden).
 4. REVIEW.md: vaste controle door Claude vóór samenvoegen met main.
 
 Open punten:

@@ -175,6 +175,24 @@ Raakt `beheer.js` (`specs/gebruikers-en-rechten.md`). Geen databasewijziging nod
     Idee: zeggen hoeveel het er zijn. (c) Heeft niemand het vinkje e-mail bij gevaar, dan gaat
     er geen mail weg. Idee: een waarschuwing bovenaan Gebruikers.
 
+#### Pakket Q: openen zonder bereik
+Raakt `inloggen.js` (`specs/inloggen.md`). Geen databasewijziging nodig. Advies: als eerste
+oppakken, want het raakt vrijwilligers buiten op het park.
+- **62.** Zonder bereik de app kunnen openen (gevonden bij het schrijven van de spec,
+    30 december 2026). Heb je de app langer dan een uur niet gebruikt en is er geen bereik, dan
+    staat er lang "Even geduld" en daarna het inlogscherm, terwijl de lijst wel bewaard is.
+    Idee: is er een bewaarde inlog en geen verbinding, dan na een paar seconden de bewaarde
+    lijst tonen, met de zin die er al is. Eerst nakijken op een telefoon: app een uur dicht,
+    vliegtuigstand aan, openen. Meteen meenemen: is iemand gestopt, dan de bewaarde lijst van
+    het toestel halen.
+
+#### Pakket R: back-up
+Raakt `beheer.js` en de Edge Function beheer (`specs/back-up.md`).
+- **63.** De datum van de laatste back-up pas opslaan als het bestand klaar is (gevonden bij het
+    schrijven van de spec, 30 december 2026). Nu telt een mislukte back-up ook mee en blijft de
+    waarschuwing 31 dagen weg. Meteen meenemen: kan de datum niet worden opgehaald, zeg dat dan
+    in plaats van "nog geen back-up gemaakt".
+
 ### Gebouwd
 Details per punt in GESCHIEDENIS.md.
 - **1.** Terugkerende taken (wens van het bestuur).

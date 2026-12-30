@@ -97,7 +97,7 @@ te doen. Hebben ze ook dezelfde letter, dan vult de beheerder bij één van hen 
 of drie letters in: "Piet Pe.".
 
 Het **e-mailadres** staat niet in deze tabel, maar in het inlogsysteem van Supabase.
-Dat is nodig voor de inloglink en de gevaar-mail. Zo staat het op één plek.
+Dat is nodig voor de inlogcode, de weekmail en de gevaar-mail. Zo staat het op één plek.
 
 Iedereen heeft precies één rol. Bestuur en coördinator hebben dezelfde rechten; het
 vinkje `krijgt_gevaar_mail` bepaalt wie de e-mail krijgt. Dat kunnen er ook twee zijn,
