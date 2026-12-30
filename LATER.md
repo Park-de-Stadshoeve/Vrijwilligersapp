@@ -180,7 +180,7 @@ Raakt `inloggen.js` (`specs/inloggen.md`). Geen databasewijziging nodig. Advies:
 oppakken, want het raakt vrijwilligers buiten op het park.
 - **62.** Zonder bereik de app kunnen openen (gevonden bij het schrijven van de spec,
     30 december 2026). Heb je de app langer dan een uur niet gebruikt en is er geen bereik, dan
-    staat er lang "Even geduld" en daarna het inlogscherm, terwijl de lijst wel bewaard is.
+    blijft er minutenlang "Even geduld" staan, terwijl de lijst wel bewaard is.
     Idee: is er een bewaarde inlog en geen verbinding, dan na een paar seconden de bewaarde
     lijst tonen, met de zin die er al is. Eerst nakijken op een telefoon: app een uur dicht,
     vliegtuigstand aan, openen. Meteen meenemen: is iemand gestopt, dan de bewaarde lijst van

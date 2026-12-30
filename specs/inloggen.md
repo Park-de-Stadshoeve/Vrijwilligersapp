@@ -84,10 +84,10 @@ Supabase bewaakt de code, de database bewaakt de gegevens.
 ## Bekende gaten
 - **Zonder bereik kun je de app vaak niet openen** (later-lijst 62). Het bewijs dat je bent
   ingelogd, is steeds een uur geldig en wordt daarna via internet vernieuwd. Open je de app
-  zonder bereik en is dat uur voorbij, dan staat er een minuut of langer "Even geduld" en
-  daarna het inlogscherm, ook al is de lijst bewaard. Je bent niet echt uitgelogd: met bereik
+  zonder bereik en is dat uur voorbij, dan blijft er minutenlang "Even geduld" staan, en
+  geeft Supabase het op, dan komt het inlogscherm. De bewaarde lijst zie je niet. Je bent niet echt uitgelogd: met bereik
   werkt het weer. Stond de app nog open op de achtergrond, dan heb je er geen last van. Nagemeten
-  op 30 december 2026 met een nep-inlog en het echte hulpbestand van Supabase (na 57 seconden
+  op 30 december 2026 met een nep-inlog en het echte hulpbestand van Supabase (na 130 seconden
   was hij nog bezig); het inlogscherm daarna volgt uit de code. Nog niet op een telefoon bekeken.
 - **Wie gestopt is, houdt de laatst bewaarde lijst op zijn toestel** (later-lijst 62). Hij komt
   de app niet meer in als er bereik is, maar de lijst gaat pas weg als hij op Uitloggen tikt.
