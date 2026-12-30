@@ -87,10 +87,10 @@ De database en de Edge Function dwingen dit af.
   het bestand echt in Downloads staat.
 - **Kan de app de datum niet ophalen, dan staat er "nog geen back-up gemaakt"** (later-lijst 63).
   Dat kan ook gewoon slecht bereik zijn.
-- **De laatste volledige hersteltest was op 28 november 2026.** Daarna kwamen er kolommen bij
+- **De laatste volledige hersteltest was op 28 november 2026** (later-lijst 70). Daarna kwamen er kolommen bij
   (bestand 21 t/m 36). Terugzetten van de gegevens is daarna wel nagebootst, maar niet meer in
   het echt met foto's en inlogaccounts. Er is geen SQL-test van een geslaagde terugzetting.
-- **Lukken er bij het terugzetten foto's niet, dan moet dat met de hand** via Supabase > Storage.
+- **Lukken er bij het terugzetten foto's niet, dan moet dat met de hand** via Supabase > Storage (later-lijst 70).
 - Van een taak of melding die per ongeluk weg is, kun je niet los iets terugzetten.
 - Nieuwe tabel? Dan ook in BACKUP_TABELLEN en in de actie voor terugzetten zetten (CLAUDE.md,
-  Valkuilen). Niets waarschuwt als je dat vergeet.
+  Valkuilen). Niets waarschuwt als je dat vergeet (later-lijst 70).

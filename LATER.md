@@ -64,6 +64,13 @@ Nog open in dit pakket:
    (niet in plaats van: op de iPhone alleen als de app op het beginscherm staat,
    en minder betrouwbaar dan e-mail). Weer op de lijst gezet (december 2026),
    nadat het eerst vervallen was; WhatsApp en sms (punt 5) blijven vervallen.
+- **64.** Vervallen taken in de weekmail (`specs/weekmail.md`, 30 december 2026). Vervalt een
+    taak op jouw naam, dan verdwijnt hij nu stil uit de mail. Een melder hoort het ook niet als
+    de taak uit zijn melding vervalt. Idee: één regel met de reden. Raakt SQL en de weekmail.
+- **65.** Twee kleine punten in de weekmail (`specs/weekmail.md`, 30 december 2026). (a) "Wie
+    pakt dit op?" heeft geen maximum; idee: hooguit 15 regels, dan "en nog N andere". (b) Een
+    beheerder zonder bestuursrol ziet via een proefmail van een ander meer dan in de app;
+    idee: alleen een proefmail van jezelf, of zo laten en opschrijven.
 
 #### Pakket F: uitbreiden naar andere werkgroepen en externen (na de proef)
 Geen pakket om in één keer te bouwen: per punt een besluit van het
@@ -151,13 +158,18 @@ Raakt het taakformulier, Oppakken en de rechten van taken (`specs/taken.md`).
     Idee: weigeren als de taak intussen veranderd is, met een duidelijke zin en de
     ingevulde tekst behouden. Meteen meenemen: twee mensen die precies tegelijk op Ik
     doe dit tikken (taak_oppakken zonder "for update").
+- **66.** Tegelijk wijzigen op andere plekken (30 december 2026). (a) Twee beheerders wijzigen
+    dezelfde persoon: het laatste telt, zonder waarschuwing. (b) Heeft iemand het taakformulier
+    open terwijl een ander het project afrondt, dan komt er toch een open taak in het afgeronde
+    project. Idee: dezelfde oplossing als bij punt 58.
 
 #### Pakket N: verbeteringen aan het Overzicht
 Raakt `rapportage.js` (`specs/overzicht.md`). Geen databasewijziging nodig.
 - **59.** Terugkijken naar Vorig jaar en Vorig kwartaal (gevonden bij het schrijven van de
     spec, 30 december 2026): vanaf 1 januari begint Dit jaar opnieuw en kun je het oude jaar
     niet meer zien. Meteen meenemen: na een tik op een getal de lijst verversen, en de
-    uitleg bij Komende 30 dagen (vandaag en de 29 dagen erna).
+    uitleg bij Komende 30 dagen (vandaag en de 29 dagen erna). Ook: de controlevraag onderaan
+    bestand 22 telt bij Gereed en Vervallen één dag meer dan het scherm.
 
 #### Pakket O: afdrukken voor een externe partij
 Raakt alleen `afdrukken.js` (`specs/afdrukken.md`). Geen databasewijziging nodig.
@@ -165,6 +177,11 @@ Raakt alleen `afdrukken.js` (`specs/afdrukken.md`). Geen databasewijziging nodig
     van de spec, 30 december 2026). Een externe ziet die naam in de app bewust niet, maar op
     het papier staat "Uit melding M45 van …". Idee: de naam altijd weglaten bij een taak; het
     nummer van de melding is genoeg om hem terug te vinden.
+- **67.** Drie kleine punten bij afdrukken (`specs/afdrukken.md`, 30 december 2026). (a) Een
+    extreem lange omschrijving valt onderaan het A4'tje weg; idee: een waarschuwing. (b) Staat
+    de app langer dan een uur open, dan ontbreken de foto's op papier; idee: vóór het afdrukken
+    een nieuwe link ophalen. (c) Afdrukken vanaf de iPhone-app op het beginscherm is nooit
+    getest.
 
 #### Pakket P: beheer van gebruikers
 Raakt `beheer.js` (`specs/gebruikers-en-rechten.md`). Geen databasewijziging nodig.
@@ -174,6 +191,9 @@ Raakt `beheer.js` (`specs/gebruikers-en-rechten.md`). Geen databasewijziging nod
     nog niet verstuurd is. (b) Haal je iemand uit een werkgroep, dan houdt hij zijn open taken.
     Idee: zeggen hoeveel het er zijn. (c) Heeft niemand het vinkje e-mail bij gevaar, dan gaat
     er geen mail weg. Idee: een waarschuwing bovenaan Gebruikers.
+- **68.** Waarschuwen als je een externe ook in een gewone werkgroep zet
+    (`specs/externe-partijen.md`, 30 december 2026). Hij ziet dan ook de taken en namen van die
+    werkgroep. Nu staat er alleen uitleg bij de rol Extern.
 
 #### Pakket Q: openen zonder bereik
 Raakt `inloggen.js` (`specs/inloggen.md`). Geen databasewijziging nodig. Advies: als eerste
@@ -185,6 +205,9 @@ oppakken, want het raakt vrijwilligers buiten op het park.
     lijst tonen, met de zin die er al is. Eerst nakijken op een telefoon: app een uur dicht,
     vliegtuigstand aan, openen. Meteen meenemen: is iemand gestopt, dan de bewaarde lijst van
     het toestel halen.
+- **69.** Na slecht bereik lukt versturen soms pas na een minuut of twee (`specs/meldingen.md`).
+    De oorzaak is niet bekend. Eerst uitzoeken, bij voorkeur samen met punt 62, want het kan
+    dezelfde oorzaak hebben.
 
 #### Pakket R: back-up
 Raakt `beheer.js` en de Edge Function beheer (`specs/back-up.md`).
@@ -192,6 +215,27 @@ Raakt `beheer.js` en de Edge Function beheer (`specs/back-up.md`).
     schrijven van de spec, 30 december 2026). Nu telt een mislukte back-up ook mee en blijft de
     waarschuwing 31 dagen weg. Meteen meenemen: kan de datum niet worden opgehaald, zeg dat dan
     in plaats van "nog geen back-up gemaakt".
+- **70.** Zeker weten dat terugzetten werkt (`specs/back-up.md`, 30 december 2026). (a) Een
+    automatische test van een geslaagde terugzetting; nu testen we vooral dat het geweigerd
+    wordt. (b) Een automatische controle of elke tabel in de back-up zit. (c) Opnieuw een
+    volledige hersteltest in DEV, met foto's en inlogaccounts; de laatste was 28 november 2026,
+    vóór bestand 21 t/m 36. (d) Foto's die bij het terugzetten mislukken opnieuw kunnen
+    proberen; nu moet dat met de hand in Supabase.
+
+#### Pakket S: afschermen voor externen
+Raakt de rechten in de database (`specs/externe-partijen.md` en `specs/projecten.md`).
+- **71.** Twee dingen die nu alleen de app verbergt, ook in de database afschermen (30 december
+    2026): alle projectnamen, en het nummer van wie een melding deed (niet de naam). Alleen wie
+    technisch handig is, kan erbij. Tot dan: geen namen of vertrouwelijke zaken in een
+    projectnaam.
+
+#### Pakket T: leesbaar en bedienbaar voor iedereen
+Raakt `stijl.css`, `hulp.js` en alle schermen (`specs/uiterlijk-en-hulp.md`). Geen
+databasewijziging nodig.
+- **72.** Drie punten (30 december 2026). (a) De knoppen rechtsboven, de regel waarmee je een
+    kaartje opent en de getallen in het Overzicht zijn 44 pixels hoog; de Android-regel is 48.
+    (b) De app proberen met een schermlezer (VoiceOver en TalkBack). (c) "Wat is er nieuw" per
+    rol tonen; nu ziet iedereen ook de punten voor bestuur en beheer.
 
 ### Gebouwd
 Details per punt in GESCHIEDENIS.md.

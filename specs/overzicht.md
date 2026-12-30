@@ -108,7 +108,7 @@ bestand (`database/test_…`).
   kan het aantal verschillen tot je op een menuknop tikt (later-lijst 59).
 - **De uitleg op het scherm zit er één dag naast.** Er staat "vandaag of in de 30 dagen
   hierna"; geteld wordt vandaag en de 29 dagen erna (later-lijst 59).
-- **De controlevraag onderaan bestand 22** telt bij Gereed en Vervallen één dag meer dan het
+- **De controlevraag onderaan bestand 22** (later-lijst 59) telt bij Gereed en Vervallen één dag meer dan het
   scherm. Verschilt het een beetje, dan kan dat daardoor komen.
 - Meldingen die vóór bestand 23 op Geen actie nodig zijn gezet, staan bij "Hoe snel gebeurde er
   iets mee" onder Nog niet.

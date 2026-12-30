@@ -126,5 +126,5 @@ bestand (`database/test_…`).
 | MEL-19 | De link in de gevaar-mail opent de app op die melding | Hand |
 
 ## Bekende gaten
-- Na slecht bereik kan het een minuut of twee duren voordat versturen weer lukt. De
+- Na slecht bereik kan het een minuut of twee duren voordat versturen weer lukt (later-lijst 69). De
   oorzaak is niet bekend; de app zegt het erbij.

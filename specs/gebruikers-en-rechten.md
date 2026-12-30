@@ -127,5 +127,6 @@ Wie niet is ingelogd, ziet niets. Wie gestopt is, ziet hooguit zijn eigen gegeve
   zegt dat niet.
 - **Niemand met het vinkje e-mail bij gevaar kan ook** (later-lijst 61). Dan gaat er geen mail
   weg, en de app waarschuwt daar niet voor. De melding staat wel in de app.
-- Wijzigen twee beheerders tegelijk dezelfde persoon, dan geldt wat het laatst is opgeslagen.
+- Wijzigen twee beheerders tegelijk dezelfde persoon, dan geldt wat het laatst is opgeslagen
+  (later-lijst 66).
 - In de laatste drie back-ups staat het e-mailadres van iemand die gestopt is nog wel.

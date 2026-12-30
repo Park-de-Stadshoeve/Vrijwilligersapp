@@ -103,11 +103,11 @@ De database en de Edge Function dwingen dit af.
 ## Bekende gaten
 - **WEE-16 is nog niet bewezen.** De eerste automatische weekmail is op donderdag 31 december
   2026.
-- **Vervalt een taak die op jouw naam staat, dan staat dat niet in de mail.** Je ziet de taak
+- **Vervalt een taak die op jouw naam staat, dan staat dat niet in de mail** (later-lijst 64). Je ziet de taak
   alleen niet meer. Hetzelfde geldt voor een melder als de taak uit zijn melding vervalt.
-- **Een beheerder zonder bestuursrol kan via een proefmail meer zien dan in de app:** de
+- **Een beheerder zonder bestuursrol kan via een proefmail meer zien dan in de app** (later-lijst 65): de
   meldingen van die persoon, en bij een bestuurslid de aantallen voor het bestuur.
-- **De lijst "Wie pakt dit op?" heeft geen maximum.** Staan er veel taken zonder datum en zonder
+- **De lijst "Wie pakt dit op?" heeft geen maximum** (later-lijst 65). Staan er veel taken zonder datum en zonder
   naam open, dan wordt de mail lang.
 - Een doorgestuurde weekmail bevat de persoonlijke afmeldlink. Een ander kan daarmee alleen de
   weekmail uitzetten.
