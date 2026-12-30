@@ -215,7 +215,8 @@ Houd dit kort. Is iets klaar, haal het hier dan weg en zet het in GESCHIEDENIS.m
 Nieuwe werkwijze (besluit eigenaar 30 december 2026: lichte versie van het AI-native
 SDLC-playbook van Anthropic, één stap tegelijk):
 1. CLAUDE.md inkorten: gedaan op branch claude-md-kort, wacht op akkoord van de eigenaar.
-2. Map per wens met wens.md, ontwerp.md en plan.md; de eigenaar keurt goed vóór het bouwen.
+2. Map per punt (intents/NN-naam/) met intent.md, spec.md (met acceptance criteria) en
+   plan.md; de eigenaar keurt goed vóór het bouwen. Engelse termen, tekst in het Nederlands.
 3. SQL-tests automatisch bij elke push (GitHub Actions); eerst test_03 bijwerken.
 4. REVIEW.md: vaste controle door Claude vóór samenvoegen met main.
 
