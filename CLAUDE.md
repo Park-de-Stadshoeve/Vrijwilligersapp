@@ -112,7 +112,7 @@ Ik bouw deze app zelf om te leren hoe je een app maakt. Claude schrijft code, ma
   BEHEER.md in de repository bij.
 - De handleiding staat alleen in HANDLEIDING.md (in de app via Hulp). Het deelbare
   Claude-document wordt niet meer bijgewerkt (besluit eigenaar 23 december 2026).
-- Bij elke samenvoeging naar main zet Claude ook APP_VERSIE (bovenaan app.js)
+- Bij elke samenvoeging naar main waarbij de app verandert, zet Claude ook APP_VERSIE (bovenaan app.js)
   op de datum van die dag en schrijft een kopje "### Versie <datum>" onder
   "Wat is er nieuw" in HANDLEIDING.md (nieuwste bovenaan; bestuur/beheer met
   "(bestuur)"/"(beheer)") (besluit eigenaar 19 december 2026; uitleg in BEHEER.md).
@@ -224,16 +224,6 @@ De eigenaar werkt via github.com in de browser: haal altijd eerst de laatste ver
 
 ## Nu bezig
 Houd dit kort. Is iets klaar, haal het hier dan weg en zet het in GESCHIEDENIS.md.
-
-Nieuwe werkwijze (besluit eigenaar 30 december 2026: lichte versie van het AI-native
-SDLC-playbook van Anthropic, één stap tegelijk):
-1. CLAUDE.md inkorten: klaar.
-2. Sjablonen in intents/ en een spec per onderdeel in specs/ (Engelse termen, tekst in het
-   Nederlands): klaar, alle onderdelen (akkoord 30 december 2026).
-3. SQL-tests automatisch bij elke push (GitHub Actions), met de ontbrekende tests:
-   klaar (akkoord 30 december 2026).
-4. REVIEW.md, vaste controle door Claude vóór samenvoegen met main: gemaakt op branch
-   review-md, wacht op akkoord.
 
 Open punten:
 - Donderdag 31 december 2026 rond 8 uur: eerste automatische weekmail. Nakijken in PROD:

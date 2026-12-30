@@ -60,6 +60,9 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
   geschiedenis van de code doorzocht op sleutels en e-mailadressen: niets gevonden. In
   CLAUDE.md staat "documenten bijwerken" nu vóór de controle en het samenvoegen. Geen
   wijziging in de app of de database.
+- Nieuwe werkwijze klaar (akkoord eigenaar 30 december 2026): lichte versie van het AI-native
+  SDLC-playbook van Anthropic, in vier stappen: CLAUDE.md ingekort, specs en sjablonen, SQL-tests
+  automatisch, en REVIEW.md. APP_VERSIE verandert alleen nog als de app zelf verandert.
 
 ## Tot en met 30 december 2026
 
