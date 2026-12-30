@@ -1482,6 +1482,33 @@ Klaar (inloggen, taken en meldingen werken met de database):
   eigenaar goedgekeurd; 34 in PROD uitgevoerd (controle klopt). Samengevoegd (24
   december 2026; versie blijft 24 december 2026). Klaar.
 
+- Meer taken uit één melding (later-lijst 40, pakket J, 30 december 2026; branch
+  meer-taken). Besluiten eigenaar 30 december 2026: hooguit 3 taken; melding pas
+  Gereed als alle taken gereed zijn (vervallen telt niet mee); een extra taak kan
+  altijd, ook na Gereed (dan weer open). database/35_meer_taken.sql: de eerste
+  taak blijft in meldingen.taak, extra taken in de nieuwe kolom
+  taken.extra_melding. Bewust ZONDER references: een tweede verwijzing tussen
+  taken en meldingen maakt de vraag melding:meldingen(...) van de oude app
+  dubbelzinnig en dan laadt die geen taken. Triggers melding_volgende_taak
+  (eerste taak weg = extra taak schuift door, dus taak leeg = nog geen enkele
+  taak) en melding_weg_taken_los; taken_van_melding (alleen intern);
+  melding_status, meldingen_met_status (plus aantal_taken, aantal_gereed),
+  overzicht taken_met_melding (security_invoker); taak_uit_melding met achtste
+  parameter al_gemaakt (default 0; klopt het aantal niet, dan geweigerd);
+  taak_laten_vervallen, taak_vervallen_terug, rapportage_meldingen (reactie =
+  eerste taak, opgelost = laatste gereed) en weekmail_gegevens ("1 van 2 taken
+  klaar") opnieuw; vrijwilliger mag extra_melding niet zelf vullen. Back-up en
+  Edge Functions ongewijzigd. test_35 (18 tests). app.js: takenVanMelding,
+  meldingStatusTekst, werkMeldingStatusBij, knop "+ Nog een taak" (titel leeg,
+  zin "Bij melding M45 hoort al: …"), taakId en vindTaak weg, koppeling uit
+  taken_met_melding in plaats van de embed. afdrukken.js: één regel per taak.
+  Getest: PGlite (35 twee keer; test_35 goed; oudere tests vóór en na 35 gelijk;
+  back-up terugzetten nieuw en oud) en in de browser met nep-database (375 px).
+  Nog niet getest in een echte Supabase.
+  VOLGORDE: 35 + test_35 in DEV, testversie, 35 in PROD, dan pas samenvoegen (de
+  app vraagt taken_met_melding op); APP_VERSIE en Wat is er nieuw staan op 30
+  december 2026, bij samenvoegen op een andere dag aanpassen.
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
   Claude-document met dezelfde tekst wordt sinds 23 december 2026 niet meer
@@ -1569,7 +1596,7 @@ proef" of "in de proef navragen" staat, lees: na of tijdens het eerste gebruik.
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 34 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 35 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1802,7 +1829,8 @@ en punt 1 (terugkerende taken).
 Suggesties van een bestuurslid (december 2026). Raakt het scherm
 Meldingen, het taakformulier en de koppeling melding-taak (tabellen
 meldingen en taken, taak_uit_melding, meldingen_met_status). De kleine
-punten 41-43 zijn gebouwd; alleen punt 40 is nog open.
+punten 41-43 zijn gebouwd; punt 40 is gebouwd op branch meer-taken en moet nog
+getest en samengevoegd worden (zie Stand van zaken).
 - **40.** Meer taken uit één melding (max 3). Voorbeeld: defecte
     cameramast, taak 1 noodreparatie door Klussen, taak 2 bedieningsluik
     bestellen door het bestuur. Nu zit een melding aan één taak vast

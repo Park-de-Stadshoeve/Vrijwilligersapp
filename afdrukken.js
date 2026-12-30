@@ -187,16 +187,24 @@ function drukMeldingAf(melding) {
   const blad = maakAfdrukBlad("Melding", meldingNummer(melding) + ": " + melding.plek, blad => {
     const lijst = document.createElement("dl");
     lijst.className = "afdruk-gegevens";
-    afdrukRegel(lijst, "Status", meldingStatus(melding));
+    const gemaakteTaken = takenVanMelding(melding);
+    const deel = gemaakteTaken.length > 1 && meldingStatus(melding) !== "Gereed"
+      ? " (" + melding.aantalGereed + " van " + melding.aantalTaken + " taken klaar)" : "";
+    afdrukRegel(lijst, "Status", meldingStatus(melding) + deel);
     afdrukRegel(lijst, "Gevaarlijk", melding.gevaarlijk ? "⚠ Ja" : "Nee");
     afdrukRegel(lijst, "Plek", melding.plek);
     afdrukRegel(lijst, "Gemeld door", melding.gemeldDoor);
     afdrukRegel(lijst, "Gemeld op", melding.datum ? afdrukDatumTijd(melding.datum) : "");
-    const taak = vindTaak(melding.taakId);
-    if (taak) {
+    if (gemaakteTaken.length === 1) {
+      const taak = gemaakteTaken[0];
       afdrukRegel(lijst, "Taak", taakNummer(taak) + ": " + taak.titel);
       afdrukRegel(lijst, "Werkgroep", taak.werkgroep);
       afdrukRegel(lijst, "Wie doet het", taak.toegewezenAan || "Nog niemand");
+    } else {
+      // Meer taken uit één melding: één regel per taak
+      gemaakteTaken.forEach((taak, i) => afdrukRegel(lijst, "Taak " + (i + 1),
+        taakNummer(taak) + ": " + taak.titel + " · " + taak.werkgroep + " · " +
+        (taak.toegewezenAan || "Nog niemand") + " · " + (taak.status === "gereed" ? "Gereed" : "Open")));
     }
     blad.append(lijst);
 
@@ -421,7 +429,7 @@ function drukMeldingenLijstAf(lijst) {
     { kop: "Toelichting", waarde: m => m.tekst, klasse: "afdruk-breed" },
     { kop: "Gemeld door", waarde: m => m.gemeldDoor },
     { kop: "Status", waarde: meldingStatus },
-    { kop: "Taak", waarde: m => { const taak = vindTaak(m.taakId); return taak ? taakNummer(taak) : ""; } }
+    { kop: "Taak", waarde: m => takenVanMelding(m).map(taakNummer).join(", ") }
   ];
 
   const aantal = open.length + gereed.length + geenActie.length;

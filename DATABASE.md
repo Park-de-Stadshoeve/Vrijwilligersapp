@@ -158,6 +158,7 @@ beheerder ziet de tabel zelf nooit. Dezelfde combinatie kan maar één keer voor
 | status | `open`, `gereed` of `vervallen` | ja (standaard open) |
 | foto_na_afloop | waar de foto bij het gereed melden staat | nee |
 | foto_vooraf | waar de foto bij de taak staat (bij aanmaken, bijv. hoe het er nu uitziet of waar het materiaal ligt; 26_foto_bij_taak.sql) | nee |
+| extra_melding | tweede of derde taak uit een melding: het nummer van die melding (de eerste taak staat bij de melding zelf, kolom taak; 35_meer_taken.sql) | nee |
 | later | ja = Later (als er tijd is), nee = Nu aan de beurt (27_later.sql) | ja (standaard nee) |
 | overgedragen_van, overgedragen_op | van wie de taak was toen iemand anders hem weghaalde, en wanneer (voor de weekmail, `31_weekmail_inhoud.sql`) | nee |
 | gereed_gemeld_door | nummer uit gebruikers | alleen als status gereed is |
@@ -197,7 +198,7 @@ beheerder ziet de tabel zelf nooit. Dezelfde combinatie kan maar één keer voor
 | gevaar_mail_verstuurd_op | wanneer de gevaar-mail is verstuurd (zodat hij maar één keer gaat) | nee |
 | gemeld_door | nummer uit gebruikers | ja |
 | gemeld_op | datum en tijd (gaat vanzelf) | ja |
-| taak | nummer uit taken, als er een taak van gemaakt is | nee |
+| taak | nummer uit taken, als er een taak van gemaakt is (de eerste; een tweede en derde taak staan bij taken, kolom extra_melding) | nee |
 | geen_actie_reden | waarom er niets hoeft te gebeuren (de melder ziet dit) | nee |
 | geen_actie_door | nummer uit gebruikers | alleen bij geen actie |
 | geen_actie_op | wanneer "Geen actie nodig" is gekozen (vult de database zelf in, voor het Overzicht) | nee |
@@ -210,9 +211,13 @@ beheerder ziet de tabel zelf nooit. Dezelfde combinatie kan maar één keer voor
 |---|---|
 | geen taak, geen reden | Nieuw |
 | reden ingevuld | Geen actie nodig |
-| taak, maar niemand toegewezen | Taak gemaakt |
-| taak, toegewezen, nog open | Toegewezen |
-| taak gereed | Gereed |
+| een open taak, maar geen open taak is toegewezen | Taak gemaakt |
+| minstens één open taak is toegewezen | Toegewezen |
+| alle taken gereed | Gereed |
+
+Een melding kan 1 tot 3 taken hebben (35_meer_taken.sql). Valt de eerste taak weg,
+dan neemt een extra taak die plek over (trigger melding_volgende_taak). Vervallen
+taken horen niet meer bij de melding.
 
 Zo kan de status nooit "vergeten" worden bij te werken.
 
