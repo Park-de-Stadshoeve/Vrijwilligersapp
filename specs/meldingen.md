@@ -115,7 +115,7 @@ bestand (`database/test_…`).
 | MEL-8 | Een externe ziet alleen meldingen bij taken die hij of zij mag zien | test_29: 10, test_35: 6 |
 | MEL-9 | De status klopt met de taken | test_01: 11 en 12, test_35: 8, 12 en 14 |
 | MEL-10 | Alleen bestuur en coördinator maken een taak van een melding | test_06: 1, test_35: 4 en 5 |
-| MEL-11 | Alleen bestuur en coördinator kiezen Geen actie nodig | **geen test** |
+| MEL-11 | Alleen bestuur en coördinator kiezen Geen actie nodig | test_03: 27 t/m 29 |
 | MEL-12 | Geen actie nodig kan niet zonder reden, en niet samen met een taak | test_06: 6 en 7, test_01: 7 |
 | MEL-13 | Een vierde taak wordt geweigerd | test_35: 3 |
 | MEL-14 | Handelen twee mensen tegelijk af, dan ontstaat er geen dubbele taak | test_35: 2 |
@@ -126,10 +126,5 @@ bestand (`database/test_…`).
 | MEL-19 | De link in de gevaar-mail opent de app op die melding | Hand |
 
 ## Bekende gaten
-- **MEL-11 heeft geen test.** De regel staat wel in de database (03, "afhandelen:
-  bestuur").
-- **test_03 (1, 2, 4 en 6) en test_04 (1 en 3) zijn verouderd:** ze verwachten nog dat een vrijwilliger
-  alleen taken, meldingen en foto's van de eigen werkgroep ziet. Sinds SQL 29 is dat
-  bewust ruimer.
 - Na slecht bereik kan het een minuut of twee duren voordat versturen weer lukt. De
   oorzaak is niet bekend; de app zegt het erbij.

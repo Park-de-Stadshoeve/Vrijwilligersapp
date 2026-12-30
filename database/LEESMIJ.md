@@ -47,11 +47,16 @@ database opbouwt en bevraagt. Het ontwerp in gewone taal staat in `../DATABASE.m
 Deze mag je zo vaak uitvoeren als je wilt. Ze ruimen hun eigen testgegevens op.
 Gebruik ze na een wijziging, om te zien of alles nog werkt.
 
+GitHub draait ze ook vanzelf, bij elke push, in een lege en nagebootste database (zie
+`../BEHEER.md`, "Automatische controle"). Een nieuw bestand gaat vanzelf mee, als het:
+- `test_` en het nummer van het SQL-bestand in de naam heeft, en
+- eindigt met de vraag die `nr, wat, verwacht, uitkomst, goed` laat zien.
+
 | Bestand | Wat het controleert |
 |---|---|
 | `test_01_regels.sql` | De regels uit `01_tabellen.sql` (12 tests). In de kolom "goed" moet overal "goed" staan. Getest: alles goed. |
-| `test_03_rechten.sql` | Wie wat mag uit `03_rechten.sql` (24 tests), met vijf verzonnen gebruikers. Getest: alles goed. |
-| `test_04_fotos.sql` | Wie welke foto mag zien en neerzetten (10 tests). Draait aan het eind alles terug. Getest: alles goed. |
+| `test_03_rechten.sql` | Wie wat mag (48 tests), met zeven verzonnen gebruikers: taken, meldingen, taak van een ander, Geen actie nodig, jezelf een andere rol geven, en wie gestopt is. Uitvoeren na 29. |
+| `test_04_fotos.sql` | Wie welke foto mag zien en neerzetten (10 tests). Uitvoeren na 29. Draait aan het eind alles terug. Getest: alles goed. |
 | `test_05_toewijzen.sql` | Wie een taak mag toewijzen, en aan wie (6 tests). Getest: alles goed. |
 | `test_06_meldingen.sql` | "Maak taak" en "Geen actie nodig": wie mag het, en klopt de status (8 tests). Getest: alles goed. |
 | `test_08_beheer.sql` | Wie gebruikers mag wijzigen, en of er altijd een beheerder overblijft (9 tests). Zet de echte beheerders heel even uit en daarna terug. Getest: alles goed. |
@@ -71,7 +76,7 @@ Gebruik ze na een wijziging, om te zien of alles nog werkt.
 | `test_23_rapportage_meldingen.sql` | Meldingen tellen (nog nieuw, gemeld, gevaarlijk), reactie en opgelost per groep (minder dan 1 dag … nog niet) en de grenzen van de groepen, per plek, de datum bij Geen actie nodig (invullen, niet met de hand te veranderen, leeg bij Weer openen), wie het mag zien, verkeerde periode (11 tests). Draait alles terug: er gaat geen e-mail. Getest: alles goed. |
 | `test_24_rapportage_projecten.sql` | Tellen per project (vervallen telt niet), laatste datum, project zonder taken, afgerond project, wie het mag zien (5 tests). Draait alles terug. Getest: alles goed. |
 | `test_25_vrijwilliger_taak.sql` | Vrijwilliger maakt een taak: eigen werkgroep op eigen naam of niemands naam mag; andere werkgroep, naam van een ander, project, herhaling, iemand anders als maker, uitgezette werkgroep en gestopte vrijwilliger niet; bestuur blijft alles mogen; weghalen alleen eigen taak binnen 10 minuten; wijzigen niet; maker en tijd vanzelf ingevuld (15 tests). Draait alles terug. Getest: alles goed. |
-| `test_26_foto_bij_taak.sql` | Foto bij de taak: vrijwilliger met eigen foto mag, met andermans foto niet; bestuur mag; de werkgroep ziet de foto, een andere werkgroep niet; niet bij de foto's om op te ruimen; gaat niet mee naar de volgende keer van een terugkerende taak (7 tests). Draait alles terug, ook de nep-foto's. Getest: alles goed. |
+| `test_26_foto_bij_taak.sql` | Foto bij de taak: vrijwilliger met eigen foto mag, met andermans foto niet; bestuur mag; elke vrijwilliger ziet de foto, een externe uit een andere werkgroep niet; niet bij de foto's om op te ruimen; gaat niet mee naar de volgende keer van een terugkerende taak (8 tests). Uitvoeren na 29. Draait alles terug, ook de nep-foto's. Getest: alles goed. |
 | `test_27_later.sql` | Nu of Later: standaard Nu; vrijwilliger maakt een taak op Later; vrijwilliger kan Nu/Later niet wijzigen, bestuur wel; volgende keer van een terugkerende taak houdt Later en krijgt geen project; Nu blijft Nu (6 tests). Draait alles terug. Getest: alles goed. |
 | `test_28_email_lijst.sql` | E-mailadressen kopiëren: lijst van één werkgroep, iedereen zonder gestopten, bestuur zonder beheerder-vinkje, vrijwilliger en niet ingelogd geweigerd (5 tests). Ruimt op. In DEV: alles goed. |
 | `test_29_externen.sql` | Externen als werkgroep: vrijwilliger ziet alle taken maar pakt die van Frion niet op; externe ziet alleen eigen werkgroep en eigen taken, niet die van een andere partij; oppakken, gereed melden door collega, taak maken alleen voor eigen werkgroep; meldingen en namen die een externe ziet; beheerder maakt iemand extern (vinkjes uit, jezelf niet); database weigert externe met vinkje (14 tests). Alles wordt teruggedraaid. In DEV: alles goed. |

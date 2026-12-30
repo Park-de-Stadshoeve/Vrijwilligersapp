@@ -119,7 +119,8 @@ last van hebben.
 | `supabase/functions/beheer/` | Edge Function: iemand toevoegen, e-mailadres wijzigen, welkomstmail, back-up (draait bij Supabase) | Zelden; daarna opnieuw plakken bij Supabase |
 | `afmelden.html` | Pagina die opent als je in de weekmail op Afmelden tikt (staat los van de app) | Tekst van de afmeldpagina |
 | `supabase/functions/weekmail/` | Edge Function: het weekoverzicht per e-mail (draait bij Supabase) | Tekst van de weekmail; daarna opnieuw plakken bij Supabase |
-| `.github/workflows/` | Automatische taak die beide databases wakker houdt | Zelden |
+| `.github/workflows/` | Automatische taken van GitHub: databases wakker houden, en de controle bij elke push | Zelden |
+| `tests/` | Wat de automatische controle doet, met een nagebootste database. Nooit uitvoeren in Supabase | Zelden |
 
 ## De app op het beginscherm zetten
 Vertel vrijwilligers dit bij de start. Het hoeft maar één keer per telefoon.
@@ -1035,6 +1036,24 @@ houden").
 - **Ander Supabase-project**? De taak leest de adressen uit `instellingen.js`
   (`PROD_...` en `DEV_...`), dus die gaat vanzelf mee. Voer wel `database/07_ping.sql` uit in
   het nieuwe project.
+
+## Automatische controle
+Bij elke wijziging die op GitHub komt, bouwt GitHub een lege database op, met alle
+SQL-bestanden, en draait alle SQL-tests. Ook kijkt het of de lijstjes met bestanden en de
+kopjes van de hulp nog kloppen. Er zijn geen echte gegevens bij: er is geen verbinding met
+Supabase. Het kost niets.
+
+- **Is het goed?** GitHub > tabblad **Actions** > **Controle**. Groen vinkje = goed. Je ziet
+  het vinkje ook naast de laatste wijziging van een branch.
+- **Rood kruisje?** Klik erop, en dan op **SQL-tests** of **Lijstjes in de code**. Zoek de
+  regel met **FOUT**: daar staat welke test het is, wat er had moeten gebeuren en wat er
+  gebeurde. Geef die regel aan Claude. Voeg de branch pas samen met main als het groen is.
+- **Mail "Run failed: Controle"?** Dat is hetzelfde kruisje. De mail gaat naar degene die de
+  wijziging op GitHub zette.
+- **Zelf starten:** op dezelfde plek op **Run workflow** klikken.
+- **Wat het niet doet:** het houdt samenvoegen niet tegen, het test geen schermen, geen
+  Edge Functions en geen mail, en het kijkt niet of DEV en PROD dezelfde SQL hebben.
+  Voer nieuwe SQL dus nog steeds eerst uit in DEV, met de test erbij.
 
 ## Iets ging mis?
 - **Pagina leeg na een wijziging?** Meestal een vergeten komma of haakje. Open het

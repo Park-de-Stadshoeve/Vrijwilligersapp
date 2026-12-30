@@ -122,8 +122,8 @@ bestand (`database/test_…`).
 |---|---|---|
 | TAK-1 | Een vrijwilliger ziet alle taken, een externe alleen de eigen werkgroepen en eigen naam | test_29: 1, 3 en 4 |
 | TAK-2 | Oppakken kan alleen bij een eigen werkgroep | test_03: 9 en 10, test_29: 2, 5 en 6 |
-| TAK-3 | Een taak die al van een ander is, kun je niet oppakken | **geen test** |
-| TAK-4 | Je kunt alleen je eigen taak teruggeven | test_03: 16 (alleen dat het lukt) |
+| TAK-3 | Een taak die al van een ander is, kun je niet oppakken | test_03: 25 |
+| TAK-4 | Je kunt alleen je eigen taak teruggeven | test_03: 16 en 26 |
 | TAK-5 | Alleen bestuur en coördinator wijzen toe, en alleen aan wie nog meedoet | test_05: 1 t/m 4 |
 | TAK-6 | Een taak van niemand kan niet gereed gemeld worden | test_05: 5 |
 | TAK-7 | De hele werkgroep kan gereed melden; een andere werkgroep kan niet heropenen | test_03: 12 en 14, test_29: 7 |
@@ -151,9 +151,5 @@ bestand (`database/test_…`).
   laatste.
 - **Precies tegelijk oppakken:** tikken twee mensen in hetzelfde ogenblik op Ik doe dit, dan
   kan de tweede de eerste ongemerkt vervangen. De kans is klein.
-- **TAK-3 heeft geen test**, en bij TAK-4 is niet getest dat andermans taak teruggeven
-  geweigerd wordt. De regels staan wel in de database (03).
 - **Alleen de app controleert** de reden bij laten vervallen en de datum bij Nu. De database
   laat ze leeg toe.
-- **Verouderde tests:** test_03 (1, 2, 4 en 6) en test_26 (5) verwachten nog dat je alleen
-  taken van je eigen werkgroep ziet. Sinds SQL 29 is dat bewust ruimer.
