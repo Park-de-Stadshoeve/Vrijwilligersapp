@@ -152,6 +152,13 @@ Raakt het taakformulier, Oppakken en de rechten van taken (`specs/taken.md`).
     ingevulde tekst behouden. Meteen meenemen: twee mensen die precies tegelijk op Ik
     doe dit tikken (taak_oppakken zonder "for update").
 
+#### Pakket N: verbeteringen aan het Overzicht
+Raakt `rapportage.js` (`specs/overzicht.md`). Geen databasewijziging nodig.
+- **59.** Terugkijken naar Vorig jaar en Vorig kwartaal (gevonden bij het schrijven van de
+    spec, 30 december 2026): vanaf 1 januari begint Dit jaar opnieuw en kun je het oude jaar
+    niet meer zien. Meteen meenemen: na een tik op een getal de lijst verversen, en de
+    uitleg bij Komende 30 dagen (vandaag en de 29 dagen erna).
+
 ### Gebouwd
 Details per punt in GESCHIEDENIS.md.
 - **1.** Terugkerende taken (wens van het bestuur).

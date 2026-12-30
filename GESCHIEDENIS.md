@@ -27,6 +27,10 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
 - specs/projecten.md geschreven (branch spec-projecten), op dezelfde manier. Gevonden:
   projectnamen zijn voor externen alleen in de app verborgen, niet in de database, en een
   verouderde zin in DATABASE.md (verbeterd).
+- specs/overzicht.md geschreven (branch spec-overzicht), op dezelfde manier. Gevonden:
+  terugkijken naar een vorig jaar kan niet, en een getal aantikken ververst de lijst niet
+  (later-lijst 59). BEHEER.md raadde aan om bestand 23 opnieuw uit te voeren, terwijl dat
+  sinds 35 een oude telling terugzet (verbeterd, ook in database/LEESMIJ.md).
 
 ## Tot en met 30 december 2026
 
