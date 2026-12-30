@@ -243,9 +243,8 @@ verschillende werkgroepen hebben.
   (actief = nee): dan verdwijnt het uit de keuzes, en oude taken houden de naam.
 - Afronden kan pas als er geen open taken meer bij het project horen
   (34_projecten_beheer.sql, trigger project_afronden).
-- Een project verandert niet wie wat ziet. Een vrijwilliger ziet alleen de taken
-  van zijn of haar eigen werkgroepen, ook als het project groter is (besluit
-  november 2026).
+- Een project verandert niet wie wat ziet (besluit november 2026). Een externe ziet dus
+  alleen de taken van de eigen werkgroepen en op eigen naam, ook als het project groter is.
 - Zet geen namen van mensen in een projectnaam: iedereen die inlogt ziet de namen
   van alle projecten.
 
