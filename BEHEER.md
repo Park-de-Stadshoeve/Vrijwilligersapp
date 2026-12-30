@@ -363,7 +363,9 @@ week. Ook als er niets te melden is, gaat er een mail weg, met die zin erin.
   in een proefmail is die van **jezelf**.
 - **Tekst aanpassen:** `supabase/functions/weekmail/index.ts`, tussen "BEGIN OPMAAK"
   en "EINDE OPMAAK". Daarna de functie opnieuw plakken.
-- **Welke taken erin komen:** `database/31_weekmail_inhoud.sql`.
+- **Welke taken erin komen:** de functie `weekmail_gegevens` in
+  `database/35_meer_taken.sql`. Die verving de eerste versie uit bestand 31. Voer `31`
+  daarom niet opnieuw uit. Toch gebeurd? Voer daarna `35` en dan `36` opnieuw uit.
 
 **Eén keer instellen** (DEV en PROD; stap 5 alleen in PROD):
 1. Voer `database/31_weekmail_inhoud.sql` en daarna
@@ -398,7 +400,8 @@ met de weekmail op Ja. Nog een keer testen in dezelfde week? Voer eerst uit:
 1. `select jobname, schedule, active from cron.job;` geeft een regel `weekmail` met
    `active` = true? Zo niet: stap 5 hierboven.
 2. Kijk bij **Edge Functions** > **weekmail** > **Logs**. Daar staat bijvoorbeeld
-   "Weekmail: 38 van 40 verstuurd".
+   "Weekmail: 38 van 40 verstuurd". Kijk bij 8 uur; om 9, 10 en 11 uur staat er
+   normaal "0 van 0 verstuurd", want dan heeft iedereen hem al.
 3. Kijk in Brevo bij **Transactional** > **Logs** of de mail is aangekomen. Gratis
    Brevo verstuurt hooguit 300 mails per dag, samen met de inlogcodes.
 

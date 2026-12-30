@@ -34,6 +34,9 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
 - specs/afdrukken.md geschreven (branch spec-afdrukken), op dezelfde manier; niet opnieuw
   afgedrukt. Gevonden: op het A4'tje van een taak staat wie het gebrek meldde, terwijl een
   externe dat in de app niet ziet (later-lijst 60).
+- specs/weekmail.md geschreven (branch spec-weekmail), op dezelfde manier. Gevonden: een
+  vervallen taak staat niet in de mail, en BEHEER.md verwees voor de inhoud nog naar bestand
+  31 in plaats van 35 (verbeterd).
 
 ## Tot en met 30 december 2026
 
