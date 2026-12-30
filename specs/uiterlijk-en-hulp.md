@@ -68,8 +68,8 @@ de database.
 | Foto's worden niet op het toestel bewaard | november 2026 |
 
 ## Acceptance criteria
-"Hand" = zelf proberen in DEV, op een telefoon of op 375 pixels breed. Voor dit onderdeel zijn er
-geen automatische tests.
+"Hand" = zelf proberen in DEV, op een telefoon of op 375 pixels breed. Schermen
+worden niet automatisch getest.
 
 | Nr | Regel | Controle |
 |---|---|---|
@@ -81,9 +81,9 @@ geen automatische tests.
 | UIT-6 | Elke tik geeft direct een zichtbare reactie | Hand |
 | UIT-7 | Zonder bereik zie je de bewaarde lijst met de tijd erbij | Hand, in vliegtuigstand; zie ook INL-10 |
 | UIT-8 | Elk scherm toont het goede stuk hulp, en alleen de delen die voor jou zijn | Hand, per rol |
-| UIT-9 | Elk kopje waar hulp.js naar zoekt, bestaat in HANDLEIDING.md | nagekeken op 30 december 2026: klopt |
+| UIT-9 | Elk kopje waar hulp.js naar zoekt, bestaat in HANDLEIDING.md | automatisch bij elke push (tests/bestanden.sh) |
 | UIT-10 | Een nieuwe versie laadt vanzelf, maar niet terwijl je iets invult | Hand |
-| UIT-11 | Elk script uit index.html staat ook in APP_BESTANDEN en VERSIE_BESTANDEN | nagekeken op 30 december 2026: klopt |
+| UIT-11 | Elk script uit index.html staat ook in APP_BESTANDEN en VERSIE_BESTANDEN | automatisch bij elke push (tests/bestanden.sh) |
 
 ## Bekende gaten
 - **UIT-7 geldt niet altijd.** Heb je de app langer dan een uur niet gebruikt, dan komt hij zonder
@@ -91,8 +91,5 @@ geen automatische tests.
 - **Sommige knoppen zijn 44 pixels hoog in plaats van 48:** die rechtsboven, de regel waarmee je
   een kaartje opent en de getallen in het Overzicht. Dat voldoet aan de regel van Apple, niet aan
   die van Android.
-- **UIT-9 en UIT-11 worden niet vanzelf gecontroleerd.** Vergeet iemand een kopje of een bestand,
-  dan ontbreekt er stil een stuk hulp, of werkt de app niet zonder bereik. Dit is makkelijk mee
-  te nemen bij stap 3 (tests automatisch).
 - "Wat is er nieuw" is niet per rol gefilterd; er staat (bestuur) of (beheer) achter.
 - Er is geen test met een schermlezer bekend.

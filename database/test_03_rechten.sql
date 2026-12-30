@@ -2,7 +2,7 @@
 -- test_03_rechten.sql — controleert wie wat mag (03_rechten.sql)
 -- =====================================================================
 -- Wat doet dit bestand?
---   Het maakt vijf verzonnen gebruikers en doet zich om de beurt voor
+--   Het maakt zeven verzonnen gebruikers en doet zich om de beurt voor
 --   als elk van hen, alsof die persoon via de app is ingelogd. Dan kijkt
 --   het wat die persoon ziet en mag. Daarna ruimt het alles weer op.
 --   Je mag het zo vaak uitvoeren als je wilt.
@@ -13,6 +13,8 @@
 --     Fatima  vrijwilliger, werkgroep Tuinen
 --     Piet    vrijwilliger, werkgroep Dieren (doet de meldingen)
 --     Bea     vrijwilliger met vinkje beheerder
+--     Tom     vrijwilliger, werkgroep Klussen (vanaf test 25)
+--     Gert    gestopt, was vrijwilliger bij Tuinen (vanaf test 25)
 --
 --   De testgegevens:
 --     taak K   Klussen, nog niet toegewezen
@@ -30,7 +32,7 @@
 --   ingelogde gebruiker, niet als beheerder van de database.
 --   "reset role" = terug naar de beheerder van de database.
 --
--- Uitvoeren na 03_rechten.sql. Supabase kan waarschuwen voor
+-- Uitvoeren na 29_externen.sql (de regels van 03 zijn daar ruimer gemaakt). Supabase kan waarschuwen voor
 -- "destructive operation" (het opruimen); je kunt bevestigen.
 -- =====================================================================
 
@@ -50,12 +52,20 @@ declare
   fatima  uuid := gen_random_uuid();
   piet    uuid := gen_random_uuid();
   bea     uuid := gen_random_uuid();
+  tom     uuid := gen_random_uuid();
+  gert    uuid := gen_random_uuid();
+  nieuw   uuid := gen_random_uuid();   -- iemand die er niet hoort te komen
   taak_k     bigint;
   taak_t     bigint;
+  taak_g     bigint;   -- staat nog op naam van Gert
   melding_k  bigint;
   melding_n  bigint;
+  melding_g  bigint;
+  plaats     bigint;   -- nummer van de plek Moestuin
   n          integer;
   tekst      text;
+  regel      text;     -- een regel uit de lijst met opdrachten (test 25 en verder)
+  delen      text[];   -- die regel, in stukjes
 begin
   -- ===== Voorbereiding (als beheerder van de database) =====
   insert into gebruikers (id, voornaam, achternaam_letter, rol, is_beheerder) values
@@ -91,22 +101,24 @@ begin
 
 
   -- ===== Wie ziet welke taken? =====
+  -- Sinds 29_externen.sql ziet elke vrijwilliger alle taken. Wat een externe
+  -- (niet) ziet, staat in test_29_externen.sql.
 
   -- Test 1: Kees (Klussen)
   perform set_config('request.jwt.claims', json_build_object('sub', kees)::text, true);
   execute 'set local role authenticated';
   select count(*) into n from taken where titel like 'TEST taak%';
   execute 'reset role';
-  insert into testuitslag values (1, 'Kees (Klussen) ziet taken', '1', n::text,
-    case when n = 1 then 'goed' else 'FOUT' end);
+  insert into testuitslag values (1, 'Kees (Klussen) ziet taken', '2', n::text,
+    case when n = 2 then 'goed' else 'FOUT' end);
 
   -- Test 2: Fatima (Tuinen)
   perform set_config('request.jwt.claims', json_build_object('sub', fatima)::text, true);
   execute 'set local role authenticated';
   select count(*) into n from taken where titel like 'TEST taak%';
   execute 'reset role';
-  insert into testuitslag values (2, 'Fatima (Tuinen) ziet taken', '1', n::text,
-    case when n = 1 then 'goed' else 'FOUT' end);
+  insert into testuitslag values (2, 'Fatima (Tuinen) ziet taken', '2', n::text,
+    case when n = 2 then 'goed' else 'FOUT' end);
 
   -- Test 3: Jan (bestuur)
   perform set_config('request.jwt.claims', json_build_object('sub', jan)::text, true);
@@ -121,8 +133,8 @@ begin
   execute 'set local role authenticated';
   select count(*) into n from taken where titel like 'TEST taak%';
   execute 'reset role';
-  insert into testuitslag values (4, 'Piet (Dieren) ziet taken', '0', n::text,
-    case when n = 0 then 'goed' else 'FOUT' end);
+  insert into testuitslag values (4, 'Piet (Dieren) ziet taken', '2', n::text,
+    case when n = 2 then 'goed' else 'FOUT' end);
 
 
   -- ===== Wie ziet welke meldingen? =====
@@ -135,13 +147,13 @@ begin
   insert into testuitslag values (5, 'Kees ziet meldingen (via taak)', '1', n::text,
     case when n = 1 then 'goed' else 'FOUT' end);
 
-  -- Test 6: Fatima ziet geen meldingen
+  -- Test 6: Fatima ziet melding K (bij een taak), niet melding N (nog Nieuw)
   perform set_config('request.jwt.claims', json_build_object('sub', fatima)::text, true);
   execute 'set local role authenticated';
   select count(*) into n from meldingen where foto = 'test-03.jpg';
   execute 'reset role';
-  insert into testuitslag values (6, 'Fatima ziet meldingen', '0', n::text,
-    case when n = 0 then 'goed' else 'FOUT' end);
+  insert into testuitslag values (6, 'Fatima ziet meldingen (via taak)', '1', n::text,
+    case when n = 1 then 'goed' else 'FOUT' end);
 
   -- Test 7: Piet ziet zijn eigen twee meldingen
   perform set_config('request.jwt.claims', json_build_object('sub', piet)::text, true);
@@ -248,12 +260,13 @@ begin
 
   -- ===== Meldingen doen en intrekken =====
 
-  -- Test 17: Kees doet een melding op naam van Piet
+  -- Test 17: Kees doet een melding op naam van Piet. De foto staat in zijn
+  -- eigen map, zodat alleen de naam niet klopt.
   begin
     perform set_config('request.jwt.claims', json_build_object('sub', kees)::text, true);
     execute 'set local role authenticated';
     insert into meldingen (plek, foto, gemeld_door)
-    select id, 'test-03.jpg', piet from plekken where naam = 'Stal';
+    select id, kees || '/test-03.jpg', piet from plekken where naam = 'Stal';
     execute 'reset role';
     insert into testuitslag values (17, 'Melding op naam van een ander', 'geweigerd', 'toegestaan', 'FOUT');
   exception when others then
@@ -331,13 +344,93 @@ begin
   end;
 
 
+  -- ===== Een taak van een ander, en Geen actie nodig =====
+  -- Vanaf hier staat elke opdracht in een lijst: wie doet het, wat probeert
+  -- hij, en wat hoort eruit te komen. "0 regels" = de database deed niets,
+  -- omdat die persoon de regel niet mag aanpassen. Dat telt als geweigerd.
+
+  -- Voorbereiding: taak K is van Kees, en Piet doet een nieuwe melding.
+  -- Tom (Klussen) zit in dezelfde werkgroep als Kees. Gert is gestopt, maar
+  -- zijn telefoon is nog ingelogd.
+  insert into gebruikers (id, voornaam, achternaam_letter, rol, actief) values
+    (tom,  'TestTom',  'M', 'vrijwilliger', true),
+    (gert, 'TestGert', 'S', 'vrijwilliger', false);
+  insert into lidmaatschappen (gebruiker, werkgroep)
+  select tom,  id from werkgroepen where naam = 'Klussen' union all
+  select gert, id from werkgroepen where naam = 'Tuinen';
+  update taken set toegewezen_aan = kees where id = taak_k;
+  select id into plaats from plekken where naam = 'Moestuin';
+  insert into taken (titel, plek, werkgroep, toegewezen_aan, aangemaakt_door)
+  select 'TEST taak G', p.id, w.id, gert, jan
+  from plekken p, werkgroepen w where p.naam = 'Moestuin' and w.naam = 'Tuinen'
+  returning id into taak_g;
+  insert into meldingen (plek, foto, gemeld_door)
+  select id, 'test-03.jpg', piet from plekken where naam = 'Moestuin'
+  returning id into melding_n;
+  insert into meldingen (plek, foto, gemeld_door)
+  select id, 'test-03.jpg', gert from plekken where naam = 'Moestuin'
+  returning id into melding_g;
+
+  foreach regel in array array[
+    -- nr | wie | wat | verwacht | opdracht
+    format('25|%s|Tom pakt de taak van Kees op|geweigerd|select taak_oppakken(%s)', tom, taak_k),
+    format('26|%s|Tom geeft de taak van Kees terug|geweigerd|select taak_teruggeven(%s)', tom, taak_k),
+    format('27|%s|Piet kiest Geen actie nodig bij zijn eigen melding|geweigerd|update meldingen set geen_actie_reden = ''TEST'', geen_actie_door = %L where id = %s', piet, piet, melding_n),
+    format('28|%s|Piet doet een melding die meteen op Geen actie nodig staat|geweigerd|insert into meldingen (plek, foto, gemeld_door, geen_actie_reden, geen_actie_door) select id, %L, %L, ''TEST'', %L from plekken where naam = ''Stal''', piet, piet || '/test-03.jpg', piet, piet),
+    format('29|%s|Bestuur kiest Geen actie nodig|toegestaan|update meldingen set geen_actie_reden = ''TEST'', geen_actie_door = %L where id = %s', jan, jan, melding_n),
+
+    -- Niemand maakt zichzelf (of een ander) belangrijker buiten het
+    -- beheerscherm om
+    format('30|%s|Kees maakt zichzelf bestuur|geweigerd|update gebruikers set rol = ''bestuur'' where id = %L', kees, kees),
+    format('31|%s|Kees maakt zichzelf beheerder|geweigerd|update gebruikers set is_beheerder = true where id = %L', kees, kees),
+    format('32|%s|Bestuur maakt zichzelf beheerder|geweigerd|update gebruikers set is_beheerder = true where id = %L', jan, jan),
+    format('33|%s|Bestuur wijzigt de rol van Kees|geweigerd|update gebruikers set rol = ''bestuur'' where id = %L', jan, kees),
+    format('34|%s|Kees voegt een gebruiker toe|geweigerd|insert into gebruikers (id, voornaam, achternaam_letter, rol) values (%L, ''TestNieuw'', ''N'', ''bestuur'')', kees, nieuw),
+    format('35|%s|Bestuur verwijdert een gebruiker|geweigerd|delete from gebruikers where id = %L', jan, tom),
+    format('36|%s|Kees zet zichzelf in een andere werkgroep|geweigerd|insert into lidmaatschappen (gebruiker, werkgroep) select %L, id from werkgroepen where naam = ''Dieren''', kees, kees),
+    format('37|%s|Bestuur zet Kees in een andere werkgroep|geweigerd|insert into lidmaatschappen (gebruiker, werkgroep) select %L, id from werkgroepen where naam = ''Dieren''', jan, kees),
+    format('38|%s|Kees haalt zichzelf uit zijn werkgroep|geweigerd|delete from lidmaatschappen where gebruiker = %L', kees, kees),
+    format('39|%s|Beheerder wijzigt een gebruiker (mag wel)|toegestaan|update gebruikers set achternaam_letter = ''X'' where id = %L', bea, tom),
+
+    -- Wie gestopt is, kan niets meer
+    format('40|%s|Gestopt: ziet taken|geweigerd|select 1 from taken', gert),
+    format('41|%s|Gestopt: ziet meldingen, ook die van zichzelf|geweigerd|select 1 from meldingen', gert),
+    format('42|%s|Gestopt: ziet namen|geweigerd|select 1 from gebruikers_weergave', gert),
+    format('43|%s|Gestopt: ziet plekken en werkgroepen|geweigerd|select 1 from plekken, werkgroepen', gert),
+    format('44|%s|Gestopt: pakt een taak van zijn oude werkgroep op|geweigerd|select taak_oppakken(%s)', gert, taak_t),
+    format('45|%s|Gestopt: meldt een taak op zijn naam gereed|geweigerd|select taak_gereed_melden(%s)', gert, taak_g),
+    format('46|%s|Gestopt: doet een melding|geweigerd|insert into meldingen (plek, foto, gemeld_door) values (%s, %L, %L)', gert, plaats, gert || '/test-03.jpg', gert),
+    format('47|%s|Gestopt: trekt zijn oude melding in|geweigerd|delete from meldingen where id = %s', gert, melding_g),
+    format('48|%s|Gestopt: zet zichzelf weer aan|geweigerd|update gebruikers set actief = true where id = %L', gert, gert)
+  ] loop
+    delen := string_to_array(regel, '|');
+    begin
+      perform set_config('request.jwt.claims', json_build_object('sub', delen[2])::text, true);
+      execute 'set local role authenticated';
+      execute delen[5];
+      get diagnostics n = row_count;
+      execute 'reset role';
+      tekst := case when n > 0 then 'toegestaan' else 'geweigerd: 0 regels' end;
+    exception
+      -- Alleen een echte weigering telt: van de rijbeveiliging (42501) of van
+      -- een vaste actie (P0001). Een tikfout in de opdracht dus niet.
+      when insufficient_privilege or raise_exception then
+        tekst := 'geweigerd: ' || sqlerrm;
+      when others then
+        tekst := 'andere fout: ' || sqlerrm;
+    end;
+    insert into testuitslag values (delen[1]::integer, delen[3], delen[4], tekst,
+      case when split_part(tekst, ':', 1) = delen[4] then 'goed' else 'FOUT' end);
+  end loop;
+
+
   -- ===== Opruimen (als beheerder van de database) =====
   execute 'reset role';
   perform set_config('request.jwt.claims', '', true);
-  delete from meldingen   where gemeld_door in (jan, kees, fatima, piet, bea);
-  delete from taken       where aangemaakt_door in (jan, kees, fatima, piet, bea);
+  delete from meldingen   where gemeld_door in (jan, kees, fatima, piet, bea, tom, gert);
+  delete from taken       where aangemaakt_door in (jan, kees, fatima, piet, bea, tom, gert);
   delete from werkgroepen where naam = 'TEST groep';
-  delete from gebruikers  where id in (jan, kees, fatima, piet, bea);  -- lidmaatschappen gaan vanzelf mee
+  delete from gebruikers  where id in (jan, kees, fatima, piet, bea, tom, gert, nieuw);  -- lidmaatschappen gaan vanzelf mee
 end $$;
 
 select nr, wat, verwacht, uitkomst, goed

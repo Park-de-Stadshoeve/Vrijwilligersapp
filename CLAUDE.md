@@ -145,8 +145,8 @@ Ik bouw deze app zelf om te leren hoe je een app maakt. Claude schrijft code, ma
    database/LEESMIJ.md als dat nodig is.
 3. Nieuwe SQL: volgend vrij nummer, met een eigen test_NN-bestand. De eigenaar voert SQL
    uit in Supabase: eerst in DEV met de test erbij.
-4. Commit en push de branch. De eigenaar zet hem op de testversie en test op de telefoon.
-   Overslaan mag alleen als de eigenaar dat zegt.
+4. Commit en push de branch. De automatische controle moet groen zijn. De eigenaar
+   zet hem op de testversie en test op de telefoon. Overslaan mag alleen als de eigenaar dat zegt.
 5. Pas na akkoord naar PROD, in deze volgorde: SQL (nooit test_-, voorbeeld_- of
    herstel_leegmaken-bestanden), Edge Functions opnieuw plakken, dan pas samenvoegen met
    main. Anders laadt de echte app niet meer. Main staat meteen live.
@@ -168,15 +168,19 @@ De eigenaar werkt via github.com in de browser: haal altijd eerst de laatste ver
   hand in het dashboard.
 - **specs/:** hoe elk onderdeel nu werkt, met acceptance criteria. **intents/:** wat we
   gaan veranderen, één map per punt van de later-lijst.
+- **tests/** en **.github/workflows/controle.yml:** de automatische controle bij elke push.
 - **GESCHIEDENIS.md** is lang: zoek erin, lees hem niet helemaal.
 
 ## Testen op deze computer
 - Er is geen Node, Deno, Postgres, Docker of gh, en geen echte Python.
 - Schermen: in de browser met een nagebootste database, op telefoonbreedte (375 px).
 - SQL: in een echte Postgres in de browser (PGlite, met nagebootste auth en storage).
-  Voer een nieuw bestand twee keer uit en draai ook de oudere tests.
-  test_03 geeft 4x FOUT en test_04 (1 en 3) en test_26 (5) kloppen ook niet meer: die
-  verwachten nog de regels van vóór 29_externen.sql.
+  Voer een nieuw bestand twee keer uit en draai ook de oudere tests. Gebruik
+  tests/nagebootste_supabase.sql en tests/testgegevens.sql, in de volgorde van
+  tests/sql-tests.sh.
+- GitHub draait bij elke push alle SQL-tests en tests/bestanden.sh (Actions > Controle).
+  Kijk na elke push of het groen is. Bij een nieuw acceptance criterium over rechten hoort
+  een test.
 - Zeg altijd eerlijk wat niet getest is (bijv. Brevo, pg_net, pg_cron, een echte telefoon).
 
 ## Valkuilen (hier ging het eerder mis)
@@ -223,9 +227,8 @@ SDLC-playbook van Anthropic, één stap tegelijk):
 1. CLAUDE.md inkorten: klaar.
 2. Sjablonen in intents/ en een spec per onderdeel in specs/ (Engelse termen, tekst in het
    Nederlands): klaar, alle onderdelen (akkoord 30 december 2026).
-3. SQL-tests automatisch bij elke push (GitHub Actions); eerst test_03, test_04
-   en test_26 bijwerken, en tests voor MEL-11, TAK-3, TAK-4, GEB-2 en GEB-12 (zie specs/). Ook
-   controleren: UIT-9 en UIT-11 (kopjes van de hulp, en de lijsten met bestanden).
+3. SQL-tests automatisch bij elke push (GitHub Actions), met de ontbrekende tests:
+   klaar (akkoord 30 december 2026).
 4. REVIEW.md: vaste controle door Claude vóór samenvoegen met main.
 
 Open punten:

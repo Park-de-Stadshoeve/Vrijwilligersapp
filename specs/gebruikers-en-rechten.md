@@ -102,7 +102,7 @@ Wie niet is ingelogd, ziet niets. Wie gestopt is, ziet hooguit zijn eigen gegeve
 | Nr | Regel | Controle |
 |---|---|---|
 | GEB-1 | Alleen een beheerder wijzigt gebruikers via de vaste actie; bestuur en vrijwilliger niet | test_08: 1 t/m 3 |
-| GEB-2 | Niemand anders dan een beheerder wijzigt de tabel gebruikers of lidmaatschappen rechtstreeks, ook niet de eigen rij | **geen test** |
+| GEB-2 | Niemand anders dan een beheerder wijzigt de tabel gebruikers of lidmaatschappen rechtstreeks, ook niet de eigen rij | test_03: 30 t/m 39 |
 | GEB-3 | Lege naam, onbekende rol of onbekende persoon wordt geweigerd | test_08: 4, 5 en 9 |
 | GEB-4 | Er blijft altijd een beheerder, ook bij laten stoppen | test_08: 6 en 7, test_10: 7 |
 | GEB-5 | Een externe heeft nooit het vinkje beheerder of e-mail bij gevaar, en je maakt jezelf niet extern | test_29: 13 en 14, test_30: 5 |
@@ -112,7 +112,7 @@ Wie niet is ingelogd, ziet niets. Wie gestopt is, ziet hooguit zijn eigen gegeve
 | GEB-9 | Stoppen maakt open taken vrij en zet de vinkjes uit; gereed gemelde taken houden de naam | test_10: 2 en 3 |
 | GEB-10 | Terugzetten geeft taken terug, behalve wat een ander heeft; de weekmailkeuze blijft | test_10: 4 en 5, test_30: 7 |
 | GEB-11 | De app kan stoppen en terugzetten niet rechtstreeks aanroepen | test_10: 1 en 6 |
-| GEB-12 | Wie gestopt is, kan niets meer, ook als zijn telefoon nog ingelogd is | deels: test_34: 8, test_25: 9 |
+| GEB-12 | Wie gestopt is, kan niets meer, ook als zijn telefoon nog ingelogd is | test_03: 40 t/m 48, test_34: 8, test_25: 9 |
 | GEB-13 | Alleen een beheerder beheert werkgroepen en plekken | test_03: 22 en 23, test_16: 5 en 6, test_17: 4 |
 | GEB-14 | De volgorde wijzigen werkt, ook met een uitgezette werkgroep ertussen | test_16: 2 t/m 4, test_17: 2 en 3 |
 | GEB-15 | Toevoegen: de persoon kan inloggen; Ongedaan maken haalt hem weg en stuurt geen welkomstmail | Hand |
@@ -121,10 +121,6 @@ Wie niet is ingelogd, ziet niets. Wie gestopt is, ziet hooguit zijn eigen gegeve
 | GEB-18 | Wie geen beheerder is, ziet geen knop Beheer en krijgt van de Edge Function een weigering | Hand (de knop); de weigering is alleen in de code gelezen |
 
 ## Bekende gaten
-- **GEB-2 heeft geen test.** De regel staat er wel (03_rechten.sql). Het is de belangrijkste
-  regel van dit onderdeel: zonder die regel kan iemand zichzelf beheerder maken. De test hoort
-  bij stap 3 (tests automatisch), net als een volledige test voor GEB-12.
-- **test_03 (1, 2, 4 en 6) is verouderd** sinds SQL 29. De nummers hierboven kloppen nog.
 - **De welkomstmail kan ongemerkt wegblijven** (later-lijst 61). De app wacht een paar seconden
   met versturen. Sluit je hem in die tijd, dan gaat er geen mail weg.
 - **Haal je iemand uit een werkgroep, dan houdt hij zijn open taken** (later-lijst 61). De app

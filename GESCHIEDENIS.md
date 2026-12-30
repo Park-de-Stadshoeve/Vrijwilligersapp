@@ -47,6 +47,14 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
   nep-inlog, niet op een telefoon), en een mislukte back-up telt toch als gemaakt (later-lijst
   63). Contrast nagerekend: goed. Verouderde zinnen verbeterd in BEHEER.md (meldingen worden wel
   bewaard) en DATABASE.md (inlogcode in plaats van inloglink).
+- Automatische controle (stap 3, branch tests-automatisch): GitHub bouwt bij elke push een lege
+  Postgres 17 op met alle SQL-bestanden en draait alle SQL-tests (314), en controleert de
+  kopjes van de hulp en de lijsten met bestanden (tests/, controle.yml). test_03, test_04 en
+  test_26 bijgewerkt voor SQL 29; 25 tests erbij: MEL-11, TAK-3, TAK-4, GEB-2, GEB-12 (test_03:
+  25 t/m 48) en een externe die een foto niet mag zien (test_26: 8). test_03 (17) werd ook
+  geweigerd om de foto; nu alleen nog om de naam. Geen fouten in de rechten gevonden. Getest
+  in de browser (PGlite) en op GitHub; met expres kapotgemaakte regels ging de goede test
+  telkens op FOUT. Geen wijziging in de app of de database.
 
 ## Tot en met 30 december 2026
 
