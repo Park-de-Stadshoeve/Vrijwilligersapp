@@ -166,6 +166,15 @@ Raakt alleen `afdrukken.js` (`specs/afdrukken.md`). Geen databasewijziging nodig
     het papier staat "Uit melding M45 van …". Idee: de naam altijd weglaten bij een taak; het
     nummer van de melding is genoeg om hem terug te vinden.
 
+#### Pakket P: beheer van gebruikers
+Raakt `beheer.js` (`specs/gebruikers-en-rechten.md`). Geen databasewijziging nodig.
+- **61.** Drie waarschuwingen of verbeteringen in het beheerscherm (gevonden bij het schrijven
+    van de spec, 30 december 2026). (a) Sluit je de app binnen een paar seconden na het
+    toevoegen, dan gaat de welkomstmail ongemerkt niet weg. Idee: waarschuwen, of tonen dat hij
+    nog niet verstuurd is. (b) Haal je iemand uit een werkgroep, dan houdt hij zijn open taken.
+    Idee: zeggen hoeveel het er zijn. (c) Heeft niemand het vinkje e-mail bij gevaar, dan gaat
+    er geen mail weg. Idee: een waarschuwing bovenaan Gebruikers.
+
 ### Gebouwd
 Details per punt in GESCHIEDENIS.md.
 - **1.** Terugkerende taken (wens van het bestuur).

@@ -312,7 +312,8 @@ aparte regel voor foto's.
 
 Voorbeeld: Piet (Dieren) meldt een kapot hek. Het bestuur maakt er een taak voor Klussen
 van. Kees (Klussen) ziet nu de taak, de melding van Piet en de foto van het hek. Fatima
-(Tuinen) ziet niets van dit alles.
+(Tuinen) ziet dat ook, maar kan de taak niet oppakken: Klussen is niet haar werkgroep.
+Een externe ziet niets van dit alles, tenzij de taak van zijn eigen werkgroep is.
 
 ---
 
