@@ -805,7 +805,9 @@ helemaal af en open hem opnieuw.
 - **Taken bij slecht bereik:** na elke keer ophalen bewaart de telefoon de takenlijst.
   Lukt ophalen niet binnen 8 seconden, dan zie je de bewaarde lijst, met bovenaan
   "Geen verbinding. Je ziet de lijst van 14:32." Bij uitloggen wordt die lijst gewist.
-  Meldingen worden nog niet bewaard bij slecht bereik.
+  Je meldingen worden ook bewaard, zonder de foto's.
+  Let op: heb je de app langer dan een uur niet gebruikt, dan kom je zonder bereik niet voorbij
+  het inloggen (later-lijst 62).
 
 ## Testtaken in het testproject
 In `database/` staan twee voorbeeldbestanden, **alleen voor het testproject**:

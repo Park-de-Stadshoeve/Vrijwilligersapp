@@ -41,6 +41,12 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
   Gevonden: geen test dat iemand zichzelf niet rechtstreeks beheerder kan maken (GEB-2; de
   regel is er wel), drie kleine punten in het beheerscherm (later-lijst 61) en een verouderd
   voorbeeld in DATABASE.md (verbeterd).
+- De laatste vier specs geschreven (branch specs-overige), op dezelfde manier:
+  externe-partijen, inloggen, back-up, en uiterlijk-en-hulp. Gevonden: zonder bereik opent de
+  app niet als de inlog ouder is dan een uur (later-lijst 62; nagemeten in de browser met een
+  nep-inlog, niet op een telefoon), en een mislukte back-up telt toch als gemaakt (later-lijst
+  63). Contrast nagerekend: goed. Verouderde zinnen verbeterd in BEHEER.md (meldingen worden wel
+  bewaard) en DATABASE.md (inlogcode in plaats van inloglink).
 
 ## Tot en met 30 december 2026
 
