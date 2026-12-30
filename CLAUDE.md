@@ -1441,10 +1441,9 @@ Klaar (inloggen, taken en meldingen werken met de database):
   inlogscherm) en de mailopmaak met verzonnen gegevens. Testversie en
   proefmail door eigenaar goedgekeurd; samengevoegd (24 december 2026). Versie 24
   december 2026. Functie weekmail in PROD geplakt; links in de proefmail werken
-  (eigenaar, 24 december 2026). Nog niet
-  teruggemeld: of de link op Android in de app opent
-  (door de omweg via Brevo misschien in de browser; dan geldt de iPhone-zin voor
-  alle telefoons). De eigenaar laat Android door een vrijwilliger testen.
+  (eigenaar, 24 december 2026). Android getest
+  (teruggemeld 30 december 2026): de link opent in de app. De zin over de iPhone
+  onderaan de mail klopt dus en blijft zoals hij is.
   Volglinks: Brevo vervangt alle links door sendibt3.com (gezien in PROD, 24
   december 2026). Uitzetten kan alleen bij Enterprise; de eigenaar heeft
   Anonymous email tracking aangezet (24 december 2026; DEV en PROD hebben
