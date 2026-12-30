@@ -758,7 +758,7 @@ op A4 dwars, zonder foto's en knoppen.
   het scherm open staan. Kolommen Nr, Taak, Plek, Werkgroep (niet als er één
   werkgroep gekozen is), Wie, Uiterlijk klaar (met "⚠ te laat") en een lege
   kolom "Klaar ✓ / opmerking" om op te schrijven.
-- Meldingenlijst: Open, en Gereed en Geen actie nodig alleen als die open
+- Meldingenlijst: Nieuw, en Taak loopt, Gereed en Geen actie nodig alleen als die open
   staan. Kolommen Nr, Gemeld op, Plek, Gevaarlijk, Toelichting, Gemeld door,
   Status en Taak.
 - Bovenaan staan de printdatum en de gekozen keuzes; onderaan dezelfde zin

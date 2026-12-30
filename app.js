@@ -1264,24 +1264,30 @@ function toonMeldingen() {
     const gefilterd = filterOpOverzicht(filterOpPlek(lijst, gekozenPlekMeldingen), "meldingen")
       .filter(m => !alleenGevaarlijk || m.gevaarlijk);
     const gevonden = gefilterd.filter(meldingPastBijZoekwoord);
-    // Bovenaan wat nog aandacht nodig heeft; Gereed en Geen actie nodig
-    // dichtgeklapt onderaan, elk onder een eigen kopje (later-lijst 41)
-    const open = gevonden.filter(m => !isMeldingKlaar(m));
-    const afgehandeld = gevonden.filter(isMeldingKlaar);
-    const gereed = afgehandeld.filter(m => meldingStatus(m) === "Gereed");
-    const geenActie = afgehandeld.filter(m => meldingStatus(m) === "Geen actie nodig");
-    if (open.length === 0) {
+    // Bovenaan de nieuwe meldingen: daar is nog niets mee gedaan. Daaronder
+    // dichtgeklapt, elk onder een eigen kopje: Taak loopt, Gereed en Geen
+    // actie nodig (later-lijst 41)
+    const nieuw = gevonden.filter(m => meldingGroep(m) === "Nieuw");
+    // (niet bij zoeken als er onder een ander kopje wel iets gevonden is)
+    if (nieuw.length === 0 && !(gevonden.length > 0 && isAanHetZoeken(zoekMeldingen))) {
       const leeg = document.createElement("p");
       leeg.className = "leeg";
       if (lijst.length === 0) leeg.textContent = "Er zijn nog geen meldingen.";
-      else if (afgehandeld.length > 0) leeg.textContent = "Er staan geen meldingen open.";
+      else if (gevonden.length > 0) leeg.textContent = "Er zijn geen nieuwe meldingen.";
       else if (isAanHetZoeken(zoekMeldingen)) leeg.textContent = "Niets gevonden. Probeer een ander woord, of een nummer zoals M45.";
       else leeg.textContent = "Geen meldingen met deze keuze. Kies hierboven iets anders.";
       lijstVak.append(leeg);
     }
-    open.forEach(m => lijstVak.append(maakKaartVoorMeldingen(m)));
-    lijstVak.append(maakAfgehandeldDeel("Gereed", gereed));
-    lijstVak.append(maakAfgehandeldDeel("Geen actie nodig", geenActie));
+    if (nieuw.length > 0) {
+      const kop = document.createElement("h2");
+      kop.className = "deel-kop";
+      kop.textContent = "Nieuw (" + nieuw.length + ")";
+      lijstVak.append(kop);
+    }
+    nieuw.forEach(m => lijstVak.append(maakKaartVoorMeldingen(m)));
+    for (const groep of ["Taak loopt", "Gereed", "Geen actie nodig"]) {
+      lijstVak.append(maakMeldingGroep(groep, gevonden.filter(m => meldingGroep(m) === groep)));
+    }
     // Bestuur en coördinator: deze lijst als tabel afdrukken (afdrukken.js, stap 2)
     if (alles && gevonden.length > 0) {
       lijstVak.append(maakLijstAfdrukKnop(() => drukMeldingenLijstAf(gevonden)));
@@ -1291,19 +1297,29 @@ function toonMeldingen() {
   markeerMenu("meldingen");
 }
 
-// ===== AFGEHANDELDE MELDINGEN (later-lijst 41) =====
-// Meldingen met status Gereed en Geen actie nodig staan dichtgeklapt onderaan,
-// elk onder een eigen kopje ("Gereed (N)" en "Geen actie nodig (N)"), net als
-// "Gereed (N)" bij de taken. Tijdens het zoeken staan ze open (met een kopje
+// ===== GROEPEN OP HET SCHERM MELDINGEN (later-lijst 41) =====
+// Nieuwe meldingen staan altijd zichtbaar bovenaan. De rest staat dichtgeklapt
+// daaronder, elk onder een eigen kopje, net als "Gereed (N)" bij de taken:
+//   "Taak loopt (N)"        er is een taak van gemaakt die nog open is
+//   "Gereed (N)"            alle taken zijn gereed
+//   "Geen actie nodig (N)"  er hoeft niets te gebeuren
+// Tijdens het zoeken staan ze open (met een kopje
 // in plaats van een knop), zodat je ze ook vindt.
-// Welke kopjes staan open? Per status, bijv. { "Gereed": true }.
-const afgehandeldOpen = { "Gereed": false, "Geen actie nodig": false };
+// Welke kopjes staan open? Per groep, bijv. { "Gereed": true }.
+const meldingGroepOpen = { "Taak loopt": false, "Gereed": false, "Geen actie nodig": false };
 
-function maakAfgehandeldDeel(status, lijst) {
+// In welke groep hoort deze melding? Taak gemaakt en Toegewezen staan samen
+// onder "Taak loopt"; de andere groepen heten net als de status.
+function meldingGroep(melding) {
+  const status = meldingStatus(melding);
+  return status === "Taak gemaakt" || status === "Toegewezen" ? "Taak loopt" : status;
+}
+
+function maakMeldingGroep(groep, lijst) {
   const deel = document.createElement("section");
   if (lijst.length === 0) return deel;
-  const tekst = status + " (" + lijst.length + ")";
-  let isOpen = afgehandeldOpen[status];
+  const tekst = groep + " (" + lijst.length + ")";
+  let isOpen = meldingGroepOpen[groep];
   if (isAanHetZoeken(zoekMeldingen)) {
     const kop = document.createElement("h2");
     kop.className = "deel-kop";
@@ -1312,15 +1328,15 @@ function maakAfgehandeldDeel(status, lijst) {
     isOpen = true;
   } else {
     const knop = maakTweedeKnop((isOpen ? "▾ " : "▸ ") + tekst, () => {
-      afgehandeldOpen[status] = !afgehandeldOpen[status];
+      meldingGroepOpen[groep] = !meldingGroepOpen[groep];
       verversScherm();
     });
     knop.setAttribute("aria-expanded", isOpen);
     deel.append(knop);
   }
   if (isOpen) {
-    // Nieuwste melding bovenaan
-    [...lijst].sort((a, b) => b.datum.localeCompare(a.datum))
+    // Nieuwste melding bovenaan; bij Taak loopt eerst de gevaarlijke
+    [...lijst].sort(groep === "Taak loopt" ? sorteerMeldingen : (a, b) => b.datum.localeCompare(a.datum))
       .forEach(m => deel.append(maakKaartVoorMeldingen(m)));
   }
   return deel;
@@ -2301,6 +2317,8 @@ async function maakTaakUitMelding(waarden, melding) {
   };
   taken.push(taak);
   werkMeldingStatusBij(melding);
+  // De melding staat nu onder "Taak loopt": klap dat open, anders lijkt hij weg
+  meldingGroepOpen["Taak loopt"] = true;
   const tekst = (waarden.projectId && !projectId) || (waarden.herhaling && !herhaling) || (waarden.later && !later)
     ? "Taak " + taakNummer(taak) + " gemaakt, maar zonder project, herhaling of Later. Kies die via Wijzigen."
     : "Taak " + taakNummer(taak) + " gemaakt van de melding";
@@ -3479,14 +3497,14 @@ function openTaakOpAlleTaken(taak) {
 }
 
 // Opent Meldingen met deze melding in beeld. Zoekvak en filters gaan uit;
-// is de melding afgehandeld, dan klapt "Gereed (N)" of "Geen actie nodig (N)" open.
+// staat de melding onder een dichtgeklapt kopje (bijv. "Gereed (N)"), dan gaat dat open.
 // Geeft false als het kaartje er toch niet is.
 function openMeldingOpScherm(melding) {
   zoekMeldingen = "";
   gekozenPlekMeldingen = "";
   alleenGevaarlijk = false;
   overzichtFilter = null;
-  if (isMeldingKlaar(melding)) afgehandeldOpen[meldingStatus(melding)] = true;
+  if (meldingGroep(melding) !== "Nieuw") meldingGroepOpen[meldingGroep(melding)] = true;
   openMeldingen.add(melding.id);   // groot (open), zodat je alles ziet
   toonMeldingen();
   return zetMeldingInBeeld(melding.id);

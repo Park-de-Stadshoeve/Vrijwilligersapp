@@ -500,8 +500,9 @@ function openMeldingenVanuitOverzicht(plek, gevaarlijk, filter) {
   alleenGevaarlijk = gevaarlijk;
   overzichtFilter = { scherm: "meldingen", ...filter };
   if (filter.soort === "gemeld") {
-    afgehandeldOpen["Gereed"] = true;
-    afgehandeldOpen["Geen actie nodig"] = true;
+    meldingGroepOpen["Taak loopt"] = true;
+    meldingGroepOpen["Gereed"] = true;
+    meldingGroepOpen["Geen actie nodig"] = true;
   }
   toonMeldingen();
   window.scrollTo(0, 0);

@@ -415,11 +415,12 @@ function drukTakenLijstAf(lijst) {
 function drukMeldingenLijstAf(lijst) {
   const zoeken = isAanHetZoeken(zoekMeldingen);
   const nieuwsteEerst = (a, b) => b.datum.localeCompare(a.datum);
-  const open = lijst.filter(m => !isMeldingKlaar(m));   // al op volgorde (gevaarlijk eerst)
-  const gereed = lijst.filter(m => meldingStatus(m) === "Gereed" && (afgehandeldOpen["Gereed"] || zoeken))
-    .sort(nieuwsteEerst);
-  const geenActie = lijst.filter(m => meldingStatus(m) === "Geen actie nodig" &&
-    (afgehandeldOpen["Geen actie nodig"] || zoeken)).sort(nieuwsteEerst);
+  const nieuw = lijst.filter(m => meldingGroep(m) === "Nieuw");   // al op volgorde (gevaarlijk eerst)
+  // De andere groepen alleen als het kopje op het scherm open staat
+  const uitGroep = groep => lijst.filter(m => meldingGroep(m) === groep && (meldingGroepOpen[groep] || zoeken));
+  const loopt = uitGroep("Taak loopt");
+  const gereed = uitGroep("Gereed").sort(nieuwsteEerst);
+  const geenActie = uitGroep("Geen actie nodig").sort(nieuwsteEerst);
 
   const kolommen = [
     { kop: "Nr", waarde: meldingNummer, klasse: "afdruk-smal" },
@@ -432,9 +433,10 @@ function drukMeldingenLijstAf(lijst) {
     { kop: "Taak", waarde: m => takenVanMelding(m).map(taakNummer).join(", ") }
   ];
 
-  const aantal = open.length + gereed.length + geenActie.length;
+  const aantal = nieuw.length + loopt.length + gereed.length + geenActie.length;
   return maakLijstAfdrukBlad("Meldingenlijst", "Alle meldingen", afdrukKeuzesMeldingen(), aantal, blad => {
-    afdrukTabel(blad, "Open", open, kolommen);
+    afdrukTabel(blad, "Nieuw", nieuw, kolommen);
+    afdrukTabel(blad, "Taak loopt", loopt, kolommen);
     afdrukTabel(blad, "Gereed", gereed, kolommen);
     afdrukTabel(blad, "Geen actie nodig", geenActie, kolommen);
   });

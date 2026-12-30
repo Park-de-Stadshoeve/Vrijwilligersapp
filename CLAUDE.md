@@ -1505,6 +1505,11 @@ Klaar (inloggen, taken en meldingen werken met de database):
   Getest: PGlite (35 twee keer; test_35 goed; oudere tests vóór en na 35 gelijk;
   back-up terugzetten nieuw en oud) en in de browser met nep-database (375 px).
   Nog niet getest in een echte Supabase.
+  Daarna (eigen wens, 30 december 2026): op Meldingen vier groepen: "Nieuw (N)"
+  altijd open bovenaan, daaronder dichtgeklapt "Taak loopt (N)" (Taak gemaakt en
+  Toegewezen, gevaarlijk eerst), Gereed en Geen actie nodig (meldingGroep,
+  maakMeldingGroep, meldingGroepOpen). Na Maak taak klapt Taak loopt open.
+  Lijst afdrukken volgt dezelfde groepen.
   VOLGORDE: 35 + test_35 in DEV, testversie, 35 in PROD, dan pas samenvoegen (de
   app vraagt taken_met_melding op); APP_VERSIE en Wat is er nieuw staan op 30
   december 2026, bij samenvoegen op een andere dag aanpassen.
