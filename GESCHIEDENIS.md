@@ -20,6 +20,10 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
   geen "Geen actie nodig" kan kiezen (MEL-11), en test_04 is net als test_03 deels
   verouderd sinds SQL 29. Besluit eigenaar (30 december 2026): een spec per onderdeel, geen
   intents en plannen achteraf.
+- specs/taken.md geschreven (branch spec-taken), vanuit de code en de SQL; tests gelezen,
+  niet gedraaid. Gevonden: Wijzigen kan een intussen opgepakte taak weer losmaken
+  (later-lijst 58), geen test voor TAK-3 en half voor TAK-4, en test_26 (5) is verouderd
+  sinds SQL 29.
 
 ## Tot en met 30 december 2026
 
