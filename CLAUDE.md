@@ -137,8 +137,10 @@ Ik bouw deze app zelf om te leren hoe je een app maakt. Claude schrijft code, ma
   Test elk ontwerp tegen de vraag: snapt een vrijwilliger dit zonder uitleg?
 
 ## Werkwijze per wijziging
-1. Bespreek eerst wat het doel is. Zoek in GESCHIEDENIS.md wat er al over dit onderdeel
-   besloten is.
+1. Bespreek eerst wat het doel is. Lees de spec van het onderdeel (specs/) en zoek in
+   GESCHIEDENIS.md wat er al besloten is. Maak daarna intents/<nummer>-<naam>/ met
+   intent.md, spec.md (met acceptance criteria) en plan.md, één voor één, telkens met
+   akkoord van de eigenaar. Klein punt: alleen intent.md. Uitleg: intents/LEESMIJ.md.
 2. Maak een branch. Pas de bestanden aan, ook HANDLEIDING.md, BEHEER.md, DATABASE.md en
    database/LEESMIJ.md als dat nodig is.
 3. Nieuwe SQL: volgend vrij nummer, met een eigen test_NN-bestand. De eigenaar voert SQL
@@ -149,7 +151,8 @@ Ik bouw deze app zelf om te leren hoe je een app maakt. Claude schrijft code, ma
    herstel_leegmaken-bestanden), Edge Functions opnieuw plakken, dan pas samenvoegen met
    main. Anders laadt de echte app niet meer. Main staat meteen live.
 6. Zet APP_VERSIE en "Wat is er nieuw" goed (zie Uitgangspunten), schrijf bovenaan
-   GESCHIEDENIS.md wat er gedaan en getest is, en werk LATER.md en "Nu bezig" bij.
+   GESCHIEDENIS.md wat er gedaan en getest is, en werk de spec in specs/, LATER.md en
+   "Nu bezig" bij.
 
 De eigenaar werkt via github.com in de browser: haal altijd eerst de laatste versie op.
 
@@ -163,6 +166,8 @@ De eigenaar werkt via github.com in de browser: haal altijd eerst de laatste ver
   **database/LEESMIJ.md:** de SQL-bestanden (nu 01 t/m 36).
 - **supabase/functions/:** beheer, gevaar-mail en weekmail; de eigenaar plakt ze met de
   hand in het dashboard.
+- **specs/:** hoe elk onderdeel nu werkt, met acceptance criteria. **intents/:** wat we
+  gaan veranderen, één map per punt van de later-lijst.
 - **GESCHIEDENIS.md** is lang: zoek erin, lees hem niet helemaal.
 
 ## Testen op deze computer
@@ -170,7 +175,8 @@ De eigenaar werkt via github.com in de browser: haal altijd eerst de laatste ver
 - Schermen: in de browser met een nagebootste database, op telefoonbreedte (375 px).
 - SQL: in een echte Postgres in de browser (PGlite, met nagebootste auth en storage).
   Voer een nieuw bestand twee keer uit en draai ook de oudere tests.
-  test_03 geeft 4x FOUT: die verwacht nog de regels van vóór 29_externen.sql.
+  test_03 geeft 4x FOUT en test_04 klopt ook niet meer helemaal: die verwachten nog de
+  regels van vóór 29_externen.sql.
 - Zeg altijd eerlijk wat niet getest is (bijv. Brevo, pg_net, pg_cron, een echte telefoon).
 
 ## Valkuilen (hier ging het eerder mis)
@@ -214,10 +220,13 @@ Houd dit kort. Is iets klaar, haal het hier dan weg en zet het in GESCHIEDENIS.m
 
 Nieuwe werkwijze (besluit eigenaar 30 december 2026: lichte versie van het AI-native
 SDLC-playbook van Anthropic, één stap tegelijk):
-1. CLAUDE.md inkorten: gedaan op branch claude-md-kort, wacht op akkoord van de eigenaar.
-2. Map per punt (intents/NN-naam/) met intent.md, spec.md (met acceptance criteria) en
-   plan.md; de eigenaar keurt goed vóór het bouwen. Engelse termen, tekst in het Nederlands.
-3. SQL-tests automatisch bij elke push (GitHub Actions); eerst test_03 bijwerken.
+1. CLAUDE.md inkorten: klaar.
+2. Sjablonen in intents/ en een spec per onderdeel in specs/ (Engelse termen, tekst in het
+   Nederlands). Meldingen: klaar (akkoord 30 december 2026). Daarna één voor
+   één: taken, projecten, overzicht, afdrukken, weekmail, gebruikers en rechten, externe
+   partijen, inloggen, back-up, uiterlijk en hulp.
+3. SQL-tests automatisch bij elke push (GitHub Actions); eerst test_03 en test_04 bijwerken, en een
+   test voor MEL-11 (specs/meldingen.md).
 4. REVIEW.md: vaste controle door Claude vóór samenvoegen met main.
 
 Open punten:

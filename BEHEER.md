@@ -108,6 +108,8 @@ last van hebben.
 | `CLAUDE.md` | Afspraken en werkwijze voor Claude, valkuilen en wat er nu loopt | Als er afspraken veranderen |
 | `GESCHIEDENIS.md` | Wat er gebouwd, besloten en getest is, per onderdeel | Na elke wijziging (doet Claude) |
 | `LATER.md` | De later-lijst: ideeën, wat gebouwd is en wat vervallen is | Bij een nieuw idee |
+| `specs/` | Hoe elk onderdeel van de app nu werkt, met de acceptance criteria | Na elke wijziging (doet Claude) |
+| `intents/` | Wat we gaan veranderen, één map per punt (uitleg in `intents/LEESMIJ.md`) | Bij een nieuw punt |
 | `DATABASE.md` | Ontwerp van de database: welke gegevens, wie mag wat | Als de opbouw of de rechten veranderen |
 | `database/` | De SQL-bestanden die de database opbouwen (uitleg in `database/LEESMIJ.md`) | Alleen bij het opzetten van een nieuwe database |
 | `manifest.json` | Naam, icoon en kleur van de app op het beginscherm | Andere naam of kleur |
