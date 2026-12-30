@@ -55,6 +55,11 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
   geweigerd om de foto; nu alleen nog om de naam. Geen fouten in de rechten gevonden. Getest
   in de browser (PGlite) en op GitHub; met expres kapotgemaakte regels ging de goede test
   telkens op FOUT. Geen wijziging in de app of de database.
+- REVIEW.md gemaakt (stap 4, branch review-md): wat Claude naloopt vóór samenvoegen met main.
+  Deels uitgeprobeerd op de samenvoeging van meer-taken (later-lijst 40) en de hele
+  geschiedenis van de code doorzocht op sleutels en e-mailadressen: niets gevonden. In
+  CLAUDE.md staat "documenten bijwerken" nu vóór de controle en het samenvoegen. Geen
+  wijziging in de app of de database.
 
 ## Tot en met 30 december 2026
 

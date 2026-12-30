@@ -146,13 +146,15 @@ Ik bouw deze app zelf om te leren hoe je een app maakt. Claude schrijft code, ma
 3. Nieuwe SQL: volgend vrij nummer, met een eigen test_NN-bestand. De eigenaar voert SQL
    uit in Supabase: eerst in DEV met de test erbij.
 4. Commit en push de branch. De automatische controle moet groen zijn. De eigenaar
-   zet hem op de testversie en test op de telefoon. Overslaan mag alleen als de eigenaar dat zegt.
-5. Pas na akkoord naar PROD, in deze volgorde: SQL (nooit test_-, voorbeeld_- of
-   herstel_leegmaken-bestanden), Edge Functions opnieuw plakken, dan pas samenvoegen met
-   main. Anders laadt de echte app niet meer. Main staat meteen live.
-6. Zet APP_VERSIE en "Wat is er nieuw" goed (zie Uitgangspunten), schrijf bovenaan
+   zet hem op de testversie en test op de telefoon. Overslaan mag alleen als de
+   eigenaar dat zegt.
+5. Zet APP_VERSIE en "Wat is er nieuw" goed (zie Uitgangspunten), schrijf bovenaan
    GESCHIEDENIS.md wat er gedaan en getest is, en werk de spec in specs/, LATER.md en
    "Nu bezig" bij.
+6. Loop REVIEW.md na en geef het verslag. Pas na akkoord naar PROD, in deze volgorde: SQL
+   (nooit test_-, voorbeeld_- of herstel_leegmaken-bestanden), Edge Functions opnieuw
+   plakken, dan pas samenvoegen met main. Anders laadt de echte app niet meer. Main staat
+   meteen live.
 
 De eigenaar werkt via github.com in de browser: haal altijd eerst de laatste versie op.
 
@@ -169,6 +171,7 @@ De eigenaar werkt via github.com in de browser: haal altijd eerst de laatste ver
 - **specs/:** hoe elk onderdeel nu werkt, met acceptance criteria. **intents/:** wat we
   gaan veranderen, één map per punt van de later-lijst.
 - **tests/** en **.github/workflows/controle.yml:** de automatische controle bij elke push.
+- **REVIEW.md:** wat Claude naloopt voordat iets naar main gaat.
 - **GESCHIEDENIS.md** is lang: zoek erin, lees hem niet helemaal.
 
 ## Testen op deze computer
@@ -229,7 +232,8 @@ SDLC-playbook van Anthropic, één stap tegelijk):
    Nederlands): klaar, alle onderdelen (akkoord 30 december 2026).
 3. SQL-tests automatisch bij elke push (GitHub Actions), met de ontbrekende tests:
    klaar (akkoord 30 december 2026).
-4. REVIEW.md: vaste controle door Claude vóór samenvoegen met main.
+4. REVIEW.md, vaste controle door Claude vóór samenvoegen met main: gemaakt op branch
+   review-md, wacht op akkoord.
 
 Open punten:
 - Donderdag 31 december 2026 rond 8 uur: eerste automatische weekmail. Nakijken in PROD:

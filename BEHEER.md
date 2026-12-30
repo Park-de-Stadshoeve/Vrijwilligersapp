@@ -106,6 +106,7 @@ last van hebben.
 | `hulp.js` | Knop "Hulp": welk stuk uit `HANDLEIDING.md` bij welk scherm hoort | Als je een kopje in de handleiding hernoemt |
 | `HANDLEIDING.md` | Handleiding voor iedereen, met delen per rol; de app toont hem bij "Hulp" | Als er iets in de app verandert |
 | `CLAUDE.md` | Afspraken en werkwijze voor Claude, valkuilen en wat er nu loopt | Als er afspraken veranderen |
+| `REVIEW.md` | Wat Claude naloopt voordat een wijziging naar main gaat | Als er iets misging dat de lijst had moeten vangen |
 | `GESCHIEDENIS.md` | Wat er gebouwd, besloten en getest is, per onderdeel | Na elke wijziging (doet Claude) |
 | `LATER.md` | De later-lijst: ideeën, wat gebouwd is en wat vervallen is | Bij een nieuw idee |
 | `specs/` | Hoe elk onderdeel van de app nu werkt, met de acceptance criteria | Na elke wijziging (doet Claude) |
