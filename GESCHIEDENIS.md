@@ -37,6 +37,10 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
 - specs/weekmail.md geschreven (branch spec-weekmail), op dezelfde manier. Gevonden: een
   vervallen taak staat niet in de mail, en BEHEER.md verwees voor de inhoud nog naar bestand
   31 in plaats van 35 (verbeterd).
+- specs/gebruikers-en-rechten.md geschreven (branch spec-gebruikers), op dezelfde manier.
+  Gevonden: geen test dat iemand zichzelf niet rechtstreeks beheerder kan maken (GEB-2; de
+  regel is er wel), drie kleine punten in het beheerscherm (later-lijst 61) en een verouderd
+  voorbeeld in DATABASE.md (verbeterd).
 
 ## Tot en met 30 december 2026
 
