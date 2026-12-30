@@ -1519,8 +1519,8 @@ Klaar (inloggen, taken en meldingen werken met de database):
   werkgroep; melding_id van de app telt alleen bij het bestuur. Blijft los bij
   Geen actie nodig, bij al 3 taken, en bij taken die vóór 36 vervielen. Geen
   wijziging in app.js. test_36 (7 tests). Getest in PGlite (36 twee keer; test_36,
-  test_35 en de oudere tests). VOLGORDE: 36 + test_36 in DEV, dan 36 in PROD, dan
-  samenvoegen (alleen tekst in de handleidingen).
+  test_35 en de oudere tests). 36 uitgevoerd in DEV en PROD.
+  Samengevoegd (30 december 2026). Klaar.
 
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
@@ -1717,7 +1717,8 @@ Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
 getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
 (Nu/Later en terugkerende taken), pakket C (menu), pakket D
 (huisstijl), pakket I (handleidingen), pakket K (printen en overzichten)
-en pakket L (kleine verbeteringen: punt 54 en 56) zijn gebouwd.
+en pakket L (kleine verbeteringen: punt 54 en 56) zijn gebouwd. Pakket J (meldingen en
+taken: punt 40 t/m 43, 52 en 57) ook.
 
 #### Pakket E: berichten aan mensen
 Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
@@ -1838,14 +1839,6 @@ en punt 1 (terugkerende taken).
     Mogelijke kleine eerste stap: een terugkerende taak "Speeltuincontrole"
     (elke maand) met de papieren lijst als foto bij gereed melden.
 
-#### Pakket J: meldingen en taken
-Suggesties van een bestuurslid (december 2026). Raakt het scherm
-Meldingen, het taakformulier en de koppeling melding-taak (tabellen
-meldingen en taken, taak_uit_melding, meldingen_met_status). De
-punten 40-43 zijn gebouwd; punt 57 is gebouwd op branch weer-koppelen, nog uit te voeren in DEV en
-PROD (zie Stand van zaken).
-- **57.** Vervallen taak weer openen: ook de melding weer koppelen.
-
 ### Gebouwd
 Details per punt in de Stand van zaken.
 - **1.** Terugkerende taken (wens van het bestuur).
@@ -1911,6 +1904,7 @@ Details per punt in de Stand van zaken.
     beheerder zonder bestuursrol.
 - **40.** Meer taken uit één melding (hooguit 3; pas Gereed als alle taken gereed
     zijn), en op Meldingen de groepen Nieuw en Taak loopt.
+- **57.** Vervallen taak weer openen koppelt ook de melding weer.
 - **4, 12, 49, 50, 51.** Losse berichten over taken en meldingen: gebouwd als één
     weekmail op donderdagochtend. In het gebruik navragen of iemand toch een
     los bericht mist.
