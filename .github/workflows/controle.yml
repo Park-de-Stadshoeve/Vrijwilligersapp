@@ -1,0 +1,63 @@
+# =====================================================================
+# Controle bij elke push
+# =====================================================================
+# Wat doet dit?
+#   Bij elke wijziging die op GitHub komt (op elke branch) maakt GitHub een
+#   lege database, bouwt die op met onze SQL-bestanden en draait alle
+#   SQL-tests. Ook kijkt het of een paar lijstjes in de code nog kloppen.
+#   Daarna gooit GitHub de database weer weg.
+#
+# Raakt dit onze echte gegevens?
+#   Nee. Er is geen verbinding met Supabase, niet met DEV en niet met PROD,
+#   en er staan geen sleutels in. Alles is verzonnen.
+#
+# Mislukt het?
+#   Dan staat er een rood kruisje bij de wijziging en stuurt GitHub een mail
+#   aan degene die pushte. Klik op het kruisje om te zien welke test fout
+#   ging. Zie BEHEER.md, "Automatische controle". Het houdt samenvoegen niet
+#   tegen: doe dat pas als het vinkje groen is.
+#
+# Kosten: geen (gratis voor een openbare repository).
+# =====================================================================
+
+name: Controle
+
+on:
+  push:
+  workflow_dispatch: # maakt de knop "Run workflow" mogelijk
+
+permissions:
+  contents: read # deze taak mag alleen lezen, niets veranderen
+
+jobs:
+  bestanden:
+    name: Lijstjes in de code
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/bestanden.sh
+
+  sql:
+    name: SQL-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      # Een lege Postgres: dezelfde soort database als Supabase gebruikt
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: alleen-voor-deze-test # geen geheim: de database bestaat maar even
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: alleen-voor-deze-test
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/sql-tests.sh
