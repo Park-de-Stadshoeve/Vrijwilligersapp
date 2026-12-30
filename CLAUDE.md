@@ -227,8 +227,8 @@ SDLC-playbook van Anthropic, één stap tegelijk):
 1. CLAUDE.md inkorten: klaar.
 2. Sjablonen in intents/ en een spec per onderdeel in specs/ (Engelse termen, tekst in het
    Nederlands): klaar, alle onderdelen (akkoord 30 december 2026).
-3. SQL-tests automatisch bij elke push (GitHub Actions), met de ontbrekende tests: gemaakt op
-   branch tests-automatisch, wacht op akkoord.
+3. SQL-tests automatisch bij elke push (GitHub Actions), met de ontbrekende tests:
+   klaar (akkoord 30 december 2026).
 4. REVIEW.md: vaste controle door Claude vóór samenvoegen met main.
 
 Open punten:
