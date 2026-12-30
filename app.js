@@ -7,7 +7,7 @@
 // meldt kan zeggen welke versie hij of zij heeft.
 // BIJ ELKE SAMENVOEGING NAAR MAIN: deze datum aanpassen, en in HANDLEIDING.md
 // onder "Wat is er nieuw" een kopje met dezelfde datum en wat er nieuw is.
-const APP_VERSIE = "24 december 2026";
+const APP_VERSIE = "30 december 2026";
 
 // ===== VOORBEELDGEGEVENS =====
 // Tijdelijk: later komen deze uit de database.
@@ -56,7 +56,7 @@ let werkgroepNummer = {};
 
 // De meldingen. Eerst leeg; haalTakenOp vult de lijst uit de database.
 // Vrijwilligers krijgen alleen hun eigen meldingen, bestuur en coördinator alle.
-// taakId = het nummer van de taak die van deze melding is gemaakt (null = nog geen taak).
+// Van een melding kunnen 1 tot 3 taken zijn gemaakt; welke, zoekt takenVanMelding op.
 // status = "Nieuw", "Taak gemaakt", "Toegewezen", "Gereed" of "Geen actie nodig"
 //          (rekent de database uit, zie melding_status in 03_rechten.sql).
 const meldingen = [];
@@ -115,11 +115,6 @@ function leesbareDatum(datum) {
 // Maakt een lange tekst kort ("Splinter in de leuning van de tr…")
 function kortTekst(tekst, maximum) {
   return tekst.length > maximum ? tekst.slice(0, maximum).trim() + "…" : tekst;
-}
-
-// Zoekt een taak op aan de hand van zijn nummer
-function vindTaak(id) {
-  return taken.find(taak => taak.id === id);
 }
 
 
@@ -1108,7 +1103,8 @@ async function verstuurMelding() {
     gemeldDoorId: ingelogdeGebruiker.id,
     gemeldDoor: mijnToewijsNaam,
     datum: antwoord.data.gemeld_op,
-    taakId: null,
+    aantalTaken: 0,
+    aantalGereed: 0,
     status: "Nieuw",
     geenActieReden: "",
     geenActieDoor: ""
@@ -1164,8 +1160,8 @@ async function trekMeldingIn(melding) {
 }
 
 // ===== STATUS VAN EEN MELDING =====
-// De status rekent de database uit (melding_status in 03_rechten.sql), op
-// basis van de gekoppelde taak. Zo ziet de melder ook de status van een taak
+// De status rekent de database uit (melding_status in 35_meer_taken.sql), op
+// basis van de gekoppelde taken. Zo ziet de melder ook de status van een taak
 // die hij of zij zelf niet mag zien.
 function meldingStatus(melding) {
   return melding.status || "Nieuw";
@@ -1179,6 +1175,39 @@ const STATUS_TEKST = {
   "Gereed": "✓ Gereed",
   "Geen actie nodig": "– Geen actie nodig"
 };
+
+// De status zoals hij op het scherm staat. Bij meer taken waarvan een deel
+// klaar is, staat dat erbij: "👤 Toegewezen · 1 van 2 taken klaar".
+function meldingStatusTekst(melding) {
+  const status = meldingStatus(melding);
+  const deel = melding.aantalTaken > 1 && status !== "Gereed"
+    ? " · " + melding.aantalGereed + " van " + melding.aantalTaken + " taken klaar" : "";
+  return STATUS_TEKST[status] + deel;
+}
+
+// Uit één melding mogen hooguit 3 taken komen (de database controleert dat ook)
+const MAX_TAKEN_PER_MELDING = 3;
+
+// De taken die van deze melding zijn gemaakt, oudste eerst. Alleen taken die
+// jij mag zien (een externe ziet niet alles).
+function takenVanMelding(melding) {
+  return taken.filter(taak => taak.meldingId === melding.id && taak.status !== "vervallen")
+    .sort((a, b) => a.id - b.id);
+}
+
+// Rekent de status opnieuw uit nadat het bestuur een taak heeft gemaakt of
+// weggehaald, zodat het scherm meteen klopt. Zelfde regels als melding_status
+// in de database: pas Gereed als alle taken gereed zijn.
+function werkMeldingStatusBij(melding) {
+  const lijst = takenVanMelding(melding);
+  const open = lijst.filter(taak => taak.status !== "gereed");
+  melding.aantalTaken = lijst.length;
+  melding.aantalGereed = lijst.length - open.length;
+  melding.status = lijst.length === 0 ? "Nieuw"
+    : open.length === 0 ? "Gereed"
+    : open.some(taak => taak.toegewezenAanId) ? "Toegewezen"
+    : "Taak gemaakt";
+}
 
 // Is er met deze melding niets meer te doen?
 function isMeldingKlaar(melding) {
@@ -1235,24 +1264,30 @@ function toonMeldingen() {
     const gefilterd = filterOpOverzicht(filterOpPlek(lijst, gekozenPlekMeldingen), "meldingen")
       .filter(m => !alleenGevaarlijk || m.gevaarlijk);
     const gevonden = gefilterd.filter(meldingPastBijZoekwoord);
-    // Bovenaan wat nog aandacht nodig heeft; Gereed en Geen actie nodig
-    // dichtgeklapt onderaan, elk onder een eigen kopje (later-lijst 41)
-    const open = gevonden.filter(m => !isMeldingKlaar(m));
-    const afgehandeld = gevonden.filter(isMeldingKlaar);
-    const gereed = afgehandeld.filter(m => meldingStatus(m) === "Gereed");
-    const geenActie = afgehandeld.filter(m => meldingStatus(m) === "Geen actie nodig");
-    if (open.length === 0) {
+    // Bovenaan de nieuwe meldingen: daar is nog niets mee gedaan. Daaronder
+    // dichtgeklapt, elk onder een eigen kopje: Taak loopt, Gereed en Geen
+    // actie nodig (later-lijst 41)
+    const nieuw = gevonden.filter(m => meldingGroep(m) === "Nieuw");
+    // (niet bij zoeken als er onder een ander kopje wel iets gevonden is)
+    if (nieuw.length === 0 && !(gevonden.length > 0 && isAanHetZoeken(zoekMeldingen))) {
       const leeg = document.createElement("p");
       leeg.className = "leeg";
       if (lijst.length === 0) leeg.textContent = "Er zijn nog geen meldingen.";
-      else if (afgehandeld.length > 0) leeg.textContent = "Er staan geen meldingen open.";
+      else if (gevonden.length > 0) leeg.textContent = "Er zijn geen nieuwe meldingen.";
       else if (isAanHetZoeken(zoekMeldingen)) leeg.textContent = "Niets gevonden. Probeer een ander woord, of een nummer zoals M45.";
       else leeg.textContent = "Geen meldingen met deze keuze. Kies hierboven iets anders.";
       lijstVak.append(leeg);
     }
-    open.forEach(m => lijstVak.append(maakKaartVoorMeldingen(m)));
-    lijstVak.append(maakAfgehandeldDeel("Gereed", gereed));
-    lijstVak.append(maakAfgehandeldDeel("Geen actie nodig", geenActie));
+    if (nieuw.length > 0) {
+      const kop = document.createElement("h2");
+      kop.className = "deel-kop";
+      kop.textContent = "Nieuw (" + nieuw.length + ")";
+      lijstVak.append(kop);
+    }
+    nieuw.forEach(m => lijstVak.append(maakKaartVoorMeldingen(m)));
+    for (const groep of ["Taak loopt", "Gereed", "Geen actie nodig"]) {
+      lijstVak.append(maakMeldingGroep(groep, gevonden.filter(m => meldingGroep(m) === groep)));
+    }
     // Bestuur en coördinator: deze lijst als tabel afdrukken (afdrukken.js, stap 2)
     if (alles && gevonden.length > 0) {
       lijstVak.append(maakLijstAfdrukKnop(() => drukMeldingenLijstAf(gevonden)));
@@ -1262,19 +1297,29 @@ function toonMeldingen() {
   markeerMenu("meldingen");
 }
 
-// ===== AFGEHANDELDE MELDINGEN (later-lijst 41) =====
-// Meldingen met status Gereed en Geen actie nodig staan dichtgeklapt onderaan,
-// elk onder een eigen kopje ("Gereed (N)" en "Geen actie nodig (N)"), net als
-// "Gereed (N)" bij de taken. Tijdens het zoeken staan ze open (met een kopje
+// ===== GROEPEN OP HET SCHERM MELDINGEN (later-lijst 41) =====
+// Nieuwe meldingen staan altijd zichtbaar bovenaan. De rest staat dichtgeklapt
+// daaronder, elk onder een eigen kopje, net als "Gereed (N)" bij de taken:
+//   "Taak loopt (N)"        er is een taak van gemaakt die nog open is
+//   "Gereed (N)"            alle taken zijn gereed
+//   "Geen actie nodig (N)"  er hoeft niets te gebeuren
+// Tijdens het zoeken staan ze open (met een kopje
 // in plaats van een knop), zodat je ze ook vindt.
-// Welke kopjes staan open? Per status, bijv. { "Gereed": true }.
-const afgehandeldOpen = { "Gereed": false, "Geen actie nodig": false };
+// Welke kopjes staan open? Per groep, bijv. { "Gereed": true }.
+const meldingGroepOpen = { "Taak loopt": false, "Gereed": false, "Geen actie nodig": false };
 
-function maakAfgehandeldDeel(status, lijst) {
+// In welke groep hoort deze melding? Taak gemaakt en Toegewezen staan samen
+// onder "Taak loopt"; de andere groepen heten net als de status.
+function meldingGroep(melding) {
+  const status = meldingStatus(melding);
+  return status === "Taak gemaakt" || status === "Toegewezen" ? "Taak loopt" : status;
+}
+
+function maakMeldingGroep(groep, lijst) {
   const deel = document.createElement("section");
   if (lijst.length === 0) return deel;
-  const tekst = status + " (" + lijst.length + ")";
-  let isOpen = afgehandeldOpen[status];
+  const tekst = groep + " (" + lijst.length + ")";
+  let isOpen = meldingGroepOpen[groep];
   if (isAanHetZoeken(zoekMeldingen)) {
     const kop = document.createElement("h2");
     kop.className = "deel-kop";
@@ -1283,15 +1328,15 @@ function maakAfgehandeldDeel(status, lijst) {
     isOpen = true;
   } else {
     const knop = maakTweedeKnop((isOpen ? "▾ " : "▸ ") + tekst, () => {
-      afgehandeldOpen[status] = !afgehandeldOpen[status];
+      meldingGroepOpen[groep] = !meldingGroepOpen[groep];
       verversScherm();
     });
     knop.setAttribute("aria-expanded", isOpen);
     deel.append(knop);
   }
   if (isOpen) {
-    // Nieuwste melding bovenaan
-    [...lijst].sort((a, b) => b.datum.localeCompare(a.datum))
+    // Nieuwste melding bovenaan; bij Taak loopt eerst de gevaarlijke
+    [...lijst].sort(groep === "Taak loopt" ? sorteerMeldingen : (a, b) => b.datum.localeCompare(a.datum))
       .forEach(m => deel.append(maakKaartVoorMeldingen(m)));
   }
   return deel;
@@ -1343,7 +1388,7 @@ function maakKleinMeldingKaartje(melding) {
   const details = document.createElement("p");
   details.className = "details";
   details.textContent = leesbareDatum(melding.datum) + " · " + melding.gemeldDoor + " · " +
-                        STATUS_TEKST[meldingStatus(melding)];
+                        meldingStatusTekst(melding);
   kaart.append(details);
 
   // Het begin van de toelichting, op één regel (stijl.css: .kaart-kort, met … als hij te lang is)
@@ -1419,23 +1464,25 @@ function maakMeldingKaart(melding, inklapbaar = false) {
   details.textContent = "Gemeld door " + melding.gemeldDoor + " · " + leesbareDatum(melding.datum);
   kaart.append(details);
 
-  // Is er een taak van gemaakt? Laat zien welke en bij wie.
-  // De taak staat alleen in je lijst als je hem mag zien; tik = naar die taak
+  // Zijn er taken van gemaakt (1 tot 3)? Laat zien welke en bij wie.
+  // Een taak staat alleen in je lijst als je hem mag zien; tik = naar die taak
   // op Alle taken (later-lijst 43).
-  const taak = vindTaak(melding.taakId);
-  if (taak) {
+  const gemaakteTaken = takenVanMelding(melding);
+  for (const taak of gemaakteTaken) {
     kaart.append(maakLinkKnop("Bekijk taak " + taakNummer(taak) + ": " + taak.titel,
       () => openTaakOpAlleTaken(taak)));
     const taakInfo = document.createElement("p");
     taakInfo.className = "details";
-    taakInfo.textContent = taak.werkgroep + " · " + (taak.toegewezenAan || "Nog niemand");
+    taakInfo.textContent = taak.werkgroep + " · " + (taak.toegewezenAan || "Nog niemand") +
+      // Bij meer taken: per taak of hij klaar is
+      (gemaakteTaken.length > 1 ? (taak.status === "gereed" ? " · ✓ Gereed" : " · ○ Open") : "");
     kaart.append(taakInfo);
   }
 
   const status = meldingStatus(melding);
   const statusLabel = document.createElement("span");
   statusLabel.className = isMeldingKlaar(melding) ? "status status-gereed" : "status status-open";
-  statusLabel.textContent = STATUS_TEKST[status];
+  statusLabel.textContent = meldingStatusTekst(melding);
   kaart.append(statusLabel);
 
   // De toelichting bij "Geen actie nodig" (ziet de melder ook)
@@ -1472,6 +1519,10 @@ function maakMeldingKaart(melding, inklapbaar = false) {
       }));
     } else if (status === "Geen actie nodig") {
       kaart.append(maakTweedeKnop("↺ Weer openen", () => zetGeenActie(melding, false, "")));
+    } else if (gemaakteTaken.length < MAX_TAKEN_PER_MELDING) {
+      // Er is al een taak, maar er is meer nodig (later-lijst 40). Kan ook als
+      // de melding al Gereed is: hij staat daarna weer open.
+      kaart.append(maakTweedeKnop("+ Nog een taak", () => openTaakUitMelding(melding)));
     }
     // Is er een taak? Dan regel je de rest bij de taak zelf (onder "Alle taken").
     // De melding op één A4 afdrukken (afdrukken.js)
@@ -1634,14 +1685,17 @@ function openNieuweTaak(terugScherm) {
   verversProjecten(taakFormulier);
 }
 
-// Nieuwe taak vanuit een melding (knop "Maak taak"): alvast ingevuld
+// Nieuwe taak vanuit een melding (knop "Maak taak" of "+ Nog een taak"):
+// alvast ingevuld. Bij een extra taak blijft de titel leeg, anders krijgen
+// twee taken dezelfde naam.
 function openTaakUitMelding(melding) {
+  const isExtra = takenVanMelding(melding).length > 0;
   taakFormulier = {
     modus: "melding",
     melding: melding,
     taak: null,
     terugScherm: "meldingen",
-    titel: melding.tekst ? kortTekst(melding.tekst, 40) : "Gebrek bij " + melding.plek,
+    titel: isExtra ? "" : melding.tekst ? kortTekst(melding.tekst, 40) : "Gebrek bij " + melding.plek,
     omschrijving: melding.tekst,
     // Doet de plek niet meer mee? Dan moet je zelf een plek kiezen.
     plek: plekNummer[melding.plek] ? melding.plek : "",
@@ -1699,6 +1753,15 @@ function toonTaakFormulier() {
   const voorFoto = geldigeFotoLink(voorFotoPad);
   if (voorFoto) {
     inhoud.append(maakFotoMetLabel(voorFoto, "Foto bij melding", "Foto bij de melding"));
+  }
+
+  // Extra taak bij een melding: laten zien welke taken er al zijn
+  const alGemaakt = formulier.melding ? takenVanMelding(formulier.melding) : [];
+  if (alGemaakt.length > 0) {
+    const uitleg = document.createElement("p");
+    uitleg.textContent = "Bij melding " + meldingNummer(formulier.melding) + " hoort al: " +
+      alGemaakt.map(t => taakNummer(t) + " " + t.titel + " (" + t.werkgroep + ")").join(", ") + ".";
+    inhoud.append(uitleg);
   }
 
   inhoud.append(maakInvoerVeld("Titel", "tekst", formulier.titel,
@@ -2004,7 +2067,10 @@ async function laatTaakVervallen(taak, reden) {
   }
   await haalTakenOp();   // alles opnieuw, ook de melding die weer op "Nieuw" staat
   verversScherm();
-  toonMelding(meldingId ? "Taak vervallen. De melding staat weer op Nieuw." : "Taak vervallen",
+  // Heeft de melding nog andere taken, dan staat hij niet op Nieuw
+  const melding = meldingen.find(m => m.id === meldingId);
+  const weerNieuw = melding && meldingStatus(melding) === "Nieuw";
+  toonMelding(weerNieuw ? "Taak vervallen. De melding staat weer op Nieuw." : "Taak vervallen",
               () => zetVervallenTaakTerug(taak, meldingId));
 }
 
@@ -2200,9 +2266,10 @@ async function verwijderTaak(taak) {
   return true;
 }
 
-// 📋 "Maak taak" bij een melding: taak maken én koppelen, in één keer, via
-// de vaste actie taak_uit_melding (database/06_meldingen.sql).
-// "Ongedaan maken" verwijdert de taak; de melding staat dan weer op "Nieuw".
+// 📋 "Maak taak" en "+ Nog een taak" bij een melding: taak maken én koppelen,
+// in één keer, via de vaste actie taak_uit_melding (database/35_meer_taken.sql).
+// "Ongedaan maken" verwijdert de taak; was het de enige, dan staat de melding
+// weer op "Nieuw".
 // Geeft true als het gelukt is.
 async function maakTaakUitMelding(waarden, melding) {
   const rij = taakNaarRij(waarden);
@@ -2214,7 +2281,10 @@ async function maakTaakUitMelding(waarden, melding) {
       plek: rij.plek,
       werkgroep: rij.werkgroep,
       persoon: rij.toegewezen_aan,
-      deadline: rij.deadline
+      deadline: rij.deadline,
+      // Hoeveel taken zie ik nu? Klopt dat niet meer (een ander bestuurslid was
+      // net eerder), dan weigert de database.
+      al_gemaakt: takenVanMelding(melding).length
     }).abortSignal(signaal));
   if (!antwoord.gelukt) return false;
 
@@ -2246,15 +2316,15 @@ async function maakTaakUitMelding(waarden, melding) {
     meldingDoor: melding.gemeldDoor
   };
   taken.push(taak);
-  melding.taakId = taak.id;
-  melding.status = waarden.toegewezenAanId ? "Toegewezen" : "Taak gemaakt";
+  werkMeldingStatusBij(melding);
+  // De melding staat nu onder "Taak loopt": klap dat open, anders lijkt hij weg
+  meldingGroepOpen["Taak loopt"] = true;
   const tekst = (waarden.projectId && !projectId) || (waarden.herhaling && !herhaling) || (waarden.later && !later)
     ? "Taak " + taakNummer(taak) + " gemaakt, maar zonder project, herhaling of Later. Kies die via Wijzigen."
     : "Taak " + taakNummer(taak) + " gemaakt van de melding";
   toonMelding(tekst, async () => {
     if (await verwijderTaak(taak)) {
-      melding.taakId = null;
-      melding.status = "Nieuw";
+      werkMeldingStatusBij(melding);
       takenGewijzigd();
     }
   });
@@ -2392,7 +2462,7 @@ function zetLijsten(lijsten) {
 // Opzoektabel: nummer van een plek → naam (ook van plekken die niet meer meedoen)
 let plekNaamVan = {};
 
-// Het echte werk: zes vragen aan de database (zeven voor bestuur), voor taken,
+// Het echte werk: zeven vragen aan de database (acht voor bestuur), voor taken,
 // meldingen, namen, werkgroepen, plekken en projecten.
 // De database geeft alleen de taken die jij mag zien (regels in 03_rechten.sql).
 async function vraagTakenOpBijDatabase() {
@@ -2407,9 +2477,7 @@ async function vraagTakenOpBijDatabase() {
       .select("id, titel, omschrijving, deadline, status, toegewezen_aan, gereed_gemeld_door, gereed_gemeld_op, foto_na_afloop, " +
               "opmerking, opmerking_door, vervallen_door, vervallen_op, project, herhaling, later, aangemaakt_door, " +
               "foto_vooraf, " +
-              "plek_naam:plekken(naam), werkgroep_naam:werkgroepen(naam), " +
-              // de melding waar de taak uit komt (als die er is)
-              "melding:meldingen(id, foto, toelichting, gemeld_door)")
+              "plek_naam:plekken(naam), werkgroep_naam:werkgroepen(naam)")
       .abortSignal(stopper.signal);
 
     // 2. De namen van alle gebruikers ("Piet", of "Piet P." bij een dubbele voornaam).
@@ -2447,8 +2515,8 @@ async function vraagTakenOpBijDatabase() {
     // 6. Meldingen, met hun status. Vrijwilligers: alleen hun eigen.
     let meldingenVraag = database
       .from("meldingen_met_status")
-      .select("id, plek, foto, toelichting, gevaarlijk, gemeld_door, gemeld_op, taak, " +
-              "geen_actie_reden, geen_actie_door, status");
+      .select("id, plek, foto, toelichting, gevaarlijk, gemeld_door, gemeld_op, " +
+              "geen_actie_reden, geen_actie_door, status, aantal_taken, aantal_gereed");
     if (!ingelogdeGebruiker.magAllesZien) {
       meldingenVraag = meldingenVraag.eq("gemeld_door", ingelogdeGebruiker.id);
     }
@@ -2462,14 +2530,21 @@ async function vraagTakenOpBijDatabase() {
       .order("naam")
       .abortSignal(stopper.signal);
 
+    // 8. Welke taak komt uit welke melding (één regel per taak), met wat het
+    //    kaartje van de taak over de melding laat zien. Zie 35_meer_taken.sql.
+    const koppelVraag = database
+      .from("taken_met_melding")
+      .select("taak, melding, foto, toelichting, gemeld_door")
+      .abortSignal(stopper.signal);
+
     // Alle vragen tegelijk versturen, en wachten tot ze allemaal klaar zijn
     const antwoorden = await Promise.all(
-      [takenVraag, namenVraag, ledenVraag, werkgroepenVraag, plekkenVraag, meldingenVraag, projectenVraag]);
+      [takenVraag, namenVraag, ledenVraag, werkgroepenVraag, plekkenVraag, meldingenVraag, projectenVraag, koppelVraag]);
     for (const antwoord of antwoorden) {
       if (antwoord.error) throw antwoord.error;
     }
     const [takenAntwoord, namenAntwoord, ledenAntwoord, werkgroepenAntwoord, plekkenAntwoord,
-           meldingenAntwoord, projectenAntwoord] = antwoorden;
+           meldingenAntwoord, projectenAntwoord, koppelAntwoord] = antwoorden;
 
     // Werkgroepen, plekken en projecten, in een eenvoudige vorm
     const lijsten = {
@@ -2503,11 +2578,13 @@ async function vraagTakenOpBijDatabase() {
           .sort((a, b) => a.naam.localeCompare(b.naam, "nl"))
       : [];
 
+    // Opzoeklijst: nummer van een taak → de melding waar hij uit komt
+    const meldingBijTaak = {};
+    koppelAntwoord.data.forEach(rij => { meldingBijTaak[rij.taak] = rij; });
+
     // Elke rij uit de database omzetten naar een taak zoals de app die kent
     const nieuweTaken = takenAntwoord.data.map(rij => {
-      // De melding waar de taak uit komt. De database stuurt die als één
-      // melding of als lijstje met één melding; we vangen beide op.
-      const melding = Array.isArray(rij.melding) ? rij.melding[0] : rij.melding;
+      const melding = meldingBijTaak[rij.id];   // de melding waar de taak uit komt (als die er is)
       return {
         id: rij.id,
         titel: rij.titel,
@@ -2531,7 +2608,7 @@ async function vraagTakenOpBijDatabase() {
         fotoPad: rij.foto_na_afloop || "",   // waar de foto na afloop in de fotomap staat
         fotoVoorafPad: rij.foto_vooraf || "",   // foto bij de taak (bij aanmaken), "" = geen
         // Van de melding (leeg als de taak niet uit een melding komt):
-        meldingId: melding ? melding.id : null,             // nummer van de melding (voor "M45")
+        meldingId: melding ? melding.melding : null,             // nummer van de melding (voor "M45")
         meldingFotoPad: melding ? melding.foto : "",
         meldingTekst: melding ? melding.toelichting || "" : "",
         meldingDoor: melding && !ingelogdeGebruiker.isExtern   // externen zien niet wie het meldde
@@ -2551,7 +2628,8 @@ async function vraagTakenOpBijDatabase() {
       gemeldDoorId: rij.gemeld_door,
       gemeldDoor: naamVan[rij.gemeld_door] || "",
       datum: rij.gemeld_op,              // datum en tijd, bijv. "2026-11-15T10:32:00+00:00"
-      taakId: rij.taak,
+      aantalTaken: rij.aantal_taken || 0,     // hoeveel taken eruit zijn gemaakt (hooguit 3)
+      aantalGereed: rij.aantal_gereed || 0,   // en hoeveel daarvan gereed zijn
       status: rij.status,
       geenActieReden: rij.geen_actie_reden || "",
       geenActieDoor: naamVan[rij.geen_actie_door] || ""
@@ -3419,14 +3497,14 @@ function openTaakOpAlleTaken(taak) {
 }
 
 // Opent Meldingen met deze melding in beeld. Zoekvak en filters gaan uit;
-// is de melding afgehandeld, dan klapt "Gereed (N)" of "Geen actie nodig (N)" open.
+// staat de melding onder een dichtgeklapt kopje (bijv. "Gereed (N)"), dan gaat dat open.
 // Geeft false als het kaartje er toch niet is.
 function openMeldingOpScherm(melding) {
   zoekMeldingen = "";
   gekozenPlekMeldingen = "";
   alleenGevaarlijk = false;
   overzichtFilter = null;
-  if (isMeldingKlaar(melding)) afgehandeldOpen[meldingStatus(melding)] = true;
+  if (meldingGroep(melding) !== "Nieuw") meldingGroepOpen[meldingGroep(melding)] = true;
   openMeldingen.add(melding.id);   // groot (open), zodat je alles ziet
   toonMeldingen();
   return zetMeldingInBeeld(melding.id);

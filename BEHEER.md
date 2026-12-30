@@ -12,6 +12,12 @@ het melden trekt de melding in. Bestuur handelt meldingen af op het scherm Meldi
 - **Maak taak**: het taakformulier is alvast ingevuld (deadline morgen bij gevaarlijk,
   anders over twee weken). Taak en melding worden in één keer gekoppeld. Bij de taak
   ziet de werkgroep de foto, de toelichting en wie het meldde.
+- **+ Nog een taak** (`database/35_meer_taken.sql`): hooguit 3 taken per melding.
+  De melding is pas Gereed als alle taken gereed zijn; een vervallen taak telt niet
+  mee. Toevoegen kan ook als de melding al Gereed is (hij gaat dan weer open).
+  Krijgt iemand "Iemand anders heeft net iets veranderd aan de taken van deze
+  melding"? Dan was een ander bestuurslid net eerder. Tik op Meldingen en kijk wat
+  er al is.
 - **Geen actie nodig**: met een verplichte toelichting, die de melder te zien krijgt.
   Met **Weer openen** zet je hem terug op "Nieuw".
 De e-mail bij een gevaarlijke melding komt later (daarvoor is eerst de e-maildienst
@@ -446,7 +452,7 @@ geen taken en meldingen zijn, en jij de enige gebruiker bent.
 1. Maak bij Supabase een nieuw project (regio Frankfurt, Free). Let op: kies de
    regio zelf en controleer hem meteen bij **Project Settings**. Je kunt hem later
    niet meer wijzigen. (Het huidige echte project staat in Londen.)
-2. Voer in de SQL Editor de bestanden `01` tot en met `34` uit de map `database` uit,
+2. Voer in de SQL Editor de bestanden `01` tot en met `35` uit de map `database` uit,
    in volgorde (zie `database/LEESMIJ.md`). Niet de test- en voorbeeldbestanden.
    Zet vóór `14` eerst `pg_net` aan (zie "E-mail bij een gevaarlijke melding").
    Vergeet `18` niet: zonder dat bestand kan na het inloggen niemand bij de
@@ -556,7 +562,8 @@ niet doorging (ook later in het archief).
   controleert dit, de database niet) en tik nog een keer op
   **Laten vervallen**. Vergist? Tik meteen op **Ongedaan maken**.
 - **Komt de taak uit een melding?** Dan staat de melding daarna weer op "Nieuw". Je
-  kunt er opnieuw een taak van maken of hem op "Geen actie nodig" zetten.
+  kunt er opnieuw een taak van maken of hem op "Geen actie nodig" zetten. Heeft de
+  melding nog andere taken, dan volgt de status alleen nog die taken.
 - **Waar staan vervallen taken?** Onderaan **Alle taken**, onder het kopje
   "Vervallen". Tik erop om ze te zien. Iedereen uit de werkgroep ziet ze, en kan een
   vervallen taak met **↺ Weer openen** terughalen. Stond de taak op naam van iemand
@@ -751,7 +758,7 @@ op A4 dwars, zonder foto's en knoppen.
   het scherm open staan. Kolommen Nr, Taak, Plek, Werkgroep (niet als er één
   werkgroep gekozen is), Wie, Uiterlijk klaar (met "⚠ te laat") en een lege
   kolom "Klaar ✓ / opmerking" om op te schrijven.
-- Meldingenlijst: Open, en Gereed en Geen actie nodig alleen als die open
+- Meldingenlijst: Nieuw, en Taak loopt, Gereed en Geen actie nodig alleen als die open
   staan. Kolommen Nr, Gemeld op, Plek, Gevaarlijk, Toelichting, Gemeld door,
   Status en Taak.
 - Bovenaan staan de printdatum en de gekozen keuzes; onderaan dezelfde zin

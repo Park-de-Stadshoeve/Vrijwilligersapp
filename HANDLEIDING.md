@@ -142,9 +142,13 @@ en alles te zien; tik op de titel om het weer klein te maken.
 | Gereed           | Het is opgelost.                                         |
 | Geen actie nodig | Er gebeurt niets mee. Je ziet erbij waarom.              |
 
-Meldingen die **Gereed** of **Geen actie nodig** zijn, staan onderaan, elk
-onder een eigen kopje. Tik daarop om ze te zien. Is er een taak van gemaakt,
+Nieuwe meldingen staan bovenaan. Daaronder staan drie kopjes: **Taak loopt** (er
+is een taak van gemaakt die nog niet klaar is), **Gereed** en **Geen actie
+nodig**. Tik op een kopje om de meldingen te zien. Is er een taak van gemaakt,
 tik dan op **Bekijk taak** om die taak te zien.
+
+Soms zijn er meer taken nodig om iets op te lossen. Dan staat er bijvoorbeeld
+**1 van 2 taken klaar**. De melding is pas **Gereed** als alle taken klaar zijn.
 
 Per ongeluk verstuurd? Tik direct op **Ongedaan maken**.
 
@@ -282,7 +286,14 @@ melding om hem te openen. Bij een nieuwe melding kies je:
 - **Bekijk taak.** Is er al een taak van gemaakt? Tik op **Bekijk taak** om
   hem te wijzigen of toe te wijzen. Bij de taak staat **Bekijk melding** om
   terug te gaan.
-- Afgehandelde meldingen staan onderaan onder **Gereed** en **Geen actie nodig**.
+- **+ Nog een taak.** Is er meer nodig dan één taak? Bijvoorbeeld eerst een
+  noodreparatie en daarna een onderdeel bestellen. Bij één melding horen
+  hooguit **3 taken**. Geef elke taak een eigen titel. De melding is pas
+  **Gereed** als alle taken gereed zijn; een vervallen taak telt niet mee. Je
+  kunt ook een taak toevoegen als de melding al **Gereed** is. Hij staat dan
+  weer open.
+- Bovenaan staan de **nieuwe** meldingen: daar is nog niets mee gedaan. De andere
+  staan eronder, onder **Taak loopt**, **Gereed** en **Geen actie nodig**.
 
 Krijg je een e-mail over een gevaarlijke melding? Tik in de mail op
 **Open de app**. De app opent dan meteen op die melding.
@@ -477,6 +488,15 @@ technische document van de app op GitHub.
      voor de beheerder "(beheer)". -->
 
 Welke versie je hebt, zie je onderaan het venster van **Hulp**.
+
+### Versie 30 december 2026
+
+- Bij één melding kunnen nu meer taken horen. Je ziet dan bijvoorbeeld **1 van 2
+  taken klaar**. De melding is pas **Gereed** als alle taken klaar zijn.
+- Knop **+ Nog een taak** bij een melding, voor hooguit 3 taken per melding
+  (bestuur).
+- Op **Meldingen** staan de nieuwe meldingen bovenaan. Meldingen met een taak die
+  nog niet klaar is, staan onder het kopje **Taak loopt**.
 
 ### Versie 24 december 2026
 
