@@ -24,6 +24,9 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
   niet gedraaid. Gevonden: Wijzigen kan een intussen opgepakte taak weer losmaken
   (later-lijst 58), geen test voor TAK-3 en half voor TAK-4, en test_26 (5) is verouderd
   sinds SQL 29.
+- specs/projecten.md geschreven (branch spec-projecten), op dezelfde manier. Gevonden:
+  projectnamen zijn voor externen alleen in de app verborgen, niet in de database, en een
+  verouderde zin in DATABASE.md (verbeterd).
 
 ## Tot en met 30 december 2026
 
