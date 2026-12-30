@@ -105,7 +105,9 @@ last van hebben.
 | `afdrukken.js` | Knoppen "Afdrukken" (één taak of melding op één A4) en "Lijst afdrukken" (lijst als tabel); alleen bestuur en coördinator | Als er iets anders op het papier moet |
 | `hulp.js` | Knop "Hulp": welk stuk uit `HANDLEIDING.md` bij welk scherm hoort | Als je een kopje in de handleiding hernoemt |
 | `HANDLEIDING.md` | Handleiding voor iedereen, met delen per rol; de app toont hem bij "Hulp" | Als er iets in de app verandert |
-| `CLAUDE.md` | Instructies voor Claude en de stand van zaken | Als er afspraken veranderen |
+| `CLAUDE.md` | Afspraken en werkwijze voor Claude, valkuilen en wat er nu loopt | Als er afspraken veranderen |
+| `GESCHIEDENIS.md` | Wat er gebouwd, besloten en getest is, per onderdeel | Na elke wijziging (doet Claude) |
+| `LATER.md` | De later-lijst: ideeën, wat gebouwd is en wat vervallen is | Bij een nieuw idee |
 | `DATABASE.md` | Ontwerp van de database: welke gegevens, wie mag wat | Als de opbouw of de rechten veranderen |
 | `database/` | De SQL-bestanden die de database opbouwen (uitleg in `database/LEESMIJ.md`) | Alleen bij het opzetten van een nieuwe database |
 | `manifest.json` | Naam, icoon en kleur van de app op het beginscherm | Andere naam of kleur |
