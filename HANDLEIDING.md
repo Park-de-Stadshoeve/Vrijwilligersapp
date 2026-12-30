@@ -497,6 +497,7 @@ Welke versie je hebt, zie je onderaan het venster van **Hulp**.
   (bestuur).
 - Op **Meldingen** staan de nieuwe meldingen bovenaan. Meldingen met een taak die
   nog niet klaar is, staan onder het kopje **Taak loopt**.
+- Open je een vervallen taak weer, dan hoort hij ook weer bij zijn melding.
 
 ### Versie 24 december 2026
 

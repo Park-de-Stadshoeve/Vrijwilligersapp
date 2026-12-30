@@ -1512,6 +1512,16 @@ Klaar (inloggen, taken en meldingen werken met de database):
   DEV: alles goed volgens de eigenaar. 35 in PROD uitgevoerd. Samengevoegd (30
   december 2026). Versie 30 december 2026.
 
+- Vervallen taak weer openen koppelt de melding weer (later-lijst 57, 30 december
+  2026; branch weer-koppelen). database/36_weer_koppelen.sql: kolom
+  taken.vervallen_melding (zonder references, zie 35), taak_laten_vervallen
+  onthoudt de melding, taak_vervallen_terug koppelt hem weer, ook voor de
+  werkgroep; melding_id van de app telt alleen bij het bestuur. Blijft los bij
+  Geen actie nodig, bij al 3 taken, en bij taken die vóór 36 vervielen. Geen
+  wijziging in app.js. test_36 (7 tests). Getest in PGlite (36 twee keer; test_36,
+  test_35 en de oudere tests). 36 uitgevoerd in DEV en PROD.
+  Samengevoegd (30 december 2026). Klaar.
+
 - Gebruikershandleiding voor de proef met Klussen: HANDLEIDING.md (installeren,
   inloggen met code, taken, melden, handig om te weten). Het deelbare
   Claude-document met dezelfde tekst wordt sinds 23 december 2026 niet meer
@@ -1599,7 +1609,7 @@ proef" of "in de proef navragen" staat, lees: na of tijdens het eerste gebruik.
 Besluit DEV en PROD (november 2026): er komt een nieuw, schoon Supabase-project
 voor echt gebruik (PROD). Het testproject "vrijwilligersapp-test" blijft bestaan
 als DEV: nieuwe functies en nieuwe SQL eerst daar uitproberen, daarna pas in PROD.
-In PROD alleen de SQL-bestanden 01 t/m 35 (en de sjabloon_-bestanden voor
+In PROD alleen de SQL-bestanden 01 t/m 36 (en de sjabloon_-bestanden voor
 het invoeren van taken), nooit test_-, voorbeeld_- of
 herstel_leegmaken-bestanden. De DEV-versie van de app draait op
 https://park-de-stadshoeve.github.io/Vrijwilligersapp-test/ (aparte openbare
@@ -1707,7 +1717,8 @@ Ingedeeld in pakketjes: punten die samen gebouwd en in één testronde
 getest worden (één branch per pakket). Pakket A (takenlijst), pakket B
 (Nu/Later en terugkerende taken), pakket C (menu), pakket D
 (huisstijl), pakket I (handleidingen), pakket K (printen en overzichten)
-en pakket L (kleine verbeteringen: punt 54 en 56) zijn gebouwd.
+en pakket L (kleine verbeteringen: punt 54 en 56) zijn gebouwd. Pakket J (meldingen en
+taken: punt 40 t/m 43, 52 en 57) ook.
 
 #### Pakket E: berichten aan mensen
 Weekmail (ontwerp vastgesteld door eigenaar, 23 december 2026;
@@ -1828,18 +1839,6 @@ en punt 1 (terugkerende taken).
     Mogelijke kleine eerste stap: een terugkerende taak "Speeltuincontrole"
     (elke maand) met de papieren lijst als foto bij gereed melden.
 
-#### Pakket J: meldingen en taken
-Suggesties van een bestuurslid (december 2026). Raakt het scherm
-Meldingen, het taakformulier en de koppeling melding-taak (tabellen
-meldingen en taken, taak_uit_melding, meldingen_met_status). De
-punten 40-43 zijn gebouwd; alleen punt 57 is nog open.
-- **57.** Vervallen taak weer openen: ook de melding weer koppelen (gevonden
-    bij punt 40, 30 december 2026). Nu koppelt alleen Ongedaan maken direct
-    na het vervallen de melding weer; "Weer openen" onder Vervallen doet dat
-    niet. De melding kan dan Gereed zijn terwijl die taak open staat. Werk:
-    bij het vervallen onthouden uit welke melding de taak kwam. Wacht op een
-    besluit van de eigenaar.
-
 ### Gebouwd
 Details per punt in de Stand van zaken.
 - **1.** Terugkerende taken (wens van het bestuur).
@@ -1905,6 +1904,7 @@ Details per punt in de Stand van zaken.
     beheerder zonder bestuursrol.
 - **40.** Meer taken uit één melding (hooguit 3; pas Gereed als alle taken gereed
     zijn), en op Meldingen de groepen Nieuw en Taak loopt.
+- **57.** Vervallen taak weer openen koppelt ook de melding weer.
 - **4, 12, 49, 50, 51.** Losse berichten over taken en meldingen: gebouwd als één
     weekmail op donderdagochtend. In het gebruik navragen of iemand toch een
     los bericht mist.
