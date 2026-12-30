@@ -11,11 +11,12 @@
 --     TestJan   bestuur
 --     TestKees  vrijwilliger in TestWerkgroep26a
 --     TestTom   vrijwilliger in TestWerkgroep26b
+--     TestEvi   externe in TestWerkgroep26b
 --
 -- Hoe lees je de uitkomst?
---   In de kolom "goed" moet overal "goed" staan (7 regels).
+--   In de kolom "goed" moet overal "goed" staan (8 regels).
 --
--- Uitvoeren na 26_foto_bij_taak.sql.
+-- Uitvoeren na 29_externen.sql.
 -- =====================================================================
 
 drop table if exists testuitslag;
@@ -32,6 +33,7 @@ declare
   jan      uuid := gen_random_uuid();
   kees     uuid := gen_random_uuid();
   tom      uuid := gen_random_uuid();
+  evi      uuid := gen_random_uuid();
   wg_a     bigint;
   wg_b     bigint;
   plek     bigint;
@@ -54,10 +56,11 @@ begin
     insert into gebruikers (id, voornaam, achternaam_letter, rol, is_beheerder, actief) values
       (jan,  'TestJan',  'J', 'bestuur',      false, true),
       (kees, 'TestKees', 'K', 'vrijwilliger', false, true),
-      (tom,  'TestTom',  'T', 'vrijwilliger', false, true);
+      (tom,  'TestTom',  'T', 'vrijwilliger', false, true),
+      (evi,  'TestEvi',  'E', 'extern',       false, true);
     insert into werkgroepen (naam) values ('TestWerkgroep26a') returning id into wg_a;
     insert into werkgroepen (naam) values ('TestWerkgroep26b') returning id into wg_b;
-    insert into lidmaatschappen (gebruiker, werkgroep) values (kees, wg_a), (tom, wg_b);
+    insert into lidmaatschappen (gebruiker, werkgroep) values (kees, wg_a), (tom, wg_b), (evi, wg_b);
     insert into plekken (naam, volgorde) values ('TestPlek26', 900002) returning id into plek;
 
     -- Nep-foto's, elk in de eigen map. Die van Jan is 8 dagen oud (voor test 6).
@@ -106,13 +109,14 @@ begin
     uitslag := uitslag || ('4|Kees ziet de foto bij een taak van zijn werkgroep|1|' || aantal || '|' ||
       case when aantal = 1 then 'goed' else 'FOUT' end);
 
-    -- Test 5: Tom (andere werkgroep) ziet hem niet
+    -- Test 5: Tom (andere werkgroep) ziet hem ook: sinds 29_externen.sql ziet
+    -- elke vrijwilliger alle taken
     perform set_config('request.jwt.claims', json_build_object('sub', tom)::text, true);
     execute 'set local role authenticated';
     select count(*) into aantal from storage.objects where name = foto_jan;
     execute 'reset role';
-    uitslag := uitslag || ('5|Tom ziet de foto bij een taak van een andere werkgroep niet|0|' || aantal || '|' ||
-      case when aantal = 0 then 'goed' else 'FOUT' end);
+    uitslag := uitslag || ('5|Tom ziet de foto bij een taak van een andere werkgroep|1|' || aantal || '|' ||
+      case when aantal = 1 then 'goed' else 'FOUT' end);
 
     -- Test 6: de foto van Jan is 8 dagen oud, maar hoort bij een taak:
     -- dus niet in de lijst met weg te gooien foto's
@@ -137,6 +141,14 @@ begin
       where t.id = taak_her;
     uitslag := uitslag || ('7|Volgende keer van een terugkerende taak|zonder foto|' || uitkomst || '|' ||
       case when uitkomst = 'zonder foto' then 'goed' else 'FOUT' end);
+
+    -- Test 8: Evi (externe, andere werkgroep) ziet de foto van Jan niet
+    perform set_config('request.jwt.claims', json_build_object('sub', evi)::text, true);
+    execute 'set local role authenticated';
+    select count(*) into aantal from storage.objects where name = foto_jan;
+    execute 'reset role';
+    uitslag := uitslag || ('8|Externe ziet de foto bij een taak van een andere werkgroep niet|0|' || aantal || '|' ||
+      case when aantal = 0 then 'goed' else 'FOUT' end);
 
     raise exception 'TERUGDRAAIEN';   -- alles hierboven weer weg, ook de nep-foto's
   exception when others then

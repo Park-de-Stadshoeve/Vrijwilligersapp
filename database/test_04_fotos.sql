@@ -21,7 +21,7 @@
 -- dat je foto's met SQL verwijdert.) Je mag het zo vaak uitvoeren als je wilt.
 --
 -- In de kolom "goed" moet overal "goed" staan.
--- Uitvoeren na 04_fotos.sql.
+-- Uitvoeren na 29_externen.sql.
 -- =====================================================================
 
 drop table if exists testuitslag;
@@ -87,13 +87,15 @@ begin
 
     -- ===== Wie ziet welke foto's? =====
 
-    -- Test 1: Piet ziet zijn eigen twee foto's, niet de foto na afloop
+    -- Sinds 29_externen.sql ziet elke vrijwilliger alle taken, dus ook de
+    -- foto's daarbij.
+    -- Test 1: Piet ziet zijn eigen twee foto's en de foto na afloop bij taak K
     perform set_config('request.jwt.claims', json_build_object('sub', piet)::text, true);
     execute 'set local role authenticated';
     select count(*) into n from storage.objects where name in (foto_mk, foto_mn, foto_na);
     execute 'reset role';
     uitslag := uitslag || jsonb_build_object('nr', 1, 'wat', 'Piet ziet foto''s',
-      'verwacht', '2', 'uitkomst', n::text, 'goed', case when n = 2 then 'goed' else 'FOUT' end);
+      'verwacht', '3', 'uitkomst', n::text, 'goed', case when n = 3 then 'goed' else 'FOUT' end);
 
     -- Test 2: Kees ziet de foto bij melding K (via zijn taak) en zijn eigen foto
     perform set_config('request.jwt.claims', json_build_object('sub', kees)::text, true);
@@ -103,13 +105,13 @@ begin
     uitslag := uitslag || jsonb_build_object('nr', 2, 'wat', 'Kees (Klussen) ziet foto''s',
       'verwacht', '2', 'uitkomst', n::text, 'goed', case when n = 2 then 'goed' else 'FOUT' end);
 
-    -- Test 3: Fatima (Tuinen) ziet niets
+    -- Test 3: Fatima (Tuinen) ziet de foto's bij taak K, niet die bij de nieuwe melding N
     perform set_config('request.jwt.claims', json_build_object('sub', fatima)::text, true);
     execute 'set local role authenticated';
     select count(*) into n from storage.objects where name in (foto_mk, foto_mn, foto_na);
     execute 'reset role';
     uitslag := uitslag || jsonb_build_object('nr', 3, 'wat', 'Fatima (Tuinen) ziet foto''s',
-      'verwacht', '0', 'uitkomst', n::text, 'goed', case when n = 0 then 'goed' else 'FOUT' end);
+      'verwacht', '2', 'uitkomst', n::text, 'goed', case when n = 2 then 'goed' else 'FOUT' end);
 
     -- Test 4: Jan (bestuur) ziet alles
     perform set_config('request.jwt.claims', json_build_object('sub', jan)::text, true);
