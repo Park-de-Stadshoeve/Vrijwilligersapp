@@ -85,13 +85,14 @@ De database dwingt dit af, tenzij er iets anders staat.
 | EXT-9 | In de weekmail van een externe staan geen vrije taken van andere werkgroepen | test_31: 10 |
 | EXT-10 | Een externe ziet in de app niet wie een melding deed, en alleen projecten van eigen taken | Hand |
 | EXT-11 | Een externe ziet bij Hulp het eigen stuk en niet "Wie ziet wat?" | Hand |
+| EXT-12 | Een externe ziet geen foto bij een taak van een andere werkgroep | test_26: 8 |
 
 ## Bekende gaten
-- **Zit een externe ook in een gewone werkgroep, dan ziet hij ook die taken en namen.** Het
+- **Zit een externe ook in een gewone werkgroep, dan ziet hij ook die taken en namen** (later-lijst 68). Het
   beheerscherm geeft uitleg bij de rol Extern, maar houdt het niet tegen.
 - **Op het A4'tje van een taak staat de naam van de melder** (later-lijst 60). Geef je dat aan een
   externe, dan ziet hij die naam toch.
-- **Wie de melder is en alle projectnamen zijn alleen in de app verborgen.** Technisch gaan het
+- **Wie de melder is en alle projectnamen zijn alleen in de app verborgen** (later-lijst 71). Technisch gaan het
   nummer van de melder en de projectnamen wel naar het toestel. De naam zelf geeft de database
   alleen als de externe die al mocht zien.
 - Alle namen van werkgroepen en plekken zijn voor een externe zichtbaar. Dat is nodig om te

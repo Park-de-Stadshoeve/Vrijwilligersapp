@@ -88,8 +88,8 @@ worden niet automatisch getest.
 ## Bekende gaten
 - **UIT-7 geldt niet altijd.** Heb je de app langer dan een uur niet gebruikt, dan komt hij zonder
   bereik niet voorbij het inloggen (`specs/inloggen.md`, later-lijst 62).
-- **Sommige knoppen zijn 44 pixels hoog in plaats van 48:** die rechtsboven, de regel waarmee je
+- **Sommige knoppen zijn 44 pixels hoog in plaats van 48** (later-lijst 72): die rechtsboven, de regel waarmee je
   een kaartje opent en de getallen in het Overzicht. Dat voldoet aan de regel van Apple, niet aan
   die van Android.
-- "Wat is er nieuw" is niet per rol gefilterd; er staat (bestuur) of (beheer) achter.
-- Er is geen test met een schermlezer bekend.
+- "Wat is er nieuw" is niet per rol gefilterd; er staat (bestuur) of (beheer) achter (later-lijst 72).
+- Er is geen test met een schermlezer bekend (later-lijst 72).

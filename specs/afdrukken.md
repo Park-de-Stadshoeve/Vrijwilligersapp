@@ -79,10 +79,10 @@ testversie, het makkelijkst met Opslaan als PDF.
 - **Op papier staat wie een gebrek meldde, ook als het papier naar een externe gaat.** In de app
   ziet een externe die naam bewust niet. Op het A4'tje van een taak staat "Uit melding M45 van
   …" (later-lijst 60). Tot dan: streep de naam door voor je het papier meegeeft.
-- **Een extreem lange omschrijving kan onderaan wegvallen.** Een omschrijving heeft geen
+- **Een extreem lange omschrijving kan onderaan wegvallen** (later-lijst 67). Een omschrijving heeft geen
   maximum. Past het na alle stappen nog niet, dan valt de onderkant weg, zonder waarschuwing.
-- **"Foto niet beschikbaar (geen bereik)"** kan ook verschijnen als de app langer dan een uur
+- **"Foto niet beschikbaar (geen bereik)"** (later-lijst 67) kan ook verschijnen als de app langer dan een uur
   open stond: de link naar de foto is dan verlopen. Tik op een menuknop en probeer het opnieuw.
-- **Afdrukken vanaf de iPhone-app op het beginscherm is niet getest.** Het is vooral bedoeld voor
+- **Afdrukken vanaf de iPhone-app op het beginscherm is niet getest** (later-lijst 67). Het is vooral bedoeld voor
   de computer.
 - Ingeleverde papieren vallen buiten de app. De coördinator gooit ze zelf op tijd weg (BEHEER.md).

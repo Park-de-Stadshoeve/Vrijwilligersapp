@@ -104,11 +104,12 @@ bestand (`database/test_…`).
 | PRO-13 | Taken bekijken opent Alle taken met alleen de taken van dat project | Hand |
 
 ## Bekende gaten
-- **Projectnamen zijn niet afgeschermd voor externen.** De app verbergt de andere namen in de
+- **Projectnamen zijn niet afgeschermd voor externen** (later-lijst 71). De app verbergt de andere namen in de
   keuzelijst, maar de database stuurt ze wel naar het toestel. Wie technisch handig is, kan
   ze lezen. Daarom: geen namen van mensen en niets vertrouwelijks in een projectnaam.
 - **Een afgerond project kan toch een open taak hebben:** na Weer openen van een taak (bewust
-  zo), of als iemand het taakformulier al open had terwijl een ander het project afrondde.
+  zo), of als iemand het taakformulier al open had terwijl een ander het project afrondde
+  (later-lijst 66).
   De database controleert alleen op het moment van afronden.
 - **Afgeronde projecten zonder taken blijven staan** tot een beheerder ze verwijdert. Dat
   automatisch doen hoort bij het archiveren (later-lijst 9).

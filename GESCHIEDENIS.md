@@ -63,6 +63,9 @@ wat er misging. Dit stond tot 30 december 2026 in CLAUDE.md onder "Stand van zak
 - Nieuwe werkwijze klaar (akkoord eigenaar 30 december 2026): lichte versie van het AI-native
   SDLC-playbook van Anthropic, in vier stappen: CLAUDE.md ingekort, specs en sjablonen, SQL-tests
   automatisch, en REVIEW.md. APP_VERSIE verandert alleen nog als de app zelf verandert.
+- Bekende gaten uit de specs op de later-lijst gezet (branch gaten-later-lijst): punt 64 t/m 72,
+  met een verwijzing in de specs. Niet toegevoegd: bewuste keuzes, vaste grenzen (zoals 300 mails
+  per dag) en wat al onder "Open punten" in CLAUDE.md staat. EXT-12 toegevoegd (test_26: 8).
 
 ## Tot en met 30 december 2026
 

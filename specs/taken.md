@@ -145,11 +145,11 @@ bestand (`database/test_…`).
 | TAK-23 | Ongedaan maken zet ook de foto en de opmerking terug | Hand |
 
 ## Bekende gaten
-- **Wijzigen kan iemands taak wegnemen.** Heeft het bestuur het formulier Wijzigen open en
+- **Wijzigen kan iemands taak wegnemen** (later-lijst 58). Heeft het bestuur het formulier Wijzigen open en
   pakt een vrijwilliger de taak intussen op, dan zet Opslaan de oude naam (of niemand)
   terug, zonder waarschuwing. Ook als twee bestuursleden tegelijk wijzigen, wint de
   laatste.
-- **Precies tegelijk oppakken:** tikken twee mensen in hetzelfde ogenblik op Ik doe dit, dan
+- **Precies tegelijk oppakken** (later-lijst 58): tikken twee mensen in hetzelfde ogenblik op Ik doe dit, dan
   kan de tweede de eerste ongemerkt vervangen. De kans is klein.
 - **Alleen de app controleert** de reden bij laten vervallen en de datum bij Nu. De database
   laat ze leeg toe.
